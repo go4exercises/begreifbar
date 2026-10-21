@@ -12,11 +12,11 @@ und keine Drittanbieter.
 | Datei | Zweck |
 |---|---|
 | `index.html` | die Startseite, CSS inline |
-| `schriften.css` + `schriften/` | die drei Schriften, lokal ausgeliefert — eigene Kopie, weil dieses Repo nicht auf die Wurzel des Mathe-Repos zugreifen kann |
+| `schriften.css` + `schriften/` | die drei Schriften der Startseite, lokal ausgeliefert — eigene Kopie, weil dieses Repo nicht auf die Wurzel des Mathe-Repos zugreifen kann. Seit 21.10.2026 liegen hier auch die Schriften der Beispielseiten (Bricolage Grotesque, STIX Two Text, IBM Plex Sans und Mono; je mit OFL-Lizenz), eingebunden über `projektwoche/beispiele/schriften.css` |
 | `CNAME` | `begreifbar.ch` — eine Zeile, LF, kein BOM |
 | `favicon.svg` | Platzhalter-Zeichen: zwei Balken in Mathe-Blau und Physik-Bernstein |
-| `projektwoche/` | Projektwoche IDM 2027: Ergänzung zur Ausschreibung (Eckdaten, Lernziele, Eigenleistung, Lehrpersonen), Beispiele als Titelkacheln (einfachere lokal, anspruchsvollere auf Physik und Mathe verlinkt, alle im neuen Tab) und Wegweiser |
-| `projektwoche/beispiele/` | die drei einfacheren Beispiele (Lernkartei, Rechner, Spiel), aus `Beispielseite-Projektwoche-2027` übernommen; angepasst: Rücklink entfernt (sie öffnen im neuen Tab); im Spiel Handy-Raster, Emoji je Paar (Lernmodus, ausschaltbar für den Prüfmodus) und reine Worterklärungen |
+| `projektwoche/` | Projektwoche IDM 2027: Ergänzung zur Ausschreibung (Eckdaten, Lernziele, Eigenleistung, Lehrpersonen), Beispiele als Titelkacheln (einfachere lokal; anspruchsvollere: zuerst vier lokale — Schrägbild-Werkstatt, Transformationslabor, Zeitstrahl, Funktionsfinder —, dann fünf Seiten auf Physik und Mathe; alle im neuen Tab; darüber der Hinweis, dass das eigene Produkt nichts mit Mathe oder Physik zu tun haben muss) und Wegweiser |
+| `projektwoche/beispiele/` | die drei einfacheren Beispiele (Lernkartei, Rechner, Spiel), aus `Beispielseite-Projektwoche-2027` übernommen; angepasst: Rücklink entfernt (sie öffnen im neuen Tab); im Spiel Handy-Raster, Emoji je Paar (Lernmodus, ausschaltbar für den Prüfmodus) und reine Worterklärungen. Dazu `schraegbild-werkstatt.html`, das erste der anspruchsvolleren Beispiele (Schrägbild und Dreitafelprojektion zeichnen, 3D-Modell, Netz, Details, Druck): Fassung des Auftraggebers vom 21.10.2026, unverändert übernommen, ohne externe Dateien. Ebenso vom Auftraggeber (21.10.2026): `transformationslabor.html` und `funktionsfinder.html` (Gerüst `<!doctype>`/`head`/`body` ergänzt, Google Fonts und MathJax-CDN durch `schriften.css` und `mathjax/tex-svg.js` ersetzt, MathJax 3.2.2 aus `tals-mathe/vendor` kopiert) sowie `zeitstrahl/` («Köpfe hinter dem Stoff», aus `~/Zeitstrahl.zip`; ebenso Gerüst und lokale Schriften, bei schmalem Bildschirm umbrechende Schalter). In `zeitstrahl/bilder/` 111 Bildnisse, deren Lizenz am 21.10.2026 bei Wikimedia geprüft wurde (gemeinfrei, CC0 oder ohne Einschränkung). Bewusst weggelassen, weil die Seite unter jedes Bild «gemeinfrei» schreibt: Young (CC BY-SA 4.0), Malthus und Varignon (CC BY 4.0), Ohm (Datei auf Commons nicht mehr auffindbar); dort zeigt die Seite die Silhouette. Wer sie aufnehmen will, braucht eine Namensnennung je Bild |
 | `projektwoche/themen/` | die zwölf Kursthemen der Ausschreibung, nach Tagen geordnet und gewichtet |
 | `projektwoche/werkstatt/` | Entstehung von begreifbar und Einsteiger-Anleitung (Weg A Claude-App, Weg B Ubuntu + Claude Code), mit `einrichten.sh` und `CLAUDE-vorlage.md` |
 | `projektwoche/leiste.js` | mitlaufende Sprungleiste ab 1100 px für werkstatt/, themen/, kickoff/ — baut sich aus h2, Tagesköpfen und nummerierten `details` |
@@ -128,10 +128,10 @@ mitwachsen, wenn in Mathe oder Physik Teilgebiete dazukommen. Zu ändern ist sie
 nur, wenn ein Fach dazukommt, eine Adresse wechselt oder die Fachbeschreibung
 nicht mehr stimmt.
 
-**Projektwoche:** Die «anspruchsvolleren» Beispiele zeigen auf fünf Seiten in Mathe und
-Physik (Bungee-Sprung, Fall und Wurf, Leitprogramm Quadratische Funktionen,
-Wellenexperimente, Praxisbeispiel BM2-Klasse). Wird dort eine Datei umbenannt, bricht
-der Link hier. Prüfen:
+**Projektwoche:** Von den «anspruchsvolleren» Beispielen liegt die Schrägbild-Werkstatt hier
+im Repo; die übrigen zeigen auf fünf Seiten in Mathe und Physik (Bungee-Sprung, Fall und
+Wurf, Leitprogramm Quadratische Funktionen, Wellenexperimente, Praxisbeispiel BM2-Klasse).
+Wird dort eine Datei umbenannt, bricht der Link hier. Prüfen:
 
 ```bash
 grep -o 'https://[a-z]*\.begreifbar\.ch/[^"]*' projektwoche/index.html |

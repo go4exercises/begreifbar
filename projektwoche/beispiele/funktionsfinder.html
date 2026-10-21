@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Funktionsfinder</title>
+<link rel="stylesheet" href="schriften.css">
+<style>
+/* Layout: Millimeterpapier links (Arbeitsfläche), Kandidaten rechts, Rechenweg als ganze Breite darunter */
+:root{
+  --paper:#EDF2F0; --sheet:#FFFFFF; --ink:#14232B; --ink2:#53656C; --line:#D2DED9;
+  --grid:#E3EEE9; --gridM:#B7D2C5; --axis:#14232B;
+  --accent:#1D4ED8; --accentSoft:#E7EDFC; --ok:#17784D; --bad:#B42318; --warnBg:#FFF4E0; --warnInk:#7A4A00;
+  --c1:#1D4ED8; --c2:#C2410C; --c3:#15803D; --c4:#8B3FD9; --c5:#0E7C86; --c6:#BE185D; --c7:#6B7A12; --c8:#8A5A2B; --c9:#A16207; --c10:#475569;
+  --f-disp:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0D1416; --sheet:#131D20; --ink:#E2EBE8; --ink2:#97AAA7; --line:#26363A;
+  --grid:#19272A; --gridM:#2B4146; --axis:#DCE6E3;
+  --accent:#8EABFF; --accentSoft:#1A2542; --ok:#4CC38A; --bad:#FF8A80; --warnBg:#2E2410; --warnInk:#F2C879;
+  --c1:#8EABFF; --c2:#FF9A5C; --c3:#5DD38C; --c4:#C59BFF; --c5:#4FD1DB; --c6:#FF7AB6; --c7:#C8D64F; --c8:#D9A577; --c9:#F2C14E; --c10:#A8B6C7;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0D1416; --sheet:#131D20; --ink:#E2EBE8; --ink2:#97AAA7; --line:#26363A;
+  --grid:#19272A; --gridM:#2B4146; --axis:#DCE6E3;
+  --accent:#8EABFF; --accentSoft:#1A2542; --ok:#4CC38A; --bad:#FF8A80; --warnBg:#2E2410; --warnInk:#F2C879;
+  --c1:#8EABFF; --c2:#FF9A5C; --c3:#5DD38C; --c4:#C59BFF; --c5:#4FD1DB; --c6:#FF7AB6; --c7:#C8D64F; --c8:#D9A577; --c9:#F2C14E; --c10:#A8B6C7;
+  color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(1.7rem,3.2vw,2.3rem);letter-spacing:-.01em}
+h2{font-size:1.05rem;letter-spacing:.01em}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.top p{margin:4px 0 0;color:var(--ink2);max-width:60ch}
+.lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:600}
+select,input,button{font:inherit;color:inherit}
+select,input[type=number]{background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-width:0}
+input[type=number],input.coord{font-family:var(--f-mono);font-size:.9rem;width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-width:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-size:.92rem;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.quiet{color:var(--ink2)}
+.field{display:flex;flex-direction:column;gap:3px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r)}
+
+.plotcard{display:flex;flex-direction:column;overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.toolbar .sp{flex:1 1 auto}
+.toolbar label{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--ink2)}
+.plot{position:relative;aspect-ratio:5/4;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+@media (max-width:520px){.plot{aspect-ratio:1/1}}
+canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.readout{position:absolute;right:10px;bottom:8px;font-family:var(--f-mono);font-size:.78rem;color:var(--ink2);background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:2px 7px;pointer-events:none;font-variant-numeric:tabular-nums}
+.howto{font-size:.88rem;color:var(--ink2);padding:8px 12px;border-top:1px solid var(--line)}
+.axes{border-top:1px solid var(--line)}
+.axes summary{padding:9px 12px;cursor:pointer;font-weight:600;font-size:.92rem}
+.axes .rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 12px 12px}
+@media (max-width:520px){.axes .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.axes .opts{display:flex;flex-wrap:wrap;gap:14px;padding:0 12px 12px;font-size:.92rem}
+.axes .opts label{display:flex;gap:6px;align-items:center}
+
+.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.side section{padding:14px}
+.side h2{margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.side h2 small{font-family:var(--f-body);font-weight:400;font-size:.85rem;color:var(--ink2)}
+.prow{display:grid;grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr) 2rem;gap:6px;align-items:center;margin-bottom:6px}
+.pname{font-family:var(--f-mono);font-weight:600;font-size:.95rem}
+.pdel{border:0;background:none;color:var(--ink2);font-size:1.1rem;border-radius:6px;height:32px}
+.pdel:hover{color:var(--bad);background:var(--paper)}
+.phead{display:grid;grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr) 2rem;gap:6px;margin-bottom:4px}
+
+.cands{display:flex;flex-direction:column;gap:8px}
+.card{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;text-align:left;width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.card:hover{border-color:var(--ink2)}
+.card[aria-pressed="true"]{border-color:var(--accent);background:var(--accentSoft);box-shadow:inset 0 0 0 1px var(--accent)}
+.sw{grid-row:1/4;align-self:center;height:4px;border-radius:2px}
+.card .nm{font-weight:700;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.95rem}
+.card .eq{min-width:0;overflow-x:auto;overflow-y:hidden;font-size:.98rem;padding-block:2px}
+.badge{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;border-radius:999px;padding:1px 7px;border:1px solid currentColor}
+.badge.ei,.t-ei{color:var(--ok)} .badge.mo,.t-mo{color:var(--c9)}
+.card .form{font-size:.82rem;color:var(--ink2);min-width:0;overflow-x:auto;overflow-y:hidden}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:6px 12px;font-size:.9rem;font-weight:600;color:var(--ink2)}
+.seg input:checked+span{background:var(--accent);color:var(--sheet)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-3px}
+.fams{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;margin:0 0 10px}
+.fams label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.legend{font-size:.84rem;color:var(--ink2);margin:0 0 10px}
+.assume{background:var(--warnBg);color:var(--warnInk);border-radius:8px;padding:8px 12px;margin:8px 0 0;font-size:.95rem}
+.notice{background:var(--warnBg);color:var(--warnInk);border-radius:8px;padding:9px 11px;font-size:.92rem}
+.empty{color:var(--ink2);font-size:.95rem}
+details.no{margin-top:6px;font-size:.92rem}
+details.no summary{cursor:pointer;color:var(--ink2);font-weight:600;padding:4px 0}
+details.no ul{margin:6px 0 0;padding-left:1.1rem;color:var(--ink2)}
+details.no li{margin-bottom:5px}
+details.no b{color:var(--ink)}
+
+.work{padding:clamp(16px,3vw,28px)}
+.work header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
+.work header h2{font-size:clamp(1.25rem,2.2vw,1.6rem)}
+.wseg{margin:0 0 0 auto}
+.stratintro{color:var(--ink2);margin:10px 0 4px;max-width:68ch}
+ol.steps.strat>li{padding:10px 0 10px 44px}
+ol.steps.strat>li::before{top:9px}
+ol.steps.strat p{margin:3px 0}
+.work header .eq{font-size:1.1rem;overflow-x:auto;max-width:100%}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:28px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+ol.steps{list-style:none;counter-reset:st;margin:0;padding:0}
+ol.steps>li{counter-increment:st;position:relative;padding:16px 0 14px 44px;border-bottom:1px dashed var(--line);min-width:0}
+ol.steps>li:last-child{border-bottom:0}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:15px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+ol.steps h3{font-size:1.02rem;margin-bottom:6px}
+ol.steps p{margin:6px 0;max-width:68ch}
+.mx{overflow-x:auto;overflow-y:hidden;padding:2px 0;max-width:100%}
+.ops{font-size:.92rem;color:var(--ink2)}
+.result{background:var(--accentSoft);border-radius:8px;padding:6px 12px;margin-top:8px}
+.aside h3{font-size:.95rem;margin:4px 0 8px}
+.aside ul{margin:0 0 18px;padding-left:1.05rem}
+.aside li{margin-bottom:6px}
+.tbl{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--ink2)}
+td:first-child,th:first-child{text-align:left}
+tr.sum td{border-top:2px solid var(--ink);font-weight:600}
+.ok{color:var(--ok);font-weight:700} .bad{color:var(--bad);font-weight:700}
+.intro ul{padding-left:1.1rem;columns:2 260px;margin:8px 0}
+.intro p{max-width:70ch}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:.4em 0!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<script>
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},
+  svg:{fontCache:'global'},
+  options:{enableMenu:false},
+  startup:{typeset:false}
+};
+</script>
+<script src="mathjax/tex-svg.js"></script>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Funktionsfinder</h1>
+      <p>Punkte ins Koordinatensystem setzen, passende Funktionsarten vergleichen und den Rechenweg Schritt für Schritt nachvollziehen.</p>
+    </div>
+    <div class="field">
+      <label class="lbl" for="ex">Beispiel laden</label>
+      <select id="ex">
+        <option value="">– auswählen –</option>
+        <option value="0">Zwei Punkte: Wachstum</option>
+        <option value="1">Zwei Punkte: Abnahme</option>
+        <option value="2">Drei Punkte: Parabel</option>
+        <option value="3">Drei Punkte: Hyperbel</option>
+        <option value="4">Zwei Punkte: Sinus</option>
+        <option value="5">Drei Punkte: Schwingung</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="panel plotcard" aria-label="Koordinatensystem">
+      <div class="toolbar">
+        <label for="snapx">Raster x
+          <select id="snapx">
+            <option value="1">1</option>
+            <option value="0.5" selected>0.5</option>
+            <option value="0.25">0.25</option>
+            <option value="0.1">0.1</option>
+            <option value="p2">π/2</option>
+            <option value="p4">π/4</option>
+            <option value="p6">π/6</option>
+            <option value="0">frei</option>
+          </select>
+        </label>
+        <label for="snapy">Raster y
+          <select id="snapy">
+            <option value="1">1</option>
+            <option value="0.5" selected>0.5</option>
+            <option value="0.25">0.25</option>
+            <option value="0.1">0.1</option>
+            <option value="0">frei</option>
+          </select>
+        </label>
+        <span class="sp"></span>
+        <button class="btn" id="zin" type="button" aria-label="Hineinzoomen">＋</button>
+        <button class="btn" id="zout" type="button" aria-label="Herauszoomen">−</button>
+        <button class="btn" id="fit" type="button">An Punkte anpassen</button>
+        <button class="btn quiet" id="clear" type="button">Alle löschen</button>
+      </div>
+      <div class="plot" id="plot">
+        <canvas id="cv" role="img" aria-label="Kartesisches Koordinatensystem mit den gesetzten Punkten und den gefundenen Funktionsgraphen"></canvas>
+        <div class="readout" id="readout" hidden></div>
+      </div>
+      <div class="howto">x im Bogenmass · Klicken oder mit dem Stift tippen setzt einen Punkt · Ziehen verschiebt ihn · Doppelklick entfernt ihn · höchstens 8 Punkte</div>
+      <details class="axes" id="axes">
+        <summary>Koordinatensystem einstellen</summary>
+        <div class="rows">
+          <div class="field"><label class="lbl" for="xmin">x min</label><input type="number" id="xmin" step="any"></div>
+          <div class="field"><label class="lbl" for="xmax">x max</label><input type="number" id="xmax" step="any"></div>
+          <div class="field"><label class="lbl" for="ymin">y min</label><input type="number" id="ymin" step="any"></div>
+          <div class="field"><label class="lbl" for="ymax">y max</label><input type="number" id="ymax" step="any"></div>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" id="showall" checked> alle Kandidaten zeichnen</label>
+          <label><input type="checkbox" id="labels" checked> Punkte beschriften</label>
+          <button class="btn quiet" id="std" type="button">Standard −10 … 10</button>
+          <button class="btn quiet" id="q1" type="button">1. Quadrant 0 … 10</button>
+        </div>
+      </details>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Punkte <small id="pcount"></small></h2>
+        <div id="plist"></div>
+      </section>
+      <section class="panel">
+        <h2>Funktionen durch die Punkte <small>antippen für den Rechenweg</small></h2>
+        <div class="seg" role="radiogroup" aria-label="Welche Funktionen anzeigen">
+          <label><input type="radio" name="mode" id="mode-e" value="eind"><span>nur eindeutige</span></label>
+          <label><input type="radio" name="mode" id="mode-a" value="alle" checked><span>auch mögliche</span></label>
+        </div>
+        <p class="legend"><b class="t-ei">eindeutig</b>: Genau eine Funktion dieser Form geht durch die Punkte. <b class="t-mo">möglich</b>: Eine von unendlich vielen, festgelegt durch eine Zusatzannahme.</p>
+        <div class="fams" role="group" aria-label="Funktionsfamilien">
+          <label><input type="checkbox" id="fam-poly" data-fam="poly" checked> Polynome</label>
+          <label><input type="checkbox" id="fam-exp" data-fam="exp" checked> Exp · Log · Potenz</label>
+          <label><input type="checkbox" id="fam-rat" data-fam="rat" checked> Hyperbel</label>
+          <label><input type="checkbox" id="fam-trig" data-fam="trig" checked> Trigonometrisch</label>
+        </div>
+        <div id="clist" class="cands"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="panel work" id="work" aria-live="polite"></section>
+</div>
+
+<script>
+"use strict";
+/* ====================== Bruchrechnung (exakt, BigInt) ====================== */
+const babs=a=>a<0n?-a:a;
+function bgcd(a,b){a=babs(a);b=babs(b);while(b){[a,b]=[b,a%b];}return a;}
+class F{
+  constructor(n,d=1n){n=BigInt(n);d=BigInt(d);if(d===0n)throw new Error('Division durch 0');if(d<0n){n=-n;d=-d;}const g=bgcd(n,d)||1n;this.n=n/g;this.d=d/g;}
+  static of(x){if(x instanceof F)return x;if(typeof x==='bigint')return new F(x);
+    for(let k=0;k<=9;k++){const v=x*10**k,r=Math.round(v);if(Math.abs(v-r)<1e-6)return new F(BigInt(r),10n**BigInt(k));}
+    const k=Math.max(0,15-Math.ceil(Math.log10(Math.abs(x)+1)));return new F(BigInt(Math.round(x*10**k)),10n**BigInt(k));}
+  add(o){o=F.of(o);return new F(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){o=F.of(o);return new F(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){o=F.of(o);return new F(this.n*o.n,this.d*o.d);}
+  div(o){o=F.of(o);return new F(this.n*o.d,this.d*o.n);}
+  neg(){return new F(-this.n,this.d);}
+  abs(){return this.n<0n?this.neg():this;}
+  pow(k){let b=this,r=new F(1);if(k<0){b=new F(this.d,this.n);k=-k;}for(let i=0;i<k;i++)r=r.mul(b);return r;}
+  get zero(){return this.n===0n;}
+  get negative(){return this.n<0n;}
+  isInt(){return this.d===1n;}
+  eq1(){return this.n===this.d;}
+  eq(v){const o=F.of(v);return this.n===o.n&&this.d===o.d;}
+  num(){return Number(this.n)/Number(this.d);}
+  tex(){if(this.d===1n)return this.n.toString();
+    if(this.d>9999n||babs(this.n)>9999999n)return fmt(this.num());
+    return (this.n<0n?'-':'')+`\\frac{${babs(this.n)}}{${this.d}}`;}
+  texP(){return this.n<0n?`\\left(${this.tex()}\\right)`:this.tex();}
+}
+function intRoot(N,k){if(N<0n)return null;const g=BigInt(Math.round(Math.pow(Number(N),1/k)));for(const c of[g-1n,g,g+1n])if(c>=0n&&c**BigInt(k)===N)return c;return null;}
+function rootF(r,k){if(r.negative)return null;const a=intRoot(r.n,k),b=intRoot(r.d,k);return a!==null&&b!==null?new F(a,b):null;}
+function approxFrac(x,maxD=12){for(let d=1;d<=maxD;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9)return new F(n,d);}return null;}
+
+/* ====================== Formatierung ====================== */
+function fmt(x,dec=4){if(!isFinite(x))return '?';let s=(Math.round(x*10**dec)/10**dec).toFixed(dec);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');if(s==='-0')s='0';return s;}
+const fmtP=x=>{const s=fmt(x);return s.startsWith('-')?`\\left(${s}\\right)`:s;};
+const isRounded=x=>Math.abs(x-Number(fmt(x)))>1e-11;
+const rel=(...xs)=>xs.some(isRounded)?'\\approx':'=';
+const T=t=>`\\(${t}\\)`;
+const D=t=>`<div class="mx">\\[${t}\\]</div>`;
+const SUB='₀₁₂₃₄₅₆₇₈₉';
+const usub=n=>String(n).split('').map(d=>SUB[d]).join('');
+const ROM=['I','II','III','IV','V','VI','VII','VIII'];
+function piFrac(x){if(Math.abs(x)<1e-12)return null;return approxFrac(x/Math.PI,12);}
+function piTeX(x){const f=piFrac(x);if(!f)return fmt(x);const s=f.n<0n?'-':'',an=babs(f.n),top=an===1n?'\\pi':`${an}\\pi`;return f.d===1n?s+top:`${s}\\frac{${top}}{${f.d}}`;}
+function piStr(x){const f=piFrac(x);if(!f)return fmt(x);const s=f.n<0n?'−':'',an=babs(f.n),top=an===1n?'π':`${an}π`;return f.d===1n?s+top:`${s}${top}/${f.d}`;}
+const isPiNice=x=>Math.abs(x)>1e-12&&!!piFrac(x)&&!approxFrac(x,12);
+const xTeX=x=>isPiNice(x)?piTeX(x):fmt(x);
+const xTeXP=x=>{const s=xTeX(x);return s.startsWith('-')?`\\left(${s}\\right)`:s;};
+const xStr=x=>isPiNice(x)?piStr(x):fmt(x);
+function niceTeX(v){if(Math.abs(v)<1e-12)return '0';const f=approxFrac(v,12);if(f)return f.tex();if(isPiNice(v))return piTeX(v);return fmt(v);}
+const niceOK=v=>Math.abs(v)<1e-12||!!approxFrac(v,12)||isPiNice(v);
+function parseNum(s){s=String(s).trim().replace(/,/g,'.').replace(/−/g,'-').replace(/\s+/g,'').replace(/π/g,'pi');
+  const m=s.match(/^([+-]?)(\d*\.?\d*)\*?(pi)?(?:\/(\d*\.?\d+))?$/i);if(!m||(!m[2]&&!m[3]))return NaN;
+  let v=(m[2]?parseFloat(m[2]):1)*(m[3]?Math.PI:1);if(m[4])v/=parseFloat(m[4]);return m[1]==='-'?-v:v;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function cinfo(c){
+  if(c instanceof F){const neg=c.negative,a=neg?c.neg():c;return{zero:c.zero,neg,abs:a.tex(),one:a.eq1()};}
+  const abs=fmt(Math.abs(c));return{zero:abs==='0',neg:c<0,abs,one:abs==='1'};
+}
+/* Polynom aus Koeffizienten (höchste Potenz zuerst) */
+function polyTeX(cs,v='x'){const d=cs.length-1;let out='';
+  cs.forEach((c,i)=>{const p=d-i,k=cinfo(c);if(k.zero)return;const pw=p===0?'':p===1?v:`${v}^{${p}}`;
+    const body=p===0?k.abs:(k.one?'':k.abs)+pw;out+=out===''?(k.neg?'-':'')+body:(k.neg?' - ':' + ')+body;});
+  return out||'0';}
+function polySub(cs,xs){const d=cs.length-1;let out='';
+  cs.forEach((c,i)=>{const p=d-i,k=cinfo(c);if(k.zero)return;
+    const pw=p===0?'':p===1?xs:`${xs}^{${p}}`;
+    const body=p===0?k.abs:(k.one?pw:`${k.abs}\\cdot ${pw}`);
+    out+=out===''?(k.neg?'-':'')+body:(k.neg?' - ':' + ')+body;});
+  return out||'0';}
+function lincomb(cs,names){let out='';
+  cs.forEach((c,i)=>{const k=cinfo(c);if(k.zero)return;const nm=names[i];
+    const body=nm===''?k.abs:(k.one?'':k.abs)+nm;out+=out===''?(k.neg?'-':'')+body:(k.neg?' - ':' + ')+body;});
+  return out||'0';}
+function vtxTeX(a,xs,ys){const ai=cinfo(a);const ap=ai.one?(ai.neg?'-':''):a.tex();
+  const sq=xs.zero?'x^2':`\\left(x ${xs.negative?'+':'-'} ${xs.abs().tex()}\\right)^2`;
+  return `${ap}${sq}`+(ys.zero?'':` ${ys.negative?'-':'+'} ${ys.abs().tex()}`);}
+const matTeX=A=>`\\left(\\begin{array}{${'c'.repeat(A[0].length-1)}|c} ${A.map(r=>r.map(v=>v.tex()).join(' & ')).join(' \\\\ ')} \\end{array}\\right)`;
+function polyEvalF(cs,x){let r=new F(0);for(const c of cs)r=r.mul(x).add(c);return r;}
+
+/* Gauss-Verfahren mit Protokoll */
+function gauss(A0,vars){
+  const A=A0.map(r=>r.slice()),n=A.length,steps=[];
+  for(let c=0;c<n;c++){
+    const ops=[];let p=-1;
+    for(let r=c;r<n;r++)if(!A[r][c].zero){p=r;break;}
+    if(p<0)return{singular:true,steps};
+    if(p!==c){[A[p],A[c]]=[A[c],A[p]];ops.push(`Z_{${c+1}} \\leftrightarrow Z_{${p+1}}`);}
+    for(let r=c+1;r<n;r++){
+      if(A[r][c].zero)continue;
+      const f=A[r][c].div(A[c][c]);A[r]=A[r].map((v,j)=>v.sub(f.mul(A[c][j])));
+      const neg=f.negative,fa=f.abs();
+      ops.push(`Z_{${r+1}} \\to Z_{${r+1}} ${neg?'+':'-'} ${fa.eq1()?'':fa.tex()+'\\cdot '}Z_{${c+1}}`);
+    }
+    if(ops.length)steps.push({col:c,ops,M:matTeX(A)});
+  }
+  const sol=new Array(n),back=[];
+  for(let i=n-1;i>=0;i--){
+    let rest=new F(0),restTeX='';
+    for(let j=i+1;j<n;j++){if(A[i][j].zero)continue;rest=rest.add(A[i][j].mul(sol[j]));
+      const c=A[i][j],ca=c.abs();restTeX+=` ${c.negative?'-':'+'} ${ca.eq1()?'':ca.tex()+'\\cdot '}${sol[j].texP()}`;}
+    sol[i]=A[i][n].sub(rest).div(A[i][i]);
+    const a=A[i][i],lead=a.eq1()?vars[i]:(a.eq(-1)?'-'+vars[i]:a.tex()+vars[i]);
+    let line=`${lead}${restTeX} &= ${A[i][n].tex()}`;
+    if(restTeX&&!a.eq1())line+=` &&\\Rightarrow\\; ${lead} = ${A[i][n].sub(rest).tex()} &&\\Rightarrow\\; ${vars[i]} = ${sol[i].tex()}`;
+    else if(restTeX||!a.eq1())line+=` &&\\Rightarrow\\; ${vars[i]} = ${sol[i].tex()}`;
+    back.push(line);
+  }
+  return{sol,steps,back};
+}
+
+/* ====================== Zustand ====================== */
+const MAXP=8;
+let pts=[{x:1,y:2},{x:3,y:8}];
+let view={xmin:-2,xmax:6,ymin:-2,ymax:12};
+let snapx=0.5,snapy=0.5,xPi=false,showAll=true,showLabels=true;
+let models=[],impossible=[],notice='',selId=null;
+let drag=-1,hoverPt=-1,dragMoved=false;
+
+const P=i=>`P_{${i+1}}`;
+const PN=i=>`P${usub(i+1)}`;
+const X=i=>xTeX(pts[i].x), XP=i=>xTeXP(pts[i].x), Y=i=>fmt(pts[i].y), YP=i=>fmtP(pts[i].y);
+const XF=i=>F.of(pts[i].x), YF=i=>F.of(pts[i].y);
+const pt=i=>`${P(i)}(${X(i)} \\mid ${Y(i)})`;
+
+/* ====================== Modelle ====================== */
+function polyModel(id,name,cs){
+  const csn=cs.map(c=>c.num());
+  return{id,name,kind:'exakt',cs,
+    f:x=>csn.reduce((r,c)=>r*x+c,0),
+    tex:'y = '+polyTeX(cs),
+    sub:xs=>polySub(cs,xs),
+    exactVal:x=>polyEvalF(cs,F.of(x)).tex(),
+    props:()=>[],asym:[]};
+}
+
+function mkLinear(a,b){
+  const x1=XF(a),y1=YF(a),x2=XF(b),y2=YF(b),dy=y2.sub(y1),dx=x2.sub(x1),m=dy.div(dx),q=y1.sub(m.mul(x1));
+  const M=polyModel('lin',m.zero?'Konstante Funktion':'Lineare Funktion',[m,q]);
+  M.tri=[a,b];M.form='y = m\\,x + q';
+  M.steps=()=>{
+    const s=[];
+    let b0=`<p>Der Graph einer linearen Funktion ist eine Gerade:</p>${D('y = m\\,x + q')}<p>Gesucht sind die Steigung ${T('m')} und der y-Achsenabschnitt ${T('q')}. Zwei Unbekannte – dafür genügen zwei Punkte.</p>`;
+    if(pts.length>2)b0+=`<p>Alle ${pts.length} Punkte liegen auf einer Geraden. Gerechnet wird mit ${T(P(a))} und ${T(P(b))}, die übrigen Punkte bestätigen das Ergebnis in der Probe.</p>`;
+    s.push({h:'Ansatz',b:b0});
+    s.push({h:'Steigung aus dem Steigungsdreieck',b:D(`m = \\frac{\\Delta y}{\\Delta x} = \\frac{y_{${b+1}} - y_{${a+1}}}{x_{${b+1}} - x_{${a+1}}} = \\frac{${Y(b)} - ${YP(a)}}{${X(b)} - ${XP(a)}} = \\frac{${fmt(dy.num())}}{${fmt(dx.num())}} = ${m.tex()}`)
+      +(m.zero?'<p>Die Steigung ist 0: Die Gerade verläuft waagrecht, die Funktion ist konstant.</p>':'<p>Das Steigungsdreieck ist im Koordinatensystem gestrichelt eingezeichnet.</p>')});
+    const mx=m.mul(x1);
+    s.push({h:`y-Achsenabschnitt: ${T(P(a))} einsetzen`,b:D(`\\begin{aligned} ${Y(a)} &= ${m.tex()}\\cdot ${XP(a)} + q \\\\ ${Y(a)} &= ${mx.tex()} + q \\\\ q &= ${Y(a)} - ${mx.texP()} = ${q.tex()} \\end{aligned}`)});
+    return s;};
+  M.props=()=>{const r=[`Steigung ${T('m = '+m.tex())}`,`Schnittpunkt mit der y-Achse ${T(`(0 \\mid ${q.tex()})`)}`];
+    if(!m.zero){r.push(`Nullstelle ${T('x_0 = -\\frac{q}{m} = '+q.neg().div(m).tex())}`);r.push(m.negative?'Die Funktion ist streng monoton fallend.':'Die Funktion ist streng monoton steigend.');}
+    return r;};
+  return M;
+}
+
+function mkProp(){
+  const i0=pts.findIndex(p=>p.x!==0);const k=YF(i0).div(XF(i0));
+  const M=polyModel('prop','Direkte Proportionalität',[k,new F(0)]);M.form='y = k\\,x';
+  M.steps=()=>[
+    {h:'Ansatz',b:`<p>Bei direkter Proportionalität ist der Quotient ${T('\\frac{y}{x}')} für alle Punkte gleich:</p>${D('y = k\\cdot x \\quad\\Longleftrightarrow\\quad \\frac{y}{x} = k')}<p>Der Graph ist eine Gerade durch den Ursprung.</p>`},
+    {h:'Quotienten bilden',b:D(`\\begin{aligned} ${pts.map((p,i)=>p.x===0?`${P(i)}:&\\quad x = 0,\\ y = 0 \\text{ (Ursprung)}`:`${P(i)}:&\\quad \\frac{${Y(i)}}{${X(i)}} = ${YF(i).div(XF(i)).tex()}`).join(' \\\\ ')} \\end{aligned}`)+`<p>Alle Quotienten stimmen überein, also ist ${T('k = '+k.tex())}.</p>`},
+  ];
+  M.props=()=>[`Proportionalitätsfaktor ${T('k = '+k.tex())}`,'Spezialfall der linearen Funktion mit q = 0','Verdoppelt sich x, so verdoppelt sich y.'];
+  return M;
+}
+
+function mkNormPar(a,b){
+  const x1=XF(a),y1=YF(a),x2=XF(b),y2=YF(b);
+  const r1=y1.sub(x1.pow(2)),r2=y2.sub(x2.pow(2)),p=r2.sub(r1).div(x2.sub(x1)),q=r1.sub(p.mul(x1));
+  const M=polyModel('npar','Verschobene Normalparabel',[new F(1),p,q]);
+  const xs=p.neg().div(new F(2)),ys=q.sub(p.pow(2).div(new F(4)));
+  M.vertex=[xs.num(),ys.num()];M.form='y = x^2 + p\\,x + q';
+  M.steps=()=>{const s=[];
+    s.push({h:'Ansatz',b:`<p>Eine Normalparabel hat den Öffnungsfaktor 1. Verschoben lautet sie in Normalform</p>${D('y = x^2 + p\\,x + q')}<p>Zwei Unbekannte ${T('p')} und ${T('q')} – zwei Punkte genügen.</p>`+(pts.length>2?`<p>Gerechnet wird mit ${T(P(a))} und ${T(P(b))}; die übrigen Punkte liegen ebenfalls darauf (siehe Probe).</p>`:'')});
+    s.push({h:'Punkte einsetzen',b:D(`\\begin{aligned} \\text{I:}\\quad ${Y(a)} &= ${XP(a)}^2 + ${XP(a)}\\,p + q &&\\Rightarrow\\quad ${lincomb([x1,new F(1)],['p','q'])} = ${r1.tex()} \\\\ \\text{II:}\\quad ${Y(b)} &= ${XP(b)}^2 + ${XP(b)}\\,p + q &&\\Rightarrow\\quad ${lincomb([x2,new F(1)],['p','q'])} = ${r2.tex()} \\end{aligned}`)});
+    s.push({h:'Subtraktionsverfahren: II − I',b:`<p>Beim Subtrahieren fällt ${T('q')} weg:</p>`+D(`${lincomb([x2.sub(x1)],['p'])} = ${r2.sub(r1).tex()} \\quad\\Rightarrow\\quad p = ${p.tex()}`)});
+    s.push({h:'q aus Gleichung I',b:D(`q = ${r1.tex()} - ${x1.texP()}\\cdot ${p.texP()} = ${q.tex()}`)});
+    s.push({h:'Scheitelpunkt durch quadratisches Ergänzen',b:D(`\\begin{aligned} y &= ${polyTeX([new F(1),p,q])} \\\\ &= \\left(x^2 ${p.zero?'':(p.negative?'-':'+')+' '+p.abs().tex()+'x'} + ${xs.pow(2).tex()}\\right) - ${xs.pow(2).texP()} ${q.zero?'':(q.negative?'-':'+')+' '+q.abs().tex()} \\\\ &= ${vtxTeX(new F(1),xs,ys)} \\end{aligned}`)+`<p>Scheitelpunkt ${T(`S(${xs.tex()} \\mid ${ys.tex()})`)}.</p>`});
+    return s;};
+  M.props=()=>[`Scheitelpunkt ${T(`S(${xs.tex()} \\mid ${ys.tex()})`)}`,`Scheitelform ${T('y = '+vtxTeX(new F(1),xs,ys))}`,'Nach oben geöffnet, Form der Normalparabel'];
+  return M;
+}
+
+function mkScheitel(s,o){
+  const xs=XF(s),ys=YF(s),xo=XF(o),yo=YF(o),d=xo.sub(xs),a=yo.sub(ys).div(d.pow(2));
+  const cs=[a,a.mul(xs).mul(new F(-2)),a.mul(xs.pow(2)).add(ys)];
+  const M=polyModel('sch'+s,`Parabel mit Scheitel in ${PN(s)}`,cs);
+  M.vertex=[xs.num(),ys.num()];
+  M.tex='y = '+vtxTeX(a,xs,ys);M.cls='moeglich';M.form='y = a\\,(x - x_S)^2 + y_S';M.assume=`Scheitel in ${PN(s)}`;
+  M.sub=x=>`${a.tex()}\\cdot\\left(${x} ${xs.zero?'':(xs.negative?'+':'-')+' '+xs.abs().tex()}\\right)^2 ${ys.zero?'':(ys.negative?'-':'+')+' '+ys.abs().tex()}`;
+  M.steps=()=>[
+    {h:'Ansatz: Scheitelform',b:`<p>Kennt man den Scheitelpunkt ${T('S(x_S \\mid y_S)')}, verwendet man die Scheitelform</p>${D('y = a\\,(x - x_S)^2 + y_S')}<p>Hier wird ${T(P(s))} als Scheitelpunkt gewählt. Zwei Punkte legen eine Parabel nur zusammen mit einer solchen Zusatzbedingung fest.</p>${D(`S = ${pt(s)} \\quad\\Rightarrow\\quad y = a\\,\\left(x ${xs.zero?'':(xs.negative?'+':'-')+' '+xs.abs().tex()}\\right)^2 ${ys.zero?'':(ys.negative?'-':'+')+' '+ys.abs().tex()}`)}`},
+    {h:`Öffnungsfaktor a: ${T(P(o))} einsetzen`,b:D(`\\begin{aligned} ${Y(o)} &= a\\cdot\\left(${X(o)} - ${xs.texP()}\\right)^2 + ${ys.texP()} \\\\ ${yo.sub(ys).tex()} &= a\\cdot ${d.pow(2).tex()} \\\\ a &= ${a.tex()} \\end{aligned}`)},
+    {h:'Ausmultiplizieren zur Normalform',b:D(`\\begin{aligned} y &= ${vtxTeX(a,xs,ys)} \\\\ &= ${polyTeX(cs)} \\end{aligned}`)},
+  ];
+  M.props=()=>[`Scheitelpunkt ${T(`S(${xs.tex()} \\mid ${ys.tex()})`)}`,a.negative?'Nach unten geöffnet':'Nach oben geöffnet',
+    `${Math.abs(a.num())>1?'Gestreckt':Math.abs(a.num())<1?'Gestaucht':'Kongruent zur Normalparabel'} (|a| = ${fmt(Math.abs(a.num()))})`,'Nur eine von unendlich vielen Parabeln durch zwei Punkte'];
+  return M;
+}
+
+function eqSystemTeX(idx,deg,vars){
+  return D(`\\begin{aligned} ${idx.map((i,r)=>{
+    const terms=[];for(let p=deg;p>=0;p--){const v=vars[deg-p];terms.push(p===0?v:p===1?`${v}\\cdot ${XP(i)}`:`${v}\\cdot ${XP(i)}^{${p}}`);}
+    const cs=[];for(let p=deg;p>=0;p--)cs.push(XF(i).pow(p));
+    return `\\text{${ROM[r]}:}\\quad ${Y(i)} &= ${terms.join(' + ')} &&\\Rightarrow\\quad ${lincomb(cs,vars)} = ${Y(i)}`;}).join(' \\\\ ')} \\end{aligned}`);
+}
+function gaussStepsHTML(G){
+  return G.steps.map(st=>({h:`Gauss-Verfahren: Spalte ${st.col+1} unter der Diagonale eliminieren`,b:`<p class="ops">${st.ops.map(o=>T(o)).join(', &nbsp;')}</p>${D(st.M)}`}));
+}
+function mkPolyInterp(idx,id){
+  const deg=idx.length-1;
+  const vars=deg===2?['a','b','c']:Array.from({length:deg+1},(_,k)=>`a_{${deg-k}}`);
+  const A=idx.map(i=>{const r=[];for(let p=deg;p>=0;p--)r.push(XF(i).pow(p));r.push(YF(i));return r;});
+  const G=gauss(A,vars);if(G.singular)return null;
+  const cs=G.sol;
+  if(deg===2&&cs[0].zero)return null;
+  const name=deg===2?'Quadratische Funktion':`Polynomfunktion vom Grad ${deg}`;
+  const M=polyModel(id,name,cs);
+  let xs,ys;
+  if(deg===2){xs=cs[1].neg().div(cs[0].mul(new F(2)));ys=polyEvalF(cs,xs);M.vertex=[xs.num(),ys.num()];}
+  const ansatz=deg===2?'y = a\\,x^2 + b\\,x + c':`y = ${vars.map((v,k)=>{const p=deg-k;return p===0?v:p===1?v+'\\,x':`${v}\\,x^{${p}}`;}).join(' + ')}`;
+  M.form=ansatz;
+  M.steps=()=>{const s=[];
+    s.push({h:'Ansatz',b:`<p>${deg===2?'Eine quadratische Funktion':`Ein Polynom vom Grad ${deg}`} hat ${deg+1} unbekannte Koeffizienten:</p>${D(ansatz)}<p>${deg+1} Unbekannte brauchen ${deg+1} Gleichungen – jeder Punkt liefert eine.</p>`+(pts.length>idx.length?`<p>Gerechnet wird mit ${idx.map(i=>T(P(i))).join(', ')}; die übrigen Punkte liegen ebenfalls auf dem Graphen (siehe Probe).</p>`:'')});
+    s.push({h:'Punkte einsetzen: lineares Gleichungssystem',b:eqSystemTeX(idx,deg,vars)});
+    s.push({h:'Erweiterte Koeffizientenmatrix',b:`<p>Spalten: ${vars.map(v=>T(v)).join(', ')} und rechte Seite.</p>${D(matTeX(A))}`});
+    s.push(...gaussStepsHTML(G));
+    s.push({h:'Rückwärts einsetzen',b:`<p>Von der letzten Zeile nach oben:</p>${D(`\\begin{aligned} ${G.back.join(' \\\\ ')} \\end{aligned}`)}`});
+    if(deg===2)s.push({h:'Scheitelpunkt',b:D(`\\begin{aligned} x_S &= -\\frac{b}{2a} = -\\frac{${cs[1].tex()}}{2\\cdot ${cs[0].texP()}} = ${xs.tex()} \\\\ y_S &= f(x_S) = ${ys.tex()} \\end{aligned}`)+D('y = '+vtxTeX(cs[0],xs,ys))});
+    if(deg>2&&cs[0].zero)s.push({h:'Hinweis',b:`<p>Der führende Koeffizient ist 0 – die Punkte liegen schon auf einem Polynom kleineren Grades.</p>`});
+    return s;};
+  M.props=()=>deg===2?[`Scheitelpunkt ${T(`S(${xs.tex()} \\mid ${ys.tex()})`)}`,cs[0].negative?'Nach unten geöffnet':'Nach oben geöffnet',`Schnittpunkt mit der y-Achse ${T(`(0 \\mid ${cs[2].tex()})`)}`]
+    :[`Grad ${deg}: Durch ${deg+1} Punkte mit verschiedenen x-Werten geht genau ein solches Polynom.`,`Schnittpunkt mit der y-Achse ${T(`(0 \\mid ${cs[deg].tex()})`)}`,'Zwischen den Punkten kann das Polynom stark schwingen – für Messwerte ist eine Ausgleichsfunktion oft sinnvoller.'];
+  return M;
+}
+
+function mkExp(i,j){
+  let a=i,b=j;if(pts[b].x<pts[a].x)[a,b]=[b,a];
+  const x1=pts[a].x,y1=pts[a].y,x2=pts[b].x,y2=pts[b].y,dx=x2-x1;
+  const ratio=YF(b).div(YF(a));
+  let bF=null;const dxF=F.of(dx);
+  if(dxF.isInt())bF=rootF(ratio,Number(dxF.n));
+  const Bn=bF?bF.num():Math.pow(ratio.num(),1/dx);
+  let aF=null;if(bF&&Number.isInteger(x1))aF=YF(a).div(bF.pow(x1));
+  const An=aF?aF.num():y1/Math.pow(Bn,x1);
+  const Bt=bF?(bF.isInt()?bF.tex():`\\left(${bF.tex()}\\right)`):fmt(Bn);
+  const At=aF?aF.tex():fmt(An);
+  const ex=!!(aF&&bF);
+  const Apre=At==='1'?'':At==='-1'?'-':`${At}\\cdot `;
+  const M={id:'exp',name:'Exponentialfunktion',form:'y = a\\cdot b^{x}',kind:'exakt',f:x=>An*Math.pow(Bn,x),
+    tex:`y ${ex?'=':rel(An,Bn)} ${Apre}${Bt}^{x}`,
+    sub:xs=>`${Apre}${Bt}^{${xs}}`,
+    exactVal:x=>(ex&&Number.isInteger(x))?aF.mul(bF.pow(x)).tex():null,
+    asym:[{t:'h',v:0,label:'y = 0'}]};
+  M.steps=()=>{const s=[];const k=Number(dxF.isInt()?dxF.n:0);
+    s.push({h:'Ansatz',b:`<p>Eine Exponentialfunktion hat die Form</p>${D('y = a\\cdot b^{x} \\qquad (b > 0,\\ b \\neq 1)')}<p>${T('a')} ist der Anfangswert (y-Wert bei ${T('x = 0')}), ${T('b')} der Wachstumsfaktor pro x-Einheit.</p>`+(pts.length>2?`<p>Gerechnet wird mit ${T(P(a))} und ${T(P(b))}; die übrigen Punkte liegen ebenfalls auf dem Graphen.</p>`:'')});
+    s.push({h:'Punkte einsetzen',b:D(`\\begin{aligned} \\text{I:}\\quad ${Y(a)} &= a\\cdot b^{${X(a)}} \\\\ \\text{II:}\\quad ${Y(b)} &= a\\cdot b^{${X(b)}} \\end{aligned}`)});
+    s.push({h:'Gleichungen dividieren: II : I',b:`<p>Beim Dividieren kürzt sich ${T('a')} heraus (Potenzgesetz ${T('\\frac{b^m}{b^n} = b^{m-n}')}):</p>`+D(`\\frac{${Y(b)}}{${Y(a)}} = \\frac{a\\cdot b^{${X(b)}}}{a\\cdot b^{${X(a)}}} = b^{${X(b)} - ${XP(a)}} \\quad\\Rightarrow\\quad b^{${fmt(dx)}} = ${ratio.tex()}`)});
+    let root;
+    if(k===1)root=`b = ${ratio.tex()}`;
+    else if(k===2)root=`b = \\sqrt{${ratio.tex()}} ${bF?'=':'\\approx'} ${bF?bF.tex():fmt(Bn)}`;
+    else if(k>2)root=`b = \\sqrt[${k}]{${ratio.tex()}} ${bF?'=':'\\approx'} ${bF?bF.tex():fmt(Bn)}`;
+    else root=`b = \\left(${ratio.tex()}\\right)^{\\frac{1}{${fmt(dx)}}} \\approx ${fmt(Bn)}`;
+    s.push({h:k===1?'Wachstumsfaktor b':'Wurzel ziehen: Wachstumsfaktor b',b:D(root)+(k>1?`<p>Da ${T('b > 0')} sein muss, kommt nur die positive Wurzel in Frage.</p>`:'')});
+    s.push({h:`Anfangswert a aus Gleichung I`,b:x1===0?`<p>Wegen ${T('b^0 = 1')} gilt direkt</p>${D(`a = ${Y(a)}`)}`:D(`a = \\frac{${Y(a)}}{b^{${X(a)}}} = \\frac{${Y(a)}}{${Bt}^{${X(a)}}} ${ex?'=':'\\approx'} ${At}`)});
+    s.push({h:'Alternative Darstellung mit Basis e',b:`<p>Mit ${T('b = e^{k}')}, also ${T('k = \\ln b')}, wird daraus die in Naturwissenschaften übliche Form:</p>`+D(`k = \\ln(${fmt(Bn)}) \\approx ${fmt(Math.log(Bn))} \\quad\\Rightarrow\\quad y \\approx ${fmt(An)}\\cdot e^{${fmt(Math.log(Bn))}\\,x}`)});
+    return s;};
+  M.props=()=>{const r=[];
+    if(Bn>1)r.push(`Wachstum: pro x-Einheit Zunahme um ${fmt((Bn-1)*100,2)} %`);else if(Bn<1)r.push(`Abnahme: pro x-Einheit Abnahme um ${fmt((1-Bn)*100,2)} %`);else r.push('b = 1: konstante Funktion');
+    if(Bn!==1)r.push(Bn>1?`Verdopplungszeit ${T(`\\frac{\\ln 2}{\\ln b} \\approx ${fmt(Math.log(2)/Math.log(Bn),3)}`)}`:`Halbwertszeit ${T(`\\frac{\\ln 2}{|\\ln b|} \\approx ${fmt(Math.log(2)/Math.abs(Math.log(Bn)),3)}`)}`);
+    r.push(`Waagrechte Asymptote ${T('y = 0')}`);r.push(`Schnittpunkt mit der y-Achse ${T(`(0 \\mid ${At})`)}`);return r;};
+  return M;
+}
+
+function mkPow(i,j){
+  const a=i,b=j,x1=pts[a].x,y1=pts[a].y,x2=pts[b].x,y2=pts[b].y;
+  const r=Math.log(y2/y1)/Math.log(x2/x1);const rF=approxFrac(r);
+  let aF=null;if(rF&&rF.isInt())aF=YF(a).div(XF(a).pow(Number(rF.n)));
+  const An=aF?aF.num():y1/Math.pow(x1,r);
+  const Rt=rF?rF.tex():fmt(r),At=aF?aF.tex():fmt(An),ex=!!(aF&&rF);
+  const Apre=At==='1'?'':At==='-1'?'-':`${At}\\cdot `;
+  const M={id:'pow',name:'Potenzfunktion',form:'y = a\\cdot x^{r}',kind:'exakt',f:x=>x>0?An*Math.pow(x,r):NaN,
+    tex:`y ${ex?'=':rel(An,r)} ${Apre}x^{${Rt}}`,sub:xs=>`${Apre}${xs}^{${Rt}}`,
+    exactVal:x=>ex?aF.mul(F.of(x).pow(Number(rF.n))).tex():null,asym:[]};
+  M.steps=()=>[
+    {h:'Ansatz',b:`<p>Eine Potenzfunktion mit beliebigem Exponenten hat die Form</p>${D('y = a\\cdot x^{r} \\qquad (x > 0)')}<p>Unbekannt sind der Faktor ${T('a')} und der Exponent ${T('r')}.</p>`},
+    {h:'Punkte einsetzen',b:D(`\\begin{aligned} \\text{I:}\\quad ${Y(a)} &= a\\cdot ${X(a)}^{r} \\\\ \\text{II:}\\quad ${Y(b)} &= a\\cdot ${X(b)}^{r} \\end{aligned}`)},
+    {h:'Gleichungen dividieren: II : I',b:`<p>${T('a')} kürzt sich heraus (Potenzgesetz ${T('\\frac{u^r}{v^r} = \\left(\\frac{u}{v}\\right)^r')}):</p>`+D(`\\frac{${Y(b)}}{${Y(a)}} = \\left(\\frac{${X(b)}}{${X(a)}}\\right)^{r} \\quad\\Rightarrow\\quad ${YF(b).div(YF(a)).tex()} = \\left(${XF(b).div(XF(a)).tex()}\\right)^{r}`)},
+    {h:'Logarithmieren',b:`<p>Der Exponent steht in der Hochzahl – also logarithmieren (${T('\\ln(u^r) = r\\cdot\\ln u')}):</p>`+D(`r = \\frac{\\ln\\left(${YF(b).div(YF(a)).tex()}\\right)}{\\ln\\left(${XF(b).div(XF(a)).tex()}\\right)} ${rF?'=':'\\approx'} ${Rt}`)},
+    {h:'Faktor a aus Gleichung I',b:D(`a = \\frac{${Y(a)}}{${X(a)}^{${Rt}}} ${ex?'=':'\\approx'} ${At}`)},
+  ];
+  M.props=()=>[`Exponent ${T('r '+(rF?'=':'\\approx')+' '+Rt)}`,`${T('f(1) = a')}: Der Graph geht durch ${T(`(1 \\mid ${At})`)}`,'Definiert für x > 0 (bei beliebigem Exponenten)',
+    r>1?'Wächst schneller als linear':r>0&&r<1?'Wächst langsamer als linear (wurzelartig)':r<0?'Fallend, Asymptoten an beiden Achsen':'r = 1: Gerade durch den Ursprung'];
+  if(r<0)M.asym=[{t:'h',v:0,label:'y = 0'},{t:'v',v:0,label:'x = 0'}];
+  return M;
+}
+
+function mkLog(i,j){
+  const a=i,b=j,x1=pts[a].x,y1=pts[a].y,x2=pts[b].x,y2=pts[b].y;
+  const B=(y2-y1)/Math.log(x2/x1),A=y1-B*Math.log(x1);
+  const At=fmt(A),Bt=fmt(Math.abs(B));
+  const tex=`y ${rel(A,B)} ${A!==0&&At!=='0'?At+' '+(B<0?'-':'+')+' ':(B<0?'-':'')}${Bt==='1'?'':Bt+'\\cdot '}\\ln(x)`;
+  const M={id:'log',name:'Logarithmusfunktion',form:'y = a + b\\cdot\\ln(x)',kind:'exakt',f:x=>x>0?A+B*Math.log(x):NaN,tex,
+    sub:xs=>`${At} ${B<0?'-':'+'} ${Bt}\\cdot\\ln(${xs})`,asym:[{t:'v',v:0,label:'x = 0'}]};
+  M.steps=()=>[
+    {h:'Ansatz',b:`<p>Eine verschobene und gestreckte Logarithmusfunktion hat die Form</p>${D('y = a + b\\cdot\\ln(x) \\qquad (x > 0)')}`},
+    {h:'Punkte einsetzen',b:D(`\\begin{aligned} \\text{I:}\\quad ${Y(a)} &= a + b\\cdot\\ln(${X(a)}) \\\\ \\text{II:}\\quad ${Y(b)} &= a + b\\cdot\\ln(${X(b)}) \\end{aligned}`)},
+    {h:'Subtraktionsverfahren: II − I',b:`<p>${T('a')} fällt weg, und mit ${T('\\ln u - \\ln v = \\ln\\frac{u}{v}')} folgt:</p>`+D(`${Y(b)} - ${YP(a)} = b\\cdot\\ln\\left(\\frac{${X(b)}}{${X(a)}}\\right) \\quad\\Rightarrow\\quad b = \\frac{${fmt(y2-y1)}}{\\ln\\left(${XF(b).div(XF(a)).tex()}\\right)} ${rel(B)} ${fmt(B)}`)},
+    {h:'a aus Gleichung I',b:x1===1?`<p>Wegen ${T('\\ln 1 = 0')} gilt direkt ${T('a = '+Y(a))}.</p>`:D(`a = ${Y(a)} - ${fmtP(B)}\\cdot\\ln(${X(a)}) ${rel(A)} ${At}`)},
+  ];
+  M.props=()=>[`Senkrechte Asymptote ${T('x = 0')} (y-Achse)`,'Definitionsbereich x > 0',B!==0?`Nullstelle ${T(`x_0 = e^{-a/b} \\approx ${fmt(Math.exp(-A/B))}`)}`:'',`Mit ${T('\\lg')} statt ${T('\\ln')}: ${T(`y \\approx ${At} ${B<0?'-':'+'} ${fmt(Math.abs(B*Math.log(10)))}\\cdot\\lg(x)`)}`].filter(Boolean);
+  return M;
+}
+
+function mkHyp(i,j){
+  const a=i,b=j,x1=XF(a),x2=XF(b),y1=YF(a),y2=YF(b);
+  const ia=new F(1).div(x1),ib=new F(1).div(x2);
+  const k=y1.sub(y2).div(ia.sub(ib));if(k.zero)return null;
+  const d=y1.sub(k.div(x1));
+  const kn=k.num(),dn=d.num();
+  const kTeX=k.isInt()?(k.negative?`-\\frac{${k.abs().tex()}}{x}`:`\\frac{${k.tex()}}{x}`):`${k.tex()}\\cdot\\frac{1}{x}`;
+  const M={id:'hyp',name:'Hyperbel (gebrochenrational)',form:'y = \\frac{a}{x} + d',kind:'exakt',f:x=>x!==0?kn/x+dn:NaN,
+    tex:`y = ${kTeX}${d.zero?'':' '+(d.negative?'-':'+')+' '+d.abs().tex()}`,
+    sub:xs=>`\\frac{${k.tex()}}{${xs}}${d.zero?'':' '+(d.negative?'-':'+')+' '+d.abs().tex()}`,
+    exactVal:x=>k.div(F.of(x)).add(d).tex(),asym:[{t:'v',v:0,label:'x = 0'},{t:'h',v:dn,label:'y = '+fmt(dn)}]};
+  M.steps=()=>[
+    {h:'Ansatz',b:`<p>Eine nach oben oder unten verschobene Hyperbel hat die Form</p>${D('y = \\frac{a}{x} + d \\qquad (x \\neq 0)')}<p>Die Asymptoten sind ${T('x = 0')} und ${T('y = d')}.</p>`},
+    {h:'Punkte einsetzen',b:D(`\\begin{aligned} \\text{I:}\\quad ${Y(a)} &= \\frac{a}{${X(a)}} + d \\\\ \\text{II:}\\quad ${Y(b)} &= \\frac{a}{${X(b)}} + d \\end{aligned}`)},
+    {h:'Subtraktionsverfahren: I − II',b:`<p>${T('d')} fällt weg:</p>`+D(`\\begin{aligned} ${Y(a)} - ${YP(b)} &= a\\cdot\\left(\\frac{1}{${X(a)}} - \\frac{1}{${X(b)}}\\right) \\\\ ${y1.sub(y2).tex()} &= a\\cdot ${ia.sub(ib).texP()} \\\\ a &= ${k.tex()} \\end{aligned}`)},
+    {h:'d aus Gleichung I',b:D(`d = ${Y(a)} - \\frac{${k.tex()}}{${X(a)}} = ${d.tex()}`)},
+  ];
+  M.props=()=>[`Senkrechte Asymptote ${T('x = 0')}`,`Waagrechte Asymptote ${T('y = '+d.tex())}`,'Definitionsbereich x ≠ 0',k.negative?'Äste im 2. und 4. Feld der Asymptoten':'Äste im 1. und 3. Feld der Asymptoten'];
+  return M;
+}
+
+function mkIndProp(){
+  const k=XF(0).mul(YF(0)),kn=k.num();
+  const M={id:'ind',name:'Indirekte Proportionalität',form:'y = \\frac{k}{x}',kind:'exakt',f:x=>x!==0?kn/x:NaN,
+    tex:`y = ${k.isInt()?(k.negative?`-\\frac{${k.abs().tex()}}{x}`:`\\frac{${k.tex()}}{x}`):`${k.tex()}\\cdot\\frac{1}{x}`}`,
+    sub:xs=>`\\frac{${k.tex()}}{${xs}}`,exactVal:x=>k.div(F.of(x)).tex(),
+    asym:[{t:'v',v:0,label:'x = 0'},{t:'h',v:0,label:'y = 0'}]};
+  M.steps=()=>[
+    {h:'Ansatz',b:`<p>Bei indirekter (umgekehrter) Proportionalität ist das Produkt ${T('x\\cdot y')} konstant:</p>${D('y = \\frac{k}{x} \\quad\\Longleftrightarrow\\quad x\\cdot y = k')}`},
+    {h:'Produkte bilden',b:D(`\\begin{aligned} ${pts.map((p,i)=>`${P(i)}:&\\quad ${X(i)}\\cdot ${YP(i)} = ${XF(i).mul(YF(i)).tex()}`).join(' \\\\ ')} \\end{aligned}`)+`<p>Alle Produkte sind gleich, also ${T('k = '+k.tex())}.</p>`},
+  ];
+  M.props=()=>[`Produktkonstante ${T('k = '+k.tex())}`,'Verdoppelt sich x, so halbiert sich y.','Asymptoten: beide Koordinatenachsen','Spezialfall der Hyperbel mit d = 0'];
+  return M;
+}
+
+/* ---------- Hilfsfunktionen Tabelle ---------- */
+function r2Of(f){const n=pts.length,my=pts.reduce((s,p)=>s+p.y,0)/n;let sr=0,st=0;for(const p of pts){sr+=(p.y-f(p.x))**2;st+=(p.y-my)**2;}return st===0?1:1-sr/st;}
+function tbl(head,rows,sum){return `<div class="tbl"><table><thead><tr>${head.map(h=>`<th>${T(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}${sum?`<tr class="sum">${sum.map(c=>`<td>${c}</td>`).join('')}</tr>`:''}</tbody></table></div>`;}
+/* ---------- Trigonometrische Funktionen (x im Bogenmass) ---------- */
+const TRIG={sin:Math.sin,cos:Math.cos,tan:Math.tan};
+function trigVal(fn,x){
+  if(fn==='tan'&&Math.abs(Math.cos(x))<1e-12)return{v:NaN,tex:'\\text{nicht definiert}',fr:null,exact:true};
+  const v=TRIG[fn](x);
+  const C=[[0,'0'],[0.5,'\\frac{1}{2}'],[1,'1'],[Math.SQRT2/2,'\\frac{\\sqrt{2}}{2}'],[Math.sqrt(3)/2,'\\frac{\\sqrt{3}}{2}'],[Math.sqrt(3)/3,'\\frac{\\sqrt{3}}{3}'],[Math.sqrt(3),'\\sqrt{3}']];
+  for(const[c,t]of C)if(Math.abs(Math.abs(v)-c)<1e-12){const s=v<0&&c!==0?-1:1;return{v:s*c,tex:(s<0?'-':'')+t,fr:(c===0||c===0.5||c===1)?F.of(s*c):null,exact:true};}
+  return{v,tex:fmt(v),fr:null,exact:false};
+}
+const parT=t=>t.startsWith('-')?`\\left(${t}\\right)`:t;
+function trigTerm(fn,a,b,c){
+  const inner=Math.abs(c)<1e-12?'x':`x ${c<0?'+':'-'} ${niceTeX(Math.abs(c))}`;
+  const bt=Math.abs(b-1)<1e-12?'':niceTeX(b);
+  const arg=bt?(Math.abs(c)<1e-12?`${bt}\\,x`:`${bt}\\left(${inner}\\right)`):inner;
+  const at=Math.abs(a-1)<1e-12?'':Math.abs(a+1)<1e-12?'-':niceTeX(a)+'\\,';
+  return `${at}\\${fn}\\left(${arg}\\right)`;
+}
+const dTerm=d=>Math.abs(d)<1e-12?'':` ${d<0?'-':'+'} ${niceTeX(Math.abs(d))}`;
+const relN=(...v)=>v.every(niceOK)?'=':'\\approx';
+const FN={sin:'Sinus',cos:'Kosinus',tan:'Tangens'};
+
+function mkTrigAD(fn,i,j){
+  const t1=trigVal(fn,pts[i].x),t2=trigVal(fn,pts[j].x);
+  if(!isFinite(t1.v)||!isFinite(t2.v)||Math.abs(t1.v-t2.v)<1e-12)return null;
+  let a,d,diffT;
+  if(t1.fr&&t2.fr){const df=t2.fr.sub(t1.fr),A=YF(j).sub(YF(i)).div(df);a=A.num();d=YF(i).sub(A.mul(t1.fr)).num();diffT=df.tex();}
+  else{a=(pts[j].y-pts[i].y)/(t2.v-t1.v);d=pts[i].y-a*t1.v;diffT=fmt(t2.v-t1.v);}
+  const r=relN(a,d),per=fn==='tan'?'\\pi':'2\\pi';
+  const aT=Math.abs(a-1)<1e-12?'':Math.abs(a+1)<1e-12?'-':niceTeX(a)+'\\cdot ';
+  const M={id:'t'+fn,name:FN[fn]+'funktion',form:`y = a\\cdot\\${fn}(x) + d`,kind:'exakt',
+    f:x=>{const t=TRIG[fn](x);return fn==='tan'&&Math.abs(Math.cos(x))<1e-9?NaN:a*t+d;},
+    tex:`y ${r} ${aT}\\${fn}(x)${dTerm(d)}`,sub:xs=>`${aT}\\${fn}\\left(${xs}\\right)${dTerm(d)}`,
+    asym:[],poles:fn==='tan',midline:fn==='tan'?null:d};
+  const sym=t=>t.exact?'=':'\\approx';
+  M.steps=()=>[
+    {h:'Ansatz',b:`<p>Gesucht ist eine ${FN[fn]}funktion der Form</p>${D(`y = a\\cdot\\${fn}(x) + d`)}<p>${fn==='tan'?T('a')+' streckt den Graphen in y-Richtung':T('a')+' ist die Amplitude (Streckung in y-Richtung, bei negativem a zusätzlich gespiegelt)'}, ${T('d')} verschiebt den Graphen nach oben oder unten. Die Periode bleibt ${T(per)}. Gerechnet wird im Bogenmass.</p>`+(pts.length>2?`<p>Gerechnet wird mit ${T(P(i))} und ${T(P(j))}; die übrigen Punkte bestätigen das Ergebnis in der Probe.</p>`:'')},
+    {h:'Funktionswerte an den x-Stellen',b:D(`\\begin{aligned} \\${fn}\\left(${X(i)}\\right) &${sym(t1)} ${t1.tex} \\\\ \\${fn}\\left(${X(j)}\\right) &${sym(t2)} ${t2.tex} \\end{aligned}`)+(t1.exact&&t2.exact?'<p>Das sind exakte Werte (Einheitskreis bzw. Standardwinkel).</p>':'')},
+    {h:'Punkte einsetzen',b:D(`\\begin{aligned} \\text{I:}\\quad ${Y(i)} &= a\\cdot ${parT(t1.tex)} + d \\\\ \\text{II:}\\quad ${Y(j)} &= a\\cdot ${parT(t2.tex)} + d \\end{aligned}`)},
+    {h:'Subtraktionsverfahren: II − I',b:`<p>${T('d')} fällt weg:</p>`+D(`${Y(j)} - ${YP(i)} = a\\cdot\\left(${t2.tex} - ${parT(t1.tex)}\\right) \\quad\\Rightarrow\\quad a = \\frac{${fmt(pts[j].y-pts[i].y)}}{${diffT}} ${relN(a)} ${niceTeX(a)}`)},
+    {h:'d aus Gleichung I',b:D(`d = ${Y(i)} - ${parT(niceTeX(a))}\\cdot ${parT(t1.tex)} ${relN(d)} ${niceTeX(d)}`)},
+  ];
+  M.props=()=>fn==='tan'?[`Periode ${T('\\pi')}`,`Polstellen bei ${T('x = \\frac{\\pi}{2} + k\\pi')}`,`Wendepunkte ${T(`(k\\pi \\mid ${niceTeX(d)})`)}`,a>0?'Streng monoton steigend zwischen den Polstellen':'Streng monoton fallend zwischen den Polstellen']
+    :[`Amplitude ${T('|a| '+relN(a)+' '+niceTeX(Math.abs(a)))}`,`Mittellinie ${T('y = '+niceTeX(d))}`,`Wertebereich ${T(`[${fmt(d-Math.abs(a))};\\ ${fmt(d+Math.abs(a))}]`)}`,`Periode ${T('2\\pi')}`];
+  return M;
+}
+
+function mkSinPhase(idx){
+  const R=idx.map(i=>({i,s:trigVal('sin',pts[i].x),c:trigVal('cos',pts[i].x)}));
+  const A0=R.map(r=>[r.s.fr||F.of(r.s.v),r.c.fr||F.of(r.c.v),new F(1),YF(r.i)]);
+  const G=gauss(A0,['A','B','d']);if(G.singular)return null;
+  const [A,B,d]=G.sol.map(v=>v.num()),a=Math.hypot(A,B);if(a<1e-9)return null;
+  let c=Math.atan2(-B,A);if(Math.abs(c)<1e-12)c=0;
+  const r=relN(a,c,d);
+  const M={id:'tphase',name:'Sinusfunktion mit Phasenverschiebung',form:'y = a\\cdot\\sin(x - c) + d',kind:'exakt',
+    f:x=>a*Math.sin(x-c)+d,tex:`y ${r} ${trigTerm('sin',a,1,c)}${dTerm(d)}`,
+    sub:xs=>`${niceTeX(a)}\\cdot\\sin\\left(${xs}${Math.abs(c)<1e-12?'':(c<0?' + ':' - ')+niceTeX(Math.abs(c))}\\right)${dTerm(d)}`,asym:[],midline:d};
+  const lin=(st,ct,y)=>{const parts=[[st,'A'],[ct,'B']].filter(([t])=>t!=='0').map(([t,v])=>t==='1'?v:t==='-1'?'-'+v:`${t}\\,${v}`);
+    let o='';parts.forEach(p=>{o+=o===''?p:(p.startsWith('-')?' - '+p.slice(1):' + '+p);});return `${o===''?'':o+' + '}d = ${y}`;};
+  M.steps=()=>[
+    {h:'Ansatz',b:`<p>Gesucht ist eine Sinuskurve mit Periode ${T('2\\pi')}, die zusätzlich in x-Richtung verschoben sein darf:</p>${D('y = a\\cdot\\sin(x - c) + d')}<p>Drei Unbekannte, drei Punkte. Weil ${T('c')} im Sinus steht, ist das Gleichungssystem aber nicht linear.</p>`},
+    {h:'Additionstheorem: linear machen',b:D('a\\cdot\\sin(x - c) = \\underbrace{a\\cos c}_{A}\\cdot\\sin x \\;\\underbrace{-\\,a\\sin c}_{B}\\cdot\\cos x')+`<p>Mit den neuen Unbekannten ${T('A')} und ${T('B')} entsteht ein lineares Gleichungssystem:</p>${D('y = A\\sin x + B\\cos x + d')}`},
+    {h:'Funktionswerte',b:tbl(['P','x_i','\\sin x_i','\\cos x_i','y_i'],R.map(q=>[T(P(q.i)),T(X(q.i)),T(q.s.tex),T(q.c.tex),T(Y(q.i))]))},
+    {h:'Lineares Gleichungssystem',b:D(`\\begin{aligned} ${R.map((q,k)=>`\\text{${ROM[k]}:}\\quad & ${lin(q.s.tex,q.c.tex,Y(q.i))}`).join(' \\\\ ')} \\end{aligned}`)+D(matTeX(A0))},
+    ...gaussStepsHTML(G),
+    {h:'Rückwärts einsetzen',b:D(`\\begin{aligned} ${G.back.join(' \\\\ ')} \\end{aligned}`)},
+    {h:'Zurück zu Amplitude a und Verschiebung c',b:D(`\\begin{aligned} a &= \\sqrt{A^2 + B^2} = \\sqrt{${fmtP(A)}^2 + ${fmtP(B)}^2} ${relN(a)} ${niceTeX(a)} \\\\ \\cos c &= \\frac{A}{a},\\quad \\sin c = -\\frac{B}{a} \\quad\\Rightarrow\\quad c ${relN(c)} ${niceTeX(c)} \\end{aligned}`)+'<p>Für c braucht es beide Gleichungen, damit der richtige Quadrant gewählt wird.</p>'},
+  ];
+  M.props=()=>[`Amplitude ${T('a '+relN(a)+' '+niceTeX(a))}`,`Mittellinie ${T('y = '+niceTeX(d))}`,`Periode ${T('2\\pi')}`,`Verschiebung um ${T(niceTeX(Math.abs(c)))} nach ${c>=0?'rechts':'links'}`,`Hochpunkte bei ${T(`x ${relN(c)} ${niceTeX(c+Math.PI/2)} + 2k\\pi`)}`];
+  return M;
+}
+
+function bTeXfromDist(dist,k){ // b = pi/(k*dist)
+  const b=Math.PI/(k*dist);return{b,t:niceTeX(b)};}
+function mkSinQuarter(i,j){
+  const dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y;if(Math.abs(dx)<1e-12||Math.abs(dy)<1e-12)return null;
+  const L=Math.abs(dx),{b}=bTeXfromDist(L,2),a=dy*Math.sign(dx),c=pts[i].x,d=pts[i].y,p=4*L;
+  const ext=dy>0?'Hochpunkt':'Tiefpunkt';
+  const M={id:'sq'+i,name:'Sinusfunktion',cls:'moeglich',form:'y = a\\cdot\\sin\\bigl(b\\,(x - c)\\bigr) + d',assume:`${PN(i)} auf der Mittellinie, ${PN(j)} ${ext}`,kind:'exakt',
+    f:x=>a*Math.sin(b*(x-c))+d,tex:`y ${relN(a,b,c,d)} ${trigTerm('sin',a,b,c)}${dTerm(d)}`,
+    sub:xs=>`${niceTeX(a)}\\cdot\\sin\\left(${niceTeX(b)}\\cdot\\left(${xs} - ${parT(niceTeX(c))}\\right)\\right)${dTerm(d)}`,asym:[],midline:d};
+  M.steps=()=>[
+    {h:'Zusatzannahme',b:`<p>Eine allgemeine Sinusfunktion hat vier Parameter. Durch zwei Punkte gehen deshalb unendlich viele Sinuskurven. Hier wird angenommen:</p><p><b>${PN(i)} liegt auf der Mittellinie, ${PN(j)} ist der nächstgelegene ${ext}.</b></p>`},
+    {h:'Ansatz',b:D('y = a\\cdot\\sin\\bigl(b\\,(x - c)\\bigr) + d')+`<p>${T('a')}: Amplitude, ${T('b')}: Frequenz mit Periode ${T('p = \\frac{2\\pi}{b}')}, ${T('c')}: Verschiebung in x-Richtung, ${T('d')}: Mittellinie.</p>`},
+    {h:'Mittellinie und Verschiebung',b:`<p>${T('\\sin')} hat bei 0 einen Nulldurchgang auf der Mittellinie. Er wird nach ${T(P(i))} geschoben:</p>`+D(`d = ${Y(i)}, \\qquad c = ${X(i)}`)},
+    {h:'Periode aus der Viertelperiode',b:`<p>Von der Mittellinie bis zum nächsten Extremum ist es eine Viertelperiode:</p>`+D(`\\begin{aligned} \\tfrac{p}{4} &= |${X(j)} - ${XP(i)}| ${relN(L)} ${niceTeX(L)} \\quad\\Rightarrow\\quad p ${relN(p)} ${niceTeX(p)} \\\\ b &= \\frac{2\\pi}{p} ${relN(b)} ${niceTeX(b)} \\end{aligned}`)},
+    {h:'Amplitude',b:(dx>0?`<p>Das Extremum liegt rechts von ${T(P(i))}; dort hat der Sinus den Wert 1:</p>`+D(`a = y_{${j+1}} - d = ${Y(j)} - ${YP(i)} = ${niceTeX(a)}`)
+      :`<p>Das Extremum liegt links von ${T(P(i))}; dort hat der Sinus den Wert −1, deshalb kehrt sich das Vorzeichen um:</p>`+D(`a = -(y_{${j+1}} - d) = -\\left(${Y(j)} - ${YP(i)}\\right) = ${niceTeX(a)}`))},
+  ];
+  M.props=()=>[`Amplitude ${T(niceTeX(Math.abs(a)))}`,`Periode ${T('p '+relN(p)+' '+niceTeX(p))}`,`Mittellinie ${T('y = '+niceTeX(d))}`,'Nur eine von unendlich vielen Sinuskurven durch die beiden Punkte'];
+  return M;
+}
+function mkCosExt(i,j){
+  const dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y;if(Math.abs(dx)<1e-12||Math.abs(dy)<1e-12)return null;
+  const L=Math.abs(dx),b=Math.PI/L,d=(pts[i].y+pts[j].y)/2,a=(pts[i].y-pts[j].y)/2,c=pts[i].x,p=2*L;
+  const M={id:'ce'+i,name:'Kosinusfunktion',cls:'moeglich',form:'y = a\\cdot\\cos\\bigl(b\\,(x - c)\\bigr) + d',assume:`${PN(i)} und ${PN(j)} benachbarte Extrempunkte`,kind:'exakt',
+    f:x=>a*Math.cos(b*(x-c))+d,tex:`y ${relN(a,b,c,d)} ${trigTerm('cos',a,b,c)}${dTerm(d)}`,
+    sub:xs=>`${niceTeX(a)}\\cdot\\cos\\left(${niceTeX(b)}\\cdot\\left(${xs} - ${parT(niceTeX(c))}\\right)\\right)${dTerm(d)}`,asym:[],midline:d};
+  M.steps=()=>[
+    {h:'Zusatzannahme',b:`<p>Durch zwei Punkte gehen unendlich viele Kosinuskurven. Hier wird angenommen:</p><p><b>${PN(i)} und ${PN(j)} sind benachbarte Extrempunkte (${pts[i].y>pts[j].y?`${PN(i)} Hochpunkt, ${PN(j)} Tiefpunkt`:`${PN(i)} Tiefpunkt, ${PN(j)} Hochpunkt`}).</b></p>`},
+    {h:'Ansatz',b:D('y = a\\cdot\\cos\\bigl(b\\,(x - c)\\bigr) + d')+`<p>Der Kosinus hat bei 0 ein Maximum. Deshalb eignet er sich, wenn ein Extrempunkt bekannt ist: ${T('c = '+X(i))}.</p>`},
+    {h:'Mittellinie',b:`<p>Die Mittellinie liegt genau in der Mitte zwischen Hoch- und Tiefpunkt:</p>`+D(`d = \\frac{${Y(i)} + ${YP(j)}}{2} = ${niceTeX(d)}`)},
+    {h:'Amplitude',b:D(`a = y_{${i+1}} - d = ${Y(i)} - ${parT(niceTeX(d))} = ${niceTeX(a)}`)+(a<0?`<p>Negatives a: ${T(P(i))} ist ein Tiefpunkt, der Graph ist an der Mittellinie gespiegelt.</p>`:'')},
+    {h:'Periode aus der halben Periode',b:`<p>Zwischen benachbarten Extrempunkten liegt eine halbe Periode:</p>`+D(`\\begin{aligned} \\tfrac{p}{2} &= |${X(j)} - ${XP(i)}| ${relN(L)} ${niceTeX(L)} \\quad\\Rightarrow\\quad p ${relN(p)} ${niceTeX(p)} \\\\ b &= \\frac{2\\pi}{p} ${relN(b)} ${niceTeX(b)} \\end{aligned}`)},
+  ];
+  M.props=()=>[`Amplitude ${T(niceTeX(Math.abs(a)))}`,`Periode ${T('p '+relN(p)+' '+niceTeX(p))}`,`Mittellinie ${T('y = '+niceTeX(d))}`,'Nur eine von unendlich vielen Kosinuskurven durch die beiden Punkte'];
+  return M;
+}
+
+/* ---------- Duplikate und Sichtbarkeit ---------- */
+function sameFn(m1,m2){let k=0;for(const x of[-3.71,-1.29,0.37,1.13,2.93,5.31,7.7]){const a=m1.f(x),b=m2.f(x);if(!isFinite(a)||!isFinite(b))continue;if(Math.abs(a-b)>1e-7*Math.max(1,Math.abs(a)))return false;k++;}return k>=3;}
+let mode='alle';
+const fams={poly:true,exp:true,rat:true,trig:true};
+const famOf=id=>/^(lin|prop|npar|sch|quad|poly)/.test(id)?'poly':/^(exp|pow|log)/.test(id)?'exp':/^(hyp|ind)/.test(id)?'rat':'trig';
+const visibleModels=()=>models.filter(m=>(mode==='alle'||m.cls==='eindeutig')&&fams[famOf(m.id)]);
+/* ====================== Analyse ====================== */
+function analyze(){
+  models=[];impossible=[];notice='';
+  const n=pts.length;if(n<2)return;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  let sameX=false;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(xs[i]-xs[j])<1e-12)sameX=true;
+  const distinctX=new Set(xs.map(x=>fmt(x,6))).size;
+  const allPos=xs.every(x=>x>0),noX0=xs.every(x=>x!==0);
+  const ySign=ys.every(y=>y>0)?1:ys.every(y=>y<0)?-1:0;
+  const fits=M=>M&&pts.every(p=>{const v=M.f(p.x);return isFinite(v)&&Math.abs(v-p.y)<=1e-9*Math.max(1,Math.abs(p.y));});
+  const push=M=>{if(!M)return;if(M.cls==='moeglich'&&models.some(m=>sameFn(m,M)))return;models.push(M);};
+  const no=(name,why)=>impossible.push({name,why});
+
+  if(sameX){
+    notice=distinctX===1?`Alle Punkte liegen auf der senkrechten Geraden ${T('x = '+fmt(xs[0]))}. Das ist keine Funktion: Zu einem x-Wert gehören mehrere y-Werte.`
+      :'Mindestens zwei Punkte haben denselben x-Wert. Eine Funktion ordnet jedem x genau ein y zu – deshalb geht keine Funktion exakt durch alle Punkte.';
+  }
+  // linear
+  if(!sameX){
+    const L=mkLinear(0,1);
+    if(fits(L)){push(L);if(L.cs[1].zero&&!L.cs[0].zero)push(mkProp());}
+    else no('Lineare Funktion','Die Punkte liegen nicht auf einer Geraden.');
+  }else no('Lineare Funktion','Gleiche x-Werte mit verschiedenen y-Werten.');
+  // quadratisch
+  if(!sameX){
+    if(n===2){push(mkNormPar(0,1));if(ys[0]!==ys[1]){push(mkScheitel(0,1));push(mkScheitel(1,0));}}
+    else{
+      const Q=mkPolyInterp([0,1,2],'quad');
+      if(!Q)no('Quadratische Funktion','Die Punkte liegen auf einer Geraden – für die Parabel ergäbe sich a = 0.');
+      else if(n===3||fits(Q)){push(Q);}
+      else{no('Quadratische Funktion','Durch drei der Punkte geht eine Parabel, die übrigen liegen nicht darauf.');}
+      if(n>=4&&!models.some(m=>m.id==='lin'||m.id==='quad'||m.id==='npar')){
+        if(n<=MAXP){const PI=mkPolyInterp(pts.map((_,i)=>i),'poly');push(PI);}
+      }
+    }
+  }else no('Quadratische Funktion','Gleiche x-Werte mit verschiedenen y-Werten.');
+  // exponentiell
+  if(ySign!==0&&!sameX){const E=mkExp(0,1);if(fits(E))push(E);else{no('Exponentialfunktion','Kein gemeinsamer Wachstumsfaktor: Die Punkte liegen nicht auf einer Exponentialkurve.');}}
+  else no('Exponentialfunktion',ySign===0?(ys.some(y=>y===0)?'Ein y-Wert ist 0 – eine Exponentialfunktion a·bˣ wird nie 0.':'Die y-Werte haben verschiedene Vorzeichen – a·bˣ wechselt das Vorzeichen nie.'):'Gleiche x-Werte mit verschiedenen y-Werten.');
+  // Potenz
+  if(allPos&&ySign!==0&&!sameX){const Pw=mkPow(0,1);if(fits(Pw))push(Pw);else no('Potenzfunktion','Die Punkte liegen nicht auf einer gemeinsamen Kurve a·xʳ.');}
+  else no('Potenzfunktion',!allPos?'Für beliebige Exponenten braucht es x > 0 bei allen Punkten.':ySign===0?'Die y-Werte müssen dasselbe Vorzeichen haben und ≠ 0 sein.':'Gleiche x-Werte mit verschiedenen y-Werten.');
+  // Logarithmus
+  if(allPos&&!sameX){const Lg=mkLog(0,1);if(fits(Lg)&&Math.abs(pts[0].y-pts[1].y)>0)push(Lg);else no('Logarithmusfunktion',ys[0]===ys[1]&&n===2?'Gleiche y-Werte ergäben b = 0 (konstante Funktion).':'Die Punkte liegen nicht auf einer Kurve a + b·ln(x).');}
+  else no('Logarithmusfunktion',!allPos?'Der Logarithmus ist nur für x > 0 definiert.':'Gleiche x-Werte mit verschiedenen y-Werten.');
+  // Hyperbel
+  if(noX0&&!sameX){const H=mkHyp(0,1);if(H&&fits(H)){if(!(H.asym[1].v===0))push(H);}else no('Hyperbel a/x + d',!H?'Gleiche y-Werte ergäben a = 0 (konstante Funktion).':'Die Punkte liegen nicht auf einer Hyperbel a/x + d.');
+    const k=xs[0]*ys[0];if(k!==0&&pts.every(p=>Math.abs(p.x*p.y-k)<1e-9*Math.max(1,Math.abs(k))))push(mkIndProp());}
+  else no('Hyperbel a/x + d',!noX0?'Ein Punkt hat x = 0 – dort ist a/x nicht definiert.':'Gleiche x-Werte mit verschiedenen y-Werten.');
+
+  // trigonometrisch
+  if(!sameX){
+    const TN={sin:'Sinusfunktion a·sin(x) + d',cos:'Kosinusfunktion a·cos(x) + d',tan:'Tangensfunktion a·tan(x) + d'};
+    for(const fn of ['sin','cos','tan']){
+      let M=null;for(let i=0;i<n&&!M;i++)for(let j=i+1;j<n&&!M;j++)M=mkTrigAD(fn,i,j);
+      if(M&&fits(M))push(M);
+      else no(TN[fn],!M?(fn==='tan'&&pts.some(p=>Math.abs(Math.cos(p.x))<1e-12)?'Bei einem Punkt ist tan(x) nicht definiert.':`An allen x-Stellen hat ${fn}(x) denselben Wert – a lässt sich nicht bestimmen.`):'Die Punkte liegen nicht auf einer solchen Kurve.');
+    }
+    if(n>=3&&!models.some(m=>m.id==='tsin'||m.id==='tcos')){
+      const S=mkSinPhase([0,1,2]);
+      if(S&&fits(S))push(S);else no('Sinusfunktion a·sin(x − c) + d',!S?'Das Gleichungssystem hat keine eindeutige Lösung.':'Die übrigen Punkte liegen nicht auf der Sinuskurve durch die ersten drei.');
+    }
+    if(n===2){push(mkSinQuarter(0,1));push(mkSinQuarter(1,0));push(mkCosExt(0,1));}
+  }else no('Trigonometrische Funktionen','Gleiche x-Werte mit verschiedenen y-Werten.');
+
+  models.forEach(m=>{m.cls=m.cls||'eindeutig';});
+  models.sort((a,b)=>(a.cls==='moeglich')-(b.cls==='moeglich'));
+  models.forEach((m,i)=>m.color=`--c${(i%10)+1}`);
+  const vis=visibleModels();
+  if(!vis.some(m=>m.id===selId))selId=vis.length?vis[0].id:null;
+}
+
+/* ====================== Darstellung (HTML) ====================== */
+const $=id=>document.getElementById(id);
+function typeset(el){const MJ=window.MathJax;if(!MJ||!MJ.typesetPromise||!MJ.startup)return;MJ.startup.promise=MJ.startup.promise.then(()=>MJ.typesetPromise([el])).catch(e=>console.warn(e));}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+function renderPoints(){
+  $('pcount').textContent=pts.length?`${pts.length} von ${MAXP}`:'';
+  if(!pts.length){$('plist').innerHTML='<p class="empty">Noch keine Punkte. Klicke ins Koordinatensystem oder lade ein Beispiel.</p>';return;}
+  $('plist').innerHTML=`<div class="phead"><span></span><span class="lbl">x (auch 3π/4)</span><span class="lbl">y</span><span></span></div>`+pts.map((p,i)=>`<div class="prow"><span class="pname">${PN(i)}</span><input type="text" class="coord" inputmode="text" autocomplete="off" id="px${i}" data-i="${i}" data-k="x" value="${isPiNice(p.x)?piStr(p.x):fmt(p.x,6)}" aria-label="x-Koordinate von P${i+1}"><input type="text" class="coord" inputmode="decimal" autocomplete="off" id="py${i}" data-i="${i}" data-k="y" value="${fmt(p.y,6)}" aria-label="y-Koordinate von P${i+1}"><button class="pdel" type="button" data-del="${i}" aria-label="P${i+1} entfernen">✕</button></div>`).join('');
+}
+function renderCands(){
+  const el=$('clist');
+  if(pts.length<2){el.innerHTML='<p class="empty">Setze mindestens zwei Punkte. Danach erscheinen hier alle Funktionsarten, die durch die Punkte gehen.</p>';return;}
+  let h=notice?`<div class="notice">${notice}</div>`:'';
+  if(!models.length)h+='<p class="empty">Keine passende Funktion gefunden.</p>';
+  const vis=visibleModels();
+  if(models.length&&!vis.length)h+='<p class="empty">Keine Funktion in der aktuellen Auswahl. Wähle «auch mögliche» oder weitere Funktionsfamilien.</p>';
+  h+=vis.map(m=>`<button type="button" class="card" data-id="${m.id}" aria-pressed="${m.id===selId}"><span class="sw" style="background:var(${m.color})"></span><span class="nm">${esc(m.name)} <span class="badge ${m.cls==='eindeutig'?'ei':'mo'}">${m.cls==='eindeutig'?'eindeutig':'möglich'}</span></span><span class="form">Form ${T(m.form||'')}${m.assume?' · Annahme: '+esc(m.assume):''}</span><span class="eq">${T(m.tex)}</span></button>`).join('');
+  if(impossible.length)h+=`<details class="no"><summary>Nicht passend (${impossible.length})</summary><ul>${impossible.map(x=>`<li><b>${esc(x.name)}:</b> ${x.why}</li>`).join('')}</ul></details>`;
+  el.innerHTML=h;typeset(el);
+}
+function probeHTML(M){
+  return `<p>Jeder Punkt muss die Gleichung erfüllen:</p>`+tbl(['P','\\text{Einsetzen}','\\text{soll}',''],pts.map((p,i)=>{
+    const v=M.f(p.x),ok=isFinite(v)&&Math.abs(v-p.y)<=1e-9*Math.max(1,Math.abs(p.y));
+    const ev=M.exactVal?M.exactVal(p.x):null;const val=ev??fmt(v);const r=ev!=null?'=':rel(v);
+    return [T(P(i)),T(`f\\left(${xTeX(p.x)}\\right) = ${M.sub(xTeXP(p.x))} ${r} ${val}`),T(Y(i)),ok?'<span class="ok">✓</span>':'<span class="bad">✗</span>'];}));
+}
+/* ---------- Strategie (Lösungsweg ohne Zahlen) ---------- */
+let detail='details';
+function strategy(M){
+  const id=M.id,n=pts.length;
+  const probe='Probe: alle Punkte in die Gleichung einsetzen.';
+  if(id==='lin')return['Ansatz '+T('y = m\\,x + q')+' aufstellen.','Steigung mit dem Steigungsdreieck berechnen: '+T('m = \\frac{y_2 - y_1}{x_2 - x_1}')+'.','Einen Punkt einsetzen und nach '+T('q')+' auflösen.',probe];
+  if(id==='prop')return['Ansatz '+T('y = k\\,x')+' aufstellen.','Für jeden Punkt den Quotienten '+T('\\frac{y}{x}')+' bilden.','Sind alle Quotienten gleich, ist das der Faktor '+T('k')+'.'];
+  if(id==='npar')return['Ansatz '+T('y = x^2 + p\\,x + q')+' aufstellen (zwei Unbekannte).','Beide Punkte einsetzen: zwei lineare Gleichungen für '+T('p')+' und '+T('q')+'.','Gleichungen subtrahieren, damit '+T('q')+' wegfällt, und '+T('p')+' bestimmen.',T('p')+' einsetzen und '+T('q')+' berechnen.','Mit quadratischem Ergänzen den Scheitelpunkt ablesen.',probe];
+  if(/^sch/.test(id))return['Zusatzannahme treffen: Ein Punkt ist der Scheitel.','Scheitelform '+T('y = a\\,(x - x_S)^2 + y_S')+' mit diesem Scheitel aufstellen.','Den anderen Punkt einsetzen und nach '+T('a')+' auflösen.','Bei Bedarf ausmultiplizieren zur Normalform.',probe];
+  if(id==='quad'||id==='poly'){const d=id==='quad'?2:n-1;return[`Ansatz mit ${d+1} unbekannten Koeffizienten aufstellen.`,`Jeden der ${d+1} Punkte einsetzen: lineares Gleichungssystem mit ${d+1} Gleichungen.`,'Gleichungssystem als erweiterte Koeffizientenmatrix schreiben.','Mit dem Gauss-Verfahren Zeile um Zeile auf Dreiecksform bringen.','Von unten nach oben rückwärts einsetzen.',...(d===2?['Scheitelpunkt mit '+T('x_S = -\\frac{b}{2a}')+' bestimmen.']:[]),probe];}
+  if(id==='exp')return['Ansatz '+T('y = a\\cdot b^{x}')+' aufstellen.','Beide Punkte einsetzen: zwei Gleichungen I und II.','II durch I dividieren: '+T('a')+' kürzt sich, übrig bleibt eine Potenz von '+T('b')+'.','Wurzel ziehen bzw. potenzieren, um '+T('b')+' zu erhalten.',T('b')+' in Gleichung I einsetzen und nach '+T('a')+' auflösen.',probe];
+  if(id==='pow')return['Ansatz '+T('y = a\\cdot x^{r}')+' aufstellen.','Beide Punkte einsetzen und II durch I dividieren: '+T('a')+' kürzt sich.','Logarithmieren, um den Exponenten '+T('r')+' zu berechnen.',T('r')+' in Gleichung I einsetzen und '+T('a')+' bestimmen.',probe];
+  if(id==='log')return['Ansatz '+T('y = a + b\\cdot\\ln(x)')+' aufstellen.','Beide Punkte einsetzen.','Gleichungen subtrahieren: '+T('a')+' fällt weg; mit dem Logarithmengesetz '+T('b')+' berechnen.',T('b')+' einsetzen und '+T('a')+' bestimmen.',probe];
+  if(id==='hyp')return['Ansatz '+T('y = \\frac{a}{x} + d')+' aufstellen.','Beide Punkte einsetzen.','Gleichungen subtrahieren: '+T('d')+' fällt weg, nach '+T('a')+' auflösen.',T('a')+' einsetzen und '+T('d')+' bestimmen.','Asymptoten ablesen.',probe];
+  if(id==='ind')return['Ansatz '+T('y = \\frac{k}{x}')+', also '+T('x\\cdot y = k')+'.','Für jeden Punkt das Produkt '+T('x\\cdot y')+' bilden.','Sind alle Produkte gleich, ist das die Konstante '+T('k')+'.'];
+  if(/^t(sin|cos|tan)$/.test(id)){const fn=id.slice(1);return[`Ansatz ${T(`y = a\\cdot\\${fn}(x) + d`)} aufstellen.`,`${T(`\\${fn}`)} an den x-Stellen der Punkte berechnen (wenn möglich exakt).`,'Beide Punkte einsetzen: lineares Gleichungssystem in '+T('a')+' und '+T('d')+'.','Gleichungen subtrahieren, um '+T('a')+' zu erhalten.',T('a')+' einsetzen und '+T('d')+' bestimmen.',probe];}
+  if(id==='tphase')return['Ansatz '+T('y = a\\cdot\\sin(x - c) + d')+' aufstellen.','Mit dem Additionstheorem umschreiben zu '+T('y = A\\sin x + B\\cos x + d')+' – jetzt linear.','Sinus- und Kosinuswerte an den x-Stellen berechnen.','Drei Punkte einsetzen und das Gleichungssystem mit dem Gauss-Verfahren lösen.','Zurückrechnen: '+T('a = \\sqrt{A^2 + B^2}')+', '+T('c')+' aus '+T('\\cos c')+' und '+T('\\sin c')+' (Quadrant beachten).',probe];
+  if(/^sq/.test(id))return['Zusatzannahme treffen: ein Punkt auf der Mittellinie, der andere als nächstes Extremum.','Ansatz '+T('y = a\\cdot\\sin\\bigl(b\\,(x - c)\\bigr) + d')+' aufstellen.','Aus dem Punkt auf der Mittellinie '+T('d')+' und '+T('c')+' ablesen.','Der x-Abstand der Punkte ist eine Viertelperiode: Periode '+T('p')+' und '+T('b = \\frac{2\\pi}{p}')+' bestimmen.','Amplitude '+T('a')+' als y-Abstand vom Extremum zur Mittellinie (Vorzeichen beachten).',probe];
+  if(/^ce/.test(id))return['Zusatzannahme treffen: beide Punkte sind benachbarte Extrempunkte.','Ansatz '+T('y = a\\cdot\\cos\\bigl(b\\,(x - c)\\bigr) + d')+', weil der Kosinus bei 0 ein Extremum hat.','Mittellinie '+T('d')+' als Mittelwert der beiden y-Werte.','Amplitude '+T('a')+' als Abstand eines Extremums zur Mittellinie.','Der x-Abstand ist eine halbe Periode: '+T('p')+' und '+T('b')+' bestimmen; '+T('c')+' ist die x-Koordinate des ersten Extremums.',probe];
+  return M.steps().map(s=>s.h);
+}
+function renderWork(){
+  const el=$('work');
+  if(pts.length<2||!selId){
+    el.innerHTML=`<div class="intro"><h2>So funktioniert es</h2><p>Setze im Koordinatensystem zwei oder mehr Punkte. Der Funktionsfinder prüft, welche Funktionsarten exakt durch alle Punkte gehen. Wähle rechts eine Funktion, dann erscheint hier der vollständige Rechenweg mit Probe.</p><p>Erkannt werden:</p><ul><li>lineare Funktionen und direkte Proportionalität</li><li>quadratische Funktionen (Normalparabel, Scheitelform, allgemein)</li><li>Polynome höheren Grades (Gauss-Verfahren)</li><li>Exponentialfunktionen ${T('a\\cdot b^x')}</li><li>Potenzfunktionen ${T('a\\cdot x^r')}</li><li>Logarithmusfunktionen ${T('a + b\\ln x')}</li><li>Hyperbeln und indirekte Proportionalität</li><li>Sinus-, Kosinus- und Tangensfunktionen (x im Bogenmass, Raster auch in Vielfachen von π)</li></ul><p><b>Eindeutig</b> heisst: Genau eine Funktion der angegebenen Form geht durch die Punkte. <b>Möglich</b> heisst: Es gibt unendlich viele, gezeigt wird eine mit einer Zusatzannahme, zum Beispiel «Scheitel in P₁». Mit dem Schalter oben rechts lassen sich die möglichen ausblenden.</p></div>`;
+    typeset(el);return;}
+  const M=models.find(m=>m.id===selId);
+  const steps=M.steps();
+  if(M.assume)steps[0].b+=`<p class="assume">Zusatzannahme: ${esc(M.assume)}</p>`;
+  steps.push({h:'Ergebnis',b:`<div class="result">${D(M.tex)}</div>`});
+  const props=M.props().filter(Boolean);
+  const seg=`<div class="seg wseg" role="radiogroup" aria-label="Darstellung des Lösungswegs"><label><input type="radio" name="detail" id="det-d" value="details"${detail==='details'?' checked':''}><span>Details</span></label><label><input type="radio" name="detail" id="det-s" value="strategie"${detail==='strategie'?' checked':''}><span>nur Strategie</span></label></div>`;
+  const body=detail==='details'
+    ?`<ol class="steps">${steps.map(s=>`<li><h3>${s.h}</h3>${s.b}</li>`).join('')}<li><h3>Probe</h3>${probeHTML(M)}</li></ol>`
+    :`<div><p class="stratintro">Vorgehen in Worten – die Zahlen rechnest du selbst. Mit «Details» erscheint der vollständige Rechenweg.</p>${M.assume?`<p class="assume">Zusatzannahme: ${esc(M.assume)}</p>`:''}<ol class="steps strat">${strategy(M).map(t=>`<li><p>${t}</p></li>`).join('')}</ol></div>`;
+  el.innerHTML=`<header><h2>${detail==='details'?'Rechenweg':'Strategie'}: ${esc(M.name)}</h2><span class="lbl">aus ${pts.map((_,i)=>T(pt(i))).join(', ')}</span>${seg}</header>
+  <div class="cols">${body}
+  ${detail==='details'?`<div class="aside"><h3>Eigenschaften</h3><ul>${props.map(p=>`<li>${p}</li>`).join('')}</ul></div>`:''}</div>`;
+  typeset(el);
+}
+function renderAll(){renderPoints();renderCands();renderWork();draw();syncView();}
+function update(){analyze();renderCands();renderWork();draw();}
+
+/* ====================== Zeichnen (Canvas) ====================== */
+const cv=$('cv'),ctx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function resize(){const r=cv.getBoundingClientRect();DPR=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);draw();}
+const sx=x=>(x-view.xmin)/(view.xmax-view.xmin)*W, sy=y=>H-(y-view.ymin)/(view.ymax-view.ymin)*H;
+const wx=px=>view.xmin+px/W*(view.xmax-view.xmin), wy=py=>view.ymin+(H-py)/H*(view.ymax-view.ymin);
+function nice(v){const e=Math.floor(Math.log10(v)),f=v/10**e;return(f<1.5?1:f<3?2:f<7?5:10)*10**e;}
+function draw(){
+  if(!W)return;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const C={sheet:css('--sheet'),grid:css('--grid'),gridM:css('--gridM'),axis:css('--axis'),ink:css('--ink'),ink2:css('--ink2'),accent:css('--accent')};
+  ctx.fillStyle=C.sheet;ctx.fillRect(0,0,W,H);
+  let stx=nice((view.xmax-view.xmin)/Math.max(4,W/70));const sty=nice((view.ymax-view.ymin)/Math.max(4,H/60));
+  if(xPi){const cand=[1/6,1/4,1/2,1,2,4,8,16,32].map(k=>k*Math.PI);stx=cand.find(c=>c/(view.xmax-view.xmin)*W>=54)||cand[cand.length-1];}
+  const minor=(st,px)=>{const m=st/5;return m/(px)*1>0?m:st;};
+  // feines Raster
+  ctx.lineWidth=1;
+  const fx=xPi?(snapx<stx?snapx:stx/2):stx/5,fy=sty/5;
+  if(sx(view.xmin+fx)-sx(view.xmin)>5){ctx.strokeStyle=C.grid;ctx.beginPath();for(let x=Math.ceil(view.xmin/fx)*fx;x<=view.xmax;x+=fx){const p=Math.round(sx(x))+.5;ctx.moveTo(p,0);ctx.lineTo(p,H);}ctx.stroke();}
+  if(sy(view.ymin)-sy(view.ymin+fy)>5){ctx.strokeStyle=C.grid;ctx.beginPath();for(let y=Math.ceil(view.ymin/fy)*fy;y<=view.ymax;y+=fy){const p=Math.round(sy(y))+.5;ctx.moveTo(0,p);ctx.lineTo(W,p);}ctx.stroke();}
+  ctx.strokeStyle=C.gridM;ctx.beginPath();
+  for(let x=Math.ceil(view.xmin/stx)*stx;x<=view.xmax+1e-9;x+=stx){const p=Math.round(sx(x))+.5;ctx.moveTo(p,0);ctx.lineTo(p,H);}
+  for(let y=Math.ceil(view.ymin/sty)*sty;y<=view.ymax+1e-9;y+=sty){const p=Math.round(sy(y))+.5;ctx.moveTo(0,p);ctx.lineTo(W,p);}
+  ctx.stroke();
+  // Achsen
+  const ax=Math.min(Math.max(sy(0),0),H),ay=Math.min(Math.max(sx(0),0),W);
+  ctx.strokeStyle=C.axis;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(0,ax);ctx.lineTo(W,ax);ctx.moveTo(ay,H);ctx.lineTo(ay,0);ctx.stroke();
+  ctx.fillStyle=C.axis;ctx.beginPath();ctx.moveTo(W,ax);ctx.lineTo(W-9,ax-4);ctx.lineTo(W-9,ax+4);ctx.fill();
+  ctx.beginPath();ctx.moveTo(ay,0);ctx.lineTo(ay-4,9);ctx.lineTo(ay+4,9);ctx.fill();
+  ctx.font='12px "JetBrains Mono",ui-monospace,monospace';ctx.fillStyle=C.ink2;
+  ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=Math.ceil(view.xmin/stx)*stx;x<=view.xmax+1e-9;x+=stx){if(Math.abs(x)<stx/2)continue;const p=sx(x);if(p<12||p>W-16)continue;
+    ctx.fillRect(p-.5,ax-3,1,6);const ty=ax+5>H-16?ax-18:ax+5;ctx.fillText(xPi?piStr(x):fmt(x,3),p,ty);}
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let y=Math.ceil(view.ymin/sty)*sty;y<=view.ymax+1e-9;y+=sty){if(Math.abs(y)<sty/2)continue;const p=sy(y);if(p<12||p>H-10)continue;
+    ctx.fillRect(ay-3,p-.5,6,1);const tx=ay-6<28?ay+8:ay-6;ctx.textAlign=ay-6<28?'left':'right';ctx.fillText(fmt(y,3),tx,p);}
+  ctx.fillStyle=C.ink;ctx.font='italic 600 14px "Source Sans 3",system-ui,sans-serif';ctx.textAlign='right';ctx.textBaseline='top';
+  ctx.fillText('x',W-6,ax+8>H-20?ax-22:ax+8);ctx.textAlign='left';ctx.fillText('y',ay+10,4);
+  if(sx(0)>=0&&sx(0)<=W&&sy(0)>=0&&sy(0)<=H){ctx.font='12px "JetBrains Mono",monospace';ctx.fillStyle=C.ink2;ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('0',ay-5,ax+5);}
+
+  // Kurven
+  const sel=models.find(m=>m.id===selId);
+  const list=showAll?visibleModels():(sel?[sel]:[]);
+  for(const m of list){if(m===sel)continue;curve(m,css(m.color),1.6,.55);}
+  if(sel){
+    const col=css(sel.color);
+    (sel.asym||[]).forEach(a=>{ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=col;ctx.globalAlpha=.8;ctx.lineWidth=1.2;ctx.beginPath();
+      if(a.t==='h'){const p=sy(a.v);ctx.moveTo(0,p);ctx.lineTo(W,p);}else{const p=sx(a.v);ctx.moveTo(p,0);ctx.lineTo(p,H);}ctx.stroke();ctx.restore();});
+    if(sel.midline!=null&&sel.midline!==undefined){ctx.save();ctx.setLineDash([2,5]);ctx.strokeStyle=col;ctx.globalAlpha=.7;ctx.beginPath();const p=sy(sel.midline);ctx.moveTo(0,p);ctx.lineTo(W,p);ctx.stroke();ctx.restore();}
+    if(sel.tri){const [a,b]=sel.tri,A=pts[a],B=pts[b];if(A&&B){ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(sx(A.x),sy(A.y));ctx.lineTo(sx(B.x),sy(A.y));ctx.lineTo(sx(B.x),sy(B.y));ctx.stroke();ctx.restore();
+      ctx.fillStyle=col;ctx.font='600 12px "JetBrains Mono",monospace';ctx.textAlign='center';ctx.textBaseline=B.y>A.y?'top':'bottom';
+      ctx.fillText('Δx = '+fmt(B.x-A.x),(sx(A.x)+sx(B.x))/2,sy(A.y)+(B.y>A.y?4:-4));ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('Δy = '+fmt(B.y-A.y),sx(B.x)+6,(sy(A.y)+sy(B.y))/2);}}
+    curve(sel,col,3,1);
+    if(sel.vertex){const[vx,vy]=sel.vertex;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(vx)-5,sy(vy)-5);ctx.lineTo(sx(vx)+5,sy(vy)+5);ctx.moveTo(sx(vx)+5,sy(vy)-5);ctx.lineTo(sx(vx)-5,sy(vy)+5);ctx.stroke();ctx.restore();}
+  }
+  // Punkte
+  pts.forEach((p,i)=>{const px=sx(p.x),py=sy(p.y);const active=i===drag||i===hoverPt;
+    ctx.beginPath();ctx.arc(px,py,active?8:6.5,0,7);ctx.fillStyle=active?C.accent:C.ink;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=C.sheet;ctx.stroke();
+    if(showLabels){const t=`${PN(i)}(${xStr(p.x)} | ${fmt(p.y)})`;ctx.font='600 12.5px "JetBrains Mono",monospace';ctx.textBaseline='bottom';
+      let tx=px+10,ty=py-8;const w=ctx.measureText(t).width;ctx.textAlign='left';if(tx+w>W-4){tx=px-10;ctx.textAlign='right';}if(ty<16)ty=py+24;
+      ctx.lineWidth=4;ctx.strokeStyle=C.sheet;ctx.strokeText(t,tx,ty);ctx.fillStyle=C.ink;ctx.fillText(t,tx,ty);}});
+}
+function curve(m,col,lw,alpha){
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.globalAlpha=alpha;ctx.lineJoin='round';ctx.beginPath();
+  let pen=false,prev=0;
+  for(let px=0;px<=W;px+=1){const y=m.f(wx(px));if(!isFinite(y)){pen=false;continue;}let py=sy(y);
+    if(Math.abs(py)>H*20){pen=false;continue;}
+    if(pen&&Math.abs(py-prev)>H*1.2&&(m.poles||(m.asym||[]).some(a=>a.t==='v'))){pen=false;}
+    if(!pen){ctx.moveTo(px,py);pen=true;}else ctx.lineTo(px,py);prev=py;}
+  ctx.stroke();ctx.restore();
+}
+
+/* ====================== Interaktion ====================== */
+function snapV(v){const s=snapy||0.01;return +(Math.round(v/s)*s).toFixed(6);}
+function snapX(v){if(xPi)return Math.round(v/snapx)*snapx;const s=snapx||0.01;return +(Math.round(v/s)*s).toFixed(6);}
+function setSnapX(val){$('snapx').value=val;xPi=val[0]==='p';snapx=xPi?Math.PI/+val.slice(1):parseFloat(val);draw();}
+function hit(px,py,r){let best=-1,bd=r*r;pts.forEach((p,i)=>{const d=(sx(p.x)-px)**2+(sy(p.y)-py)**2;if(d<=bd){bd=d;best=i;}});return best;}
+function evPos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];}
+let lastTap={t:0,i:-1};
+cv.addEventListener('pointerdown',e=>{
+  if(e.button&&e.button!==0)return;
+  const[px,py]=evPos(e);const r=e.pointerType==='mouse'?11:20;let i=hit(px,py,r);
+  dragMoved=false;
+  if(i<0){
+    if(pts.length>=MAXP){flash(`Höchstens ${MAXP} Punkte.`);return;}
+    const np={x:snapX(wx(px)),y:snapV(wy(py))};
+    if(pts.some(p=>p.x===np.x&&p.y===np.y))return;
+    pts.push(np);i=pts.length-1;renderPoints();dragMoved=true;
+  }else{
+    const now=performance.now();
+    if(e.pointerType!=='mouse'&&lastTap.i===i&&now-lastTap.t<350){removePt(i);lastTap={t:0,i:-1};return;}
+    lastTap={t:now,i};
+  }
+  drag=i;cv.setPointerCapture(e.pointerId);analyze();draw();
+});
+cv.addEventListener('pointermove',e=>{
+  const[px,py]=evPos(e);
+  const ro=$('readout');ro.hidden=false;ro.textContent=`x = ${xPi?piStr(snapX(wx(px))):fmt(snapX(wx(px)),3)}   y = ${fmt(snapV(wy(py)),3)}`;
+  if(drag>=0){const nx=snapX(wx(px)),ny=snapV(wy(py));
+    if(nx!==pts[drag].x||ny!==pts[drag].y){if(!pts.some((p,k)=>k!==drag&&p.x===nx&&p.y===ny)){pts[drag]={x:nx,y:ny};dragMoved=true;analyze();draw();}}
+    return;}
+  const h=hit(px,py,e.pointerType==='mouse'?11:20);if(h!==hoverPt){hoverPt=h;cv.style.cursor=h>=0?'grab':'crosshair';draw();}
+});
+function endDrag(){if(drag<0)return;drag=-1;if(dragMoved){renderPoints();update();}else draw();}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('pointerleave',()=>{$('readout').hidden=true;if(hoverPt>=0){hoverPt=-1;draw();}});
+cv.addEventListener('dblclick',e=>{const[px,py]=evPos(e);const i=hit(px,py,11);if(i>=0)removePt(i);});
+function removePt(i){pts.splice(i,1);drag=-1;hoverPt=-1;renderPoints();update();}
+let flashT;function flash(t){const ro=$('readout');ro.hidden=false;ro.textContent=t;clearTimeout(flashT);flashT=setTimeout(()=>ro.hidden=true,1800);}
+
+$('plist').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;const v=parseNum(t.value);if(!isFinite(v)){t.value=fmt(pts[+t.dataset.i][t.dataset.k],6);return;}
+  pts[+t.dataset.i][t.dataset.k]=isPiNice(v)?v:+v.toFixed(6);renderPoints();update();});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)removePt(+b.dataset.del);});
+$('clist').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;selId=c.dataset.id;
+  document.querySelectorAll('.card').forEach(k=>k.setAttribute('aria-pressed',k.dataset.id===selId));renderWork();draw();
+  if(window.innerWidth<900)$('work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+
+function syncView(){['xmin','xmax','ymin','ymax'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=fmt(view[k],4);});}
+['xmin','xmax','ymin','ymax'].forEach(k=>$(k).addEventListener('change',()=>{const v={...view};v[k]=parseFloat($(k).value);
+  if(isFinite(v[k])&&v.xmin<v.xmax&&v.ymin<v.ymax){view=v;draw();}else syncView();}));
+function zoom(f){const cx=(view.xmin+view.xmax)/2,cy=(view.ymin+view.ymax)/2,hx=(view.xmax-view.xmin)/2*f,hy=(view.ymax-view.ymin)/2*f;
+  view={xmin:cx-hx,xmax:cx+hx,ymin:cy-hy,ymax:cy+hy};draw();syncView();}
+function fitView(){
+  if(!pts.length){view={xmin:-10,xmax:10,ymin:-10,ymax:10};draw();syncView();return;}
+  let x0=Math.min(0,...pts.map(p=>p.x)),x1=Math.max(0,...pts.map(p=>p.x)),y0=Math.min(0,...pts.map(p=>p.y)),y1=Math.max(0,...pts.map(p=>p.y));
+  if(x1-x0<4){x1=x0+4;}if(y1-y0<4){y1=y0+4;}
+  const px=(x1-x0)*.18,py=(y1-y0)*.18;view={xmin:x0-px,xmax:x1+px,ymin:y0-py,ymax:y1+py};
+  const nx=nice((view.xmax-view.xmin)/10),ny=nice((view.ymax-view.ymin)/10);
+  view={xmin:Math.floor(view.xmin/nx)*nx,xmax:Math.ceil(view.xmax/nx)*nx,ymin:Math.floor(view.ymin/ny)*ny,ymax:Math.ceil(view.ymax/ny)*ny};
+  draw();syncView();}
+$('zin').onclick=()=>zoom(.8);$('zout').onclick=()=>zoom(1.25);$('fit').onclick=fitView;
+$('std').onclick=()=>{view={xmin:-10,xmax:10,ymin:-10,ymax:10};draw();syncView();};
+$('q1').onclick=()=>{view={xmin:-1,xmax:10,ymin:-1,ymax:10};draw();syncView();};
+$('clear').onclick=()=>{pts=[];selId=null;renderPoints();update();};
+$('snapx').onchange=e=>setSnapX(e.target.value);
+$('snapy').onchange=e=>{snapy=parseFloat(e.target.value);};
+document.querySelectorAll('[data-fam]').forEach(c=>c.addEventListener('change',()=>{fams[c.dataset.fam]=c.checked;const vis=visibleModels();if(!vis.some(m=>m.id===selId))selId=vis.length?vis[0].id:null;renderCands();renderWork();draw();}));
+$('work').addEventListener('change',e=>{if(e.target.name==='detail'){detail=e.target.value;renderWork();const f=$(detail==='details'?'det-d':'det-s');if(f)f.focus();}});
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{mode=r.value;const vis=visibleModels();if(!vis.some(m=>m.id===selId))selId=vis.length?vis[0].id:null;renderCands();renderWork();draw();}));
+$('showall').onchange=e=>{showAll=e.target.checked;draw();};
+$('labels').onchange=e=>{showLabels=e.target.checked;draw();};
+const PI=Math.PI;
+const EX=[
+  {p:[{x:1,y:2},{x:3,y:8}]},
+  {p:[{x:0,y:8},{x:2,y:2}]},
+  {p:[{x:-2,y:5},{x:1,y:-1},{x:3,y:5}]},
+  {p:[{x:1,y:6},{x:2,y:3},{x:3,y:2}]},
+  {p:[{x:0,y:1},{x:PI/2,y:3}],sx:'p4'},
+  {p:[{x:0,y:2},{x:PI/2,y:3},{x:PI,y:0}],sx:'p4'},
+];
+$('ex').onchange=e=>{const v=e.target.value;if(v==='')return;const ex=EX[+v];pts=ex.p.map(p=>({...p}));setSnapX(ex.sx||'0.5');selId=null;renderPoints();analyze();fitView();renderCands();renderWork();e.target.value='';};
+
+new ResizeObserver(resize).observe($('plot'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+analyze();renderAll();
+</script>
+</body>
+</html>
