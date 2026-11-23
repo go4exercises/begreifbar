@@ -11,7 +11,7 @@ und keine Drittanbieter.
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | die Startseite, CSS inline |
+| `index.html` | die Startseite, CSS inline. Links eine schmale Spalte mit zwei kleinen Kacheln: Sek I (`sek1-mathe.begreifbar.ch`, Petrol) und, seit 23.11.2026, EA Mathematik der IDM (`ea-mathe.begreifbar.ch`, Aubergine; Aufbau des Repos siehe `~/TODO-ea-mathe.md`) |
 | `schriften.css` + `schriften/` | die drei Schriften der Startseite, lokal ausgeliefert — eigene Kopie, weil dieses Repo nicht auf die Wurzel des Mathe-Repos zugreifen kann. Seit 21.10.2026 liegen hier auch die Schriften der Beispielseiten (Bricolage Grotesque, STIX Two Text, IBM Plex Sans und Mono; je mit OFL-Lizenz), eingebunden über `projektwoche/beispiele/schriften.css` |
 | `CNAME` | `begreifbar.ch` — eine Zeile, LF, kein BOM |
 | `favicon.svg` | Platzhalter-Zeichen: zwei Balken in Mathe-Blau und Physik-Bernstein |
