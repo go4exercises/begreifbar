@@ -109,10 +109,16 @@ die Fachfarben zwischen `<!-- FACHFARBEN:ANFANG -->` und `<!-- FACHFARBEN:ENDE -
 das Skript schreibt genau dorthin. Von Hand geht es genauso: eine Kachel kopieren,
 Klasse `f-<fach>` vergeben und eine Farbzeile ergänzen.
 
-**Sek1-Mathe ist die Ausnahme:** Die Kachel steht bewusst *ausserhalb* der
-`FAECHER`-Marken als schmale, ruhige Spalte links (`.reihe` → `.fach-klein`). Sie
-ist ein einziger Link ohne Wahl zwischen Themenseite und Leitprogramm, weil das
-Angebot kleiner ist und die BM-Fächer im Vordergrund stehen sollen.
+Jede BM-Kachel trägt seit 24.11.2026 schlichte Knöpfe (`.wege` → `.weg`), je einen
+pro Angebot des Fachs, direkt verlinkt: Themenseite, Clips, Leitprogramme,
+Simulationen, Werkzeuge und bei Mathe Präsentationen (Physik hat noch keine
+`praesentationen.html`). Titel und Adresse der Kachel (`.f-link`) führen ebenfalls
+auf die Themenseite. Kommt im Fach-Repo ein Angebot dazu, hier einen Knopf ergänzen.
+
+**Sek1- und EA-Mathe sind die Ausnahme:** Die Kacheln stehen bewusst *ausserhalb* der
+`FAECHER`-Marken als schmale, ruhige Spalte links (`.spalte-klein` → `.fach-klein`).
+Jede ist ein einziger Link ohne Knöpfe, weil das Angebot kleiner ist und die
+BM-Fächer im Vordergrund stehen sollen.
 
 Das Raster ist auf `repeat(auto-fit, minmax(340px, 1fr))` gestellt und trägt zwei
 Fächer so gut wie fünf. **Was nicht mitwächst, ist die Prosa:** Überschrift,
