@@ -89,6 +89,24 @@ body {
 .hero-satz p:first-child { color: var(--tinte); font-weight: 600; }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
 
+/* Advent: ein Tannenbaum oben rechts im Kopf, bewusst ohne Text — er führt auf advent/.
+   Absolut gesetzt, damit die Seite keine Zeile höher wird. */
+.hero { position: relative; }
+.advent {
+  position: absolute; top: 2px; right: var(--rand); width: 38px; height: 38px;
+  display: grid; place-items: center; border-radius: 50%;
+  transform-origin: 50% 90%; transition: transform 0.18s;
+}
+.advent svg { width: 30px; height: 34px; display: block; }
+/* Trefferfläche 44 px, ohne dass das Zeichen in den Text darunter ragt */
+.advent::after { content: ''; position: absolute; inset: -3px; }
+@media (max-width: 760px) { .hero-ew { padding-right: 46px; } }
+.advent:hover, .advent:focus-visible { transform: rotate(-7deg) scale(1.14); }
+.advent:focus-visible { outline: 2px solid var(--tinte); outline-offset: 1px; }
+.advent .a-licht { animation: funkeln 2.4s ease-in-out infinite alternate; }
+.advent .a-licht:nth-of-type(2n) { animation-delay: -1.2s; }
+@keyframes funkeln { from { opacity: 0.35; } to { opacity: 1; } }
+
 /* ── Kacheln ────────────────────────────────────────────────── */
 main { flex: 1; padding: 14px var(--rand) 16px; }
 /* auto-fit statt fester Spalten: die Seite trägt zwei Fächer genauso wie fünf.
@@ -196,7 +214,9 @@ main { flex: 1; padding: 14px var(--rand) 16px; }
 .site-footer strong { color: rgba(255,255,255,0.82); }
 
 @media (prefers-reduced-motion: reduce) {
-  .weg, .w-pfeil, .a-pfeil, .fach-klein { transition: none; }
+  .weg, .w-pfeil, .a-pfeil, .fach-klein, .advent { transition: none; }
+  .advent .a-licht { animation: none; }
+  .advent:hover, .advent:focus-visible { transform: none; }
   .weg:hover, .weg:focus-visible { transform: none; }
 }
 </style>
@@ -204,6 +224,18 @@ main { flex: 1; padding: 14px var(--rand) 16px; }
 <body>
 
 <header class="hero">
+  <a class="advent" href="advent/" aria-label="Adventskalender der Klassen" title="Adventskalender">
+    <svg viewBox="0 0 34 38" aria-hidden="true">
+      <rect x="14.5" y="31" width="5" height="6" rx="1" fill="#6d4728"/>
+      <path d="M17 4 L24 14 H21 L27 23 H23.5 L30 32 H4 L10.500 23 H7 L13 14 H10 Z" fill="#1d5c45"/>
+      <path d="M17 0.500 L18.300 3.600 21.600 3.900 19.100 6.100 19.900 9.400 17 7.600 14.100 9.400 14.900 6.100 12.400 3.900 15.700 3.600 Z" fill="#e0a520"/>
+      <circle class="a-licht" cx="15" cy="15" r="1.700" fill="#c1121f"/>
+      <circle class="a-licht" cx="20.500" cy="20" r="1.700" fill="#f2c14e"/>
+      <circle class="a-licht" cx="12.500" cy="24" r="1.700" fill="#f2c14e"/>
+      <circle class="a-licht" cx="22" cy="28" r="1.700" fill="#c1121f"/>
+      <circle class="a-licht" cx="15.500" cy="29" r="1.700" fill="#ffffff"/>
+    </svg>
+  </a>
   <!-- Text in EIN span: .hero-ew ist ein Flex-Container mit gap — einzelne <strong>
        würden sonst zu eigenen Flex-Items mit Lücken davor und danach. -->
   <div class="hero-ew"><span>Sekundarstufe I · Berufsmaturität <strong>T</strong>echnik,

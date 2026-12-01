@@ -21,6 +21,7 @@ und keine Drittanbieter.
 | `projektwoche/werkstatt/` | Entstehung von begreifbar und Einsteiger-Anleitung (Weg A Claude-App, Weg B Ubuntu + Claude Code), mit `einrichten.sh` und `CLAUDE-vorlage.md` |
 | `projektwoche/leiste.js` | mitlaufende Sprungleiste ab 1100 px für werkstatt/, themen/, kickoff/ — baut sich aus h2, Tagesköpfen und nummerierten `details` |
 | `projektwoche/kickoff/` | Entwurf für den Kick-off im Januar 2027 — **bewusst nirgends verlinkt** und `noindex`, bis Daten, Altersfrage und Abo geklärt sind; Platzhalter ⟪…⟫ |
+| `advent/` | Adventskalender der Klassen (seit 1.12.2026), erreichbar über den Tannenbaum oben rechts im Kopf der Startseite (`.advent`, bewusst ohne Text). `advent/index.html` ist die weihnachtliche Auswahlseite: je Klasse eine Christbaumkugel, die den Kalender in einem eigenen Tab öffnet. Die sechs Kalender (`bm12025a`, `bm22026a` Physik; `bm22026c`, `ea2025`, `ea2026c`, `vk2026c` Mathe) stammen aus `~/advent.zip`, Fassung des Auftraggebers; angepasst: Google Fonts und MathJax-CDN durch `advent/schriften.css` (Mountains of Christmas, Nunito, Caveat, Great Vibes in `/schriften/`) und `../projektwoche/beispiele/mathjax/tex-svg.js` ersetzt, `noindex` und Favicon ergänzt, in `vk2026c` Türchen 22 ein `<` in der Lösung maskiert (`&lt;`, sonst verschluckt der Browser den Rest als Tag). Türchen öffnen nach Datum (Dezember, Tag ≤ heute), Lösung ab dem Folgetag; `#vorschau` zeigt alles, `#tag-12` spielt einen Tag vor. Der Stand liegt je Kalender in `localStorage` (`<klasse>-advent`) |
 | `.nojekyll` | schaltet die Jekyll-Verarbeitung ab, wie im Mathe-Repo |
 
 ## Ändern
@@ -111,8 +112,7 @@ Klasse `f-<fach>` vergeben und eine Farbzeile ergänzen.
 
 Jede BM-Kachel trägt seit 24.11.2026 schlichte Knöpfe (`.wege` → `.weg`), je einen
 pro Angebot des Fachs, direkt verlinkt: Themenseite, Clips, Leitprogramme,
-Simulationen, Werkzeuge und bei Mathe Präsentationen (Physik hat noch keine
-`praesentationen.html`). Titel und Adresse der Kachel (`.f-link`) führen ebenfalls
+Simulationen, Werkzeuge und Präsentationen (Physik seit 30.11.2026). Titel und Adresse der Kachel (`.f-link`) führen ebenfalls
 auf die Themenseite. Kommt im Fach-Repo ein Angebot dazu, hier einen Knopf ergänzen.
 
 **Sek1- und EA-Mathe sind die Ausnahme:** Die Kacheln stehen bewusst *ausserhalb* der
