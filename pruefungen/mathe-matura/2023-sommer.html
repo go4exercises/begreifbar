@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matura Mathematik Sommer 2023</title>
+<meta name="claude:search" content="Animierte Präsentation zur Schweizerischen Maturitätsprüfung Mathematik, Normales Niveau, Sommer 2023 (Session Zug und Bern). Jede der fünf Aufgaben steht im Originalwortlaut; Tipps, bewegliche Visualisierungen (auch in 3D) und ein schrittweiser Lösungsweg mit Begründungen lassen sich einblenden. Foliensatz im Querformat mit Zurück, Weiter, Index und Vollbild.">
+<link rel="stylesheet" href="../schriften.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<style>
+/* Layout: feste Bühne 1600×900, auf das Fenster skaliert; links Aufgabe/Tipps/Lösung, rechts Visualisierung */
+:root{
+  --bg:#eef1f8; --paper:#ffffff; --ink:#16233b; --mute:#5a6780; --line:#d5dbe8; --acc:#1d5fd1; --accbg:#e6eefc;
+  --tip:#a65a05; --tipbg:#fff3d9; --why:#6b3fa0; --whybg:#f3ecfb; --ok:#17794a; --okbg:#e3f5eb;
+  --c1:#17794a; --c2:#c8322b; --c3:#1d5fd1; --c4:#d9860b; --c5:#6b3fa0;
+  --fd:"Bitter",Georgia,serif; --fb:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);font-size:21px;line-height:1.38;display:flex;flex-direction:column}
+#top{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute)}
+#top b{font-family:var(--fd);color:var(--ink);font-size:18px}
+#top .sp{flex:1}
+#deck{flex:1;position:relative;min-height:0}
+#bar{height:58px;flex:none;display:flex;align-items:center;gap:10px;padding:0 30px;border-top:1px solid var(--line);font-size:17px}
+#bar button,.bb button,.vb{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 15px}
+#bar button:hover,.bb button:hover,.vb:hover{border-color:var(--acc)}
+#bar .prim{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+#prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 12px}
+#prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#cnt{color:var(--mute);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+.slide{position:absolute;inset:0;padding:22px 30px 14px;display:none;flex-direction:column;gap:14px}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;gap:14px;flex:none}
+.sh h2{font-family:var(--fd);font-size:31px;margin:0;text-wrap:balance}
+.tag{background:var(--acc);color:var(--paper);border-radius:7px;padding:2px 11px;font-weight:700;font-size:18px;white-space:nowrap}
+.pts{color:var(--mute);font-size:18px;white-space:nowrap}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 632px;gap:24px}
+.L{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding-right:6px}
+.orig{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:9px 18px;font-size:20px}
+.orig::before{content:"Originaltext";display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.orig p{margin:.25em 0}
+.orig .ctx{color:var(--mute);font-size:18px}
+.orig .ctx::before{content:"Kontext: ";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.orig .sub{padding-left:1.6em;text-indent:-1.6em}
+.orig .sub2{padding-left:3.6em;text-indent:-2em}
+.bb{display:flex;flex-wrap:wrap;gap:7px;font-size:16.5px}
+.bb button{padding:6px 12px}
+.bb button[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc)}
+.bb .t[aria-pressed="true"]{background:var(--tipbg);border-color:var(--tip)}
+.bb .go{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+.tip,.note{display:none;background:var(--tipbg);border-radius:9px;padding:8px 15px;font-size:19px;animation:pop .3s ease}
+.tip.on,.note.on{display:block}
+.tip b:first-child{color:var(--tip)}
+.note{background:transparent;border:1.5px dashed var(--line);color:var(--mute);font-size:17px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.steps li{display:none;counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 50px;position:relative;font-size:19px}
+.steps li.on{display:block;animation:pop .35s ease}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:27px;height:27px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700;font-size:16px;display:grid;place-items:center}
+.steps li>b{display:block;font-size:16px;color:var(--mute);font-weight:400}
+.wb{float:right;margin:0 0 2px 10px;border:1.5px solid var(--why);color:var(--why);background:transparent;border-radius:14px;font-size:14px;padding:1px 11px}
+.wb[aria-pressed="true"]{background:var(--whybg)}
+.why{display:none;clear:both;margin:6px 0 1px;background:var(--whybg);border-radius:8px;padding:6px 12px;font-size:17px}
+.why.on{display:block;animation:pop .3s ease}
+.why::before{content:"Begründung: ";color:var(--why);font-weight:700}
+.alt{display:none;background:var(--accbg);border-radius:9px;padding:8px 15px;font-size:18px;animation:pop .3s ease}
+.alt.on{display:block}
+.alt b:first-child{color:var(--acc)}
+.res{display:none;background:var(--okbg);border:1.5px solid var(--ok);border-radius:10px;padding:8px 16px;font-size:20px}
+.res.on{display:block;animation:pop .4s ease}
+.res::before{content:"Ergebnis ";color:var(--ok);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.R{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.R.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;color:var(--mute);text-align:center}
+.R.empty button{border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:9px 20px;font-weight:700}
+.R .vopen{align-self:flex-start;border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:8px 18px;font-weight:700;font-size:17px}
+.vcv{display:block;border-radius:8px;touch-action:none}
+.vcap{font-size:15px;color:var(--mute);margin:0}
+.vctl{display:flex;flex-direction:column;gap:5px;font-size:16px}
+.sl{display:grid;grid-template-columns:150px 1fr 118px;align-items:center;gap:10px}
+.sl input{width:100%;accent-color:var(--acc)}
+.sl output{font-variant-numeric:tabular-nums;text-align:right}
+.vrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.vb{font-size:15px;padding:4px 12px}
+.vout{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:6px 11px;font-size:16px;min-height:34px}
+.vout b{color:var(--acc)}
+.vout .hit{color:var(--ok);font-weight:700}
+
+.full .orig{font-size:20px;max-width:1260px}
+.full .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.title{justify-content:center;gap:20px;padding-left:110px}
+.title h1{font-family:var(--fd);font-size:68px;line-height:1.08;margin:0;max-width:1200px;text-wrap:balance}
+.title .k{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:19px}
+.title dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:0;font-size:20px;max-width:1150px}
+.title dt{color:var(--mute)} .title dd{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:10px;font-size:17px}
+.keys span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 13px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid6 a{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:inherit;display:block}
+.grid6 a:hover{border-color:var(--acc)}
+.grid6 b{font-family:var(--fd);display:block}
+.grid6 span{color:var(--mute);font-size:17px}
+table.rt{border-collapse:collapse;font-size:16.5px;width:100%;align-self:start}
+table.rt .katex{font-size:1em}
+table.rt td,table.rt th{border-bottom:1px solid var(--line);padding:2px 10px;text-align:left;vertical-align:top}
+table.rt th{color:var(--mute);font-weight:400;font-size:15px}
+.two,.full .body.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+#idx{position:absolute;inset:46px 0 58px;background:var(--bg);z-index:5;padding:22px 30px;overflow-y:auto;display:none}
+#idx.on{display:block}
+#idx h3{font-family:var(--fd);margin:14px 0 6px;font-size:20px}
+#idx .il{display:flex;flex-wrap:wrap;gap:8px}
+#idx button{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 14px;font-size:17px;text-align:left}
+#idx button.cur{border-color:var(--acc);background:var(--accbg)}
+.katex{font-size:1.06em}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="top"><b>Mathe begreifbar</b><span>Präsentationen · Maturitätsprüfung Sommer 2023</span><span class="sp"></span><span id="where"></span></div>
+<div id="deck">
+<section class="slide title" id="start" data-t="Titel">
+  <div class="k">Schweizerische Maturitätsprüfung · Session Sommer 2023</div>
+  <h1>Mathematik, Normales Niveau: alle fünf Aufgaben Schritt für Schritt</h1>
+  <dl>
+    <dt>Prüfungsort</dt><dd>Zug und Bern</dd>
+    <dt>Dauer</dt><dd>4 Stunden</dd>
+    <dt>Hilfsmittel</dt><dd>Formelsammlung und Taschenrechner gemäss Vorgaben SMK</dd>
+    <dt>Punkte</dt><dd>Maximal 57 Punkte. Mit 50 bis 57 Punkten gibt es die Note 6.</dd>
+    <dt>Lösungen</dt><dd>Resultate mit dem offiziellen Lösungsschlüssel abgeglichen. 2 Versehen des Schlüssels (Teilaufgaben 2 d, 3 b) sind auf den Folien vermerkt. Zu 2 a (Winkel) und 3 d enthält der Schlüssel keine Lösung.</dd>
+    <dt>Prüfungsautoren</dt><dd>Martin Fischer, Donat Graven, Hansruedi Strickler (Schweizerische Maturitätskommission SMK)</dd>
+  </dl>
+  <div class="keys"><span>→ oder Leertaste: nächster Schritt</span><span>←: zurück</span><span>T: Tipp</span><span>V: Visualisierung</span><span>B: Begründungen</span><span>I: Index</span><span>F: Vollbild</span></div>
+</section>
+
+<section class="slide full" id="anweisungen" data-t="Anweisungen und Übersicht">
+  <div class="sh"><h2>Fachspezifische Anweisungen und Übersicht</h2></div>
+  <div class="body">
+    <div class="orig">
+      <p class="sub">1. Bei jeder Aufgabe soll mit einem neuen Blatt begonnen werden. Die Aufgabenblätter sind am Schluss der Prüfung zusammen mit den Lösungen abzugeben.</p>
+      <p class="sub">2. Geben Sie die Resultate nach Möglichkeit exakt an, d.h. lassen Sie Wurzeln, gekürzte Brüche, \(e\), \(p\), etc. stehen. Falls Sie Resultate als Dezimalbrüche angeben wollen, runden Sie diese sinnvoll, z.B. auf 3 wesentliche Ziffern.</p>
+      <p class="sub">3. Für die volle Punktzahl einer Aufgabe sind alle Herleitungen vollständig und nachvollziehbar darzustellen.</p>
+      <p class="sub">4. Auf saubere Darstellung wird Wert gelegt.</p>
+      <p class="sub">5. Für die Maximalnote 6 werden 50 Punkte verlangt.</p>
+    </div>
+    <table class="rt" style="margin:2px 0 10px">
+      <tr><th>Aufgabe</th><td>1a</td><td>b</td><td>c</td><td>d</td><td>e</td><td>2a</td><td>b</td><td>c</td><td>d</td><td>3a</td><td>b</td><td>c</td><td>d</td><td>4a</td><td>b</td><td>5.1</td><td>5.2</td><td>5.3</td></tr>
+      <tr><th>Punkte</th><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td>4</td><td>3</td><td>3</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+    </table>
+    <div class="grid6">
+      <a href="#a1"><b>Aufgabe 1 · 14 P</b><span>Dreimal würfeln</span></a>
+      <a href="#a2"><b>Aufgabe 2 · 14 P</b><span>Pyramide im Raum</span></a>
+      <a href="#a3"><b>Aufgabe 3 · 13 P</b><span>Exponentialfunktion</span></a>
+      <a href="#a4"><b>Aufgabe 4 · 7 P</b><span>Kreis und Tangente</span></a>
+      <a href="#a5"><b>Aufgabe 5 · 9 P</b><span>Voneinander unabhängige Aufgaben</span></a>
+    </div>
+    <p class="vcap">Die Aufgaben 1 bis 4 tragen im Original keinen Titel, die Kurztitel hier sind eigene. In Anweisung 2 steht im Original «\(p\)»; gemeint ist wohl \(\pi\). Die Punkte stehen im Original nur in der Tabelle «Die Punkteverteilung lautet:» und hier im Folienkopf. So ist jede Teilaufgabe aufgebaut: Originaltext, dann nach Wunsch Tipps und eine bewegliche Visualisierung, dann der Lösungsweg Schritt für Schritt mit einblendbaren Begründungen.</p>
+  </div>
+</section>
+
+<!-- ===================== AUFGABE 1 ===================== -->
+<section class="slide full" id="a1" data-t="Aufgabe 1: ganze Aufgabe" data-g="Aufgabe 1 · Dreimal würfeln">
+  <div class="sh"><span class="tag">Aufgabe 1</span><span class="pts">14 Punkte</span><h2>Dreimal würfeln</h2></div>
+  <div class="body"><div class="orig">
+    <p>1. Ein Würfel mit den Augenzahlen 1,2,3,4,5,6 wird dreimal nacheinander geworfen.<br>Dabei erscheinen die drei Augenzahlen \(Z_1, Z_2, Z_3\). Mit welcher Wahrscheinlichkeit …</p>
+    <p class="sub">a) … gilt: \(Z_1=Z_2=Z_3\)?</p>
+    <p class="sub">b) … ist \(Z_1&gt;Z_2&gt;Z_3\)?</p>
+    <p class="sub">c) … kann aus den Seitenlängen \(Z_1, Z_2, Z_3\) ein Dreieck konstruiert werden, wenn \(Z_3=3\) ist ?</p>
+    <p class="sub">d) … ist die Summe \(Z_1+Z_2+Z_3\) eine Primzahl, wenn \(Z_1=6\) ist ?</p>
+    <p class="sub">e) … gilt, dass die Zahl \(Z_1\cdot Z_1+Z_1\cdot Z_2+Z_1\cdot Z_3\) gerade ist?</p>
+  </div>
+  <p class="vcap">Punkte laut Tabelle: a) 2, b) 3, c) 3, d) 3, e) 3.</p></div>
+</section>
+
+<section class="slide sub" id="a1-a" data-t="1 a" data-tag="Aufgabe 1 a" data-p="2 P" data-h="Drei gleiche Augenzahlen" data-viz="w1a">
+  <div class="orig"><p class="ctx">Ein Würfel mit den Augenzahlen 1,2,3,4,5,6 wird dreimal nacheinander geworfen. Dabei erscheinen die drei Augenzahlen \(Z_1, Z_2, Z_3\). Mit welcher Wahrscheinlichkeit …</p>
+    <p>a) … gilt: \(Z_1=Z_2=Z_3\)?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie viele verschiedene Ergebnisse \((Z_1,Z_2,Z_3)\) gibt es insgesamt? Alle sind gleich wahrscheinlich.</div>
+  <div class="tip"><b>Tipp 2:</b> Zählen Sie die günstigen Ergebnisse auf: \((1,1,1)\), \((2,2,2)\), …</div>
+  <ol class="steps">
+    <li><b>Alle Ergebnisse</b>\(6\cdot 6\cdot 6=216\) Tripel \((Z_1,Z_2,Z_3)\)
+      <p class="why">Jeder Wurf hat 6 Möglichkeiten, die Würfe sind unabhängig (Produktregel). Alle 216 Tripel sind gleich wahrscheinlich: ein Laplace-Versuch.</p></li>
+    <li><b>Günstige Ergebnisse</b>\((1,1,1),\,(2,2,2),\,\dots,\,(6,6,6)\): 6 Tripel
+      <p class="why">Die erste Zahl ist frei wählbar, die zweite und die dritte sind dann festgelegt.</p></li>
+    <li><b>Laplace-Formel</b>\(P=\dfrac{\text{günstige}}{\text{mögliche}}=\dfrac{6}{216}=\dfrac{1}{36}\approx 0.0278\)</li>
+  </ol>
+  <div class="res">\(P(Z_1=Z_2=Z_3)=\dfrac{1}{36}\approx 2.78\,\%\)</div>
+  <div class="alt"><b>Zweiter Weg mit der Pfadregel:</b> Der erste Wurf ist beliebig (Wahrscheinlichkeit 1). Der zweite und der dritte Wurf müssen je dieselbe Zahl zeigen: \(P=1\cdot\dfrac16\cdot\dfrac16=\dfrac{1}{36}\).</div>
+</section>
+
+<section class="slide sub" id="a1-b" data-t="1 b" data-tag="Aufgabe 1 b" data-p="3 P" data-h="Streng absteigende Augenzahlen" data-viz="w1b">
+  <div class="orig"><p class="ctx">Ein Würfel wird dreimal nacheinander geworfen. Dabei erscheinen die drei Augenzahlen \(Z_1, Z_2, Z_3\). Mit welcher Wahrscheinlichkeit …</p>
+    <p>b) … ist \(Z_1&gt;Z_2&gt;Z_3\)?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die drei Zahlen müssen verschieden sein. Auf wie viele Arten kann man 3 verschiedene Zahlen aus 6 auswählen?</div>
+  <div class="tip"><b>Tipp 2:</b> Zu jeder Auswahl, zum Beispiel \(\{2,4,5\}\), gibt es genau eine absteigende Reihenfolge: \((5,4,2)\).</div>
+  <ol class="steps">
+    <li><b>Drei verschiedene Zahlen auswählen</b>\(\dbinom{6}{3}=\dfrac{6\cdot 5\cdot 4}{3\cdot 2\cdot 1}=20\) Auswahlen
+      <p class="why">Bei \(Z_1&gt;Z_2&gt;Z_3\) kommt keine Zahl doppelt vor. Welche drei Zahlen erscheinen, ist eine Auswahl ohne Reihenfolge (Taschenrechner: 6 nCr 3).</p></li>
+    <li><b>Reihenfolge ist festgelegt</b>Jede Auswahl liefert genau 1 günstiges Tripel, also 20 günstige Tripel.
+      <p class="why">Drei verschiedene Zahlen lassen sich auf \(3!=6\) Arten anordnen, aber nur eine davon ist streng absteigend.</p></li>
+    <li><b>Laplace-Formel</b>\(P=\dfrac{20}{216}=\dfrac{5}{54}\approx 0.0926\)</li>
+  </ol>
+  <div class="res">\(P(Z_1&gt;Z_2&gt;Z_3)=\dfrac{5}{54}\approx 9.26\,\%\)</div>
+  <div class="alt"><b>Zweiter Weg über «alle verschieden»:</b> \(P(\text{alle verschieden})=\dfrac{6\cdot 5\cdot 4}{216}=\dfrac59\). Von den 6 gleich wahrscheinlichen Reihenfolgen dreier verschiedener Zahlen ist eine absteigend: \(P=\dfrac59\cdot\dfrac16=\dfrac{5}{54}\).</div>
+</section>
+
+<section class="slide sub" id="a1-c" data-t="1 c" data-tag="Aufgabe 1 c" data-p="3 P" data-h="Dreieck mit den Seiten Z₁, Z₂ und 3" data-viz="w1c">
+  <div class="orig"><p class="ctx">Dreimal würfeln, Augenzahlen \(Z_1, Z_2, Z_3\). Mit welcher Wahrscheinlichkeit …</p>
+    <p>c) … kann aus den Seitenlängen \(Z_1, Z_2, Z_3\) ein Dreieck konstruiert werden, wenn \(Z_3=3\) ist ?</p></div>
+  <div class="tip"><b>Tipp 1:</b> «Wenn \(Z_3=3\) ist» ist eine Bedingung. Es bleiben nur noch die 36 gleich wahrscheinlichen Paare \((Z_1,Z_2)\).</div>
+  <div class="tip"><b>Tipp 2:</b> Dreiecksungleichung: Jede Seite ist kürzer als die Summe der beiden anderen. Mit der Seite 3 heisst das \(Z_1+Z_2&gt;3\) und \(|Z_1-Z_2|&lt;3\).</div>
+  <ol class="steps">
+    <li><b>Bedingung nutzen</b>\(Z_3=3\) ist gegeben: 36 gleich wahrscheinliche Paare \((Z_1,Z_2)\)
+      <p class="why">Bedingte Wahrscheinlichkeit: Der Ergebnisraum schrumpft auf die Tripel mit \(Z_3=3\). \(Z_1\) und \(Z_2\) sind vom dritten Wurf unabhängig.</p></li>
+    <li><b>Dreiecksungleichungen</b>\(Z_1+Z_2&gt;3,\qquad Z_1+3&gt;Z_2,\qquad Z_2+3&gt;Z_1\)
+      <p class="why">Die zwei letzten Ungleichungen zusammen bedeuten \(|Z_1-Z_2|&lt;3\). Bei Gleichheit, zum Beispiel 1, 2, 3, liegen die Ecken auf einer Geraden: kein Dreieck.</p></li>
+    <li><b>Paare mit Differenz 0, 1 oder 2</b>\(6+10+8=24\) Paare
+      <p class="why">Differenz 0: \((1,1)\) bis \((6,6)\). Differenz 1: \((1,2),(2,3),\dots,(5,6)\) und umgekehrt, also \(2\cdot 5\). Differenz 2: \(2\cdot 4\).</p></li>
+    <li><b>Zu kurze Paare streichen</b>\((1,1),\,(1,2),\,(2,1)\) haben \(Z_1+Z_2\le 3\): es bleiben \(24-3=21\) Paare, \(P=\dfrac{21}{36}=\dfrac{7}{12}\approx 0.583\)</li>
+  </ol>
+  <div class="res">\(P(\text{Dreieck}\mid Z_3=3)=\dfrac{7}{12}\approx 58.3\,\%\)</div>
+  <div class="note">Mit entarteten «Dreiecken» (Gleichheit zugelassen, zum Beispiel 1, 2, 3) wären es 29 Paare, also \(\frac{29}{36}\approx 0.806\). Konstruieren lässt sich ein solches Dreieck aber nicht.</div>
+</section>
+
+<section class="slide sub" id="a1-d" data-t="1 d" data-tag="Aufgabe 1 d" data-p="3 P" data-h="Summe ist eine Primzahl" data-viz="w1d">
+  <div class="orig"><p class="ctx">Ein Würfel wird dreimal nacheinander geworfen. Dabei erscheinen die drei Augenzahlen \(Z_1, Z_2, Z_3\). Mit welcher Wahrscheinlichkeit …</p>
+    <p>d) … ist die Summe \(Z_1+Z_2+Z_3\) eine Primzahl, wenn \(Z_1=6\) ist ?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Mit \(Z_1=6\) bleiben die 36 Paare \((Z_2,Z_3)\). Zwischen welchen Werten liegt die Summe \(6+Z_2+Z_3\)?</div>
+  <div class="tip"><b>Tipp 2:</b> Primzahlen zwischen 8 und 18 sind 11, 13 und 17. Welche Augensummen \(Z_2+Z_3\) gehören dazu?</div>
+  <ol class="steps">
+    <li><b>Bedingung nutzen</b>\(Z_1=6\) ist gegeben: 36 gleich wahrscheinliche Paare \((Z_2,Z_3)\), Summe \(6+Z_2+Z_3\) zwischen 8 und 18</li>
+    <li><b>Primzahlen im Bereich</b>\(11,\;13,\;17\quad\Rightarrow\quad Z_2+Z_3\in\{5,\;7,\;11\}\)
+      <p class="why">Zwischen 8 und 18 sind 9, 15 durch 3 teilbar und alle geraden Zahlen durch 2. Es bleiben 11, 13 und 17.</p></li>
+    <li><b>Paare zählen</b>Summe 5: 4 Paare,&nbsp; Summe 7: 6 Paare,&nbsp; Summe 11: 2 Paare\(\;\Rightarrow\;4+6+2=12\)
+      <p class="why">Summe 5: \((1,4),(2,3),(3,2),(4,1)\). Summe 7: \((1,6),(2,5),\dots,(6,1)\). Summe 11: \((5,6),(6,5)\).</p></li>
+    <li><b>Wahrscheinlichkeit</b>\(P=\dfrac{12}{36}=\dfrac13\approx 0.333\)</li>
+  </ol>
+  <div class="res">\(P(\text{Summe prim}\mid Z_1=6)=\dfrac13\approx 33.3\,\%\)</div>
+</section>
+
+<section class="slide sub" id="a1-e" data-t="1 e" data-tag="Aufgabe 1 e" data-p="3 P" data-h="Gerade oder ungerade?" data-viz="w1e">
+  <div class="orig"><p class="ctx">Ein Würfel wird dreimal nacheinander geworfen. Dabei erscheinen die drei Augenzahlen \(Z_1, Z_2, Z_3\). Mit welcher Wahrscheinlichkeit …</p>
+    <p>e) … gilt, dass die Zahl \(Z_1\cdot Z_1+Z_1\cdot Z_2+Z_1\cdot Z_3\) gerade ist?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Klammern Sie \(Z_1\) aus. Wann ist ein Produkt gerade?</div>
+  <div class="tip"><b>Tipp 2:</b> Unterscheiden Sie zwei Fälle: \(Z_1\) gerade und \(Z_1\) ungerade. Im zweiten Fall entscheidet die Summe \(Z_2+Z_3\).</div>
+  <ol class="steps">
+    <li><b>Ausklammern</b>\(Z_1\cdot Z_1+Z_1\cdot Z_2+Z_1\cdot Z_3=Z_1\cdot(Z_1+Z_2+Z_3)\)
+      <p class="why">Ein Produkt ist genau dann gerade, wenn mindestens ein Faktor gerade ist.</p></li>
+    <li><b>Fall 1: Z₁ gerade</b>Das Produkt ist sicher gerade.\(\quad P(Z_1\text{ gerade})=\dfrac36=\dfrac12\)</li>
+    <li><b>Fall 2: Z₁ ungerade</b>Die Klammer muss gerade sein, also \(Z_2+Z_3\) ungerade.\(\quad P=\dfrac12\cdot\dfrac12=\dfrac14\)
+      <p class="why">Ungerade plus ungerade ist gerade. \(Z_2+Z_3\) ist ungerade, wenn genau eine der beiden Zahlen ungerade ist: \(\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12\).</p></li>
+    <li><b>Fälle addieren</b>\(P=\dfrac12+\dfrac14=\dfrac34\)
+      <p class="why">Die beiden Fälle schliessen sich aus, deshalb darf man die Wahrscheinlichkeiten addieren (Summenregel).</p></li>
+  </ol>
+  <div class="res">\(P(\text{gerade})=\dfrac34=75\,\%\)</div>
+  <div class="alt"><b>Zweiter Weg über das Gegenereignis:</b> Das Produkt ist nur dann ungerade, wenn \(Z_1\) ungerade ist und \(Z_2+Z_3\) gerade: \(\dfrac12\cdot\dfrac12=\dfrac14\). Also \(P=1-\dfrac14=\dfrac34\).</div>
+</section>
+
+<!-- ===================== AUFGABE 2 ===================== -->
+<section class="slide full" id="a2" data-t="Aufgabe 2: ganze Aufgabe" data-g="Aufgabe 2 · Pyramide im Raum">
+  <div class="sh"><span class="tag">Aufgabe 2</span><span class="pts">14 Punkte</span><h2>Pyramide im Raum</h2></div>
+  <div class="body"><div class="orig">
+    <p>2. Die vier Punkte \(A(6/0/0)\), \(B(6/8/0)\), \(C(-4/8/0)\), \(S(0/0/12)\) spannen eine Pyramide mit Spitze in \(S\) auf.</p>
+    <p class="sub">a) Konstruieren Sie die Pyramide \(ABCS\) in einem geeigneten Schrägbild. Berechnen Sie den Flächeninhalt des Dreiecks \(SAB\) sowie alle Winkel im Dreieck \(SAB\).</p>
+    <p class="sub">b) Geben Sie eine Gleichung der Ebene an, die durch die Punkte \(S, A, B\) geht.<br>Liegt \(P(54/{-21}/{-72})\) in dieser Ebene?</p>
+    <p class="sub">c) Wie weit liegt \(C\) vom Schwerpunkt des Dreiecks \(SAB\) entfernt?</p>
+    <p class="sub">d) Gesucht sind alle Punkte \(D\) auf der \(x\)-Achse so, dass die Gerade \(BD\) den Inhalt des Dreiecks \(ABC\) im Verhältnis 1:3 teilt.</p>
+  </div>
+  <p class="vcap">Punkte laut Tabelle: a) 4, b) 3, c) 3, d) 4.</p></div>
+</section>
+
+<section class="slide sub" id="a2-a1" data-t="2 a (1)" data-tag="Aufgabe 2 a (1)" data-p="4 P für a)" data-h="Schrägbild und Flächeninhalt von SAB" data-viz="p2a1">
+  <div class="orig"><p class="ctx">\(A(6/0/0)\), \(B(6/8/0)\), \(C(-4/8/0)\), \(S(0/0/12)\), Pyramide mit Spitze in \(S\).</p>
+    <p>a) Konstruieren Sie die Pyramide \(ABCS\) in einem geeigneten Schrägbild. Berechnen Sie den Flächeninhalt des Dreiecks \(SAB\) <span style="color:var(--mute)">sowie alle Winkel im Dreieck \(SAB\).</span></p></div>
+  <div class="tip"><b>Tipp 1:</b> Schrägbild: \(y\)-Achse nach rechts, \(z\)-Achse nach oben, \(x\)-Achse schräg nach vorn. \(A, B, C\) liegen in der \(xy\)-Ebene, \(S\) auf der \(z\)-Achse.</div>
+  <div class="tip"><b>Tipp 2:</b> Prüfen Sie mit dem Skalarprodukt, ob das Dreieck \(SAB\) einen rechten Winkel hat. Dann ist die Fläche das halbe Produkt der Katheten.</div>
+  <ol class="steps">
+    <li><b>Schrägbild</b>Achsen, \(A, B, C\) in der \(xy\)-Ebene, \(S\) auf der \(z\)-Achse, Kanten verbinden.
+      <p class="why">Üblich: \(x\)-Achse unter 45° nach vorn links mit halber Einheit. Verdeckte Kanten gestrichelt. Die Visualisierung zeigt die Pyramide zum Drehen.</p></li>
+    <li><b>Seitenvektoren bei A</b>\(\overrightarrow{AB}=\begin{pmatrix}0\\8\\0\end{pmatrix},\qquad\overrightarrow{AS}=\begin{pmatrix}-6\\0\\12\end{pmatrix}\)
+      <p class="why">Verbindungsvektor: Endpunkt minus Anfangspunkt.</p></li>
+    <li><b>Rechter Winkel bei A</b>\(\overrightarrow{AB}\cdot\overrightarrow{AS}=0\cdot(-6)+8\cdot 0+0\cdot 12=0\)
+      <p class="why">Ist das Skalarprodukt null, stehen die Vektoren senkrecht. \(AB\) und \(AS\) sind also die Katheten.</p></li>
+    <li><b>Kathetenlängen</b>\(|\overrightarrow{AB}|=8,\qquad|\overrightarrow{AS}|=\sqrt{36+0+144}=\sqrt{180}=6\sqrt5\)</li>
+    <li><b>Flächeninhalt</b>\(F=\dfrac12\cdot 8\cdot 6\sqrt5=24\sqrt5\approx 53.7\)
+      <p class="why">Im rechtwinkligen Dreieck ist eine Kathete die Höhe auf die andere.</p></li>
+  </ol>
+  <div class="res">\(F_{SAB}=24\sqrt5\approx 53.7\)</div>
+  <div class="alt"><b>Zweiter Weg mit dem Vektorprodukt</b> (braucht keinen rechten Winkel): \(\overrightarrow{AB}\times\overrightarrow{AS}=\begin{pmatrix}96\\0\\48\end{pmatrix}\), \(F=\dfrac12\cdot\sqrt{96^2+48^2}=\dfrac12\cdot 48\sqrt5=24\sqrt5\).</div>
+</section>
+
+<section class="slide sub" id="a2-a2" data-t="2 a (2)" data-tag="Aufgabe 2 a (2)" data-p="4 P für a)" data-h="Alle Winkel im Dreieck SAB" data-viz="p2a2">
+  <div class="orig"><p class="ctx">\(A(6/0/0)\), \(B(6/8/0)\), \(S(0/0/12)\). Aus Teil (1): rechter Winkel bei \(A\), \(|AB|=8\), \(|AS|=6\sqrt5\).</p>
+    <p>a) <span style="color:var(--mute)">Konstruieren Sie die Pyramide \(ABCS\) in einem geeigneten Schrägbild. Berechnen Sie den Flächeninhalt des Dreiecks \(SAB\)</span> sowie alle Winkel im Dreieck \(SAB\).</p></div>
+  <div class="tip"><b>Tipp 1:</b> Ein Winkel ist schon bekannt: 90° bei \(A\). Im rechtwinkligen Dreieck genügt der Tangens.</div>
+  <div class="tip"><b>Tipp 2:</b> Vom Winkel bei \(B\) aus gesehen ist \(AS\) die Gegenkathete und \(AB\) die Ankathete.</div>
+  <ol class="steps">
+    <li><b>Winkel bei A</b>\(\alpha=90^\circ\)
+      <p class="why">In Teil (1) gezeigt: \(\overrightarrow{AB}\cdot\overrightarrow{AS}=0\).</p></li>
+    <li><b>Winkel bei B</b>\(\tan\beta=\dfrac{|AS|}{|AB|}=\dfrac{6\sqrt5}{8}=\dfrac{3\sqrt5}{4}\;\Rightarrow\;\beta\approx 59.2^\circ\)
+      <p class="why">Tangens gleich Gegenkathete durch Ankathete. Taschenrechner im Gradmass (DEG).</p></li>
+    <li><b>Winkel bei S</b>\(\sigma=180^\circ-90^\circ-\beta\approx 30.8^\circ\)
+      <p class="why">Winkelsumme im Dreieck.</p></li>
+    <li><b>Kontrolle mit der Hypotenuse</b>\(|SB|=\sqrt{36+64+144}=\sqrt{244}=2\sqrt{61}\) und \(8^2+180=244\;\checkmark\)</li>
+  </ol>
+  <div class="res">\(\alpha=90^\circ,\qquad\beta\approx 59.2^\circ,\qquad\sigma\approx 30.8^\circ\)</div>
+  <div class="note">Der Lösungsschlüssel enthält das Schrägbild und die Fläche, aber keine Winkel. Die Werte hier sind auf zwei Wegen gerechnet (Tangens und Skalarprodukt).</div>
+  <div class="alt"><b>Zweiter Weg mit dem Skalarprodukt</b> (geht in jedem Dreieck): \(\cos\beta=\dfrac{\overrightarrow{BA}\cdot\overrightarrow{BS}}{|\overrightarrow{BA}|\,|\overrightarrow{BS}|}=\dfrac{0+64+0}{8\cdot 2\sqrt{61}}=\dfrac{4}{\sqrt{61}}\;\Rightarrow\;\beta\approx 59.2^\circ\), mit \(\overrightarrow{BA}=\begin{pmatrix}0\\-8\\0\end{pmatrix}\), \(\overrightarrow{BS}=\begin{pmatrix}-6\\-8\\12\end{pmatrix}\).</div>
+</section>
+
+<section class="slide sub" id="a2-b" data-t="2 b" data-tag="Aufgabe 2 b" data-p="3 P" data-h="Ebene durch S, A, B und Punktprobe" data-viz="p2b">
+  <div class="orig"><p class="ctx">\(A(6/0/0)\), \(B(6/8/0)\), \(S(0/0/12)\).</p>
+    <p>b) Geben Sie eine Gleichung der Ebene an, die durch die Punkte \(S, A, B\) geht.<br>Liegt \(P(54/{-21}/{-72})\) in dieser Ebene?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Für die Punktprobe ist die Koordinatengleichung \(ax+by+cz=d\) am bequemsten. Den Normalenvektor liefert das Vektorprodukt zweier Spannvektoren.</div>
+  <div class="tip"><b>Tipp 2:</b> \(\overrightarrow{AB}\times\overrightarrow{AS}\) berechnen, kürzen, dann \(A\) einsetzen.</div>
+  <ol class="steps">
+    <li><b>Normalenvektor</b>\(\overrightarrow{AB}\times\overrightarrow{AS}=\begin{pmatrix}0\\8\\0\end{pmatrix}\times\begin{pmatrix}-6\\0\\12\end{pmatrix}=\begin{pmatrix}96\\0\\48\end{pmatrix}=48\cdot\begin{pmatrix}2\\0\\1\end{pmatrix}\)
+      <p class="why">Das Vektorprodukt steht senkrecht auf beiden Spannvektoren, also senkrecht auf der Ebene. Die Länge spielt keine Rolle, darum wird gekürzt.</p></li>
+    <li><b>Ansatz und A einsetzen</b>\(2x+0\cdot y+z=d\;\Rightarrow\;d=2\cdot 6+0=12\)</li>
+    <li><b>Ebenengleichung, Kontrolle</b>\(E:\;2x+z=12\qquad B:\;12+0=12\;\checkmark\qquad S:\;0+12=12\;\checkmark\)
+      <p class="why">\(y\) kommt nicht vor: Die Ebene ist parallel zur \(y\)-Achse. Das passt, denn \(AB\) zeigt in \(y\)-Richtung.</p></li>
+    <li><b>Punktprobe mit P</b>\(2\cdot 54+(-72)=108-72=36\ne 12\)
+      <p class="why">Ein Punkt liegt genau dann in der Ebene, wenn seine Koordinaten die Gleichung erfüllen.</p></li>
+  </ol>
+  <div class="res">\(E:\;2x+z=12\).&nbsp; \(P\) liegt nicht in dieser Ebene.</div>
+  <div class="alt"><b>Zweiter Weg mit der Parametergleichung:</b> \(E:\;\vec r=\begin{pmatrix}6\\0\\0\end{pmatrix}+s\begin{pmatrix}0\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\2\end{pmatrix}\). Für \(P\): aus \(x\): \(6-t=54\Rightarrow t=-48\); aus \(y\): \(s=-21\); dann wäre \(z=2t=-96\ne -72\). Widerspruch, \(P\) liegt nicht in \(E\).</div>
+</section>
+
+<section class="slide sub" id="a2-c" data-t="2 c" data-tag="Aufgabe 2 c" data-p="3 P" data-h="Abstand von C zum Schwerpunkt" data-viz="p2c">
+  <div class="orig"><p class="ctx">\(A(6/0/0)\), \(B(6/8/0)\), \(C(-4/8/0)\), \(S(0/0/12)\).</p>
+    <p>c) Wie weit liegt \(C\) vom Schwerpunkt des Dreiecks \(SAB\) entfernt?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Koordinaten des Schwerpunkts sind die Mittelwerte der Koordinaten der drei Ecken.</div>
+  <div class="tip"><b>Tipp 2:</b> Der Abstand zweier Punkte ist der Betrag des Verbindungsvektors.</div>
+  <ol class="steps">
+    <li><b>Schwerpunkt G</b>\(\overrightarrow{OG}=\dfrac13\left(\overrightarrow{OS}+\overrightarrow{OA}+\overrightarrow{OB}\right)=\dfrac13\begin{pmatrix}0+6+6\\0+0+8\\12+0+0\end{pmatrix}=\begin{pmatrix}4\\[2pt]\tfrac83\\[2pt]4\end{pmatrix}\)
+      <p class="why">Der Schwerpunkt ist der Schnittpunkt der Seitenhalbierenden. Er teilt jede Seitenhalbierende im Verhältnis 2:1, daraus folgt die Mittelwertformel.</p></li>
+    <li><b>Verbindungsvektor</b>\(\overrightarrow{GC}=\begin{pmatrix}-4-4\\[2pt]8-\tfrac83\\[2pt]0-4\end{pmatrix}=\begin{pmatrix}-8\\[2pt]\tfrac{16}{3}\\[2pt]-4\end{pmatrix}=\dfrac43\begin{pmatrix}-6\\4\\-3\end{pmatrix}\)</li>
+    <li><b>Betrag</b>\(|\overrightarrow{GC}|=\dfrac43\sqrt{36+16+9}=\dfrac{4\sqrt{61}}{3}\approx 10.4\)
+      <p class="why">Ausklammern von \(\tfrac43\) erspart das Rechnen mit Brüchen unter der Wurzel. Direkt: \(\sqrt{64+\tfrac{256}{9}+16}=\sqrt{\tfrac{976}{9}}\).</p></li>
+  </ol>
+  <div class="res">\(G\left(4\;/\;\tfrac83\;/\;4\right),\qquad |GC|=\dfrac{4\sqrt{61}}{3}\approx 10.4\)</div>
+</section>
+
+<section class="slide sub" id="a2-d1" data-t="2 d (1)" data-tag="Aufgabe 2 d (1)" data-p="4 P für d)" data-h="Teilpunkte auf der Seite AC" data-viz="p2d1">
+  <div class="orig" style="font-size:19px"><p class="ctx">\(A(6/0/0)\), \(B(6/8/0)\), \(C(-4/8/0)\).</p>
+    <p>d) Gesucht sind alle Punkte \(D\) auf der \(x\)-Achse so, dass die Gerade \(BD\) den Inhalt des Dreiecks \(ABC\) im Verhältnis 1:3 teilt.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Alles liegt in der \(xy\)-Ebene. Die Gerade geht durch die Ecke \(B\) und trifft die Gegenseite \(AC\) in einem Punkt \(T\). Wie hängen die Flächen von \(ABT\) und \(TBC\) mit \(AT\) und \(TC\) zusammen?</div>
+  <div class="tip"><b>Tipp 2:</b> Beide Teildreiecke haben dieselbe Höhe von \(B\) aus. \(T\) teilt \(AC\) also im Verhältnis 1:3 oder 3:1.</div>
+  <ol class="steps">
+    <li><b>Idee</b>\(BD\) trifft \(AC\) in \(T\). \(ABT\) und \(TBC\) haben dieselbe Höhe (von \(B\) aus).
+      <p class="why">\(D\) liegt wie \(A\), \(B\), \(C\) in der \(xy\)-Ebene (\(z=0\)), die Gerade \(BD\) also auch. Sie geht durch die Ecke \(B\) und teilt das Dreieck nur, wenn sie die Gegenseite trifft.</p></li>
+    <li><b>Flächen- gleich Streckenverhältnis</b>\(F_{ABT}:F_{TBC}=|AT|:|TC|\), also \(|AT|:|TC|=1:3\) oder \(3:1\)
+      <p class="why">Fläche gleich halbe Grundseite mal Höhe. Bei gleicher Höhe verhalten sich die Flächen wie die Grundseiten. Welches Teilstück das kleinere ist, lässt die Aufgabe offen.</p></li>
+    <li><b>Vektor AC</b>\(\overrightarrow{AC}=\begin{pmatrix}-4-6\\8-0\\0\end{pmatrix}=\begin{pmatrix}-10\\8\\0\end{pmatrix}\)</li>
+    <li><b>Teilpunkte</b>\(\overrightarrow{OT_1}=\overrightarrow{OA}+\dfrac14\overrightarrow{AC}=\begin{pmatrix}3.5\\2\\0\end{pmatrix},\qquad\overrightarrow{OT_2}=\overrightarrow{OA}+\dfrac34\overrightarrow{AC}=\begin{pmatrix}-1.5\\6\\0\end{pmatrix}\)
+      <p class="why">1:3 heisst: \(T_1\) liegt nach einem Viertel der Strecke. 3:1 heisst: \(T_2\) liegt nach drei Vierteln.</p></li>
+  </ol>
+  <div class="res">\(T_1(3.5/2/0)\quad\text{und}\quad T_2(-1.5/6/0)\)</div>
+  <div class="note">Kontrolle: Fläche \(ABC=\frac12\cdot 8\cdot 10=40\) (rechter Winkel bei \(B\)), die Teilflächen sind 10 und 30.</div>
+</section>
+
+<section class="slide sub" id="a2-d2" data-t="2 d (2)" data-tag="Aufgabe 2 d (2)" data-p="4 P für d)" data-h="Schnitt mit der x-Achse" data-viz="p2d2">
+  <div class="orig" style="font-size:19px"><p class="ctx">\(B(6/8/0)\). Aus Teil (1): Die Gerade \(BD\) geht durch \(T_1(3.5/2/0)\) oder durch \(T_2(-1.5/6/0)\).</p>
+    <p>d) Gesucht sind alle Punkte \(D\) auf der \(x\)-Achse so, dass die Gerade \(BD\) den Inhalt des Dreiecks \(ABC\) im Verhältnis 1:3 teilt.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Stellen Sie die Geraden \(BT_1\) und \(BT_2\) in Parameterform auf.</div>
+  <div class="tip"><b>Tipp 2:</b> Auf der \(x\)-Achse ist \(y=0\) und \(z=0\). Aus der \(y\)-Zeile folgt der Parameter.</div>
+  <ol class="steps">
+    <li><b>Gerade BT₁, y = 0 setzen</b>\(\vec r=\begin{pmatrix}6\\8\\0\end{pmatrix}+\lambda\begin{pmatrix}-2.5\\-6\\0\end{pmatrix}:\quad 8-6\lambda=0\Rightarrow\lambda=\dfrac43,\quad x=6-2.5\cdot\dfrac43=\dfrac83\)
+      <p class="why">Stützpunkt \(B\), Richtungsvektor \(\overrightarrow{BT_1}=(3.5-6;\;2-8;\;0)\). Ein Punkt der \(x\)-Achse hat \(y=0\) und \(z=0\); \(z=0\) gilt auf der ganzen Geraden.</p></li>
+    <li><b>Kontrolle D₁</b>\(D_1\) liegt zwischen \(O\) und \(A\); \(|AD_1|=6-\dfrac83=\dfrac{10}{3}\)</li>
+    <li><b>Gerade BT₂, y = 0 setzen</b>\(\vec r=\begin{pmatrix}6\\8\\0\end{pmatrix}+\lambda\begin{pmatrix}-7.5\\-2\\0\end{pmatrix}:\quad 8-2\lambda=0\Rightarrow\lambda=4,\quad x=6-7.5\cdot 4=-24\)
+      <p class="why">Dieser Punkt liegt weit ausserhalb des Dreiecks. Verlangt ist aber die Gerade \(BD\), nicht die Strecke.</p></li>
+  </ol>
+  <div class="res">\(D_1\left(\tfrac83\;/\;0\;/\;0\right)\quad\text{und}\quad D_2(-24/0/0)\)</div>
+  <div class="note">«Alle Punkte»: zwei Lösungen. Der Lösungsschlüssel nennt nur \(D_1\). Auch \(D_2\) erfüllt die Bedingung: \(BD_2\) trifft \(AC\) in \(T_2\), die Teilflächen sind 30 und 10.</div>
+  <div class="alt"><b>Zweiter Weg mit dem Strahlensatz (Weg des Lösungsschlüssels):</b> \(BC\) ist parallel zur \(x\)-Achse, auf der \(A\) und \(D\) liegen. Die Dreiecke \(ATD\) und \(CTB\) sind deshalb ähnlich: \(|AD|:|CB|=|AT|:|TC|\). Mit \(|CB|=10\): \(|AD|=\dfrac{10}{3}\Rightarrow x_D=6-\dfrac{10}{3}=\dfrac83\), oder \(|AD|=30\Rightarrow x_D=6-30=-24\).</div>
+</section>
+
+<!-- ===================== AUFGABE 3 ===================== -->
+<section class="slide full" id="a3" data-t="Aufgabe 3: ganze Aufgabe" data-g="Aufgabe 3 · Exponentialfunktion">
+  <div class="sh"><span class="tag">Aufgabe 3</span><span class="pts">13 Punkte</span><h2>Exponentialfunktion</h2></div>
+  <div class="body"><div class="orig">
+    <p>3. Gegeben sei die Funktion \(f(x)=4-2^x,\;\; x\in\mathbb{R}\)</p>
+    <p class="sub">a) Bestimmen Sie die Nullstellen, Extrema und Asymptoten der Funktion und zeichnen Sie einen Graphen der Funktion \(f\) im Bereich \(-3\le x\le 3\).</p>
+    <p class="sub">b) Wie lautet die Gleichung der Tangente \(t\) an den Graphen von \(f\), die den Graphen an der Stelle \(x=1\) berührt?</p>
+    <p class="sub">c) Zeigen Sie: Der Graph von \(f\) schneidet die positiven Koordinatenachsen in den beiden Punkten \(A(0/3)\) und \(B(2/0)\).<br>Berechnen Sie sodann den Inhalt des Flächenstücks, das der Graph von \(f\) mit dem Koordinatenurspung \(O\) und den beiden Achsenschnittpunkten \(A\) und \(B\) bildet.</p>
+    <p class="sub">d) Wie viel Prozent des Flächenstücks aus c) wird von der Geraden durch die Punkte \(A(0/3)\) und \(B(2/0)\) weggeschnitten?</p>
+  </div>
+  <p class="vcap">Punkte laut Tabelle: a) 4, b) 3, c) 3, d) 3.</p></div>
+</section>
+
+<section class="slide sub" id="a3-a1" data-t="3 a (1)" data-tag="Aufgabe 3 a (1)" data-p="4 P für a)" data-h="Nullstellen, Extrema, Asymptoten" data-viz="e3a1">
+  <div class="orig"><p class="ctx">Gegeben sei die Funktion \(f(x)=4-2^x,\; x\in\mathbb{R}\)</p>
+    <p>a) Bestimmen Sie die Nullstellen, Extrema und Asymptoten der Funktion <span style="color:var(--mute)">und zeichnen Sie einen Graphen der Funktion \(f\) im Bereich \(-3\le x\le 3\).</span></p></div>
+  <div class="tip"><b>Tipp 1:</b> Nullstelle: \(4=2^x\). Schreiben Sie 4 als Potenz von 2.</div>
+  <div class="tip"><b>Tipp 2:</b> Extrema brauchen \(f'(x)=0\). Kann \(2^x\) null werden? Für die Asymptote: Was passiert mit \(2^x\) für \(x\to-\infty\)?</div>
+  <ol class="steps">
+    <li><b>Nullstelle</b>\(4-2^x=0\;\Leftrightarrow\;2^x=2^2\;\Leftrightarrow\;x=2\)
+      <p class="why">Gleiche Basis, also gleiche Exponenten (oder logarithmieren: \(x=\log_2 4\)). Es gibt nur diese eine Nullstelle.</p></li>
+    <li><b>Ableitung</b>\(f'(x)=-\ln(2)\cdot 2^x\)
+      <p class="why">Formelsammlung: \((a^x)'=\ln(a)\cdot a^x\). Die Konstante 4 fällt weg.</p></li>
+    <li><b>Extrema</b>\(2^x&gt;0\) für alle \(x\), also \(f'(x)&lt;0\): keine Extrema, \(f\) ist streng monoton fallend.
+      <p class="why">Ein Extremum im Innern verlangt \(f'(x)=0\). Eine Potenz mit positiver Basis ist aber nie null.</p></li>
+    <li><b>Asymptote</b>\(x\to-\infty:\;2^x\to 0\Rightarrow f(x)\to 4\): waagrechte Asymptote \(y=4\)
+      <p class="why">Für \(x\to+\infty\) wächst \(2^x\) unbeschränkt, \(f(x)\to-\infty\): dort keine Asymptote. Senkrechte Asymptoten gibt es nicht, \(f\) ist überall definiert.</p></li>
+  </ol>
+  <div class="res">Nullstelle \(x=2\), keine Extrema, Asymptote \(y=4\) (für \(x\to-\infty\))</div>
+  <div class="note">Nur auf dem Zeichenbereich \([-3\,;3]\) betrachtet, liegen der grösste und der kleinste Wert am Rand: \(f(-3)=\frac{31}{8}\) und \(f(3)=-4\).</div>
+</section>
+
+<section class="slide sub" id="a3-a2" data-t="3 a (2)" data-tag="Aufgabe 3 a (2)" data-p="4 P für a)" data-h="Graph zeichnen" data-viz="e3a2">
+  <div class="orig"><p class="ctx">Gegeben sei die Funktion \(f(x)=4-2^x,\; x\in\mathbb{R}\). Aus Teil (1): Nullstelle \(x=2\), Asymptote \(y=4\), streng monoton fallend.</p>
+    <p>a) <span style="color:var(--mute)">Bestimmen Sie die Nullstellen, Extrema und Asymptoten der Funktion und</span> zeichnen Sie einen Graphen der Funktion \(f\) im Bereich \(-3\le x\le 3\).</p></div>
+  <div class="tip"><b>Tipp 1:</b> Legen Sie eine Wertetabelle für \(x=-3,-2,\dots,3\) an. \(2^{-1}=\frac12\), \(2^{-2}=\frac14\), \(2^{-3}=\frac18\).</div>
+  <div class="tip"><b>Tipp 2:</b> Zeichnen Sie zuerst die Asymptote \(y=4\) gestrichelt. Die Kurve schmiegt sich links von unten an sie an.</div>
+  <ol class="steps">
+    <li><b>Wertetabelle</b>
+      <table class="rt" style="width:auto;margin:4px 0"><tr><th>\(x\)</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><th>\(f(x)\)</th><td>3.875</td><td>3.75</td><td>3.5</td><td>3</td><td>2</td><td>0</td><td>−4</td></tr></table>
+      <p class="why">Zum Beispiel \(f(-3)=4-\tfrac18=3.875\) und \(f(3)=4-8=-4\). Die \(y\)-Achse muss also von −4 bis 4 reichen.</p></li>
+    <li><b>Asymptote einzeichnen</b>Gerade \(y=4\), gestrichelt</li>
+    <li><b>Punkte eintragen und verbinden</b>Glatte, fallende Kurve ohne Knick, nach rechts immer steiler
+      <p class="why">Jede Einheit nach rechts verdoppelt den Abstand zur Asymptote: \(4-f(x)=2^x\). Der Graph ist die an der \(x\)-Achse gespiegelte und um 4 nach oben geschobene Kurve \(y=2^x\).</p></li>
+  </ol>
+  <div class="res">Graph: fallende Kurve durch \((0/3)\) und \((2/0)\), links an \(y=4\) angeschmiegt, rechts bis \((3/{-4})\).</div>
+</section>
+
+<section class="slide sub" id="a3-b" data-t="3 b" data-tag="Aufgabe 3 b" data-p="3 P" data-h="Tangente an der Stelle x = 1" data-viz="e3b">
+  <div class="orig"><p class="ctx">Gegeben sei die Funktion \(f(x)=4-2^x,\; x\in\mathbb{R}\)</p>
+    <p>b) Wie lautet die Gleichung der Tangente \(t\) an den Graphen von \(f\), die den Graphen an der Stelle \(x=1\) berührt?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Eine Tangente braucht einen Punkt und eine Steigung: \(f(1)\) und \(f'(1)\).</div>
+  <div class="tip"><b>Tipp 2:</b> \(f'(x)=-\ln(2)\cdot 2^x\). Dann Punkt-Steigungs-Form \(y=f'(1)\cdot(x-1)+f(1)\).</div>
+  <ol class="steps">
+    <li><b>Berührpunkt</b>\(f(1)=4-2^1=2\;\Rightarrow\;(1/2)\)</li>
+    <li><b>Steigung</b>\(f'(x)=-\ln(2)\cdot 2^x\;\Rightarrow\;f'(1)=-2\ln(2)\approx -1.39\)
+      <p class="why">Die Ableitung an der Stelle 1 ist die Steigung der Tangente. \(\ln 2\) exakt stehen lassen.</p></li>
+    <li><b>Punkt-Steigungs-Form</b>\(t:\;y=-2\ln(2)\cdot(x-1)+2\)
+      <p class="why">Eine Gerade mit Steigung \(m\) durch \((x_0/y_0)\) hat die Gleichung \(y=m(x-x_0)+y_0\).</p></li>
+    <li><b>Ausmultiplizieren</b>\(t:\;y=-2\ln(2)\cdot x+2+2\ln(2)\approx -1.39\,x+3.39\)</li>
+  </ol>
+  <div class="res">\(t:\;y=-2\ln(2)\cdot x+2+2\ln(2)\;\approx\;-1.39\,x+3.39\)</div>
+  <div class="note">Im Lösungsschlüssel steht im Zwischenschritt \(m\simeq 1.39\) ohne Vorzeichen. Richtig ist \(m=-2\ln 2\approx -1.39\). Die Tangentengleichung des Schlüssels stimmt.</div>
+</section>
+
+<section class="slide sub" id="a3-c" data-t="3 c" data-tag="Aufgabe 3 c" data-p="3 P" data-h="Achsenschnittpunkte und Flächenstück" data-viz="e3c">
+  <div class="orig"><p class="ctx">Gegeben sei die Funktion \(f(x)=4-2^x,\; x\in\mathbb{R}\)</p>
+    <p>c) Zeigen Sie: Der Graph von \(f\) schneidet die positiven Koordinatenachsen in den beiden Punkten \(A(0/3)\) und \(B(2/0)\).<br>Berechnen Sie sodann den Inhalt des Flächenstücks, das der Graph von \(f\) mit dem Koordinatenurspung \(O\) und den beiden Achsenschnittpunkten \(A\) und \(B\) bildet.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Schnitt mit der \(y\)-Achse: \(x=0\) einsetzen. Schnitt mit der \(x\)-Achse: \(f(x)=0\).</div>
+  <div class="tip"><b>Tipp 2:</b> Das Flächenstück liegt zwischen Graph und \(x\)-Achse von 0 bis 2. Stammfunktion von \(2^x\): \(\dfrac{2^x}{\ln 2}\).</div>
+  <ol class="steps">
+    <li><b>Achsenschnittpunkte</b>\(f(0)=4-2^0=3\Rightarrow A(0/3)\qquad f(2)=4-2^2=0\Rightarrow B(2/0)\)
+      <p class="why">\(2^0=1\). Beide Punkte liegen auf den positiven Achsen. Weitere Schnittpunkte gibt es nicht, weil \(f\) streng monoton fällt.</p></li>
+    <li><b>Integral ansetzen</b>\(F=\displaystyle\int_0^2\left(4-2^x\right)dx\)
+      <p class="why">Zwischen 0 und 2 ist \(f(x)\ge 0\). Das Flächenstück wird von den Strecken \(OA\), \(OB\) und dem Graphen begrenzt.</p></li>
+    <li><b>Stammfunktion</b>\(F=\left[4x-\dfrac{2^x}{\ln 2}\right]_0^2\)
+      <p class="why">Formelsammlung: \(\int a^x\,dx=\dfrac{a^x}{\ln a}\). Kontrolle durch Ableiten: \(\left(\tfrac{2^x}{\ln 2}\right)'=2^x\).</p></li>
+    <li><b>Grenzen einsetzen</b>\(F=\left(8-\dfrac{4}{\ln 2}\right)-\left(0-\dfrac{1}{\ln 2}\right)=8-\dfrac{3}{\ln 2}\approx 3.67\)
+      <p class="why">Vorsicht an der unteren Grenze: \(2^0=1\), der Term fällt nicht weg.</p></li>
+  </ol>
+  <div class="res">\(F=8-\dfrac{3}{\ln 2}\approx 3.67\)</div>
+</section>
+
+<section class="slide sub" id="a3-d" data-t="3 d" data-tag="Aufgabe 3 d" data-p="3 P" data-h="Wie viel schneidet die Gerade AB weg?" data-viz="e3d">
+  <div class="orig"><p class="ctx">\(f(x)=4-2^x\). Aus c): Flächenstück \(F=8-\dfrac{3}{\ln 2}\approx 3.67\).</p>
+    <p>d) Wie viel Prozent des Flächenstücks aus c) wird von der Geraden durch die Punkte \(A(0/3)\) und \(B(2/0)\) weggeschnitten?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Gerade \(AB\) zerlegt das Flächenstück in das Dreieck \(OAB\) und ein schmales Segment zwischen Gerade und Graph.</div>
+  <div class="tip"><b>Tipp 2:</b> Das Dreieck braucht kein Integral: \(\frac12\cdot 2\cdot 3\). Segment gleich Flächenstück minus Dreieck.</div>
+  <ol class="steps">
+    <li><b>Dreieck OAB</b>\(F_\triangle=\dfrac12\cdot 2\cdot 3=3\)
+      <p class="why">Rechtwinkliges Dreieck mit den Katheten \(|OB|=2\) und \(|OA|=3\).</p></li>
+    <li><b>Weggeschnittenes Segment</b>\(F_{\text{Seg}}=F-F_\triangle=8-\dfrac{3}{\ln 2}-3=5-\dfrac{3}{\ln 2}\approx 0.672\)
+      <p class="why">Der Graph ist rechtsgekrümmt (\(f''(x)=-\ln^2(2)\cdot 2^x&lt;0\)) und liegt deshalb zwischen \(A\) und \(B\) über der Sehne.</p></li>
+    <li><b>Anteil</b>\(\dfrac{F_{\text{Seg}}}{F}=\dfrac{5-\frac{3}{\ln 2}}{8-\frac{3}{\ln 2}}=\dfrac{5\ln 2-3}{8\ln 2-3}\approx 0.183\)
+      <p class="why">Erweitern mit \(\ln 2\) beseitigt die Doppelbrüche. Für den Taschenrechner die ungerundeten Werte verwenden.</p></li>
+  </ol>
+  <div class="res">Die Gerade schneidet \(\approx 18.3\,\%\) des Flächenstücks weg.</div>
+  <div class="note">Der Lösungsschlüssel enthält zu d) keine Lösung. «Weggeschnitten» ist hier als Segment zwischen Gerade und Graph gelesen; das Dreieck \(OAB\) macht die übrigen \(\approx 81.7\,\%\) aus.</div>
+</section>
+
+<!-- ===================== AUFGABE 4 ===================== -->
+<section class="slide full" id="a4" data-t="Aufgabe 4: ganze Aufgabe" data-g="Aufgabe 4 · Kreis und Tangente">
+  <div class="sh"><span class="tag">Aufgabe 4</span><span class="pts">7 Punkte</span><h2>Kreis und Tangente</h2></div>
+  <div class="body"><div class="orig">
+    <p>4. Der Kreis \(K\) gehe durch die Punkte \(A(7/16)\) und \(B(16/19)\). Sein Mittelpunkt liegt auf der Geraden \(g\): \(2x+3y=79\).</p>
+    <p class="sub">a) Bestimmen Sie Mittelpunkt \(M\) und Radius \(r\) des Kreises \(K\) sowie den Schnittpunkt \(Q\) der Geraden g mit der \(y\)-Achse.</p>
+    <p class="sub">b) Die Tangente \(t\) an den Kreis \(K\) mit Berührungspunkt \(A\) schneidet die \(y\)-Achse im Punkt \(P\).<br>Wie weit ist \(P\) von \(Q\) entfernt?</p>
+  </div>
+  <p class="vcap">Punkte laut Tabelle: a) 4, b) 3.</p></div>
+</section>
+
+<section class="slide sub" id="a4-a1" data-t="4 a (1)" data-tag="Aufgabe 4 a (1)" data-p="4 P für a)" data-h="Mittelpunkt des Kreises" data-viz="k4a1">
+  <div class="orig"><p class="ctx">Der Kreis \(K\) gehe durch die Punkte \(A(7/16)\) und \(B(16/19)\). Sein Mittelpunkt liegt auf der Geraden \(g\): \(2x+3y=79\).</p>
+    <p>a) Bestimmen Sie Mittelpunkt \(M\) <span style="color:var(--mute)">und Radius \(r\) des Kreises \(K\) sowie den Schnittpunkt \(Q\) der Geraden g mit der \(y\)-Achse.</span></p></div>
+  <div class="tip"><b>Tipp 1:</b> \(M\) ist von \(A\) und \(B\) gleich weit entfernt. Auf welcher Linie liegen alle Punkte mit dieser Eigenschaft?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Mittelsenkrechte von \(AB\) geht durch den Mittelpunkt der Strecke und hat \(\overrightarrow{AB}\) als Normalenvektor. Schneiden Sie sie mit \(g\).</div>
+  <ol class="steps">
+    <li><b>Mitte und Richtung von AB</b>\(M_{AB}(11.5/17.5),\qquad\overrightarrow{AB}=\begin{pmatrix}9\\3\end{pmatrix}=3\cdot\begin{pmatrix}3\\1\end{pmatrix}\)</li>
+    <li><b>Mittelsenkrechte m</b>\(3x+y=3\cdot 11.5+17.5\;\Rightarrow\;m:\;3x+y=52\)
+      <p class="why">Die Mittelsenkrechte steht senkrecht auf \(AB\), also ist \((3;1)\) ihr Normalenvektor: Ansatz \(3x+y=c\), dann \(M_{AB}\) einsetzen. Auf ihr liegen alle Punkte, die von \(A\) und \(B\) gleich weit entfernt sind.</p></li>
+    <li><b>Mit g schneiden</b>\(y=52-3x\) in \(2x+3y=79\):\(\;\;2x+156-9x=79\;\Rightarrow\;x=11\)
+      <p class="why">\(M\) liegt auf \(g\) (Angabe) und auf \(m\) (gleicher Abstand zu \(A\) und \(B\)), also im Schnittpunkt.</p></li>
+    <li><b>y berechnen</b>\(y=52-33=19\)</li>
+  </ol>
+  <div class="res">\(M(11/19)\)</div>
+  <div class="alt"><b>Zweiter Weg ohne Mittelsenkrechte:</b> \(|MA|^2=|MB|^2\) für \(M(x/y)\): \((x-7)^2+(y-16)^2=(x-16)^2+(y-19)^2\). Ausmultiplizieren, die Quadrate fallen weg: \(18x+6y=312\), also \(3x+y=52\). Weiter wie oben.</div>
+</section>
+
+<section class="slide sub" id="a4-a2" data-t="4 a (2)" data-tag="Aufgabe 4 a (2)" data-p="4 P für a)" data-h="Radius und Schnittpunkt Q" data-viz="k4a2">
+  <div class="orig"><p class="ctx">\(A(7/16)\), \(B(16/19)\), \(g\): \(2x+3y=79\). Aus Teil (1): \(M(11/19)\).</p>
+    <p>a) <span style="color:var(--mute)">Bestimmen Sie Mittelpunkt \(M\) und</span> Radius \(r\) des Kreises \(K\) sowie den Schnittpunkt \(Q\) der Geraden g mit der \(y\)-Achse.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Radius ist der Abstand von \(M\) zu einem Kreispunkt, zum Beispiel zu \(A\).</div>
+  <div class="tip"><b>Tipp 2:</b> Auf der \(y\)-Achse ist \(x=0\).</div>
+  <ol class="steps">
+    <li><b>Radius</b>\(r=|MA|=\sqrt{(7-11)^2+(16-19)^2}=\sqrt{16+9}=5\)
+      <p class="why">Abstand zweier Punkte mit dem Satz von Pythagoras.</p></li>
+    <li><b>Kontrolle mit B</b>\(|MB|=\sqrt{(16-11)^2+(19-19)^2}=5\;\checkmark\)
+      <p class="why">Beide Punkte müssen denselben Abstand zu \(M\) haben, sonst ist \(M\) falsch.</p></li>
+    <li><b>Kreisgleichung</b>\(K:\;(x-11)^2+(y-19)^2=25\)</li>
+    <li><b>Q: x = 0 in g</b>\(2\cdot 0+3y=79\;\Rightarrow\;y=\dfrac{79}{3}\approx 26.3\)</li>
+  </ol>
+  <div class="res">\(r=5,\qquad Q\left(0\;/\;\tfrac{79}{3}\right)\)</div>
+</section>
+
+<section class="slide sub" id="a4-b" data-t="4 b" data-tag="Aufgabe 4 b" data-p="3 P" data-h="Tangente in A und Abstand PQ" data-viz="k4b">
+  <div class="orig"><p class="ctx">\(K\): \(M(11/19)\), \(r=5\), \(A(7/16)\), \(Q\left(0\;/\;\tfrac{79}{3}\right)\).</p>
+    <p>b) Die Tangente \(t\) an den Kreis \(K\) mit Berührungspunkt \(A\) schneidet die \(y\)-Achse im Punkt \(P\).<br>Wie weit ist \(P\) von \(Q\) entfernt?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Tangente steht senkrecht auf dem Radius \(MA\). Der Vektor \(\overrightarrow{MA}\) ist also ein Normalenvektor der Tangente.</div>
+  <div class="tip"><b>Tipp 2:</b> \(P\) und \(Q\) liegen beide auf der \(y\)-Achse. Ihr Abstand ist die Differenz der \(y\)-Koordinaten.</div>
+  <ol class="steps">
+    <li><b>Radiusvektor</b>\(\overrightarrow{MA}=\begin{pmatrix}7-11\\16-19\end{pmatrix}=\begin{pmatrix}-4\\-3\end{pmatrix}\)</li>
+    <li><b>Tangente t</b>\(4x+3y=c\) mit \(A\): \(c=4\cdot 7+3\cdot 16=76\;\Rightarrow\;t:\;4x+3y=76\)
+      <p class="why">Die Kreistangente steht senkrecht auf dem Berührradius. Die Koeffizienten von \(x\) und \(y\) bilden den Normalenvektor, hier \((4;3)\) (Vorzeichen gewechselt, das ändert die Gerade nicht).</p></li>
+    <li><b>P: x = 0 in t</b>\(3y=76\;\Rightarrow\;P\left(0\;/\;\tfrac{76}{3}\right)\)</li>
+    <li><b>Abstand</b>\(|PQ|=\dfrac{79}{3}-\dfrac{76}{3}=\dfrac33=1\)
+      <p class="why">Beide Punkte haben \(x=0\), der Abstand ist der Betrag der Differenz der \(y\)-Werte.</p></li>
+  </ol>
+  <div class="res">\(t:\;4x+3y=76,\qquad P\left(0\;/\;\tfrac{76}{3}\right),\qquad |PQ|=1\)</div>
+  <div class="alt"><b>Zweiter Weg mit der Tangentenformel (Weg des Lösungsschlüssels):</b> \((x-11)(7-11)+(y-19)(16-19)=5^2\) gibt \(-4x-3y+101=25\), also \(4x+3y=76\).<br><b>Dritter Weg mit Steigungen:</b> \(m_{MA}=\dfrac{16-19}{7-11}=\dfrac34\), also \(m_t=-\dfrac43\). \(t:\;y=-\dfrac43(x-7)+16\), für \(x=0\): \(y=\dfrac{28}{3}+16=\dfrac{76}{3}\).</div>
+</section>
+
+<!-- ===================== AUFGABE 5 ===================== -->
+<section class="slide full" id="a5" data-t="Aufgabe 5: ganze Aufgabe" data-g="Aufgabe 5 · Voneinander unabhängige Aufgaben">
+  <div class="sh"><span class="tag">Aufgabe 5</span><span class="pts">9 Punkte</span><h2>Voneinander unabhängige Aufgaben</h2></div>
+  <div class="body"><div class="orig">
+    <p>5. Voneinander unabhängige Aufgaben</p>
+    <p class="sub">5.1&ensp; Bestimmen Sie alle Lösungen der Gleichung \(\sin(x)\cdot\cos\left(x+\frac{\pi}{3}\right)=0\) für \(0\le x\le 2\pi\).</p>
+    <p class="sub">5.2&ensp; In einem regelmässigen Neuneck messen die Seiten 6 cm. Berechnen Sie den Umkreisradius und die längste Diagonale.</p>
+    <p class="sub">5.3&ensp; Der Graph von \(f(x)=-x^2+2x,\;\; x\in\mathbb{R}\), schliesst mit der \(x\)-Achse ein endliches Flächenstück ein. In dieses Flächenstück ist ein Rechteck mit maximalem Flächeninhalt so einbeschrieben, dass eine seiner Seiten auf der \(x\)-Achse liegt. Bestimmen Sie die Koordinaten der Eckpunkte des Rechtecks.</p>
+  </div>
+  <p class="vcap">Punkte laut Tabelle: 5.1) 3, 5.2) 3, 5.3) 3.</p></div>
+</section>
+
+<section class="slide sub" id="a5-1" data-t="5.1" data-tag="Aufgabe 5.1" data-p="3 P" data-h="Trigonometrische Gleichung" data-viz="t51">
+  <div class="orig"><p>5.1&ensp; Bestimmen Sie alle Lösungen der Gleichung \(\sin(x)\cdot\cos\left(x+\frac{\pi}{3}\right)=0\) für \(0\le x\le 2\pi\).</p></div>
+  <div class="tip"><b>Tipp 1:</b> Ein Produkt ist null, wenn mindestens ein Faktor null ist. Es entstehen zwei einfache Gleichungen.</div>
+  <div class="tip"><b>Tipp 2:</b> Der Cosinus ist null bei \(\frac{\pi}{2}\) und \(\frac{3\pi}{2}\). Setzen Sie \(x+\frac{\pi}{3}\) gleich diesen Werten. Randwerte 0 und \(2\pi\) nicht vergessen.</div>
+  <ol class="steps">
+    <li><b>Nullprodukt</b>\(\sin(x)=0\quad\text{oder}\quad\cos\left(x+\tfrac{\pi}{3}\right)=0\)
+      <p class="why">Nicht ausmultiplizieren und keine Additionstheoreme: Die Gleichung ist schon faktorisiert.</p></li>
+    <li><b>Erster Faktor</b>\(\sin(x)=0\;\Rightarrow\;x=0,\quad x=\pi,\quad x=2\pi\)
+      <p class="why">Der Sinus ist null bei allen Vielfachen von \(\pi\). Das Intervall ist abgeschlossen, deshalb gehören 0 und \(2\pi\) dazu.</p></li>
+    <li><b>Zweiter Faktor</b>\(x+\dfrac{\pi}{3}=\dfrac{\pi}{2}+k\pi\;\Rightarrow\;x=\dfrac{\pi}{6}+k\pi\)
+      <p class="why">Der Cosinus ist null bei \(\frac{\pi}{2}\) und dann alle \(\pi\) wieder. \(\frac{\pi}{2}-\frac{\pi}{3}=\frac{\pi}{6}\).</p></li>
+    <li><b>Lösungen im Intervall</b>\(k=0:\;x=\dfrac{\pi}{6}\qquad k=1:\;x=\dfrac{7\pi}{6}\)
+      <p class="why">\(k=2\) gäbe \(\frac{13\pi}{6}&gt;2\pi\), \(k=-1\) gäbe einen negativen Wert.</p></li>
+  </ol>
+  <div class="res">\(x\in\left\{0,\;\dfrac{\pi}{6},\;\pi,\;\dfrac{7\pi}{6},\;2\pi\right\}\)</div>
+</section>
+
+<section class="slide sub" id="a5-2" data-t="5.2" data-tag="Aufgabe 5.2" data-p="3 P" data-h="Regelmässiges Neuneck" data-viz="n52">
+  <div class="orig"><p>5.2&ensp; In einem regelmässigen Neuneck messen die Seiten 6 cm. Berechnen Sie den Umkreisradius und die längste Diagonale.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Verbinden Sie den Mittelpunkt mit zwei benachbarten Ecken. Es entsteht ein gleichschenkliges Dreieck mit dem Winkel \(360^\circ:9\) an der Spitze. Halbieren Sie es.</div>
+  <div class="tip"><b>Tipp 2:</b> Die längste Diagonale überspringt 4 Seiten. Welcher Zentriwinkel gehört zu ihr?</div>
+  <ol class="steps">
+    <li><b>Zentriwinkel</b>\(360^\circ:9=40^\circ\), halbes Bestimmungsdreieck: Winkel \(20^\circ\), Gegenkathete \(3\) cm, Hypotenuse \(R\)
+      <p class="why">Die Höhe im gleichschenkligen Dreieck halbiert den Winkel an der Spitze und die Basis (6 cm).</p></li>
+    <li><b>Umkreisradius</b>\(\sin 20^\circ=\dfrac{3}{R}\;\Rightarrow\;R=\dfrac{3}{\sin 20^\circ}\approx 8.77\text{ cm}\)</li>
+    <li><b>Längste Diagonale</b>Sie überspannt 4 Seiten: Zentriwinkel \(4\cdot 40^\circ=160^\circ\)
+      <p class="why">9 ist ungerade, keine Diagonale geht durch den Mittelpunkt. Von einer Ecke aus liegen die fernsten Ecken 4 Seiten weiter (in beide Richtungen).</p></li>
+    <li><b>Länge</b>\(d=2R\cdot\sin 80^\circ=\dfrac{6\cdot\sin 80^\circ}{\sin 20^\circ}\approx 17.3\text{ cm}\)
+      <p class="why">Wieder ein gleichschenkliges Dreieck mit Schenkeln \(R\), halbiert: \(\sin 80^\circ=\dfrac{d/2}{R}\). Kontrolle: \(d\) ist etwas kleiner als der Durchmesser \(2R\approx 17.5\) cm.</p></li>
+  </ol>
+  <div class="res">\(R=\dfrac{3}{\sin 20^\circ}\approx 8.77\text{ cm},\qquad d=\dfrac{6\sin 80^\circ}{\sin 20^\circ}\approx 17.3\text{ cm}\)</div>
+  <div class="alt"><b>Zweiter Weg mit dem Peripheriewinkel (Weg des Lösungsschlüssels):</b> Die zwei längsten Diagonalen von einer Ecke aus bilden mit der gegenüberliegenden Seite ein gleichschenkliges Dreieck. Der Winkel an der Spitze ist als Peripheriewinkel halb so gross wie der Zentriwinkel \(40^\circ\), also \(20^\circ\). Halbiert: \(\sin 10^\circ=\dfrac{3}{d}\Rightarrow d=\dfrac{3}{\sin 10^\circ}\approx 17.3\) cm.</div>
+</section>
+
+<section class="slide sub" id="a5-3" data-t="5.3" data-tag="Aufgabe 5.3" data-p="3 P" data-h="Grösstes Rechteck unter der Parabel" data-viz="r53">
+  <div class="orig" style="font-size:18.5px"><p>5.3&ensp; Der Graph von \(f(x)=-x^2+2x,\; x\in\mathbb{R}\), schliesst mit der \(x\)-Achse ein endliches Flächenstück ein. In dieses Flächenstück ist ein Rechteck mit maximalem Flächeninhalt so einbeschrieben, dass eine seiner Seiten auf der \(x\)-Achse liegt. Bestimmen Sie die Koordinaten der Eckpunkte des Rechtecks.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Nullstellen 0 und 2, Symmetrieachse \(x=1\). Liegt die linke untere Ecke bei \((x/0)\), so liegt die rechte bei \((2-x/0)\).</div>
+  <div class="tip"><b>Tipp 2:</b> Zielfunktion: Breite mal Höhe, \(A(x)=(2-2x)\cdot f(x)\) für \(0&lt;x&lt;1\). Ableiten, null setzen.</div>
+  <ol class="steps">
+    <li><b>Zielfunktion</b>\(A(x)=(2-2x)\cdot(-x^2+2x)=2x^3-6x^2+4x,\qquad 0\le x\le 1\)
+      <p class="why">\(f(x)=x(2-x)\) hat die Nullstellen 0 und 2. Wegen der Symmetrie zu \(x=1\) reicht das Rechteck von \(x\) bis \(2-x\): Breite \(2-2x\), Höhe \(f(x)\).</p></li>
+    <li><b>Ableitung null setzen</b>\(A'(x)=6x^2-12x+4=0\;\Rightarrow\;x=1\pm\dfrac{\sqrt3}{3}\;\Rightarrow\;x=1-\dfrac{\sqrt3}{3}\approx 0.423\)
+      <p class="why">Lösungsformel: \(x=\dfrac{12\pm\sqrt{144-96}}{12}=1\pm\dfrac{\sqrt{48}}{12}\) mit \(\sqrt{48}=4\sqrt3\). \(1+\frac{\sqrt3}{3}\approx 1.58\) liegt nicht im Bereich \(0\le x\le 1\). Es ist die rechte Ecke desselben Rechtecks.</p></li>
+    <li><b>Nachweis Maximum</b>Randwerte \(A(0)=A(1)=0\), dazwischen \(A&gt;0\) und nur eine Nullstelle von \(A'\)
+      <p class="why">Auch mit \(A''(x)=12x-12\): \(A''(0.423)&lt;0\). Die Randwerte gehören zu den Grenzfällen «Rechteck ohne Höhe» und «ohne Breite».</p></li>
+    <li><b>Höhe</b>\(f\left(1-\tfrac{\sqrt3}{3}\right)=\left(1-\tfrac{\sqrt3}{3}\right)\left(1+\tfrac{\sqrt3}{3}\right)=1-\dfrac13=\dfrac23\)
+      <p class="why">\(f(x)=x\,(2-x)\) und dritte binomische Formel.</p></li>
+  </ol>
+  <div class="res">\(\left(1-\tfrac{\sqrt3}{3}\,/\,0\right),\;\left(1+\tfrac{\sqrt3}{3}\,/\,0\right),\;\left(1+\tfrac{\sqrt3}{3}\,/\,\tfrac23\right),\;\left(1-\tfrac{\sqrt3}{3}\,/\,\tfrac23\right)\)</div>
+  <div class="note">Gerundet: \(x\approx 0.423\) und \(x\approx 1.577\). Maximaler Flächeninhalt \(\frac{2\sqrt3}{3}\cdot\frac23=\frac{4\sqrt3}{9}\approx 0.770\).</div>
+</section>
+
+<section class="slide full" id="resultate" data-t="Alle Resultate" data-g="Schluss">
+  <div class="sh"><h2>Alle Resultate auf einen Blick</h2></div>
+  <div class="body two">
+    <table class="rt">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>1 a</td><td>\(\frac{1}{36}\approx 0.0278\)</td><td>2</td></tr>
+      <tr><td>1 b</td><td>\(\frac{5}{54}\approx 0.0926\)</td><td>3</td></tr>
+      <tr><td>1 c</td><td>\(\frac{7}{12}\approx 0.583\)</td><td>3</td></tr>
+      <tr><td>1 d</td><td>\(\frac13\approx 0.333\)</td><td>3</td></tr>
+      <tr><td>1 e</td><td>\(\frac34=0.75\)</td><td>3</td></tr>
+      <tr><td>2 a</td><td>\(F=24\sqrt5\approx 53.7\); Winkel \(90^\circ\) (bei \(A\)), \(\approx 59.2^\circ\) (bei \(B\)), \(\approx 30.8^\circ\) (bei \(S\))</td><td>4</td></tr>
+      <tr><td>2 b</td><td>\(E:\,2x+z=12\); \(P\) liegt nicht in \(E\)</td><td>3</td></tr>
+      <tr><td>2 c</td><td>\(G(4\,/\,\frac83\,/\,4)\), \(|GC|=\frac{4\sqrt{61}}{3}\approx 10.4\)</td><td>3</td></tr>
+      <tr><td>2 d</td><td>\(D_1(\frac83\,/\,0\,/\,0)\) und \(D_2(-24/0/0)\)</td><td>4</td></tr>
+    </table>
+    <table class="rt">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>3 a</td><td>Nullstelle \(x=2\), keine Extrema, Asymptote \(y=4\); Graph</td><td>4</td></tr>
+      <tr><td>3 b</td><td>\(t:\,y=-2\ln(2)\,x+2+2\ln(2)\approx -1.39x+3.39\)</td><td>3</td></tr>
+      <tr><td>3 c</td><td>\(F=8-\frac{3}{\ln 2}\approx 3.67\)</td><td>3</td></tr>
+      <tr><td>3 d</td><td>\(\frac{5\ln 2-3}{8\ln 2-3}\approx 18.3\,\%\)</td><td>3</td></tr>
+      <tr><td>4 a</td><td>\(M(11/19)\), \(r=5\), \(Q(0\,/\,\frac{79}{3})\)</td><td>4</td></tr>
+      <tr><td>4 b</td><td>\(P(0\,/\,\frac{76}{3})\), \(|PQ|=1\)</td><td>3</td></tr>
+      <tr><td>5.1</td><td>\(x\in\{0,\frac{\pi}{6},\pi,\frac{7\pi}{6},2\pi\}\)</td><td>3</td></tr>
+      <tr><td>5.2</td><td>\(R=\frac{3}{\sin 20^\circ}\approx 8.77\) cm, \(d\approx 17.3\) cm</td><td>3</td></tr>
+      <tr><td>5.3</td><td>Ecken bei \(x=1\mp\frac{\sqrt3}{3}\) auf den Höhen \(0\) und \(\frac23\)</td><td>3</td></tr>
+      <tr><td><b>Total</b></td><td></td><td><b>57</b></td></tr>
+    </table>
+  </div>
+</section>
+</div><!-- /deck -->
+<div id="idx" aria-label="Index"></div>
+<div id="bar">
+  <button type="button" id="bPrev">‹ Zurück</button>
+  <button type="button" id="bNext" class="prim">Weiter ›</button>
+  <div id="prog"><i></i></div>
+  <span id="cnt"></span>
+  <button type="button" id="bIdx">Index</button>
+  <button type="button" id="bFs">Vollbild</button>
+</div>
+</div><!-- /stage -->
+
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>
+"use strict";
+/* ---------- kleine Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const fx=(v,d=2)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('-','−');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let uid=0; const redraws=[];
+function canvas(host,w=600,h=440){const c=el('canvas','vcv');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').scale(2,2);host.append(c);return c;}
+function cap(host,t){host.append(el('p','vcap',t));}
+function ui(host,draw){const box=el('div','vctl');host.append(box);let row;
+  const api={box,
+    slider(label,min,max,step,val,f=v=>v){const id='ctl'+(++uid),r=el('label','sl');r.htmlFor=id;
+      r.innerHTML=`<span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output for="${id}"></output>`;
+      box.append(r);const inp=r.children[1],o=r.children[2];o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');
+      inp.addEventListener('input',()=>{o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();});
+      return {get v(){return +inp.value},set(v){inp.value=v;o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();},min,max};},
+    btn(label,fn){if(!row){row=el('div','vrow');box.append(row);}const b=el('button','vb',label);b.type='button';b.onclick=fn;row.append(b);return b;},
+    out(){const o=el('div','vout');box.append(o);return o;},
+    run(s,from,to,ms=2600){if(still){s.set(to);return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);s.set(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else s.set(to);})(t0);}
+  };return api;}
+/* Koordinatensystem auf einem Canvas-Ausschnitt r, Weltfenster b */
+function plot(ctx,r,b){const sx=r.w/(b.x1-b.x0),sy=r.h/(b.y1-b.y0);
+  const X=x=>r.l+(x-b.x0)*sx,Y=y=>r.t+r.h-(y-b.y0)*sy;
+  const dec=g=>Math.max(0,Math.min(3,Math.ceil(-Math.log10(g)-1e-9)));
+  const P={X,Y,sx,sy,
+    begin(gx=1,gy=1,nx=1,ny=1){ctx.save();ctx.beginPath();ctx.rect(r.l,r.t,r.w,r.h);ctx.clip();
+      ctx.fillStyle=col('paper');ctx.fillRect(r.l,r.t,r.w,r.h);ctx.setLineDash([]);
+      ctx.lineWidth=1;ctx.strokeStyle=col('line');ctx.beginPath();
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++){ctx.moveTo(X(i*gx),r.t);ctx.lineTo(X(i*gx),r.t+r.h);}
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++){ctx.moveTo(r.l,Y(i*gy));ctx.lineTo(r.l+r.w,Y(i*gy));}
+      ctx.stroke();ctx.strokeStyle=col('ink');ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(r.l,Y(0));ctx.lineTo(r.l+r.w,Y(0));ctx.moveTo(X(0),r.t);ctx.lineTo(X(0),r.t+r.h);ctx.stroke();
+      ctx.fillStyle=col('mute');ctx.font='13px sans-serif';ctx.textAlign='center';
+      const y0=Math.min(Math.max(Y(0)+15,r.t+12),r.t+r.h-4),x0=Math.min(Math.max(X(0)-6,r.l+22),r.l+r.w-4);
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++)if(i&&i%nx==0)ctx.fillText((i*gx).toFixed(dec(gx)).replace('-','−'),X(i*gx),y0);
+      ctx.textAlign='right';
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++)if(i&&i%ny==0)ctx.fillText((i*gy).toFixed(dec(gy)).replace('-','−'),x0,Y(i*gy)+4);},
+    end(){ctx.restore();},
+    path(pts,c,lw=2.5,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    fn(f,c,lw=2.5,a=b.x0,z=b.x1,dash){const pts=[];for(let i=0;i<=320;i++){const x=a+(z-a)*i/320,y=f(x);if(isFinite(y))pts.push([x,Math.max(b.y0-50/sy,Math.min(b.y1+50/sy,y))]);}P.path(pts,c,lw,dash);},
+    seg(x1,y1,x2,y2,c,lw=2,dash){P.path([[x1,y1],[x2,y2]],c,lw,dash);},
+    line(x,y,m,c,lw=2,dash){P.seg(b.x0,y+m*(b.x0-x),b.x1,y+m*(b.x1-x),c,lw,dash);},
+    area(f,g,a,z,fill){ctx.beginPath();for(let i=0;i<=160;i++){const x=a+(z-a)*i/160;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)));}
+      for(let i=160;i>=0;i--){const x=a+(z-a)*i/160;ctx.lineTo(X(x),Y(g(x)));}ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;},
+    circ(cx,cy,rad,c,lw=2.5,dash,a0=0,a1=2*Math.PI){ctx.beginPath();ctx.ellipse(X(cx),Y(cy),rad*sx,rad*sy,0,-a1,-a0);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    pt(x,y,c,lab,dx=9,dy=-9){ctx.beginPath();ctx.arc(X(x),Y(y),5.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();if(lab)P.txt(lab,X(x)+dx,Y(y)+dy,c,dx<0?'right':'left',15,true,true);},
+    txt(s,x,y,c,al='left',px=14,bold,scr){ctx.font=(bold?'bold ':'')+px+'px sans-serif';ctx.textAlign=al;const xx=scr?x:X(x),yy=scr?y:Y(y);
+      ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,xx,yy);ctx.fillStyle=c;ctx.fillText(s,xx,yy);}
+  };return P;}
+
+/* ---------- Visualisierungen ---------- */
+const VIZ={};
+/* >>>>>> AB HIER: Visualisierungen dieser Prüfung (für jede Prüfung neu schreiben; bonbon/urne/V/vek/plot dürfen als Muster übernommen werden) */
+const FULL={l:0,t:0,w:600,h:440};
+const kuerz=(a,b)=>{const g=(x,y)=>y?g(y,x%y):Math.abs(x),t=g(a,b)||1;a/=t;b/=t;if(b<0){a=-a;b=-b;}return b==1?''+a:a+'/'+b;};
+
+/* ---- Aufgabe 1: Würfel ---- */
+function wuerfel(ctx,x,y,n,s=46,hl){ctx.fillStyle=col('paper');ctx.strokeStyle=hl||col('ink');ctx.lineWidth=hl?4:2;ctx.beginPath();ctx.roundRect(x-s/2,y-s/2,s,s,s*.18);ctx.fill();ctx.stroke();
+  if(!n){ctx.fillStyle=col('mute');ctx.font='bold '+Math.round(s*.5)+'px sans-serif';ctx.textAlign='center';ctx.fillText('?',x,y+s*.18);return;}
+  const d=s*.26,P=[[],[[0,0]],[[-1,-1],[1,1]],[[-1,-1],[0,0],[1,1]],[[-1,-1],[1,-1],[-1,1],[1,1]],[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]][n];
+  ctx.fillStyle=col('ink');P.forEach(q=>{ctx.beginPath();ctx.arc(x+q[0]*d,y+q[1]*d,s*.085,0,7);ctx.fill();});}
+const W6=()=>1+Math.floor(Math.random()*6);
+function wurf(h,cfg){cap(h,cfg.cap);const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());
+  let N=0,hit=0,last=null,hist=[],show=false,ser=0,serSum=0,serLast=0;const o=u.out();
+  function w(){last=[W6(),W6(),W6()];N++;const t=cfg.ok(last);if(t)hit++;if(N<400||N%10==0)hist.push([N,hit/N]);return t;}
+  u.btn('1× werfen',()=>{w();draw();});u.btn('100× werfen',()=>{for(let i=0;i<100;i++)w();draw();});u.btn('10’000× werfen',()=>{for(let i=0;i<10000;i++)w();draw();});
+  if(cfg.bis)u.btn('Werfen bis zum Erfolg',()=>{let k=0;do{k++;}while(!w()&&k<5000);ser++;serSum+=k;serLast=k;draw();});
+  u.btn('Zurücksetzen',()=>{N=hit=ser=serSum=serLast=0;last=null;hist=[];draw();});const eb=u.btn('Exakten Wert zeigen',()=>{show=!show;eb.setAttribute('aria-pressed',show);draw();});
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);const ok=last&&cfg.ok(last);
+    ['Z₁','Z₂','Z₃'].forEach((s,i)=>{ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillStyle=col('mute');ctx.fillText(s,60+i*64,22);wuerfel(ctx,60+i*64,58,last?last[i]:0,46,ok?col('ok'):null);});
+    ctx.textAlign='left';ctx.font='bold 16px sans-serif';
+    if(last){ctx.fillStyle=ok?col('ok'):col('mute');ctx.fillText(cfg.say(last),240,54);ctx.font='15px sans-serif';ctx.fillText(ok?'✓ Treffer':'kein Treffer',240,78);}
+    else{ctx.fillStyle=col('mute');ctx.fillText('noch nicht geworfen',240,64);}
+    const xm=Math.max(50,N*1.05),p=plot(ctx,{l:44,t:112,w:540,h:312},{x0:-xm*0.075,x1:xm*1.04,y0:-cfg.ymax*0.07,y1:cfg.ymax*1.06}),e10=Math.pow(10,Math.floor(Math.log10(xm/5))),gx=[1,2,5,10].map(k=>k*e10).find(g=>xm/g<=8);
+    p.begin(gx,cfg.ymax/5,1,1);if(show){p.seg(0,cfg.p,1e9,cfg.p,col('c2'),2,[7,5]);p.txt('exakt '+cfg.ptxt,578,p.Y(cfg.p)-11,col('c2'),'right',13,true,true);}
+    if(hist.length)p.path(hist,col('c3'),2.2);p.end();ctx.fillStyle=col('mute');ctx.font='12px sans-serif';ctx.textAlign='right';ctx.fillText('relative Häufigkeit nach N Versuchen',584,128);
+    o.innerHTML=`Versuche N = <b>${N}</b> &nbsp; Treffer: <b>${hit}</b> &nbsp; relative Häufigkeit: <b>${N?fx(hit/N,4):'–'}</b>`+(cfg.bis&&ser?`<br>Letzte Serie: Erfolg im <b>${serLast}.</b> Versuch &nbsp; Mittel aus ${ser} Serien: <b>${fx(serSum/ser,1)}</b> &nbsp; erwartet 1/p = ${cfg.erw}`:'');}
+  draw();return draw;}
+VIZ.w1a=h=>wurf(h,{cap:'Drei Würfe, Treffer bei drei gleichen Augenzahlen. Wie oft müssen Sie im Mittel werfen, bis es klappt?',p:1/36,ptxt:'1/36 ≈ 0.0278',ymax:0.1,bis:true,erw:36,ok:z=>z[0]==z[1]&&z[1]==z[2],say:z=>z.join(' , ')});
+VIZ.w1e=h=>wurf(h,{cap:'Treffer, wenn Z₁ · (Z₁ + Z₂ + Z₃) gerade ist. Achten Sie bei den Nieten auf Z₁ und auf die Summe: Was haben sie gemeinsam?',p:0.75,ptxt:'3/4 = 0.75',ymax:1,ok:z=>(z[0]*(z[0]+z[1]+z[2]))%2==0,say:z=>`${z[0]} · (${z[0]} + ${z[1]} + ${z[2]}) = ${z[0]*(z[0]+z[1]+z[2])}`});
+
+VIZ.w1b=h=>{cap(h,'Drei verschiedene Augenzahlen können in 6 Reihenfolgen fallen. Wie viele davon sind streng absteigend? Hängt das von der Auswahl ab?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const sets=[];for(let a=1;a<=4;a++)for(let b=a+1;b<=5;b++)for(let c=b+1;c<=6;c++)sets.push([a,b,c]);
+  const s=u.slider('Auswahl Nr.',1,20,1,7,v=>'Nr. '+v+' von 20');const o=u.out();u.btn('▶ alle 20 Auswahlen',()=>u.run(s,1,20,9000));
+  const perm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);const m=sets[Math.round(s.v)-1];
+    ctx.fillStyle=col('ink');ctx.font='bold 17px sans-serif';ctx.textAlign='left';ctx.fillText('Auswahl { '+m.join(', ')+' }: alle Reihenfolgen (Z₁, Z₂, Z₃)',28,36);
+    perm.forEach((p,i)=>{const z=p.map(j=>m[j]),ok=z[0]>z[1]&&z[1]>z[2],x=56+(i%2)*282,y=100+Math.floor(i/2)*118;
+      if(ok){ctx.globalAlpha=.16;ctx.fillStyle=col('ok');ctx.beginPath();ctx.roundRect(x-38,y-40,254,80,10);ctx.fill();ctx.globalAlpha=1;}
+      z.forEach((n,j)=>wuerfel(ctx,x+j*58,y,n,46,ok?col('ok'):null));ctx.font='bold 15px sans-serif';ctx.textAlign='left';ctx.fillStyle=ok?col('ok'):col('mute');ctx.fillText(ok?'✓ absteigend':'✗',x+146,y+6);});
+    o.innerHTML=`Auswahl {${m.join(', ')}}: 6 Reihenfolgen, davon <b>1</b> mit Z₁ &gt; Z₂ &gt; Z₃, nämlich (${m[2]}, ${m[1]}, ${m[0]}).`;}
+  draw();return draw;};
+
+function gitter(h,mode){const C=mode=='c';cap(h,C?'Jedes Feld ist ein Paar (Z₁, Z₂). Schliessen sich die Kreisbögen um die Enden der Seite 3 zu einem Dreieck? Prüfen Sie Randfälle wie (1, 2) und (6, 3).':'Jedes Feld zeigt die Summe 6 + Z₂ + Z₃. Welche Summen sind Primzahlen, und auf welchen Linien im Gitter liegen sie?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const a=u.slider(C?'Z₁':'Z₂',1,6,1,C?4:2,v=>''+v),b=u.slider(C?'Z₂':'Z₃',1,6,1,C?2:5,v=>''+v);const o=u.out();
+  const seen=new Set();let all=false;const ab=u.btn('Alle 36 Paare prüfen',()=>{all=!all;ab.setAttribute('aria-pressed',all);draw();});u.btn('Zurücksetzen',()=>{seen.clear();all=false;ab.setAttribute('aria-pressed',false);draw();});
+  const prim=n=>[11,13,17].includes(n),ok=(x,y)=>C?(x+y>3&&Math.abs(x-y)<3):prim(6+x+y);
+  const G={x:62,y:74,s:42};
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);const x=Math.round(a.v),y=Math.round(b.v);seen.add(x+'-'+y);
+    ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillStyle=col('mute');ctx.fillText((C?'Z₁':'Z₂')+' →',G.x+3*G.s,G.y-34);ctx.save();ctx.translate(G.x-40,G.y+3*G.s);ctx.rotate(-Math.PI/2);ctx.fillText((C?'Z₂':'Z₃')+' →',0,0);ctx.restore();
+    for(let i=1;i<=6;i++){ctx.fillStyle=col('mute');ctx.font='14px sans-serif';ctx.fillText(i,G.x+(i-.5)*G.s,G.y-10);ctx.fillText(i,G.x-14,G.y+(6-i+.5)*G.s+5);}
+    let n=0,k=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){const cx=G.x+(i-1)*G.s,cy=G.y+(6-j)*G.s,vis=all||seen.has(i+'-'+j),t=ok(i,j);
+      if(vis){n++;if(t)k++;ctx.globalAlpha=t?.9:.5;ctx.fillStyle=t?col('ok'):col('mute');ctx.fillRect(cx+1.5,cy+1.5,G.s-3,G.s-3);ctx.globalAlpha=1;ctx.fillStyle=col('paper');ctx.font='bold 15px sans-serif';ctx.fillText(C?(t?'✓':'✗'):''+(6+i+j),cx+G.s/2,cy+G.s/2+5);}
+      ctx.strokeStyle=col('line');ctx.lineWidth=1;ctx.strokeRect(cx+.5,cy+.5,G.s-1,G.s-1);
+      if(i==x&&j==y){ctx.strokeStyle=col('ink');ctx.lineWidth=3;ctx.strokeRect(cx+1.5,cy+1.5,G.s-3,G.s-3);}}
+    const t=ok(x,y);
+    if(C){const sc=16,Lx=446,Rx=Lx+3*sc,By=262;ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.globalAlpha=.75;
+      ctx.strokeStyle=col('c1');ctx.beginPath();ctx.arc(Lx,By,x*sc,0,7);ctx.stroke();ctx.strokeStyle=col('c4');ctx.beginPath();ctx.arc(Rx,By,y*sc,0,7);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      if(t){const px=(x*x-y*y+9)/6,py=Math.sqrt(Math.max(0,x*x-px*px)),Tx=Lx+px*sc,Ty=By-py*sc;ctx.globalAlpha=.25;ctx.fillStyle=col('ok');ctx.beginPath();ctx.moveTo(Lx,By);ctx.lineTo(Rx,By);ctx.lineTo(Tx,Ty);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+        ctx.lineWidth=3;ctx.strokeStyle=col('c1');ctx.beginPath();ctx.moveTo(Lx,By);ctx.lineTo(Tx,Ty);ctx.stroke();ctx.strokeStyle=col('c4');ctx.beginPath();ctx.moveTo(Rx,By);ctx.lineTo(Tx,Ty);ctx.stroke();}
+      ctx.lineWidth=4;ctx.strokeStyle=col('ink');ctx.beginPath();ctx.moveTo(Lx,By);ctx.lineTo(Rx,By);ctx.stroke();
+      ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillStyle=col('ink');ctx.fillText('Seite 3 fest, Radien Z₁ = '+x+' und Z₂ = '+y,470,410);
+      ctx.fillStyle=t?col('ok'):col('mute');ctx.fillText(t?'Dreieck':'kein Dreieck',470,56);
+      o.innerHTML=`(${x}, ${y}): &nbsp; ${x} + ${y} = ${x+y} ${x+y>3?'&gt;':'≤'} 3 &nbsp; und &nbsp; |${x} − ${y}| = ${Math.abs(x-y)} ${Math.abs(x-y)<3?'&lt;':'≥'} 3 &nbsp; ${t?'<span class="hit">→ Dreieck</span>':'→ kein Dreieck'}<br>Geprüft: <b>${n}</b> von 36 Paaren, davon <b>${k}</b> mit Dreieck`;}
+    else{[6,x,y].forEach((v,i)=>wuerfel(ctx,400+i*66,170,v,50,i==0?col('c2'):null));['Z₁ = 6 fest','Z₂','Z₃'].forEach((s,i)=>{ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillStyle=col('mute');ctx.fillText(s,400+i*66,128);});
+      const S=6+x+y,tl=[2,3,5].find(d=>S%d==0);ctx.font='bold 22px sans-serif';ctx.fillStyle=col('ink');ctx.fillText('6 + '+x+' + '+y+' = '+S,466,250);ctx.font='bold 16px sans-serif';ctx.fillStyle=t?col('ok'):col('mute');ctx.fillText(t?'Primzahl':'keine Primzahl: teilbar durch '+tl,466,282);
+      o.innerHTML=`Summe <b>${S}</b> ${t?'<span class="hit">ist eine Primzahl</span>':'ist keine Primzahl'}<br>Geprüft: <b>${n}</b> von 36 Paaren, davon <b>${k}</b> mit Primzahl`;}}
+  draw();return draw;}
+VIZ.w1c=h=>gitter(h,'c');VIZ.w1d=h=>gitter(h,'d');
+
+/* ---- Aufgabe 2: Pyramide in 3D ---- */
+const V={add:(a,b)=>a.map((v,i)=>v+b[i]),sub:(a,b)=>a.map((v,i)=>v-b[i]),mul:(a,k)=>a.map(v=>v*k),dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(...a)};
+const A3=[6,0,0],B3=[6,8,0],C3=[-4,8,0],S3=[0,0,12],G3=[4,8/3,4];
+function pyr(h,mode){cap(h,{a1:'H wandert auf der Geraden AB. Wo ist H der Spitze S am nächsten, und welchen Winkel bildet SH dort mit AB? Mit der Maus ziehen dreht die Szene.',
+    a2:'Im Schrägbild erscheinen Winkel verzerrt. Wie gross sind sie, wenn man senkrecht auf das Dreieck SAB schaut?',
+    b:'Verschieben Sie den Punkt X. Welchen Wert muss 2x + z haben, damit X in der Ebene durch S, A, B liegt? Spielt y eine Rolle?',
+    c:'X wandert auf der Seitenhalbierenden von S aus. In welchem Teilverhältnis treffen sich alle drei Seitenhalbierenden?'}[mode]);
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const AZ0=-2.0,EL0=0.36,AZ1=-Math.PI/2,EL1=Math.atan(0.5);let az=AZ0,elv=EL0,auto=false,drag=false;
+  const c=[1,4,5.6],S=25;
+  const pr=p=>{const x=p[0]-c[0],y=p[1]-c[1],z=p[2]-c[2],x1=x*Math.cos(az)-y*Math.sin(az),y1=x*Math.sin(az)+y*Math.cos(az);return [300+S*x1,222-S*(z*Math.cos(elv)+y1*Math.sin(elv))];};
+  const ln=(a,b,cl,lw=2,dash)=>{const p=pr(a),q=pr(b);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=cl;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);};
+  const arr=(a,b,cl,lw=3)=>{ln(a,b,cl,lw);const p=pr(a),q=pr(b),w=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-11*Math.cos(w-.4),q[1]-11*Math.sin(w-.4));ctx.lineTo(q[0]-11*Math.cos(w+.4),q[1]-11*Math.sin(w+.4));ctx.closePath();ctx.fillStyle=cl;ctx.fill();};
+  const lab=(s,p,cl,dx=9,dy=-9,b=true)=>{const q=pr(p);ctx.font=(b?'bold ':'')+'15px sans-serif';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,q[0]+dx,q[1]+dy);ctx.fillStyle=cl;ctx.fillText(s,q[0]+dx,q[1]+dy);};
+  const pt=(p,cl,s,dx,dy)=>{const q=pr(p);ctx.beginPath();ctx.arc(q[0],q[1],5.5,0,7);ctx.fillStyle=cl;ctx.fill();if(s)lab(s,p,cl,dx,dy);};
+  const poly=(ps,cl,al=.22)=>{ctx.beginPath();ps.forEach((p,i)=>{const q=pr(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.globalAlpha=al;ctx.fillStyle=cl;ctx.fill();ctx.globalAlpha=1;};
+  const bogen=(P,Q,R,rad,cl)=>{const a=V.sub(Q,P),b=V.sub(R,P),e1=V.mul(a,1/V.len(a)),t=V.sub(b,V.mul(e1,V.dot(b,e1))),e2=V.mul(t,1/V.len(t)),w=Math.acos(V.dot(a,b)/(V.len(a)*V.len(b)));
+    ctx.beginPath();for(let i=0;i<=24;i++){const f=w*i/24,q=pr(V.add(P,V.add(V.mul(e1,rad*Math.cos(f)),V.mul(e2,rad*Math.sin(f)))));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.strokeStyle=cl;ctx.lineWidth=3;ctx.stroke();};
+  const sw=(P,Q,R)=>{const p=pr(P),q=pr(Q),r=pr(R),a=[q[0]-p[0],q[1]-p[1]],b=[r[0]-p[0],r[1]-p[1]];return Math.acos((a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b)))*180/Math.PI;};
+  let s,t;const o=u.out();
+  if(mode=='a1'){s=u.slider('H auf AB',-0.3,1.3,0.01,0.7,v=>'y = '+(8*v).toFixed(1));u.btn('▶ H verschieben',()=>u.run(s,1.3,-0.3,5000));u.btn('H auf A',()=>s.set(0));}
+  if(mode=='a2'){s=u.slider('Blickrichtung',0,1,0.01,0,v=>v>=1?'senkrecht':Math.round(v*100)+' %');u.btn('▶ senkrecht auf SAB schauen',()=>u.run(s,0,1,3500));}
+  if(mode=='b'){s=u.slider('x von X',-2,8,0.5,2,v=>'x = '+v.toFixed(1));t=u.slider('z von X',0,13,0.5,4,v=>'z = '+v.toFixed(1));}
+  if(mode=='c'){s=u.slider('Lage von X',0,30,1,9,v=>v==0?'in S':v==30?'Seitenmitte':kuerz(v,30)+' des Wegs');u.btn('▶ von S zur Seitenmitte',()=>u.run(s,0,30,5000));}
+  const ab=u.btn('Automatisch drehen',()=>{auto=!auto;ab.setAttribute('aria-pressed',auto);if(auto)spin();});u.btn('Ansicht zurücksetzen',()=>{az=AZ0;elv=EL0;if(mode=='a2')s.set(0);else draw();});
+  function spin(){if(!auto||!cv.isConnected||!cv.offsetParent){auto=false;ab.setAttribute('aria-pressed',false);return;}az+=0.006;paint();requestAnimationFrame(spin);}
+  cv.style.cursor='grab';cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointerup',()=>drag=false);cv.addEventListener('pointermove',e=>{if(!drag)return;az+=e.movementX*0.008;elv=Math.max(-1.4,Math.min(1.4,elv+e.movementY*0.006));paint();});
+  function draw(){if(mode=='a2'){az=AZ0+(AZ1-AZ0)*s.v;elv=EL0+(EL1-EL0)*s.v;}paint();}
+  function paint(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);const m=col('mute'),li=col('line');
+    for(let i=-4;i<=8;i+=2){ln([i,-2,0],[i,10,0],li,1);}for(let j=-2;j<=10;j+=2){ln([-4,j,0],[8,j,0],li,1);}
+    arr([0,0,0],[9,0,0],m,1.5);arr([0,0,0],[0,11,0],m,1.5);arr([0,0,0],[0,0,13.4],m,1.5);lab('x',[9,0,0],m,6,14,false);lab('y',[0,11,0],m,6,4,false);lab('z',[0,0,13.4],m,8,6,false);
+    const c1=col('c1'),c2=col('c2'),c3=col('c3'),c4=col('c4'),c5=col('c5');
+    poly([A3,B3,C3],c3,.12);poly([S3,A3,B3],mode=='b'?c5:c1,mode=='c'?.16:.26);
+    [[A3,B3],[B3,C3],[S3,A3],[S3,B3]].forEach(e=>ln(e[0],e[1],c3,2.5));ln(C3,A3,c3,2,[6,4]);ln(S3,C3,c3,2.5);
+    if(mode=='a1'){const H=V.add(A3,V.mul(V.sub(B3,A3),s.v)),d=V.len(V.sub(S3,H)),w=Math.acos(V.dot(V.sub(S3,H),[0,1,0])/d)*180/Math.PI;
+      ln(V.add(A3,[0,-2.4,0]),V.add(B3,[0,2.4,0]),c4,1.5,[5,4]);ln(S3,H,c2,3);pt(H,c2,'H',10,16);
+      o.innerHTML=`|SH| = <b>${fx(d)}</b> &nbsp; Winkel zwischen SH und AB: <b>${fx(w,1)}°</b>`+(Math.abs(s.v)<.004?' <span class="hit">kürzester Abstand: SA ⟂ AB, Höhe 6√5 ≈ 13.42</span>':'');}
+    if(mode=='a2'){bogen(A3,B3,S3,1.5,c2);bogen(B3,A3,S3,1.9,c4);bogen(S3,A3,B3,3.2,c5);
+      const wa=sw(A3,B3,S3),wb=sw(B3,A3,S3),ws=sw(S3,A3,B3);
+      o.innerHTML=`Im Bild gemessen: bei A <b>${fx(wa,1)}°</b>, bei B <b>${fx(wb,1)}°</b>, bei S <b>${fx(ws,1)}°</b>`+(s.v>=1&&Math.abs(az-AZ1)<1e-6&&Math.abs(elv-EL1)<1e-6?' <span class="hit">wahre Grösse</span>':' &nbsp; (verzerrt)');}
+    if(mode=='b'){const q=(y,k)=>[6-6*k,y,12*k];poly([q(-1,-.1),q(9,-.1),q(9,1.06),q(-1,1.06)],c5,.2);for(let i=0;i<=5;i++)ln(q(-1+2*i,-.1),q(-1+2*i,1.06),c5,.8);for(let k=0;k<=5;k++)ln(q(-1,k/5),q(9,k/5),c5,.8);lab('E',q(9,1.06),c5,8,6);
+      const X=[s.v,4,t.v],v=2*s.v+t.v,inE=Math.abs(v-12)<1e-9;ln(X,[s.v,4,0],m,1.2,[4,4]);ln([s.v,4,0],[s.v,0,0],m,1.2,[4,4]);pt(X,inE?col('ok'):c2,'X',10,-8);
+      o.innerHTML=`X(${fx(s.v,1)}/4/${fx(t.v,1)}): &nbsp; 2x + z = 2 · ${fx(s.v,1)} + ${fx(t.v,1)} = <b>${fx(v,1)}</b> `+(inE?'<span class="hit">= 12, X liegt in E</span>':v<12?'&lt; 12, X liegt auf der Seite des Ursprungs':'&gt; 12, X liegt auf der anderen Seite von E')+'<br>Mit P(54/−21/−72) rechnet man genauso.';}
+    if(mode=='c'){const Mab=[6,4,0],Msb=[3,4,6],Msa=[3,0,6],k=s.v/30,X=V.add(S3,V.mul(V.sub(Mab,S3),k)),isG=Math.abs(k-2/3)<1e-6;
+      ln(S3,Mab,c2,2);ln(A3,Msb,c4,2);ln(B3,Msa,c4,2);pt(Mab,c2);pt(Msb,c4);pt(Msa,c4);ln(C3,X,c5,2.5,[6,4]);pt(X,isG?col('ok'):c2,isG?'G':'X',10,-8);
+      const gg=(x,y)=>y?gg(y,x%y):x,g0=gg(s.v,30-s.v)||1;o.innerHTML=`|SX| : |XM| = <b>${s.v/g0} : ${(30-s.v)/g0}</b> &nbsp; |CX| = <b>${fx(V.len(V.sub(C3,X)))}</b>`+(isG?' <span class="hit">alle drei treffen sich: Schwerpunkt</span>':'');}
+    pt(A3,c3,'A',-20,-8);pt(B3,c3,'B',10,16);pt(C3,c3,'C',8,-10);pt(S3,c3,'S',10,-4);}
+  draw();return draw;}
+['a1','a2','b','c'].forEach(m=>VIZ['p2'+m]=h=>pyr(h,m));
+
+function teil(h,mode){const T_=mode=='t';cap(h,T_?'Blick von oben auf die xy-Ebene. T wandert auf AC. Wie hängt das Verhältnis der Teilflächen mit der Lage von T zusammen?':'Blick von oben auf die xy-Ebene. D wandert auf der x-Achse. Für welche Lagen von D stehen die beiden Teilflächen im Verhältnis 1 : 3?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const mi=x=>(''+x).replace('-','−');
+  const s=T_?u.slider('T auf AC',0,20,1,8,v=>'AT = '+kuerz(Math.round(v),20)+' · AC'):u.slider('D auf der x-Achse',-81,17,1,-9,v=>'x = '+mi(kuerz(Math.round(v),3)));const o=u.out();
+  u.btn(T_?'▶ T von A nach C':'▶ D wandern lassen',()=>T_?u.run(s,0,20,7000):u.run(s,-81,17,9000));
+  function draw(){const p=plot(ctx,FULL,T_?{x0:-7.4,x1:9.1,y0:-2.3,y1:9.8}:{x0:-28.5,x1:10.5,y0:-9.3,y1:19.3});T_?p.begin(1,1,1e9,1e9):p.begin(2,2,1e9,1e9);(T_?[-6,-4,-2,2,4,8]:[-24,-18,-12,-6]).forEach(v=>p.txt(mi(v),v,T_?-0.42:-1.1,col('mute'),'center',13));(T_?[-2,2,4,8]:[-6,12,18]).forEach(v=>p.txt(mi(v),T_?-0.2:-0.5,v==8?8.25:v-(T_?0.12:0.3),col('mute'),'right',13));p.txt('x',T_?8.75:9.6,T_?0.3:0.8,col('mute'),'left',14);p.txt('y',T_?0.25:0.6,T_?9.3:18.1,col('mute'),'left',14);const n=Math.round(s.v),d=T_?null:n/3,t=T_?n/20:(6-d)/(16-d),T=[6-10*t,8*t],F1=40*t,F2=40-F1;
+    ctx.globalAlpha=.4;ctx.fillStyle=col('c1');ctx.beginPath();ctx.moveTo(p.X(6),p.Y(0));ctx.lineTo(p.X(6),p.Y(8));ctx.lineTo(p.X(T[0]),p.Y(T[1]));ctx.closePath();ctx.fill();
+    ctx.fillStyle=col('c4');ctx.beginPath();ctx.moveTo(p.X(-4),p.Y(8));ctx.lineTo(p.X(6),p.Y(8));ctx.lineTo(p.X(T[0]),p.Y(T[1]));ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    p.path([[6,0],[6,8],[-4,8],[6,0]],col('c3'),2.5);if(t<1e-9)p.seg(6,-30,6,30,col('c2'),2.5);else p.line(6,8,(8-8*t)/(10*t),col('c2'),2.5);
+    p.pt(6,0,col('c3'),'A',10,-8);p.pt(6,8,col('c3'),'B',9,-9);p.pt(-4,8,col('c3'),'C',-9,-9);p.pt(T[0],T[1],col('ink'),'T',!T_&&d>0?-12:4,!T_&&d>0?6:28);if(!T_)p.pt(d,0,col('c2'),'D',d>0?8:-6,d>0?21:-12);
+    p.end();const r=F1<=F2?F2/F1:F1/F2,hit=Math.abs(r-3)<1e-6,vh=F1==0||F2==0?'–':F1<=F2?'1 : <b>'+fx(r,2)+'</b>':'<b>'+fx(r,2)+'</b> : 1';
+    o.innerHTML=(T_?`T(${fx(T[0],1)}/${fx(T[1],1)}/0)`:`D(${mi(kuerz(n,3))}${n%3?' / 0 / 0':'/0/0'})`)+`: &nbsp; Fläche ABT = <b>${fx(F1,1)}</b>, Fläche TBC = <b>${fx(F2,1)}</b> &nbsp; Verhältnis ${vh} `+(hit?'<span class="hit">= '+(F1<F2?'1 : 3':'3 : 1')+'</span>':'');}
+  draw();return draw;}
+VIZ.p2d1=h=>teil(h,'t');VIZ.p2d2=h=>teil(h,'d');
+
+/* ---- Aufgabe 3: f(x) = 4 − 2^x ---- */
+const f3=x=>4-Math.pow(2,x),d3=x=>-Math.LN2*Math.pow(2,x),I3=z=>4*z-(Math.pow(2,z)-1)/Math.LN2,g3=x=>3-1.5*x;
+VIZ.e3a1=h=>{cap(h,'Wandern Sie nach links und nach rechts. Wird der Abstand zur Geraden y = 4 je null? Wird die Steigung je null oder positiv?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Stelle x',-5,3.1,0.05,-1,v=>'x = '+v.toFixed(2));const o=u.out();
+  u.btn('▶ nach links wandern',()=>u.run(s,3,-5,6000));u.btn('▶ nach rechts wandern',()=>u.run(s,-5,3.1,6000));
+  function draw(){const p=plot(ctx,FULL,{x0:-5.6,x1:4.4,y0:-5.6,y1:5.6});p.begin(1,1,1e9,1e9);axE(p,[-5,-4,-3,-2,-1,1,2,3,4],[-5,-4,-3,-2,-1,1,2,3,4,5],0.26);p.seg(-6,4,5,4,col('c2'),2,[8,5]);p.fn(f3,col('c3'),3);const x=s.v,y=f3(x);
+    p.line(x,y,d3(x),col('c4'),1.6,[6,4]);p.seg(x,y,x,4,col('c1'),4);p.pt(x,y,col('c3'));p.txt('y = 4',2.6,4.35,col('c2'),'left',14,true);p.txt('f',3.3,-3.4,col('c3'),'left',17,true);p.end();
+    o.innerHTML=`f(${fx(x)}) = <b>${fx(y,3)}</b> &nbsp; Abstand zu y = 4: <b>${fx(4-y,3)}</b> &nbsp; Steigung: <b>${fx(d3(x),3)}</b>`+(Math.abs(x-2)<1e-9?' <span class="hit">Nullstelle</span>':'');}
+  draw();return draw;};
+VIZ.e3a2=h=>{cap(h,'Tragen Sie Punkt um Punkt aus der Wertetabelle ein. Wie verändert sich der Abstand zur Asymptote von einem Punkt zum nächsten?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Punkte eingetragen',0,7,1,2,v=>v+' von 7');const o=u.out();let kurve=false;
+  u.btn('▶ Punkte eintragen',()=>u.run(s,0,7,5000));const kb=u.btn('Kurve zeichnen',()=>{kurve=!kurve;kb.setAttribute('aria-pressed',kurve);draw();});
+  function draw(){const p=plot(ctx,FULL,{x0:-3.7,x1:3.7,y0:-4.7,y1:5.3});p.begin(1,1,1e9,1e9);axE(p,[-3,-2,-1,1,2,3],[-4,-3,-2,-1,1,2,3,4,5],0.23);p.seg(-4,4,4,4,col('c2'),2,[8,5]);p.txt('y = 4',1.9,4.35,col('c2'),'left',14,true);
+    const n=Math.round(s.v);if(kurve)p.fn(f3,col('c3'),3,-3,3);
+    for(let i=0;i<n;i++){const x=i-3,y=f3(x);p.seg(x,y,x,4,col('c1'),i==n-1?4:2);p.pt(x,y,i==n-1?col('c2'):col('c3'));}p.end();
+    const x=n-4;o.innerHTML=n?`Zuletzt: (${fx(x,0)}/${fx(f3(x),3)}) &nbsp; Abstand zur Asymptote: 2<sup>${fx(x,0)}</sup> = <b>${fx(4-f3(x),3)}</b>`+(n>1?' &nbsp; (doppelt so gross wie beim Punkt davor)':''):'Noch kein Punkt eingetragen. Die Asymptote y = 4 ist gestrichelt.';}
+  draw();return draw;};
+VIZ.e3b=h=>{cap(h,'Die Tangente berührt den Graphen an der Stelle x₀. Wie ändern sich Steigung und y-Achsenabschnitt, wenn x₀ wandert?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Berührstelle x₀',-2.5,2.5,0.05,-0.5,v=>'x₀ = '+v.toFixed(2));const o=u.out();
+  u.btn('▶ durchlaufen',()=>u.run(s,-2.5,2.5,6000));u.btn('x₀ = 1',()=>s.set(1));
+  function draw(){const p=plot(ctx,FULL,{x0:-3.7,x1:4.4,y0:-3.6,y1:5.6});p.begin(1,1,1e9,1e9);axE(p,[-3,-2,-1,1,2,3,4],[-3,-2,-1,1,2,3,4,5],0.21);p.fn(f3,col('c3'),3);const x=s.v,y=f3(x),m=d3(x),q=y-m*x;
+    p.line(x,y,m,col('c2'),2.5);p.seg(x,0,x,y,col('mute'),1.2,[4,4]);p.pt(0,q,col('c4'));p.pt(x,y,col('c2'));p.txt('f',3.1,-2.5,col('c3'),'left',17,true);p.end();
+    o.innerHTML=`Berührpunkt (${fx(x)}/${fx(y,3)}) &nbsp; Steigung f′(x₀) = <b>${fx(m,3)}</b> &nbsp; t: y = <b>${fx(m,3)} · x + ${fx(q,3)}</b>`+(Math.abs(x-1)<1e-9?' <span class="hit">x₀ = 1</span>':'');}
+  draw();return draw;};
+const axE=(p,xs,ys,dy)=>{xs.forEach(v=>p.txt((''+v).replace('-','−'),v==2?1.8:v==3?3.2:v,-dy*1.5,col('mute'),'center',13));ys.forEach(v=>p.txt((''+v).replace('-','−'),-0.13,v==3||v==4?v-dy*1.6:v-dy*0.4,col('mute'),'right',13));};
+const ax3=p=>{[1,3].forEach(v=>p.txt(''+v,v,-0.28,col('mute'),'center',13));[1,2,4].forEach(v=>p.txt(''+v,-0.1,v-0.07,col('mute'),'right',13));};
+VIZ.e3c=h=>{cap(h,'Die Fläche wächst mit der rechten Grenze. Warum wächst sie am Anfang schneller als gegen Ende?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('rechte Grenze',0,2,0.02,0.6,v=>'x = '+v.toFixed(2));const o=u.out();u.btn('▶ Fläche füllen',()=>u.run(s,0,2,5000));
+  function draw(){const p=plot(ctx,FULL,{x0:-0.75,x1:3.15,y0:-0.75,y1:4.65});p.begin(.5,.5,1e9,1e9);ax3(p);const z=s.v;
+    p.area(f3,x=>0,0,z,col('c3'));p.fn(f3,col('c3'),3);p.seg(z,0,z,f3(z),col('c4'),3);
+    p.pt(0,3,col('c3'),'A(0/3)',10,-8);p.pt(2,0,col('c3'),'B(2/0)',10,-10);p.pt(0,0,col('mute'),'O',-10,-10);p.end();
+    o.innerHTML=`Fläche von 0 bis ${fx(z)}: &nbsp; [4x − 2<sup>x</sup>/ln 2] = <b>${fx(I3(z),3)}</b> &nbsp; aktuelle Höhe f(${fx(z)}) = ${fx(f3(z),3)}`+(z==2?' <span class="hit">ganzes Flächenstück</span>':'');}
+  draw();return draw;};
+VIZ.e3d=h=>{cap(h,'Die Gerade AB trennt ein Dreieck von einem schmalen Segment. Schätzen Sie den Anteil des Segments, bevor Sie ganz nach rechts ziehen.');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('rechte Grenze',0,2,0.02,0.6,v=>'x = '+v.toFixed(2));const o=u.out();u.btn('▶ Flächen füllen',()=>u.run(s,0,2,5000));
+  function draw(){const p=plot(ctx,FULL,{x0:-0.75,x1:3.15,y0:-0.75,y1:4.65});p.begin(.5,.5,1e9,1e9);ax3(p);const z=s.v;
+    p.area(g3,x=>0,0,z,col('c1'));p.area(f3,g3,0,z,col('c2'));p.fn(f3,col('c3'),3);p.seg(0,3,2,0,col('ink'),2.2);p.seg(z,0,z,g3(z),col('c1'),3);p.seg(z,g3(z),z,f3(z),col('c2'),4);
+    p.pt(0,3,col('c3'),'A',10,-8);p.pt(2,0,col('c3'),'B',10,-10);p.pt(0,0,col('mute'),'O',-10,-10);p.end();
+    const D=3*z-0.75*z*z,Sg=I3(z)-D;o.innerHTML=`Unter der Geraden: <b>${fx(D,3)}</b> &nbsp; Segment: <b>${fx(Sg,3)}</b> &nbsp; Anteil Segment: <b>${z>0?fx(100*Sg/(D+Sg),1)+' %':'–'}</b>`+(z==2?' <span class="hit">ganzes Flächenstück</span>':'');}
+  draw();return draw;};
+
+/* ---- Aufgabe 4: Kreis ---- */
+const KW={x0:-3.9,x1:21.3,y0:9.0,y1:27.48};
+const gY=x=>(79-2*x)/3;
+VIZ.k4a1=h=>{cap(h,'M wandert auf g. Der Kreis um M geht immer durch A. Für welche Lage von M geht er auch durch B?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('M auf g',3,19,0.1,8,v=>'x = '+v.toFixed(1));const o=u.out();let ms=false;
+  u.btn('▶ M wandern lassen',()=>u.run(s,3,19,7000));const mb=u.btn('Mittelsenkrechte von AB',()=>{ms=!ms;mb.setAttribute('aria-pressed',ms);draw();});
+  function draw(){const p=plot(ctx,FULL,KW);p.begin(1,1,2,2);const x=s.v,y=gY(x),a=Math.hypot(x-7,y-16),b=Math.hypot(x-16,y-19),hit=Math.abs(a-b)<1e-6;
+    p.line(0,79/3,-2/3,col('c5'),2);p.txt('g',17.6,13.6,col('c5'),'left',16,true);if(ms){p.seg(8.1,27.7,13.55,11.35,col('c4'),2,[7,5]);p.seg(7,16,16,19,col('mute'),1.5);}
+    p.circ(x,y,a,hit?col('ok'):col('c3'),3);p.seg(x,y,7,16,col('c1'),2.5);p.seg(x,y,16,19,col('c2'),2.5,[6,4]);
+    p.pt(7,16,col('c1'),'A(7/16)',-10,20);p.pt(16,19,col('c2'),'B(16/19)',10,20);p.pt(x,y,col('c3'),'M',8,-10);p.end();
+    o.innerHTML=`M(${fx(x,1)}/${fx(y)}) &nbsp; |MA| = <b>${fx(a)}</b> &nbsp; |MB| = <b>${fx(b)}</b> `+(hit?'<span class="hit">gleich: der Kreis geht durch A und B</span>':a>b?'→ B liegt innerhalb':'→ B liegt ausserhalb');}
+  draw();return draw;};
+function kreis4(h,mode){cap(h,mode=='a2'?'Jeder Kreispunkt hat von M denselben Abstand. Der zweite Punkt läuft auf g: Wo trifft g die y-Achse?':'Die Tangente steht senkrecht auf dem Radius. Wo schneidet sie die y-Achse, und wie weit ist dieser Punkt von Q entfernt?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider(mode=='a2'?'Punkt auf K':'Berührpunkt',0,360,1,mode=='a2'?35:255,v=>v+'°');let t;
+  if(mode=='a2'){t=u.slider('Punkt auf g',0,14,0.5,5,v=>'x = '+v.toFixed(1));u.btn('▶ Kreis umlaufen',()=>u.run(s,0,360,6000));}
+  else{u.btn('▶ Berührpunkt umlaufen',()=>u.run(s,275,200,7000));u.btn('Punkt A einstellen',()=>s.set(217));}
+  const o=u.out();
+  function draw(){const p=plot(ctx,FULL,KW);p.begin(1,1,2,2);const w=s.v*Math.PI/180;let x=11+5*Math.cos(w),y=19+5*Math.sin(w);const isA=mode=='b'&&Math.abs(x-7)<0.07&&y<19;if(isA){x=7;y=16;}
+    p.line(0,79/3,-2/3,col('c5'),2);p.txt('g',17.6,13.6,col('c5'),'left',16,true);p.circ(11,19,5,col('c3'),3);p.seg(11,19,x,y,col('c4'),2.5);
+    if(mode=='a2'){const gx=t.v,gy=gY(gx);p.pt(x,y,col('c2'));p.pt(gx,gy,col('c5'),gx==0?'Q':'',10,-8);
+      o.innerHTML=`Kreispunkt (${fx(x,1)}/${fx(y,1)}): Abstand zu M = <b>${fx(Math.hypot(x-11,y-19))}</b><br>Punkt auf g: (${fx(gx,1)}/<b>${fx(gy,2)}</b>) `+(gx==0?'<span class="hit">auf der y-Achse: Q</span>':'');}
+    else{const sn=Math.sin(w),cs=Math.cos(w);p.pt(0,79/3,col('c5'),'Q',10,-6);
+      const mt=-cs/sn;if(Math.abs(sn)<1e-9)p.seg(x,11.35,x,40,col('c1'),2.5);else if(Math.abs(mt)>0.05)p.seg(x+(11.35-y)/mt,11.35,x+(28-y)/mt,28,col('c1'),2.5);else p.line(x,y,mt,col('c1'),2.5);
+      const py=isA?76/3:Math.abs(sn)<1e-9?NaN:y+cs*x/sn,vis=isFinite(py)&&py>KW.y0&&py<KW.y1;if(vis)p.pt(0,py,col('c1'),'P',-30,6);p.pt(x,y,col('c2'),isA?'A(7/16)':'',-10,22);
+      o.innerHTML=`Steigung der Tangente: <b>${isA?'−1.33':Math.abs(sn)<1e-9?'senkrecht':fx(-cs/sn)}</b> &nbsp; P(0/${isFinite(py)?fx(py):'–'})${vis||!isFinite(py)?'':' (ausserhalb des Bildes)'} &nbsp; |PQ| = <b>${isFinite(py)?fx(Math.abs(py-79/3)):'–'}</b>`+(isA?' <span class="hit">Berührpunkt A</span>':'');}
+    p.pt(11,19,col('c3'),'M',mode=='b'?10:-22,mode=='b'?-8:20);p.end();}
+  draw();return draw;}
+VIZ.k4a2=h=>kreis4(h,'a2');VIZ.k4b=h=>kreis4(h,'b');
+
+/* ---- Aufgabe 5 ---- */
+VIZ.t51=h=>{cap(h,'Blau ist das Produkt der beiden anderen Kurven. Bei welchen x ist es null, und welcher Faktor ist dort jeweils null?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const pib=k=>{if(k==0)return '0';const z=kuerz(k,12).split('/');return (z[0]=='1'?'':z[0])+'π'+(z[1]?'/'+z[1]:'');};
+  const s=u.slider('Stelle x',0,24,1,3,v=>'x = '+pib(Math.round(v)));const o=u.out();u.btn('▶ von 0 bis 2π',()=>u.run(s,0,24,9000));
+  const a=x=>Math.sin(x),b=x=>Math.cos(x+Math.PI/3),c=x=>a(x)*b(x);
+  function draw(){const p=plot(ctx,FULL,{x0:-0.55,x1:6.85,y0:-1.6,y1:1.75});p.begin(Math.PI/6,0.5,1e9,2);const x=Math.round(s.v)*Math.PI/12;
+    p.fn(a,col('c1'),1.8,0,2*Math.PI,[7,4]);p.fn(b,col('c4'),1.8,0,2*Math.PI,[7,4]);p.fn(c,col('c3'),3.5,0,2*Math.PI);
+    [[1,'π/2'],[2,'π'],[3,'3π/2'],[4,'2π']].forEach(q=>p.txt(q[1],q[0]*Math.PI/2,-1.42,col('mute'),'center',13));
+    p.seg(x,-1.25,x,1.25,col('mute'),1.2,[4,4]);p.pt(x,a(x),col('c1'));p.pt(x,b(x),col('c4'));p.pt(x,c(x),col('c3'));
+    p.txt('sin(x)',64,20,col('c1'),'left',14,true,true);p.txt('cos(x + π/3)',134,20,col('c4'),'left',14,true,true);p.txt('Produkt',250,20,col('c3'),'left',14,true,true);p.end();
+    const z=Math.abs(c(x))<1e-9;o.innerHTML=`x = ${pib(Math.round(s.v))}: &nbsp; sin(x) = <b>${fx(a(x),3)}</b> &nbsp; cos(x + π/3) = <b>${fx(b(x),3)}</b> &nbsp; Produkt = <b>${fx(c(x),3)}</b>`+(z?' <span class="hit">Lösung</span>':'');}
+  draw();return draw;};
+VIZ.n52=h=>{cap(h,'Verbinden Sie die Startecke mit einer anderen Ecke. Welche Ecke liegt am weitesten weg? Geht eine Diagonale durch den Mittelpunkt?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Zielecke',1,8,1,2,v=>'Ecke '+v);const o=u.out();u.btn('▶ alle Ecken',()=>u.run(s,1,8,7000));
+  const R=3/Math.sin(Math.PI/9),sc=190/R,E=i=>[300+190*Math.sin(i*2*Math.PI/9),212-190*Math.cos(i*2*Math.PI/9)];
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);const k=Math.round(s.v),m=Math.min(k,9-k),len=2*R*Math.sin(m*Math.PI/9);
+    ctx.beginPath();ctx.arc(300,212,190,0,7);ctx.strokeStyle=col('line');ctx.lineWidth=1.5;ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);
+    const a=E(0),b=E(k);ctx.globalAlpha=.22;ctx.fillStyle=col('c4');ctx.beginPath();ctx.moveTo(300,212);ctx.lineTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    ctx.beginPath();for(let i=0;i<9;i++){const q=E(i);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.closePath();ctx.strokeStyle=col('c3');ctx.lineWidth=2.5;ctx.stroke();
+    ctx.strokeStyle=col('c4');ctx.lineWidth=2;[a,b].forEach(q=>{ctx.beginPath();ctx.moveTo(300,212);ctx.lineTo(q[0],q[1]);ctx.stroke();});
+    ctx.strokeStyle=col('c2');ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    ctx.font='bold 14px sans-serif';ctx.textAlign='center';for(let i=0;i<9;i++){const q=E(i);ctx.beginPath();ctx.arc(q[0],q[1],5,0,7);ctx.fillStyle=i==0||i==k?col('c2'):col('c3');ctx.fill();
+      ctx.fillText(i==0?'Start':''+i,300+212*Math.sin(i*2*Math.PI/9),212-208*Math.cos(i*2*Math.PI/9)+5);}
+    ctx.beginPath();ctx.arc(300,212,4.5,0,7);ctx.fillStyle=col('ink');ctx.fill();ctx.font='bold 14px sans-serif';{const ph=(k<=4?k:k-9)*Math.PI/9+Math.PI;ctx.textAlign='center';ctx.fillText('M',300+18*Math.sin(ph),217-18*Math.cos(ph));}
+    o.innerHTML=`${k==1||k==8?'Seite':'Diagonale'} über ${m} ${m==1?'Seite':'Seiten'}: Zentriwinkel ${m} · 40° = <b>${m*40}°</b> &nbsp; Länge 2R · sin(${m*20}°) = <b>${fx(len)} cm</b>`+(m==4?' <span class="hit">längste Diagonale</span>':'')+`<br>Durchmesser des Umkreises: 2R = ${fx(2*R)} cm`;}
+  draw();return draw;};
+VIZ.r53=h=>{cap(h,'Schmal und hoch oder breit und flach? Verschieben Sie die linke Ecke und beobachten Sie den Flächeninhalt (orange Kurve).');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('linke Ecke x',0,1,0.005,0.15,v=>'x = '+v.toFixed(3));const o=u.out();u.btn('▶ von 0 bis 1',()=>u.run(s,0,1,7000));
+  const f=x=>2*x-x*x,A=x=>(2-2*x)*f(x);
+  function draw(){const p=plot(ctx,FULL,{x0:-0.42,x1:2.42,y0:-0.22,y1:1.3});p.begin(.25,.25,1e9,1e9);[.5,1,1.5].forEach(v=>p.txt(''+v,v,-0.085,col('mute'),'center',13));[.5,1].forEach(v=>p.txt(''+v,-0.04,v-0.02,col('mute'),'right',13));const x=s.v,y=f(x),best=Math.abs(x-(1-Math.sqrt(3)/3))<0.003;
+    ctx.globalAlpha=.3;ctx.fillStyle=best?col('ok'):col('c3');ctx.fillRect(p.X(x),p.Y(y),(2-2*x)*p.sx,y*p.sy);ctx.globalAlpha=1;
+    p.path([[x,0],[x,y],[2-x,y],[2-x,0]],best?col('ok'):col('c3'),3);p.fn(f,col('ink'),2.5,-0.09,2.09);p.fn(A,col('c4'),2,0,1,[6,4]);p.seg(x,0,x,A(x),col('c4'),1,[2,3]);p.pt(x,A(x),col('c4'));
+    p.pt(x,y,col('c2'));p.pt(2-x,y,col('c2'));p.txt('f',2.08,0.22,col('ink'),'left',17,true);p.txt('A(x)',0.03,1.12,col('c4'),'left',14,true);p.end();
+    o.innerHTML=`Breite 2 − 2x = <b>${fx(2-2*x,3)}</b> &nbsp; Höhe f(x) = <b>${fx(y,3)}</b> &nbsp; Fläche A = <b>${fx(A(x),4)}</b>`+(best?' <span class="hit">grösste Fläche</span>':'');}
+  draw();return draw;};
+
+/* <<<<<< ENDE der prüfungsspezifischen Visualisierungen. Ab hier Engine: NICHT ändern. */
+/* ---------- Folien aufbauen ---------- */
+const slides=$$('.slide');let cur=0;
+slides.forEach(sl=>{if(!sl.classList.contains('sub'))return;const d=sl.dataset;
+  const alt=$('.alt',sl),tips=$$('.tip',sl),steps=$$('.steps li',sl),res=$('.res',sl),note=$('.note',sl),orig=$('.orig',sl),ol=$('.steps',sl);
+  const sh=el('div','sh',`<span class="tag">${d.tag}</span><span class="pts">${d.p}</span><h2>${d.h}</h2>`),cols=el('div','cols'),L=el('div','L'),R=el('div','R empty'),bb=el('div','bb');
+  tips.forEach((t,i)=>{const b=el('button','t','Tipp '+(i+1));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=t.classList.toggle('on');b.setAttribute('aria-pressed',on);};bb.append(b);});
+  const vb=el('button','v','Visualisierung');vb.type='button';vb.setAttribute('aria-pressed','false');bb.append(vb);
+  const nb=el('button','go','Nächster Schritt');nb.type='button';nb.onclick=()=>step(1);bb.append(nb);
+  const ab=el('button','','Alle Schritte');ab.type='button';ab.onclick=()=>{while(sl._n<sl._max)step(1);};bb.append(ab);
+  const wb=el('button','w','Begründungen');wb.type='button';wb.setAttribute('aria-pressed','false');wb.onclick=()=>{const on=wb.getAttribute('aria-pressed')!='true';wb.setAttribute('aria-pressed',on);$$('.why',sl).forEach(w=>w.classList.toggle('on',on));$$('.wb',sl).forEach(x=>x.setAttribute('aria-pressed',on));};bb.append(wb);
+  steps.forEach(li=>{const w=$('.why',li);if(!w)return;const b=el('button','wb','Warum?');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=w.classList.toggle('on');b.setAttribute('aria-pressed',on);};li.prepend(b);});
+  function showViz(on){vb.setAttribute('aria-pressed',on);R.innerHTML='';R.classList.toggle('empty',!on);
+    R.style.gap='';
+    if(on){sl._draw=VIZ[d.viz](R);}
+    else if(d.fig){R.classList.remove('empty');sl._draw=VIZ[d.fig](R);cap(R,d.figcap||'Abbildung aus der Aufgabe, nachgezeichnet.');const b=el('button','vopen','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(b);}
+    else{sl._draw=null;const b=el('button','','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(el('div','','Hier erscheint auf Wunsch eine bewegliche Darstellung.'),b);R.style.gap='14px';}}
+  vb.onclick=()=>showViz(vb.getAttribute('aria-pressed')!='true');
+  if(alt){const zb=el('button','','2. Weg');zb.type='button';zb.setAttribute('aria-pressed','false');zb.onclick=()=>{const on=alt.classList.toggle('on');zb.setAttribute('aria-pressed',on);if(on)alt.scrollIntoView({block:'nearest'});};bb.append(zb);}
+  L.append(orig,bb,...tips,ol,res);if(alt)L.append(alt);if(note)L.append(note);cols.append(L,R);sl.append(sh,cols);showViz(false);
+  sl._n=0;sl._max=steps.length+1;sl._set=n=>{if(n>0&&sl._n==0){tips.forEach(t=>t.classList.remove('on'));$$('.bb .t',sl).forEach(b=>b.setAttribute('aria-pressed','false'));}sl._n=n;steps.forEach((li,i)=>li.classList.toggle('on',i<n));const all=n>=sl._max;res.classList.toggle('on',all);if(note)note.classList.toggle('on',all);nb.disabled=all;nb.style.opacity=all?.4:1;
+    const last=n>0?(all?(note||res):steps[n-1]):null;if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest'});};
+  sl._tip=()=>{const b=$$('.bb .t',sl).find(x=>x.getAttribute('aria-pressed')!='true')||$('.bb .t',sl);if(b)b.click();};sl._viz=()=>vb.click();sl._why=()=>wb.click();
+});
+$$('[data-auto]').forEach(r=>{const c=$('.vcap',r);r._draw=VIZ[r.dataset.auto](r);if(c)r.append(c);});
+
+/* ---------- Navigation ---------- */
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+function go(i,end){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;const s=slides[cur];s.classList.add('on');
+  if(s._set&&end===false)s._set(0);
+  $('#prog i').style.width=(100*cur/(slides.length-1))+'%';$('#cnt').textContent=(cur+1)+' / '+slides.length;$('#where').textContent=s.dataset.tag||s.dataset.t||'';
+  $('#idx').classList.remove('on');try{history.replaceState(null,'','#'+s.id);}catch(e){location.hash=s.id;}}
+function step(d){const s=slides[cur];if(d>0){if(s._set&&s._n<s._max)s._set(s._n+1);else if(cur<slides.length-1)go(cur+1);}
+  else{if(s._set&&s._n>0)s._set(s._n-1);else if(cur>0)go(cur-1);}}
+$('#bNext').onclick=()=>step(1);$('#bPrev').onclick=()=>step(-1);
+$('#bFs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+const idx=$('#idx');(function(){let box;slides.forEach((s,i)=>{if(s.dataset.g||!box){idx.append(el('h3','',s.dataset.g||'Einstieg'));box=el('div','il');idx.append(box);}
+  const b=el('button','',s.dataset.t+(s.dataset.h?' · '+s.dataset.h:''));b.type='button';b.onclick=()=>go(i);b.dataset.i=i;box.append(b);});})();
+$('#bIdx').onclick=()=>{const on=idx.classList.toggle('on');$$('button',idx).forEach(b=>b.classList.toggle('cur',+b.dataset.i==cur));if(on){const c=$('.cur',idx);if(c)c.focus();}};
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const s=slides[cur],k=e.key;
+  if(k=='ArrowRight'||k==' '||k=='PageDown'){e.preventDefault();step(1);}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();step(-1);}
+  else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);else if(k=='Escape')idx.classList.remove('on');
+  else if(/^i$/i.test(k))$('#bIdx').click();else if(/^f$/i.test(k))$('#bFs').click();
+  else if(/^t$/i.test(k)&&s._tip)s._tip();else if(/^v$/i.test(k)&&s._viz)s._viz();else if(/^b$/i.test(k)&&s._why)s._why();});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id==location.hash);go(i<0?0:i);}
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id==location.hash);if(i>=0&&i!=cur)go(i);});
+function redrawAll(){slides.forEach(s=>{if(s._draw)s._draw();});$$('[data-auto]').forEach(r=>r._draw&&r._draw());}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+fromHash();
+</script>
+</body>
+</html>
