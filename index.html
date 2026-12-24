@@ -61,7 +61,13 @@ body {
 }
 
 /* ── Kopf ───────────────────────────────────────────────────── */
-.hero { background: var(--weiss); border-bottom: 1px solid var(--linie); padding: 22px var(--rand) 20px; }
+.hero {
+  background: var(--weiss); border-bottom: 1px solid var(--linie); padding: 22px var(--rand) 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 48px; align-items: end;
+}
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+.hero-satz { display: grid; gap: 6px; text-wrap: pretty; font-size: 0.95rem; line-height: 1.45; color: var(--tinte-2); }
+.hero-satz p:first-child { color: var(--tinte); font-weight: 600; }
 .hero h1 {
   font-family: var(--serif); font-weight: 700; line-height: 1.1;
   font-size: clamp(1.8rem, 3.4vw, 2.35rem); text-wrap: balance;
@@ -110,25 +116,25 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
 .weg:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
 @media (hover: none) { .wege { display: none; } }
 
-/* ── Unten: Aktuelles und Prüfungen ─────────────────────────── */
-.unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; margin-top: 16px; }
-@media (max-width: 760px) { .unten { grid-template-columns: 1fr; } }
-.kasten { background: var(--papier-2); border-radius: 10px; padding: 14px 18px 12px; min-width: 0; }
-.k-titel { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
-.k-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 24px; }
-.k-fach {
-  margin-top: 8px; font-family: var(--mono); font-size: 0.66rem; font-weight: 700;
-  letter-spacing: 1.6px; text-transform: uppercase; color: var(--fach);
+/* ── Unten: Aktuelles und Prüfungen — klein, so breit wie ihr Inhalt ── */
+.unten { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.kasten {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px;
+  background: var(--papier-2); border-radius: 10px; padding: 4px 16px; min-width: 0;
 }
-.kasten ul { list-style: none; margin-top: 4px; }
-/* 36 px Zeilenhöhe plus Innenmass: gut zu treffen, auch mit dem Finger */
-.kasten li a {
-  display: flex; align-items: center; gap: 8px; min-height: 36px;
-  font-size: 0.98rem; font-weight: 600; color: var(--fach, var(--tinte)); text-decoration: none;
+.k-titel { font-family: var(--serif); font-size: 1rem; font-weight: 700; line-height: 1.2; }
+.k-titel a { font: inherit; }
+.k-zusatz { font-size: 0.84rem; color: var(--tinte-2); }
+/* 40 px Zeilenhöhe: gut zu treffen, auch mit dem Finger */
+.kasten a {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+  font-size: 0.92rem; font-weight: 600; color: var(--tinte); text-decoration: none;
 }
-.kasten li a:hover, .kasten li a:focus-visible { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.kasten li a:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
-.baum { width: 20px; height: 23px; flex: none; }
+.kasten a:hover, .kasten a:focus-visible { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.kasten a:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
+.k-pfeil { display: inline-block; transition: transform 0.14s; }
+.kasten a:hover .k-pfeil, .kasten a:focus-visible .k-pfeil { transform: translateX(4px); }
+.baum { width: 18px; height: 20px; flex: none; }
 .baum .a-licht { animation: funkeln 2.4s ease-in-out infinite alternate; }
 .baum .a-licht:nth-of-type(2n) { animation-delay: -1.2s; }
 @keyframes funkeln { from { opacity: 0.35; } to { opacity: 1; } }
@@ -145,7 +151,7 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
 .site-footer strong { color: rgba(255,255,255,0.82); }
 
 @media (prefers-reduced-motion: reduce) {
-  .fach, .wege { transition: none; }
+  .fach, .wege, .k-pfeil { transition: none; }
   .fach:hover, .fach:focus-within { transform: none; }
   .baum .a-licht { animation: none; }
 }
@@ -155,6 +161,12 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
 
 <header class="hero">
   <h1><span class="m">Mathematik</span> und <span class="p">Physik</span> begreifbar</h1>
+  <div class="hero-satz">
+    <p>Kostenlose Lehrmittel für die Berufsmaturität nach RLP-BM 2030 — dazu Mathematik
+      für die Sekundarstufe I und die erweiterte Allgemeinbildung.</p>
+    <p>Themenseiten zum freien Lernen, Leitprogramme Schritt für Schritt, dazu Clips,
+      Simulationen und Werkzeuge — alles mit derselben Schreibweise und gegenseitig verlinkt.</p>
+  </div>
 </header>
 
 <main>
@@ -202,40 +214,21 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
   <div class="unten">
     <section class="kasten" aria-labelledby="t-aktuell">
       <h2 class="k-titel" id="t-aktuell">Aktuelles</h2>
-      <ul>
-        <li><a href="advent/"><svg class="baum" viewBox="0 0 34 38" aria-hidden="true"><rect x="14.5" y="31" width="5" height="6" rx="1" fill="#6d4728"/><path d="M17 4 L24 14 H21 L27 23 H23.5 L30 32 H4 L10.500 23 H7 L13 14 H10 Z" fill="#1d5c45"/><path d="M17 0.500 L18.300 3.600 21.600 3.900 19.100 6.100 19.900 9.400 17 7.600 14.100 9.400 14.900 6.100 12.400 3.900 15.700 3.600 Z" fill="#e0a520"/><circle class="a-licht" cx="15" cy="15" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="20.500" cy="20" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="12.500" cy="24" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="22" cy="28" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="15.500" cy="29" r="1.700" fill="#ffffff"/></svg>Adventskalender</a></li>
-        <li><a href="projektwoche/">Projektwoche IDM 2027</a></li>
-      </ul>
+      <a href="advent/"><svg class="baum" viewBox="0 0 34 38" aria-hidden="true"><rect x="14.5" y="31" width="5" height="6" rx="1" fill="#6d4728"/><path d="M17 4 L24 14 H21 L27 23 H23.5 L30 32 H4 L10.500 23 H7 L13 14 H10 Z" fill="#1d5c45"/><path d="M17 0.500 L18.300 3.600 21.600 3.900 19.100 6.100 19.900 9.400 17 7.600 14.100 9.400 14.900 6.100 12.400 3.900 15.700 3.600 Z" fill="#e0a520"/><circle class="a-licht" cx="15" cy="15" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="20.500" cy="20" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="12.500" cy="24" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="22" cy="28" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="15.500" cy="29" r="1.700" fill="#ffffff"/></svg>Adventskalender</a>
+      <a href="projektwoche/">Projektwoche IDM 2027</a>
     </section>
 
+    <!-- Bewusst ohne Direktlinks: die einzelnen Prüfungen stehen auf pruefungen/. -->
     <section class="kasten" aria-labelledby="t-pruefungen">
-      <h2 class="k-titel" id="t-pruefungen">Prüfungen</h2>
-      <div class="k-spalten">
-        <div class="f-mathe">
-          <h3 class="k-fach">Mathematik</h3>
-          <ul>
-            <li><a href="pruefungen/#mathe-aufnahme">Aufnahmeprüfung BM</a></li>
-            <li><a href="pruefungen/#mathe-bm">BM-Abschlussprüfungen</a></li>
-            <li><a href="pruefungen/#mathe-passerelle">Passerelle</a></li>
-            <li><a href="pruefungen/#mathe-matura">Matura</a></li>
-          </ul>
-        </div>
-        <div class="f-physik">
-          <h3 class="k-fach">Physik</h3>
-          <ul>
-            <li><a href="pruefungen/#physik-bm">BM-Abschlussprüfungen</a></li>
-            <li><a href="pruefungen/#physik-passerelle">Passerelle</a></li>
-            <li><a href="pruefungen/#physik-matura">Matura</a></li>
-          </ul>
-        </div>
-      </div>
+      <h2 class="k-titel" id="t-pruefungen"><a href="pruefungen/">Prüfungen <span class="k-pfeil" aria-hidden="true">→</span></a></h2>
+      <span class="k-zusatz">im Aufbau</span>
     </section>
   </div>
 </main>
 
 <footer class="site-footer">
     <p><strong>begreifbar.ch</strong> · © 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
-  <p><a href="https://mathe.begreifbar.ch/feedback.html">Kontakt &amp; Feedback</a> · <a href="https://mathe.begreifbar.ch/rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p><a href="ueber/">Über begreifbar</a> · <a href="https://mathe.begreifbar.ch/feedback.html">Kontakt &amp; Feedback</a> · <a href="https://mathe.begreifbar.ch/rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
   <p>Keine Cookies · Kein Tracking</p>
 </footer>
 
