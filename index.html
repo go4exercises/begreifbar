@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>begreifbar — Mathematik und Physik für Sekundarstufe I und Berufsmaturität</title>
-<meta name="description" content="Kostenlose Lehrmittel für Mathematik und Physik in der Berufsmaturität TALS nach RLP-BM 2030, mit Themenseiten, Leitprogrammen, Clips, Simulationen und Werkzeugen — dazu Mathematik für die Sekundarstufe I und die erweiterte Allgemeinbildung.">
+<meta name="description" content="Kostenlose Lehrmittel für Mathematik und Physik: Sek I, erweiterte Allgemeinbildung und Berufsmaturität TALS — dazu Prüfungen zur Vorbereitung.">
 <meta name="author" content="Raphael Arnold Kohler">
 <link rel="canonical" href="https://begreifbar.ch/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,18 +12,18 @@
 <meta property="og:site_name" content="begreifbar">
 <meta property="og:locale" content="de_CH">
 <meta property="og:title" content="begreifbar — Mathematik und Physik für Sekundarstufe I und Berufsmaturität">
-<meta property="og:description" content="Kostenlose Lehrmittel für Mathematik und Physik in der Berufsmaturität TALS nach RLP-BM 2030, mit Themenseiten, Leitprogrammen, Clips, Simulationen und Werkzeugen — dazu Mathematik für die Sekundarstufe I und die erweiterte Allgemeinbildung.">
+<meta property="og:description" content="Kostenlose Lehrmittel für Mathematik und Physik: Sek I, erweiterte Allgemeinbildung und Berufsmaturität TALS — dazu Prüfungen zur Vorbereitung.">
 <meta property="og:url" content="https://begreifbar.ch/">
 <link rel="stylesheet" href="schriften.css">
 
 <style>
-/* Farben, Schriften und Abstände sind mit den Lehrmitteln identisch —
-   Blau ist Mathematik, Bernstein ist Physik, Petrol ist Sek-I-Mathematik. Die Seite steht allein, darum
-   liegt das CSS hier und nicht in einer style.css.
+/* Farben und Schriften sind mit den Lehrmitteln identisch — Blau ist Mathematik,
+   Bernstein ist Physik, Petrol ist Sek I, Aubergine ist EA. Die Seite steht allein,
+   darum liegt das CSS hier und nicht in einer style.css.
 
-   Alle Bänder (Kopf, Inhalt, Fuss) teilen dieselbe Breite und denselben Rand.
-   Kopf zweispaltig, Kacheln zweispaltig mit schmaler Sek-I-Spalte links, Fuss einzeilig — so passt die Seite
-   auf einem Laptop-Bildschirm ohne Scrollen. */
+   Aufbau: Kopf (nur der Titel), vier gleiche Kacheln (je ein Link), darunter
+   «Aktuelles» und «Prüfungen» — beide liegen in diesem Repo. Kaum Text; die
+   Unterseiten der BM-Fächer erscheinen nur beim Überfahren. */
 :root {
   --papier:     #f8f6f1;
   --papier-2:   #efeade;
@@ -61,72 +61,28 @@ body {
 }
 
 /* ── Kopf ───────────────────────────────────────────────────── */
-.hero {
-  background: var(--weiss); border-bottom: 1px solid var(--linie);
-  padding: 18px var(--rand) 16px;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 48px; align-items: end;
-}
-.hero-ew {
-  grid-column: 1 / -1; justify-self: start;
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 1px;
-  color: var(--tinte-2);
-}
-.hero-ew strong { font-weight: 700; color: var(--blau); }
-.hero-ew::before, .hero-ew::after {
-  content: ''; display: block; width: 22px; height: 1.5px; background: var(--blau-rand);
-}
+.hero { background: var(--weiss); border-bottom: 1px solid var(--linie); padding: 22px var(--rand) 20px; }
 .hero h1 {
   font-family: var(--serif); font-weight: 700; line-height: 1.1;
   font-size: clamp(1.8rem, 3.4vw, 2.35rem); text-wrap: balance;
 }
 .hero h1 .m { color: var(--blau); }
 .hero h1 .p { color: var(--bernstein); }
-.hero-satz {
-  display: grid; gap: 6px; text-wrap: pretty;
-  font-size: 0.95rem; line-height: 1.45; color: var(--tinte-2);
-}
-.hero-satz p:first-child { color: var(--tinte); font-weight: 600; }
-@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
-
-/* Advent: ein Tannenbaum oben rechts im Kopf, bewusst ohne Text — er führt auf advent/.
-   Absolut gesetzt, damit die Seite keine Zeile höher wird. */
-.hero { position: relative; }
-.advent {
-  position: absolute; top: 2px; right: var(--rand); width: 38px; height: 38px;
-  display: grid; place-items: center; border-radius: 50%;
-  transform-origin: 50% 90%; transition: transform 0.18s;
-}
-.advent svg { width: 30px; height: 34px; display: block; }
-/* Trefferfläche 44 px, ohne dass das Zeichen in den Text darunter ragt */
-.advent::after { content: ''; position: absolute; inset: -3px; }
-@media (max-width: 760px) { .hero-ew { padding-right: 46px; } }
-.advent:hover, .advent:focus-visible { transform: rotate(-7deg) scale(1.14); }
-.advent:focus-visible { outline: 2px solid var(--tinte); outline-offset: 1px; }
-.advent .a-licht { animation: funkeln 2.4s ease-in-out infinite alternate; }
-.advent .a-licht:nth-of-type(2n) { animation-delay: -1.2s; }
-@keyframes funkeln { from { opacity: 0.35; } to { opacity: 1; } }
 
 /* ── Kacheln ────────────────────────────────────────────────── */
-main { flex: 1; padding: 14px var(--rand) 16px; }
-/* auto-fit statt fester Spalten: die Seite trägt zwei Fächer genauso wie fünf.
-   340px als Minimum heisst — eine Spalte unter ~720px. */
-/* Links eine schmale Spalte für Sek I, rechts das Raster der BM-Fächer.
-   Unter 960px stapeln: Sek I als flache Zeile oben. */
-.reihe { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 3.6fr); gap: 20px; align-items: start; }
-@media (max-width: 960px) { .reihe { grid-template-columns: 1fr; } }
-.faecher { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+main { flex: 1; padding: 20px var(--rand) 24px; }
+.faecher { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
 
-/* Die Kachel selbst ist kein Link: sie trägt schlichte Knöpfe, je einen
-   für jedes Angebot des Fachs, direkt verlinkt. */
+/* Die Kachel ist als Ganzes ein Link (.f-haupt, über ::after auf die ganze Fläche gezogen). */
 .fach {
-  display: flex; flex-direction: column; min-width: 0;
+  position: relative; display: flex; flex-direction: column; min-width: 0;
   background: var(--weiss); border: 1.5px solid var(--linie); border-left: 5px solid var(--fach);
-  border-radius: 10px; padding: 14px 18px 12px;
+  border-radius: 10px; padding: 16px 18px 14px;
+  transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
 }
+.fach:hover, .fach:focus-within { transform: translateY(-2px); box-shadow: var(--sl); border-color: var(--fach-rand); border-left-color: var(--fach); }
 
-/* Je Fach genau eine Zeile mit drei Variablen. Neue Fächer kommen hier dazu —
-   scripts/neue-subdomain.py schreibt sie zwischen die Marken. */
+/* Je Fach genau eine Zeile mit drei Variablen. */
 /* FACHFARBEN:ANFANG */
 .f-mathe  { --fach: var(--blau);      --fach-hell: var(--blau-hell);      --fach-rand: var(--blau-rand); }
 .f-physik { --fach: var(--bernstein); --fach-hell: var(--bernstein-hell); --fach-rand: var(--bernstein-rand); }
@@ -134,73 +90,48 @@ main { flex: 1; padding: 14px var(--rand) 16px; }
 .f-ea-mathe { --fach: var(--aubergine); --fach-hell: var(--aubergine-hell); --fach-rand: var(--aubergine-rand); }
 /* FACHFARBEN:ENDE */
 
-.f-marke {
-  align-self: flex-start; font-family: var(--mono); font-size: 0.62rem; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
-  margin-bottom: 6px; background: var(--fach-hell); color: var(--fach);
-}
-.f-titel { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; line-height: 1.2; color: var(--fach); }
-.f-text { margin-top: 2px; font-size: 0.92rem; line-height: 1.45; color: var(--tinte-2); }
+.f-titel { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--fach); hyphens: auto; }
+.f-haupt { color: inherit; text-decoration: none; }
+.f-haupt::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.f-haupt:focus-visible { outline: none; }
+.f-haupt:focus-visible::after { outline: 2px solid var(--tinte); outline-offset: 3px; }
+.f-text { margin-top: 4px; font-size: 0.92rem; line-height: 1.4; color: var(--tinte-2); }
 
-.wege { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; align-content: start; flex: 1; }
-.weg {
-  display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px;
-  padding: 6px 4px; text-align: center; text-decoration: none;
-  font-family: var(--serif); font-weight: 700; font-size: 0.92rem; line-height: 1.2; color: var(--fach);
-  background: var(--weiss); border: 1.5px solid var(--linie); border-left: 5px solid var(--fach); border-radius: 10px;
-  transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+/* Unterseiten der BM-Fächer: nur beim Überfahren oder mit der Tastatur sichtbar.
+   Der Platz ist reserviert, damit nichts springt. Ohne Maus (Touch) entfallen sie —
+   die Themenseite führt selbst dorthin. */
+.wege {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 8px;
+  visibility: hidden; opacity: 0; transition: opacity 0.14s;
 }
-.weg:hover, .weg:focus-visible { transform: translateY(-2px); box-shadow: var(--sl); border-color: var(--fach-rand); border-left-color: var(--fach); }
-.weg:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
-/* Titel und Adresse der BM-Kacheln führen ebenfalls auf die Themenseite */
-.f-link { color: inherit; text-decoration: none; }
-.f-link:hover, .f-link:focus-visible { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.f-link:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
-.w-pfeil { display: inline-block; color: var(--fach); transition: transform 0.14s; }
+.fach:hover .wege, .fach:focus-within .wege { visibility: visible; opacity: 1; }
+.weg { padding: 3px 0; font-size: 0.84rem; font-weight: 600; color: var(--fach); text-decoration: none; }
+.weg:hover, .weg:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.weg:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
+@media (hover: none) { .wege { display: none; } }
 
-/* Linke Spalte: Sek I und EA untereinander */
-.spalte-klein { display: grid; gap: 10px; align-content: start; }
-
-/* Sek I und EA: dieselbe Kachel, kleiner und leiser — Papier statt Weiss, dünnerer
-   Farbrand, kleinerer Titel. Die ganze Kachel ist ein Link. */
-.fach-klein {
-  background: transparent; border-width: 1px; border-left-width: 3px; padding: 10px 14px 10px;
-  text-decoration: none; color: inherit; transition: background 0.14s, border-color 0.14s;
-}
-.fach-klein:hover, .fach-klein:focus-visible { background: var(--weiss); border-color: var(--fach-rand); }
-.fach-klein:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
-.fach-klein .f-marke { font-size: 0.56rem; letter-spacing: 1.6px; margin-bottom: 4px; }
-.fach-klein .f-titel { font-size: 1.2rem; }
-.fach-klein .f-text { font-size: 0.84rem; line-height: 1.4; }
-.fach-klein .f-adresse { font-size: 0.68rem; margin-top: 6px; padding-top: 4px; }
-.fach-klein:hover .w-pfeil, .fach-klein:focus-visible .w-pfeil { transform: translateX(4px); }
-
-.f-adresse {
-  margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--linie);
-  font-family: var(--mono); font-size: 0.74rem; color: var(--tinte-2);
-}
-
-/* ── Unten: Anlass und Hinweis in einer Zeile ───────────────── */
-.unten {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 32px; align-items: start;
-  margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--linie);
-}
+/* ── Unten: Aktuelles und Prüfungen ─────────────────────────── */
+.unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; margin-top: 16px; }
 @media (max-width: 760px) { .unten { grid-template-columns: 1fr; } }
-
-/* Bewusst keine Kachel: die Lehrmittel sind Dauerangebote, die Projektwoche
-   ist ein Anlass. Darum eine Textzeile — bestehende Variablen, bestehende
-   Schriftgrade, keine Signalfarbe. Das Innenmass ergibt zusammen mit den
-   zwei Zeilen mehr als 44 px Trefferflaeche. */
-.anlass { display: block; padding: 2px 0; text-decoration: none; color: var(--tinte-2); }
-.anlass:hover { color: var(--tinte); }
-.anlass:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
-.a-titel { display: block; font-size: 0.95rem; font-weight: 700; color: var(--tinte); }
-.a-text { display: block; font-size: 0.9rem; }
-.a-pfeil { display: inline-block; transition: transform 0.14s; }
-.anlass:hover .a-pfeil, .anlass:focus-visible .a-pfeil { transform: translateX(4px); }
-
-.hinweis { font-size: 0.86rem; line-height: 1.45; color: var(--tinte-2); }
-.hinweis strong { color: var(--tinte); }
+.kasten { background: var(--papier-2); border-radius: 10px; padding: 14px 18px 12px; min-width: 0; }
+.k-titel { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+.k-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 24px; }
+.k-fach {
+  margin-top: 8px; font-family: var(--mono); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 1.6px; text-transform: uppercase; color: var(--fach);
+}
+.kasten ul { list-style: none; margin-top: 4px; }
+/* 36 px Zeilenhöhe plus Innenmass: gut zu treffen, auch mit dem Finger */
+.kasten li a {
+  display: flex; align-items: center; gap: 8px; min-height: 36px;
+  font-size: 0.98rem; font-weight: 600; color: var(--fach, var(--tinte)); text-decoration: none;
+}
+.kasten li a:hover, .kasten li a:focus-visible { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.kasten li a:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
+.baum { width: 20px; height: 23px; flex: none; }
+.baum .a-licht { animation: funkeln 2.4s ease-in-out infinite alternate; }
+.baum .a-licht:nth-of-type(2n) { animation-delay: -1.2s; }
+@keyframes funkeln { from { opacity: 0.35; } to { opacity: 1; } }
 
 /* ── Fuss ───────────────────────────────────────────────────── */
 .site-footer {
@@ -214,119 +145,96 @@ main { flex: 1; padding: 14px var(--rand) 16px; }
 .site-footer strong { color: rgba(255,255,255,0.82); }
 
 @media (prefers-reduced-motion: reduce) {
-  .weg, .w-pfeil, .a-pfeil, .fach-klein, .advent { transition: none; }
-  .advent .a-licht { animation: none; }
-  .advent:hover, .advent:focus-visible { transform: none; }
-  .weg:hover, .weg:focus-visible { transform: none; }
+  .fach, .wege { transition: none; }
+  .fach:hover, .fach:focus-within { transform: none; }
+  .baum .a-licht { animation: none; }
 }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <a class="advent" href="advent/" aria-label="Adventskalender der Klassen" title="Adventskalender">
-    <svg viewBox="0 0 34 38" aria-hidden="true">
-      <rect x="14.5" y="31" width="5" height="6" rx="1" fill="#6d4728"/>
-      <path d="M17 4 L24 14 H21 L27 23 H23.5 L30 32 H4 L10.500 23 H7 L13 14 H10 Z" fill="#1d5c45"/>
-      <path d="M17 0.500 L18.300 3.600 21.600 3.900 19.100 6.100 19.900 9.400 17 7.600 14.100 9.400 14.900 6.100 12.400 3.900 15.700 3.600 Z" fill="#e0a520"/>
-      <circle class="a-licht" cx="15" cy="15" r="1.700" fill="#c1121f"/>
-      <circle class="a-licht" cx="20.500" cy="20" r="1.700" fill="#f2c14e"/>
-      <circle class="a-licht" cx="12.500" cy="24" r="1.700" fill="#f2c14e"/>
-      <circle class="a-licht" cx="22" cy="28" r="1.700" fill="#c1121f"/>
-      <circle class="a-licht" cx="15.500" cy="29" r="1.700" fill="#ffffff"/>
-    </svg>
-  </a>
-  <!-- Text in EIN span: .hero-ew ist ein Flex-Container mit gap — einzelne <strong>
-       würden sonst zu eigenen Flex-Items mit Lücken davor und danach. -->
-  <div class="hero-ew"><span>Sekundarstufe I · Berufsmaturität <strong>T</strong>echnik,
-    <strong>A</strong>rchitektur, <strong>L</strong>ife <strong>S</strong>ciences —
-    <strong>TALS</strong></span></div>
   <h1><span class="m">Mathematik</span> und <span class="p">Physik</span> begreifbar</h1>
-  <div class="hero-satz">
-    <p>Kostenlose Lehrmittel für die Berufsmaturität nach RLP-BM 2030 — dazu Mathematik
-      für die Sekundarstufe I und die erweiterte Allgemeinbildung.</p>
-    <p>Themenseiten zum freien Lernen, Leitprogramme Schritt für Schritt, dazu Clips,
-      Simulationen und Werkzeuge — alles mit derselben Schreibweise und gegenseitig verlinkt.</p>
-  </div>
 </header>
 
 <main>
-  <div class="reihe">
-    <!-- Sek I und EA stehen bewusst ausserhalb von FAECHER: eine schmale, ruhige Spalte
-         links, ein einziger Link statt der Knöpfe. -->
-    <div class="spalte-klein">
-    <a class="fach fach-klein f-sek1-mathe" href="https://sek1-mathe.begreifbar.ch/">
-      <span class="f-marke">Sekundarstufe I</span>
-      <span class="f-titel">Mathematik <span class="w-pfeil" aria-hidden="true">→</span></span>
-      <span class="f-text">Zahlen, Gleichungen, Flächen und Körper — die Grundlagen
-        vor der Berufsmaturität.</span>
-      <span class="f-adresse">sek1-mathe.begreifbar.ch</span>
-    </a>
-    <a class="fach fach-klein f-ea-mathe" href="https://ea-mathe.begreifbar.ch/">
-      <span class="f-marke">Erweiterte Allgemeinbildung</span>
-      <span class="f-titel">Mathematik <span class="w-pfeil" aria-hidden="true">→</span></span>
-      <span class="f-text">Grundoperationen, Algebra, Bruchterme, Gleichungen und
-        Geometrie — zwei Unterrichtsblöcke mit Trainern und Quiz.</span>
-      <span class="f-adresse">ea-mathe.begreifbar.ch</span>
-    </a>
-    </div>
-
   <div class="faecher">
-    <!-- FAECHER:ANFANG — neue Kacheln haengt scripts/neue-subdomain.py vor FAECHER:ENDE ein -->
+    <!-- FAECHER:ANFANG -->
 
-    <article class="fach f-mathe" aria-labelledby="t-mathe">
-      <span class="f-marke">Grundlagen- und Schwerpunktfach</span>
-      <h2 class="f-titel" id="t-mathe"><a class="f-link" href="https://mathe.begreifbar.ch/">Mathematik</a></h2>
-      <p class="f-text">Arithmetik und Algebra, Gleichungen, Funktionen, Datenanalyse
-        und Geometrie — von der Termstruktur bis zur Vektorgeometrie.</p>
-      <div class="wege">
-        <a class="weg" href="https://mathe.begreifbar.ch/">Themenseite</a>
+    <article class="fach f-sek1-mathe">
+      <h2 class="f-titel"><a class="f-haupt" href="https://sek1-mathe.begreifbar.ch/">Sek I</a></h2>
+      <p class="f-text">Mathematik: Stoff aufarbeiten, Vorbereitung auf die BM-Aufnahmeprüfung</p>
+    </article>
+
+    <article class="fach f-ea-mathe">
+      <h2 class="f-titel"><a class="f-haupt" href="https://ea-mathe.begreifbar.ch/">Erweiterte Allgemeinbildung</a></h2>
+      <p class="f-text">Mathematik: Vorbereitung auf die BM2</p>
+    </article>
+
+    <article class="fach f-mathe">
+      <h2 class="f-titel"><a class="f-haupt" href="https://mathe.begreifbar.ch/">Mathematik</a></h2>
+      <p class="f-text">BM-Stoff TALS</p>
+      <nav class="wege" aria-label="Mathematik: weitere Seiten">
         <a class="weg" href="https://mathe.begreifbar.ch/clips.html">Clips</a>
         <a class="weg" href="https://mathe.begreifbar.ch/leitprogramme.html">Leitprogramme</a>
         <a class="weg" href="https://mathe.begreifbar.ch/simulationen.html">Simulationen</a>
         <a class="weg" href="https://mathe.begreifbar.ch/werkzeuge.html">Werkzeuge</a>
         <a class="weg" href="https://mathe.begreifbar.ch/praesentationen.html">Präsentationen</a>
-      </div>
-      <div class="f-adresse"><a class="f-link" href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></div>
+      </nav>
     </article>
 
-    <article class="fach f-physik" aria-labelledby="t-physik">
-      <span class="f-marke">Schwerpunktfach</span>
-      <h2 class="f-titel" id="t-physik"><a class="f-link" href="https://physik.begreifbar.ch/">Physik</a></h2>
-      <p class="f-text">Mechanik, Thermodynamik, Wellen und Elektrizität — dieselbe
-        Machart, dieselben Werkzeuge, dasselbe Vorgehen beim Lösen.</p>
-      <div class="wege">
-        <a class="weg" href="https://physik.begreifbar.ch/">Themenseite</a>
+    <article class="fach f-physik">
+      <h2 class="f-titel"><a class="f-haupt" href="https://physik.begreifbar.ch/">Physik</a></h2>
+      <p class="f-text">BM-Stoff TALS</p>
+      <nav class="wege" aria-label="Physik: weitere Seiten">
         <a class="weg" href="https://physik.begreifbar.ch/clips.html">Clips</a>
         <a class="weg" href="https://physik.begreifbar.ch/leitprogramme.html">Leitprogramme</a>
         <a class="weg" href="https://physik.begreifbar.ch/simulationen.html">Simulationen</a>
         <a class="weg" href="https://physik.begreifbar.ch/werkzeuge.html">Werkzeuge</a>
         <a class="weg" href="https://physik.begreifbar.ch/praesentationen.html">Präsentationen</a>
-      </div>
-      <div class="f-adresse"><a class="f-link" href="https://physik.begreifbar.ch/">physik.begreifbar.ch</a></div>
+      </nav>
     </article>
 
     <!-- FAECHER:ENDE -->
   </div>
-  </div>
 
+  <!-- Aktuelles und Prüfungen liegen in diesem Repo (advent/, projektwoche/, pruefungen/). -->
   <div class="unten">
-    <a class="anlass" href="projektwoche/"
-       aria-label="Projektwoche IDM 2027 — vier Tage, ein eigenes Produkt im Netz">
-      <span class="a-titel">Projektwoche IDM 2027 <span class="a-pfeil" aria-hidden="true">→</span></span>
-      <span class="a-text">Vier Tage, ein eigenes Produkt im Netz</span>
-    </a>
+    <section class="kasten" aria-labelledby="t-aktuell">
+      <h2 class="k-titel" id="t-aktuell">Aktuelles</h2>
+      <ul>
+        <li><a href="advent/"><svg class="baum" viewBox="0 0 34 38" aria-hidden="true"><rect x="14.5" y="31" width="5" height="6" rx="1" fill="#6d4728"/><path d="M17 4 L24 14 H21 L27 23 H23.5 L30 32 H4 L10.500 23 H7 L13 14 H10 Z" fill="#1d5c45"/><path d="M17 0.500 L18.300 3.600 21.600 3.900 19.100 6.100 19.900 9.400 17 7.600 14.100 9.400 14.900 6.100 12.400 3.900 15.700 3.600 Z" fill="#e0a520"/><circle class="a-licht" cx="15" cy="15" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="20.500" cy="20" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="12.500" cy="24" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="22" cy="28" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="15.500" cy="29" r="1.700" fill="#ffffff"/></svg>Adventskalender</a></li>
+        <li><a href="projektwoche/">Projektwoche IDM 2027</a></li>
+      </ul>
+    </section>
 
-    <p class="hinweis"><strong>Für wen das gemacht ist:</strong> Lernende der Sekundarstufe I
-      und der Berufsmaturität TALS, die den Stoff Schritt für Schritt aufbauen oder damit herumprobieren wollen — und
-      Lehrpersonen, die Leitprogramme oder einzelne Seiten im Unterricht einsetzen. Alles ist
-      frei nutzbar unter CC BY-NC 4.0.</p>
+    <section class="kasten" aria-labelledby="t-pruefungen">
+      <h2 class="k-titel" id="t-pruefungen">Prüfungen</h2>
+      <div class="k-spalten">
+        <div class="f-mathe">
+          <h3 class="k-fach">Mathematik</h3>
+          <ul>
+            <li><a href="pruefungen/#mathe-aufnahme">Aufnahmeprüfung BM</a></li>
+            <li><a href="pruefungen/#mathe-bm">BM-Abschlussprüfungen</a></li>
+            <li><a href="pruefungen/#mathe-passerelle">Passerelle</a></li>
+            <li><a href="pruefungen/#mathe-matura">Matura</a></li>
+          </ul>
+        </div>
+        <div class="f-physik">
+          <h3 class="k-fach">Physik</h3>
+          <ul>
+            <li><a href="pruefungen/#physik-bm">BM-Abschlussprüfungen</a></li>
+            <li><a href="pruefungen/#physik-passerelle">Passerelle</a></li>
+            <li><a href="pruefungen/#physik-matura">Matura</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
 <footer class="site-footer">
-  <p><strong>begreifbar.ch</strong> — Lernmaterial für die Sekundarstufe I und die Berufsmaturität Technik, Architektur, Life Sciences</p>
-  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+    <p><strong>begreifbar.ch</strong> · © 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
   <p><a href="https://mathe.begreifbar.ch/feedback.html">Kontakt &amp; Feedback</a> · <a href="https://mathe.begreifbar.ch/rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
   <p>Keine Cookies · Kein Tracking</p>
 </footer>

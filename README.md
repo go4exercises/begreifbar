@@ -11,7 +11,8 @@ und keine Drittanbieter.
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | die Startseite, CSS inline. Links eine schmale Spalte mit zwei kleinen Kacheln: Sek I (`sek1-mathe.begreifbar.ch`, Petrol) und, seit 23.11.2026, EA Mathematik der IDM (`ea-mathe.begreifbar.ch`, Aubergine; Aufbau des Repos siehe `~/TODO-ea-mathe.md`) |
+| `index.html` | die Startseite, CSS inline. Seit 24.12.2026 bewusst knapp: Titel, vier gleiche Kacheln (Sek I · Petrol, Erweiterte Allgemeinbildung · Aubergine, Mathematik · Blau, Physik · Bernstein; je ein Link auf die Subdomain) und darunter zwei Kästen, deren Ziele in diesem Repo liegen: «Aktuelles» (`advent/`, `projektwoche/`) und «Prüfungen» (`pruefungen/`) |
+| `pruefungen/` | Prüfungen, seit 24.12.2026: eine Seite mit einem Abschnitt je Prüfung — Mathematik `#mathe-aufnahme`, `#mathe-bm`, `#mathe-passerelle`, `#mathe-matura`; Physik `#physik-bm`, `#physik-passerelle`, `#physik-matura`. Die Startseite springt direkt auf diese Anker. **Noch leer** («Folgt.») und darum `noindex`; mit dem ersten Inhalt `noindex` entfernen. Dateien gehören in diesen Ordner |
 | `schriften.css` + `schriften/` | die drei Schriften der Startseite, lokal ausgeliefert — eigene Kopie, weil dieses Repo nicht auf die Wurzel des Mathe-Repos zugreifen kann. Seit 21.10.2026 liegen hier auch die Schriften der Beispielseiten (Bricolage Grotesque, STIX Two Text, IBM Plex Sans und Mono; je mit OFL-Lizenz), eingebunden über `projektwoche/beispiele/schriften.css` |
 | `CNAME` | `begreifbar.ch` — eine Zeile, LF, kein BOM |
 | `favicon.svg` | Platzhalter-Zeichen: zwei Balken in Mathe-Blau und Physik-Bernstein |
@@ -21,7 +22,7 @@ und keine Drittanbieter.
 | `projektwoche/werkstatt/` | Entstehung von begreifbar und Einsteiger-Anleitung (Weg A Claude-App, Weg B Ubuntu + Claude Code), mit `einrichten.sh` und `CLAUDE-vorlage.md` |
 | `projektwoche/leiste.js` | mitlaufende Sprungleiste ab 1100 px für werkstatt/, themen/, kickoff/ — baut sich aus h2, Tagesköpfen und nummerierten `details` |
 | `projektwoche/kickoff/` | Entwurf für den Kick-off im Januar 2027 — **bewusst nirgends verlinkt** und `noindex`, bis Daten, Altersfrage und Abo geklärt sind; Platzhalter ⟪…⟫ |
-| `advent/` | Adventskalender der Klassen (seit 1.12.2026), erreichbar über den Tannenbaum oben rechts im Kopf der Startseite (`.advent`, bewusst ohne Text). `advent/index.html` ist die weihnachtliche Auswahlseite: je Klasse eine Christbaumkugel, die den Kalender in einem eigenen Tab öffnet. Die sechs Kalender (`bm12025a`, `bm22026a` Physik; `bm22026c`, `ea2025`, `ea2026c`, `vk2026c` Mathe) stammen aus `~/advent.zip`, Fassung des Auftraggebers; angepasst: Google Fonts und MathJax-CDN durch `advent/schriften.css` (Mountains of Christmas, Nunito, Caveat, Great Vibes in `/schriften/`) und `../projektwoche/beispiele/mathjax/tex-svg.js` ersetzt, `noindex` und Favicon ergänzt, in `vk2026c` Türchen 22 ein `<` in der Lösung maskiert (`&lt;`, sonst verschluckt der Browser den Rest als Tag). Türchen öffnen nach Datum (Dezember, Tag ≤ heute), Lösung ab dem Folgetag; `#vorschau` zeigt alles, `#tag-12` spielt einen Tag vor. Der Stand liegt je Kalender in `localStorage` (`<klasse>-advent`) |
+| `advent/` | Adventskalender der Klassen (seit 1.12.2026), erreichbar über «Aktuelles» auf der Startseite (Tannenbaum `.baum` vor dem Link). `advent/index.html` ist die weihnachtliche Auswahlseite: je Klasse eine Christbaumkugel, die den Kalender in einem eigenen Tab öffnet. Die sechs Kalender (`bm12025a`, `bm22026a` Physik; `bm22026c`, `ea2025`, `ea2026c`, `vk2026c` Mathe) stammen aus `~/advent.zip`, Fassung des Auftraggebers; angepasst: Google Fonts und MathJax-CDN durch `advent/schriften.css` (Mountains of Christmas, Nunito, Caveat, Great Vibes in `/schriften/`) und `../projektwoche/beispiele/mathjax/tex-svg.js` ersetzt, `noindex` und Favicon ergänzt, in `vk2026c` Türchen 22 ein `<` in der Lösung maskiert (`&lt;`, sonst verschluckt der Browser den Rest als Tag). Türchen öffnen nach Datum (Dezember, Tag ≤ heute), Lösung ab dem Folgetag; `#vorschau` zeigt alles, `#tag-12` spielt einen Tag vor. Der Stand liegt je Kalender in `localStorage` (`<klasse>-advent`) |
 | `.nojekyll` | schaltet die Jekyll-Verarbeitung ab, wie im Mathe-Repo |
 
 ## Ändern
@@ -110,22 +111,20 @@ die Fachfarben zwischen `<!-- FACHFARBEN:ANFANG -->` und `<!-- FACHFARBEN:ENDE -
 das Skript schreibt genau dorthin. Von Hand geht es genauso: eine Kachel kopieren,
 Klasse `f-<fach>` vergeben und eine Farbzeile ergänzen.
 
-Jede BM-Kachel trägt seit 24.11.2026 schlichte Knöpfe (`.wege` → `.weg`), je einen
-pro Angebot des Fachs, direkt verlinkt: Themenseite, Clips, Leitprogramme,
-Simulationen, Werkzeuge und Präsentationen (Physik seit 30.11.2026). Titel und Adresse der Kachel (`.f-link`) führen ebenfalls
-auf die Themenseite. Kommt im Fach-Repo ein Angebot dazu, hier einen Knopf ergänzen.
+**Stand 24.12.2026:** Alle vier Kacheln stehen zwischen den `FAECHER`-Marken und sind
+gleich gebaut: Titel als Link über die ganze Kachel (`.f-haupt`), eine Zeile Text
+(`.f-text`). Bei Mathematik und Physik kommt `.wege` dazu — Clips, Leitprogramme,
+Simulationen, Werkzeuge, Präsentationen als Textlinks, **nur beim Überfahren oder mit
+der Tastatur sichtbar**; ohne Maus (Touch) entfallen sie. Kommt im Fach-Repo ein Angebot
+dazu, dort einen `.weg` ergänzen.
 
-**Sek1- und EA-Mathe sind die Ausnahme:** Die Kacheln stehen bewusst *ausserhalb* der
-`FAECHER`-Marken als schmale, ruhige Spalte links (`.spalte-klein` → `.fach-klein`).
-Jede ist ein einziger Link ohne Knöpfe, weil das Angebot kleiner ist und die
-BM-Fächer im Vordergrund stehen sollen.
+**Achtung Skript:** `scripts/neue-subdomain.py` hängt noch die Kachel im alten Aufbau
+ein (`.f-marke`, Knöpfe, `.f-adresse`) — diese Klassen gibt es hier nicht mehr. Nach
+einem Skriptlauf die neue Kachel von Hand an eine bestehende angleichen, oder das
+Skript im Mathe-Repo nachziehen.
 
-Das Raster ist auf `repeat(auto-fit, minmax(340px, 1fr))` gestellt und trägt zwei
-Fächer so gut wie fünf. **Was nicht mitwächst, ist die Prosa:** Überschrift,
-Seitentitel, Beschreibung, Kopfzeile, Zielgruppe und Fuss nennen die Fächer und
-Stufen namentlich (seit Sek1-Mathe: «Sekundarstufe I und Berufsmaturität», keine
-Anzahl mehr). Kommt ein Fach oder eine Stufe dazu, gehört das nachgezogen — das
-Skript listet beim Einfügen die betroffenen Zeilen auf.
+Die Seite hat kaum Prosa; Stufen und Fächer nennen nur noch Seitentitel, Beschreibung
+(`description`, `og:description`) und die Kacheln selbst.
 
 ## Pflege
 
