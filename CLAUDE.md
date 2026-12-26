@@ -2,7 +2,7 @@
 
 Dieses Repo ist die Startseite `begreifbar.ch` und zugleich ihre Auslieferung über GitHub
 Pages (README.md). Daneben liegen die Repos der Lehrmittel: `../tals-mathe`,
-`../tals-physik`, `../sek1-mathe`.
+`../tals-physik`, `../sek1-mathe`, `../ea-mathe`.
 
 ## Andere Repos: lesen ja, schreiben nie
 
@@ -23,3 +23,13 @@ Pages (README.md). Daneben liegen die Repos der Lehrmittel: `../tals-mathe`,
   dortige Sitzung ihn ohne Rückfrage abarbeiten kann.
 - **«Schreib mir ein HOWTO / einen Auftrag für Repo X»** heisst: die Anleitung schreiben,
   nicht die Arbeit ausführen. Im Zweifel fragen.
+
+## Feste Entscheide für dieses Repo
+
+- **Nur committen, nie pushen.** Den Push macht der Auftraggeber.
+- **Keine Originalaufgabentexte von Prüfungen veröffentlichen** (Entscheid vom 26.12.2026).
+  Gelieferte Präsentationen vor dem Einbinden bereinigen; Trainingsprüfungen enthalten
+  nur eigene Aufgaben mit klarem Abstand zum Original. Einzelheiten: README.md, Zeilen
+  «Urheberrecht Prüfungen» und «Zwölf Trainingsprüfungen».
+- **Keine fremden Server:** Schriften, KaTeX und MathJax liegen im Repo.
+- Wer etwas an Aufbau oder Dateien ändert, führt README.md im selben Commit nach.

@@ -3,9 +3,10 @@
 Dieses Repo ist die **einzige Quelle** der Startseite und zugleich ihre
 Auslieferung über GitHub Pages: `main` / Wurzel, `CNAME` = `begreifbar.ch`,
 Enforce HTTPS an. Ein eigenes Repo, weil GitHub Pages eine Domain an genau ein
-Repo bindet und `mathe.begreifbar.ch` bzw. `physik.begreifbar.ch` an *TALS-Mathe*
-und *TALS-Physik* hängen. Die Seite hat keine Abhängigkeiten in die Fach-Repos
-und keine Drittanbieter.
+Repo bindet und die Lehrmittel je an ihrem eigenen hängen: `mathe.begreifbar.ch`
+(`tals-mathe`), `physik.begreifbar.ch` (`tals-physik`), `sek1-mathe.begreifbar.ch`
+(`sek1-mathe`) und `ea-mathe.begreifbar.ch` (`ea-mathe`). Die Seite hat keine
+Abhängigkeiten in die Fach-Repos und keine Drittanbieter.
 
 ## Inhalt
 
@@ -13,14 +14,14 @@ und keine Drittanbieter.
 |---|---|
 | `index.html` | die Startseite, CSS inline. Seit 24.12.2026 bewusst knapp: Titel mit zwei Sätzen Einleitung, vier gleiche Kacheln (Mathematik Sek 1 · Petrol, Mathematik EA · Aubergine, Mathematik BM TALS · Blau, Physik BM TALS · Bernstein; je ein Link auf die Subdomain) und darunter zwei kleine Kästen, deren Ziele in diesem Repo liegen: «Aktuelles» (`advent/`, `projektwoche/`) und «Prüfungen · im Aufbau» (ein einziger Link auf `pruefungen/`, bewusst ohne Direktlinks auf einzelne Prüfungen) |
 | `ueber/` | «Über begreifbar»: für wen, Lizenz, Entstehung (Link auf `projektwoche/werkstatt/`), Kontakt. Verlinkt im Fuss der Startseite und der Prüfungsseite |
-| `pruefungen/` | Prüfungen, seit 24.12.2026: eine Seite mit einem Abschnitt je Prüfung — Mathematik `#mathe-aufnahme`, `#mathe-bm`, `#mathe-passerelle`, `#mathe-matura`; Physik `#physik-bm`, `#physik-passerelle`, `#physik-matura`. Im Kopf steht «im Aufbau» — entfernen, wenn die Seite gefüllt ist, ebenso «im Aufbau» im Kasten der Startseite. Gefüllt sind Mathematik-Passerelle, Mathematik-Matura und Physik-Matura (je eine Tabelle Jahr × Frühling/Sommer, fehlende Prüfung als «—»). Aufbau als Raster `.raster`: links Mathematik, rechts Physik, gleiche Prüfung auf gleicher Höhe (Klassen `r1`–`r4`; Physik hat keine Aufnahmeprüfung BM, die Zelle bleibt leer); am Handy zuerst alle Mathematik, dann alle Physik. Zuoberst **ein** Hinweis `.quelle` für die ganze Seite: die Aufgabenstellungen sind nicht wiedergegeben; verlinkt ist die SBFI-Seite «Prüfungsaufgaben aus vergangenen Prüfungssessionen», wo das SBFI sie mit Passwort auf Antrag abgibt. Bewusst **kein** Link auf private Sammlungen wie arndludwig.de: das SBFI schränkt den Zugang unter Berufung auf das URG ausdrücklich ein; die übrigen vier Abschnitte zeigen «Folgt.» |
+| `pruefungen/` | Prüfungen, seit 24.12.2026: eine Seite mit einem Abschnitt je Prüfung — Mathematik `#mathe-aufnahme`, `#mathe-bm`, `#mathe-passerelle`, `#mathe-matura`; Physik `#physik-bm`, `#physik-passerelle`, `#physik-matura`. Im Kopf steht «im Aufbau» — entfernen, wenn die Seite gefüllt ist, ebenso «im Aufbau» im Kasten der Startseite. Gefüllt sind Mathematik-Passerelle, Mathematik-Matura und Physik-Matura (je eine Tabelle Jahr × Frühling/Sommer, fehlende Prüfung als «—», darunter die Zeile `.training` mit den vier Trainingsprüfungen); die übrigen vier Abschnitte zeigen «Folgt.». Aufbau als Raster `.raster`: links Mathematik, rechts Physik, gleiche Prüfungsart auf gleicher Höhe (Klassen `r1`–`r4`; Physik hat keine Aufnahmeprüfung BM, die Zelle bleibt leer); am Handy zuerst alle Mathematik, dann alle Physik. Zuoberst **ein** Hinweis `.quelle` für die ganze Seite: Bei den Prüfungen nach Jahr sind die Aufgabenstellungen nicht wiedergegeben; verlinkt ist die SBFI-Seite «Prüfungsaufgaben aus vergangenen Prüfungssessionen», wo das SBFI sie mit Passwort auf Antrag abgibt. Bewusst **kein** Link auf private Sammlungen wie arndludwig.de: das SBFI schränkt den Zugang unter Berufung auf das URG ausdrücklich ein |
 | `pruefungen/mathe-matura/` | Schweizerische Maturitätsprüfung Mathematik, normales Niveau, 2020–2026, je Frühling und Sommer: 14 Präsentationen (`<jahr>-fruehling.html`, `<jahr>-sommer.html`) aus `~/Matura-Mathematik-Praesentationen-2020-2026.zip`, Fassung des Auftraggebers. Angepasst: Dateinamen gekürzt, Google Fonts durch `pruefungen/schriften.css` (Atkinson Hyperlegible, Bitter in `/schriften/`) und KaTeX-CDN durch `pruefungen/katex/` ersetzt, Favicon ergänzt; die Übersichtsseite des ZIP ist durch die Tabelle in `pruefungen/index.html` ersetzt. Sie öffnen im neuen Tab |
 | `pruefungen/mathe-passerelle/` | Schweizerische Ergänzungsprüfung Passerelle, Mathematik, 2020–2026: 13 Präsentationen (Frühling 2026 gibt es nicht) aus `Passerelle-Mathematik-Praesentationen-2020-2026.zip` (26.12.2026, Fassung des Auftraggebers); gleich angepasst wie `mathe-matura/` |
 | `pruefungen/physik-matura/` | Schweizerische Maturitätsprüfung Physik, Grundlagenfach, 2024–2026: 6 Präsentationen aus `Matura-Physik-Praesentationen-2024-2026.zip` (26.12.2026, Fassung des Auftraggebers); gleich angepasst wie `mathe-matura/` |
-| **Urheberrecht Prüfungen** | **Keine Originalaufgabentexte veröffentlichen** (Entscheid des Auftraggebers, 26.12.2026). In allen 33 Präsentationen ist darum jeder Block `.orig` (Aufgabentext, Kontext, fachspezifische Anweisungen) durch den Satz «Die Aufgabenstellung steht in der Originalprüfung.» ersetzt; es bleiben eigene Kurztitel, Punkte, Tipps, Visualisierungen, Lösungsschritte und Resultate. Die gelieferten ZIP enthalten die Originaltexte noch — **neue oder neu gelieferte Präsentationen vor dem Einbinden gleich behandeln** (`.orig` leeren, «Originaltext»/«Originalwortlaut» in Etikett, `claude:search` und Hinweiszeile anpassen). Offen: nachgezeichnete Originalabbildungen in den Visualisierungen, und der Commit `7e9931c` (Mathematik-Matura mit Originaltext) liegt in der gepushten Git-Geschichte |
+| **Urheberrecht Prüfungen** | **Keine Originalaufgabentexte veröffentlichen** (Entscheid des Auftraggebers, 26.12.2026). In allen 33 Präsentationen nach Jahr (nicht in den Trainingsprüfungen, die haben eigene Aufgaben) ist darum jeder Block `.orig` (Aufgabentext, Kontext, fachspezifische Anweisungen) durch den Satz «Die Aufgabenstellung steht in der Originalprüfung.» ersetzt; es bleiben eigene Kurztitel, Punkte, Tipps, Visualisierungen, Lösungsschritte und Resultate. Die gelieferten ZIP enthalten die Originaltexte noch — **neue oder neu gelieferte Präsentationen vor dem Einbinden gleich behandeln** (`.orig` leeren, «Originaltext»/«Originalwortlaut» in Etikett, `claude:search` und Hinweiszeile anpassen). Offen: nachgezeichnete Originalabbildungen in den Visualisierungen, und der Commit `7e9931c` (Mathematik-Matura mit Originaltext) liegt in der gepushten Git-Geschichte |
 | `pruefungen/*/training-1.html` … `training-4.html` | **Zwölf Trainingsprüfungen** (26.12.2026), je vier in `mathe-matura/`, `mathe-passerelle/` und `physik-matura/`: eigene Aufgaben von begreifbar.ch, kein Originaltext. Aufbau, Themenfolge, Lernziele und Punkte je Aufgabe folgen je einer der vier jüngsten Prüfungen (Matura Mathematik und Physik: 1 = Sommer 2026, 2 = Frühling 2026, 3 = Sommer 2025, 4 = Frühling 2025; Passerelle: 1 = Sommer 2026, 2 = Sommer 2025, 3 = Frühling 2025, 4 = Sommer 2024), mit eigenen Einkleidungen, Zahlen, Figuren und meist anderer Fragerichtung. **Beim Ändern den Abstand zum Original wahren:** blosses Austauschen von Zahlen genügt nicht. Lösbar mit Formelsammlung und den zugelassenen einfachen Taschenrechnern (kein Gleichungslöser, keine Grafik). Gleiches Foliengerüst und dieselbe Engine wie die übrigen Präsentationen, aber `.orig` enthält hier den eigenen Aufgabentext. Alle Resultate nachgerechnet und in einem zweiten Durchgang unabhängig gelöst (check-quali); Zeitbedarf geschätzt, nicht mit Lernenden erprobt. Die Dateien sind die Quelle, sie werden direkt bearbeitet. Verlinkt in der Zeile `.training` des jeweiligen Abschnitts |
 | `pruefungen/katex/` | KaTeX 0.16.9 (MIT, `LICENSE` daneben) aus dem npm-Paket: `katex.min.js`, `katex.min.css`, `auto-render.min.js` und die woff2-Schriften — für alle Präsentationen unter `pruefungen/` |
-| `schriften.css` + `schriften/` | die drei Schriften der Startseite, lokal ausgeliefert — eigene Kopie, weil dieses Repo nicht auf die Wurzel des Mathe-Repos zugreifen kann. Seit 21.10.2026 liegen hier auch die Schriften der Beispielseiten (Bricolage Grotesque, STIX Two Text, IBM Plex Sans und Mono; je mit OFL-Lizenz), eingebunden über `projektwoche/beispiele/schriften.css` |
+| `schriften.css` + `schriften/` | alle Schriften, lokal ausgeliefert — eigene Kopie, weil dieses Repo nicht auf die Wurzel des Mathe-Repos zugreifen kann. `schriften/` ist der gemeinsame Ordner, die Lizenz liegt je Schrift daneben. Vier Stylesheets binden daraus ein: `schriften.css` (Source Serif 4, Source Sans 3, JetBrains Mono: Startseite, `ueber/`, `pruefungen/index.html`, `projektwoche/`), `projektwoche/beispiele/schriften.css` (dazu Bricolage Grotesque, STIX Two Text, IBM Plex Sans und Mono), `advent/schriften.css` (Mountains of Christmas, Nunito, Caveat, Great Vibes) und `pruefungen/schriften.css` (Atkinson Hyperlegible, Bitter: Präsentationen) |
 | `CNAME` | `begreifbar.ch` — eine Zeile, LF, kein BOM |
 | `favicon.svg` | Platzhalter-Zeichen: zwei Balken in Mathe-Blau und Physik-Bernstein |
 | `projektwoche/` | Projektwoche IDM 2027: Ergänzung zur Ausschreibung (Eckdaten, Lernziele, Eigenleistung, Lehrpersonen), Beispiele als Titelkacheln (einfachere lokal; anspruchsvollere: zuerst vier lokale — Schrägbild-Werkstatt, Transformationslabor, Zeitstrahl, Funktionsfinder —, dann fünf Seiten auf Physik und Mathe; alle im neuen Tab; darüber der Hinweis, dass das eigene Produkt nichts mit Mathe oder Physik zu tun haben muss und begreifbar.ch selbst ein grösseres Beispiel ist — eine Website mit mehr oder weniger Bewegung genügt) und Wegweiser |
@@ -34,12 +35,12 @@ und keine Drittanbieter.
 
 ## Ändern
 
-Direkt hier im Repo bearbeiten, committen, pushen — Pages baut aus `main` /
-Wurzel, nach ein bis zwei Minuten ist die Änderung live. Es gibt keine zweite
+Direkt hier im Repo bearbeiten und committen. **Den Push macht der Auftraggeber**;
+danach baut Pages aus `main` / Wurzel, nach ein bis zwei Minuten ist die Änderung live. Es gibt keine zweite
 Kopie mehr; der frühere Ordner `apex-startseite/` im Mathe-Repo ist seit
 08.10.2026 entfernt.
 
-**Danach prüfen:** `curl -s https://begreifbar.ch/ | grep -c googleapis` muss `0`
+**Nach dem Push prüfen:** `curl -s https://begreifbar.ch/ | grep -c googleapis` muss `0`
 ergeben, und im Netzwerk-Tab darf keine Anfrage an einen fremden Host stehen.
 
 ## Aufsetzen (erledigt, zur Dokumentation)
@@ -54,16 +55,8 @@ ergeben, und im Netzwerk-Tab darf keine Anfrage an einen fremden Host stehen.
 5. Warten, bis GitHub das Zertifikat ausgestellt hat (bis zu 24 h), dann
    **Enforce HTTPS** anhaken.
 
-Die DNS-Einträge stehen schon (Phase 1): vier A- und vier AAAA-Records am Apex,
-`www` als CNAME. Es fehlt ausschliesslich das Repo, das die Domain beansprucht.
-
-~~**Solange das nicht gemacht ist, zeigen `begreifbar.ch` und `www.begreifbar.ch`
-eine Zertifikatswarnung** — die Namen lösen bereits auf GitHub Pages auf, aber
-kein Repo beansprucht sie, also liefert GitHub das Platzhalter-Zertifikat
-`CN=*.github.io` aus und dahinter eine 404.~~
-
-**Erledigt.** Gemessen am 31.8.2026: Zertifikat gültig, Enforce HTTPS aktiv, keine
-Warnung mehr.
+Die DNS-Einträge: vier A- und vier AAAA-Records am Apex, `www` als CNAME. Gemessen am
+31.8.2026: Zertifikat gültig, Enforce HTTPS aktiv, keine Warnung mehr.
 
 ### `www` mitnehmen
 
@@ -75,7 +68,7 @@ Aufsetzen einmal `curl -I https://www.begreifbar.ch/` prüfen.
 ## Was bewusst nicht drin ist
 
 - **Kein `og:image`.** Ein Vorschaubild müsste diese Seite zeigen, nicht eines
-  der beiden Fächer; `og-bild.png` aus dem Mathe-Repo trägt «Mathe begreifbar»
+  der Fächer; `og-bild.png` aus dem Mathe-Repo trägt «Mathe begreifbar»
   und wäre hier falsch. Link-Vorschauen zeigen vorerst nur Titel und Text. Wenn
   du eines willst: `.claude/tools/build-bilder.mjs` im Mathe-Repo ist die
   Vorlage, dort ist der Aufbau in ~40 Zeilen HTML beschrieben.
@@ -135,10 +128,19 @@ Die Seite hat kaum Prosa; Stufen und Fächer nennen nur noch Seitentitel, Beschr
 
 ## Pflege
 
-Die Seite nennt die Fächer, aber keine Kapitel — sie muss also nicht
+Die Startseite nennt die Fächer, aber keine Kapitel — sie muss also nicht
 mitwachsen, wenn in Mathe oder Physik Teilgebiete dazukommen. Zu ändern ist sie
 nur, wenn ein Fach dazukommt, eine Adresse wechselt oder die Fachbeschreibung
 nicht mehr stimmt.
+
+**Prüfungen:** Kommt eine Session dazu, braucht es die Präsentation ohne Originaltext
+(Zeile «Urheberrecht Prüfungen») und eine Tabellenzeile in `pruefungen/index.html`.
+Kontrolle, beide Zahlen müssen gleich sein:
+
+```bash
+grep -ho '<div class="orig"' pruefungen/*/20*.html | wc -l
+grep -ho 'in der Originalprüfung\.</p></div>' pruefungen/*/20*.html | wc -l
+```
 
 **Projektwoche:** Von den «anspruchsvolleren» Beispielen liegt die Schrägbild-Werkstatt hier
 im Repo; die übrigen zeigen auf fünf Seiten in Mathe und Physik (Bungee-Sprung, Fall und
