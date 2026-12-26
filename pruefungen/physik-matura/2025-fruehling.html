@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matura Physik Frühling 2025</title>
+<meta name="claude:search" content="Animierte Präsentation zur Schweizerischen Maturitätsprüfung Physik, Grundlagenfach, Frühling 2025. Jede Aufgabe steht im Originalwortlaut; Tipps, bewegliche Visualisierungen und ein schrittweiser Lösungsweg mit Begründungen lassen sich einblenden. Foliensatz im Querformat mit Zurück, Weiter, Index und Vollbild.">
+<link rel="stylesheet" href="../schriften.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<style>
+/* Layout: feste Bühne 1600×900, auf das Fenster skaliert; links Aufgabe/Tipps/Lösung, rechts Visualisierung */
+:root{
+  --bg:#eef1f8; --paper:#ffffff; --ink:#16233b; --mute:#5a6780; --line:#d5dbe8; --acc:#1d5fd1; --accbg:#e6eefc;
+  --tip:#a65a05; --tipbg:#fff3d9; --why:#6b3fa0; --whybg:#f3ecfb; --ok:#17794a; --okbg:#e3f5eb;
+  --c1:#17794a; --c2:#c8322b; --c3:#1d5fd1; --c4:#d9860b; --c5:#6b3fa0;
+  --fd:"Bitter",Georgia,serif; --fb:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);font-size:21px;line-height:1.38;display:flex;flex-direction:column}
+#top{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute)}
+#top b{font-family:var(--fd);color:var(--ink);font-size:18px}
+#top .sp{flex:1}
+#deck{flex:1;position:relative;min-height:0}
+#bar{height:58px;flex:none;display:flex;align-items:center;gap:10px;padding:0 30px;border-top:1px solid var(--line);font-size:17px}
+#bar button,.bb button,.vb{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 15px}
+#bar button:hover,.bb button:hover,.vb:hover{border-color:var(--acc)}
+#bar .prim{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+#prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 12px}
+#prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#cnt{color:var(--mute);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+.slide{position:absolute;inset:0;padding:22px 30px 14px;display:none;flex-direction:column;gap:14px}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;gap:14px;flex:none}
+.sh h2{font-family:var(--fd);font-size:31px;margin:0;text-wrap:balance}
+.tag{background:var(--acc);color:var(--paper);border-radius:7px;padding:2px 11px;font-weight:700;font-size:18px;white-space:nowrap}
+.pts{color:var(--mute);font-size:18px;white-space:nowrap}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 632px;gap:24px}
+.L{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding-right:6px}
+.orig{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:9px 18px;font-size:20px}
+.orig::before{content:"Originaltext";display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.orig p{margin:.25em 0}
+.orig .ctx{color:var(--mute);font-size:18px}
+.orig .ctx::before{content:"Kontext: ";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.orig .sub{padding-left:1.6em;text-indent:-1.6em}
+.orig .sub2{padding-left:3.6em;text-indent:-2em}
+.bb{display:flex;flex-wrap:wrap;gap:7px;font-size:16.5px}
+.bb button{padding:6px 12px}
+.bb button[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc)}
+.bb .t[aria-pressed="true"]{background:var(--tipbg);border-color:var(--tip)}
+.bb .go{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+.tip,.note{display:none;background:var(--tipbg);border-radius:9px;padding:8px 15px;font-size:19px;animation:pop .3s ease}
+.tip.on,.note.on{display:block}
+.tip b:first-child{color:var(--tip)}
+.note{background:transparent;border:1.5px dashed var(--line);color:var(--mute);font-size:17px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.steps li{display:none;counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 50px;position:relative;font-size:19px}
+.steps li.on{display:block;animation:pop .35s ease}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:27px;height:27px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700;font-size:16px;display:grid;place-items:center}
+.steps li>b{display:block;font-size:16px;color:var(--mute);font-weight:400}
+.wb{float:right;margin:0 0 2px 10px;border:1.5px solid var(--why);color:var(--why);background:transparent;border-radius:14px;font-size:14px;padding:1px 11px}
+.wb[aria-pressed="true"]{background:var(--whybg)}
+.why{display:none;clear:both;margin:6px 0 1px;background:var(--whybg);border-radius:8px;padding:6px 12px;font-size:17px}
+.why.on{display:block;animation:pop .3s ease}
+.why::before{content:"Begründung: ";color:var(--why);font-weight:700}
+.alt{display:none;background:var(--accbg);border-radius:9px;padding:8px 15px;font-size:18px;animation:pop .3s ease}
+.alt.on{display:block}
+.alt b:first-child{color:var(--acc)}
+.res{display:none;background:var(--okbg);border:1.5px solid var(--ok);border-radius:10px;padding:8px 16px;font-size:20px}
+.res.on{display:block;animation:pop .4s ease}
+.res::before{content:"Ergebnis ";color:var(--ok);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.R{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.R.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;color:var(--mute);text-align:center}
+.R.empty button{border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:9px 20px;font-weight:700}
+.R .vopen{align-self:flex-start;border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:8px 18px;font-weight:700;font-size:17px}
+.vcv{display:block;border-radius:8px;touch-action:none}
+.vcap{font-size:15px;color:var(--mute);margin:0}
+.vctl{display:flex;flex-direction:column;gap:5px;font-size:16px}
+.sl{display:grid;grid-template-columns:150px 1fr 118px;align-items:center;gap:10px}
+.sl input{width:100%;accent-color:var(--acc)}
+.sl output{font-variant-numeric:tabular-nums;text-align:right}
+.vrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.vb{font-size:15px;padding:4px 12px}
+.vout{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:6px 11px;font-size:16px;min-height:34px}
+.vout b{color:var(--acc)}
+.vout .hit{color:var(--ok);font-weight:700}
+
+.full .orig{font-size:20px;max-width:1260px}
+.full .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.title{justify-content:center;gap:20px;padding-left:110px}
+.title h1{font-family:var(--fd);font-size:68px;line-height:1.08;margin:0;max-width:1200px;text-wrap:balance}
+.title .k{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:19px}
+.title dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:0;font-size:20px;max-width:1150px}
+.title dt{color:var(--mute)} .title dd{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:10px;font-size:17px}
+.keys span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 13px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid6 a{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:inherit;display:block}
+.grid6 a:hover{border-color:var(--acc)}
+.grid6 b{font-family:var(--fd);display:block}
+.grid6 span{color:var(--mute);font-size:17px}
+table.rt{border-collapse:collapse;font-size:16.5px;width:100%;align-self:start}
+table.rt .katex{font-size:1em}
+table.rt td,table.rt th{border-bottom:1px solid var(--line);padding:2px 10px;text-align:left;vertical-align:top}
+table.rt th{color:var(--mute);font-weight:400;font-size:15px}
+.two,.full .body.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+#idx{position:absolute;inset:46px 0 58px;background:var(--bg);z-index:5;padding:22px 30px;overflow-y:auto;display:none}
+#idx.on{display:block}
+#idx h3{font-family:var(--fd);margin:14px 0 6px;font-size:20px}
+#idx .il{display:flex;flex-wrap:wrap;gap:8px}
+#idx button{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 14px;font-size:17px;text-align:left}
+#idx button.cur{border-color:var(--acc);background:var(--accbg)}
+.katex{font-size:1.06em}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="top"><b>Physik begreifbar</b><span>Präsentationen · Maturitätsprüfung Physik Frühling 2025</span><span class="sp"></span><span id="where"></span></div>
+<div id="deck">
+<section class="slide title" id="start" data-t="Titel">
+  <div class="k">Schweizerische Maturitätsprüfung · Session Winter 2025 (Frühling 2025)</div>
+  <h1>Physik, Grundlagenfach: alle sieben Aufgaben Schritt für Schritt</h1>
+  <dl>
+    <dt>Prüfungsort</dt><dd>Zürich und Pfäffikon SZ</dd>
+    <dt>Dauer</dt><dd>80 Minuten</dd>
+    <dt>Hilfsmittel</dt><dd>Formelsammlung, Periodensystem und Taschenrechner gemäss Vorgaben Schweizerische Maturitätskommission SMK</dd>
+    <dt>Punkte</dt><dd>Maximal 65 Punkte. Zur Erreichung der Note 6 ist nicht die volle Punktzahl erforderlich.</dd>
+    <dt>Lösungen</dt><dd>Resultate mit dem Lösungsschlüssel abgeglichen. 5 Versehen des Schlüssels (Teilaufgaben 3 a1, 3 c1, 3 c2, 6 b21, 7 b) sind auf den Folien vermerkt.</dd>
+    <dt>Prüfungsautoren</dt><dd>René Weiss, Christoph Meier</dd>
+  </dl>
+  <div class="keys"><span>→ oder Leertaste: nächster Schritt</span><span>←: zurück</span><span>T: Tipp</span><span>V: Visualisierung</span><span>B: Begründungen</span><span>I: Index</span><span>F: Vollbild</span></div>
+</section>
+
+<section class="slide full" id="anweisungen" data-t="Hinweise und Übersicht">
+  <div class="sh"><h2>Hinweise des Deckblatts und Übersicht</h2></div>
+  <div class="body">
+    <div class="orig" style="font-size:17.5px;max-width:none">
+      <p>Antworten, Lösungen und Resultate sind direkt auf die Aufgabenblätter zu schreiben. <u>Bitte unterstreichen Sie jeweils Ihr Resultat</u>. Sollten Sie mehr Platz als vorgesehen benötigen, ist dafür hinten eine leere Zusatzseite beigefügt. Machen Sie auf dem Aufgabenblatt unbedingt einen entsprechenden verbalen Hinweis. Eigene Zusatzblätter dürfen nicht verwendet werden.</p>
+      <p>Eine <b>formale</b> Lösung muss nur gegeben werden, wo dies ausdrücklich verlangt ist. Der Lösungsweg muss ersichtlich sein, ein Resultat ohne Herleitung ergibt keine Punkte. Das Resultat darf dann nur noch gegebene Grössen enthalten.</p>
+      <p>Bei den <b>numerischen</b> Lösungen <u>muss</u> der Rechenweg ebenfalls ersichtlich sein, auch wenn zur Berechnung ein Rechner verwendet wird – ein Resultat ohne Herleitung ergibt keine Punkte. Resultate müssen eine sinnvolle physikalische Einheit enthalten und eine sinnvolle Genauigkeit aufweisen (d. h. die richtige Anzahl signifikanter Stellen). Für die Fallbeschleunigung g dürfen Sie 10&nbsp;m/s<sup>2</sup> verwenden.</p>
+      <p><b>Verbale</b> Antworten sollen in klaren Sätzen in korrektem Deutsch gegeben werden.</p>
+      <p>Bemühen Sie sich in Ihrem eigenen Interesse um eine klare Darstellung und leserliche Schrift – Unleserliches und Unverständliches ergibt keine Punkte.</p>
+      <p>Die Serie umfasst 7 Aufgaben, das Punktemaximum beträgt 65 Punkte. Zur Erreichung der Note 6 ist nicht die volle Punktzahl erforderlich.</p>
+    </div>
+    <div class="grid6" style="grid-template-columns:repeat(4,1fr)">
+      <a href="#a1"><b>Aufgabe 1 · 10&nbsp;P</b><span>Hagelschutz</span></a>
+      <a href="#a2"><b>Aufgabe 2 · 10&nbsp;P</b><span>Stoss und Reibung</span></a>
+      <a href="#a3"><b>Aufgabe 3 · 10&nbsp;P</b><span>Getränke im Becher</span></a>
+      <a href="#a4"><b>Aufgabe 4 · 10&nbsp;P</b><span>Wasserdampf und Abwärme</span></a>
+      <a href="#a5"><b>Aufgabe 5 · 10&nbsp;P</b><span>Metalldraht als Widerstand</span></a>
+      <a href="#a6"><b>Aufgabe 6 · 9&nbsp;P</b><span>Strom und Magnetfeld</span></a>
+      <a href="#a7"><b>Aufgabe 7 · 6&nbsp;P</b><span>Glasprisma</span></a>
+    </div>
+    <p class="vcap">Die Kurztitel der Aufgaben sind ergänzt, im Original stehen nur Nummern. Unterteilungen wie a11) formal und a12) numerisch stehen gemeinsam auf einer Folie. Gerechnet wird mit \(g=10\,\mathrm{m/s^2}\), der Lösungsschlüssel verwendet \(9.81\,\mathrm{m/s^2}\). So ist jede Teilaufgabe aufgebaut: Originaltext, dann nach Wunsch Tipps und eine bewegliche Visualisierung, dann der Lösungsweg Schritt für Schritt mit einblendbaren Begründungen.</p>
+  </div>
+</section>
+
+<!-- ===================== AUFGABE 1 ===================== -->
+<section class="slide full" id="a1" data-t="Aufgabe 1: ganze Aufgabe" data-g="Aufgabe 1 · Hagelschutz">
+  <div class="sh"><span class="tag">Aufgabe 1</span><span class="pts">10 Punkte</span><h2>Hagelschutz</h2></div>
+  <div class="body two"><div class="orig" style="font-size:17.5px">
+    <p>Im Handel sind <b>Hagelschutzabdeckungen</b> für Autos erhältlich: zwischen zwei Folien ist eine Kunststoffplatte eingefügt (<i>Figur 1</i>).</p>
+    <p class="sub">a) Gemäss Hersteller schützt eine solche Abdeckung das zugedeckte Auto ‘vor Hagelkörnern bis 1.2&nbsp;g Masse und 70&nbsp;km/h Fallgeschwindigkeit’.</p>
+    <p class="sub2">a1) Beim Aufprall mit 70&nbsp;km/h wird das Hagelkorn durch die Abdeckung auf 4.0&nbsp;mm Weg zum Stillstand abgebremst. Wie gross ist dabei die Verzögerung (negative Beschleunigung)?<br>a11) formal <i>(1&nbsp;P.)</i> &nbsp; a12) numerisch <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">a2) Wie gross ist die bremsende Kraft, die dabei auf das Hagelkorn einwirkt (nur numerisch)? <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">a3) Wie lang dauert dieses Abbremsen?<br>a31) formal <i>(1&nbsp;P.)</i> &nbsp; a32) numerisch <i>(1&nbsp;P.)</i></p>
+    <p class="sub">b) Bei Aufgabe a) ist ‘von Hagelkörnern mit 70&nbsp;km/h Fallgeschwindigkeit’ die Rede.</p>
+    <p class="sub2">b1) Aus welcher Höhe muss ein Körper <u>frei</u> fallen, damit er die Geschwindigkeit 70&nbsp;km/h erreicht?<br>b11) formal <i>(1&nbsp;P.)</i> &nbsp; b12) numerisch <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">b2) Die bei Aufgabe a) erwähnten Hagelkörner von 1.2&nbsp;g Masse entstehen in einigen Kilometern Höhe. Wegen des Luftwiderstands bewegen sich die Hagelkörner danach nicht im freien Fall, sondern über weite Strecken mit 70&nbsp;km/h.<br>
+      b21) Sind die Hagelkörner dabei im Kräftegleichgewicht? Begründen Sie Ihre Antwort und führen Sie das Gesetz auf, das hier die entscheidende Rolle spielt. <i>(1.5&nbsp;P.)</i><br>
+      b22) Wie gross ist die dabei wirkende Kraft des Luftwiderstandes (nur numerisch, aber mit Begründung)? <i>(1.5&nbsp;P.)</i></p>
+  </div>
+  <div class="R" data-auto="fig1"><p class="vcap">Figur 1, nachgezeichnet: Schnitt durch die Abdeckung.</p></div></div>
+</section>
+
+<section class="slide sub" id="a1-a1" data-fig="fig1" data-t="1 a1" data-tag="Aufgabe 1 a1" data-p="2 P" data-h="Verzögerung beim Aufprall" data-viz="h1a1">
+  <div class="orig"><p class="ctx">Eine Abdeckung schützt ‘vor Hagelkörnern bis 1.2&nbsp;g Masse und 70&nbsp;km/h Fallgeschwindigkeit’.</p>
+    <p>a1) Beim Aufprall mit 70&nbsp;km/h wird das Hagelkorn durch die Abdeckung auf 4.0&nbsp;mm Weg zum Stillstand abgebremst. Wie gross ist dabei die Verzögerung (negative Beschleunigung)?</p>
+    <p>a11) formal <i>(1&nbsp;P.)</i> &nbsp;&nbsp; a12) numerisch <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Bekannt sind Anfangsgeschwindigkeit, Endgeschwindigkeit 0 und Bremsweg. Welche Formel der gleichmässig beschleunigten Bewegung kommt ohne die Zeit aus?</div>
+  <div class="tip"><b>Tipp 2:</b> \(v^2=2as\). Vor dem Einsetzen km/h in m/s und mm in m umrechnen.</div>
+  <ol class="steps">
+    <li><b>a11) formal</b>\(v^2=2\,a\,s\;\Rightarrow\;a=\dfrac{v^2}{2s}\)
+      <p class="why">Annahme: Die Verzögerung ist konstant. Bremsen von \(v\) auf 0 ist die Umkehrung des Beschleunigens von 0 auf \(v\), es gilt dieselbe Formel für den Betrag. Das Resultat enthält nur gegebene Grössen.</p></li>
+    <li><b>Einheiten umrechnen</b>\(v=70\,\mathrm{km/h}=\dfrac{70}{3.6}\,\mathrm{m/s}\approx19.44\,\mathrm{m/s},\qquad s=4.0\,\mathrm{mm}=4.0\cdot10^{-3}\,\mathrm{m}\)</li>
+    <li><b>a12) numerisch</b>\(a=\dfrac{(19.44\,\mathrm{m/s})^2}{2\cdot 4.0\cdot10^{-3}\,\mathrm{m}}\approx47\,260\,\mathrm{m/s^2}\approx 4.7\cdot10^4\,\mathrm{m/s^2}\)
+      <p class="why">70&nbsp;km/h und 4.0&nbsp;mm haben je zwei signifikante Stellen, also auch das Resultat.</p></li>
+  </ol>
+  <div class="res">\(a=\dfrac{v^2}{2s}\approx 4.7\cdot10^4\,\mathrm{m/s^2}\), der Bewegung entgegengerichtet</div>
+  <div class="note">Als negative Beschleunigung geschrieben: \(a\approx-4.7\cdot10^4\,\mathrm{m/s^2}\). Stolperstein: Wer 70 statt 19.44 einsetzt, erhält einen 13-mal zu grossen Wert.</div>
+</section>
+
+<section class="slide sub" id="a1-a2" data-t="1 a2" data-tag="Aufgabe 1 a2" data-p="1 P" data-h="Bremsende Kraft auf das Hagelkorn" data-viz="h1a2">
+  <div class="orig"><p class="ctx">Hagelkorn 1.2&nbsp;g, 70&nbsp;km/h, auf 4.0&nbsp;mm abgebremst.</p>
+    <p>a2) Wie gross ist die bremsende Kraft, die dabei auf das Hagelkorn einwirkt (nur numerisch)? <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Masse und Verzögerung sind bekannt. Welches Gesetz verbindet sie mit der Kraft?</div>
+  <div class="tip"><b>Tipp 2:</b> \(F=m\,a\), die Masse in kg einsetzen.</div>
+  <ol class="steps">
+    <li><b>Kraftgesetz</b>\(F=m\cdot a\)
+      <p class="why">Zweites Newtonsches Gesetz: Die resultierende Kraft ist Masse mal Beschleunigung.</p></li>
+    <li><b>Einsetzen</b>\(F=1.2\cdot10^{-3}\,\mathrm{kg}\cdot 47\,260\,\mathrm{m/s^2}\approx56.7\,\mathrm{N}\)
+      <p class="why">Mit einem genaueren Zwischenresultat aus a1) weiterrechnen, erst am Schluss auf zwei Stellen runden.</p></li>
+  </ol>
+  <div class="alt"><b>2. Weg, Energie:</b> Die Bremskraft verrichtet auf 4.0&nbsp;mm die ganze Bewegungsenergie als Arbeit: \(F=\dfrac{\frac12 mv^2}{s}=\dfrac{0.227\,\mathrm{J}}{4.0\cdot10^{-3}\,\mathrm{m}}\approx57\,\mathrm{N}\).</div>
+  <div class="res">\(F\approx 57\,\mathrm{N}\), nach oben gerichtet</div>
+  <div class="note">Genau genommen ist 57&nbsp;N die resultierende Kraft. Die Gewichtskraft des Hagelkorns beträgt nur 0.012&nbsp;N und ist daneben vernachlässigbar.</div>
+</section>
+
+<section class="slide sub" id="a1-a3" data-t="1 a3" data-tag="Aufgabe 1 a3" data-p="2 P" data-h="Dauer des Abbremsens" data-viz="h1a3">
+  <div class="orig"><p class="ctx">Hagelkorn 1.2&nbsp;g, 70&nbsp;km/h, auf 4.0&nbsp;mm abgebremst.</p>
+    <p>a3) Wie lang dauert dieses Abbremsen?</p><p>a31) formal <i>(1&nbsp;P.)</i> &nbsp;&nbsp; a32) numerisch <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie gross ist die mittlere Geschwindigkeit, wenn \(v\) gleichmässig auf 0 sinkt?</div>
+  <div class="tip"><b>Tipp 2:</b> \(s=\tfrac12\,v\,t\). Diese Fläche unter dem \(t\)-\(v\)-Diagramm nach \(t\) auflösen.</div>
+  <ol class="steps">
+    <li><b>Ansatz</b>\(s=\bar v\cdot t=\dfrac{v}{2}\cdot t\)
+      <p class="why">Bei konstanter Verzögerung von \(v\) auf 0 ist die mittlere Geschwindigkeit \(\tfrac{v}{2}\).</p></li>
+    <li><b>a31) formal</b>\(t=\dfrac{2s}{v}\)
+      <p class="why">So kommen nur gegebene Grössen vor. Das Zwischenresultat \(a\) wird nicht gebraucht, ein Fehler aus a1) wirkt sich nicht aus.</p></li>
+    <li><b>a32) numerisch</b>\(t=\dfrac{2\cdot4.0\cdot10^{-3}\,\mathrm{m}}{19.44\,\mathrm{m/s}}\approx4.1\cdot10^{-4}\,\mathrm{s}\)</li>
+  </ol>
+  <div class="alt"><b>2. Weg, mit der Verzögerung:</b> \(v=a\,t\;\Rightarrow\;t=\dfrac{v}{a}=\dfrac{v}{v^2/(2s)}=\dfrac{2s}{v}\); numerisch \({\dfrac{19.44\,\mathrm{m/s}}{47\,260\,\mathrm{m/s^2}}\approx4.1\cdot10^{-4}\,\mathrm{s}}\).</div>
+  <div class="res">\(t=\dfrac{2s}{v}\approx 4.1\cdot10^{-4}\,\mathrm{s}=0.41\,\mathrm{ms}\)</div>
+</section>
+
+<section class="slide sub" id="a1-b1" data-t="1 b1" data-tag="Aufgabe 1 b1" data-p="2 P" data-h="Fallhöhe für 70 km/h" data-viz="h1b1">
+  <div class="orig"><p class="ctx">b) Bei Aufgabe a) ist ‘von Hagelkörnern mit 70&nbsp;km/h Fallgeschwindigkeit’ die Rede.</p>
+    <p>b1) Aus welcher Höhe muss ein Körper <u>frei</u> fallen, damit er die Geschwindigkeit 70&nbsp;km/h erreicht?</p><p>b11) formal <i>(1&nbsp;P.)</i> &nbsp;&nbsp; b12) numerisch <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> «Frei» heisst ohne Luftwiderstand. Die Beschleunigung ist dann \(g\).</div>
+  <div class="tip"><b>Tipp 2:</b> Energieerhaltung: \(m\,g\,h=\tfrac12\,m\,v^2\).</div>
+  <ol class="steps">
+    <li><b>Energieerhaltung</b>\(m\,g\,h=\tfrac12\,m\,v^2\)
+      <p class="why">Ohne Luftwiderstand wird die Lageenergie vollständig in Bewegungsenergie umgewandelt. Die Masse kürzt sich weg.</p></li>
+    <li><b>b11) formal</b>\(h=\dfrac{v^2}{2g}\)</li>
+    <li><b>b12) numerisch</b>\(h=\dfrac{(19.44\,\mathrm{m/s})^2}{2\cdot10\,\mathrm{m/s^2}}\approx18.9\,\mathrm{m}\approx 19\,\mathrm{m}\)
+      <p class="why">\(g=10\,\mathrm{m/s^2}\) ist laut Deckblatt erlaubt. Mit \(9.81\,\mathrm{m/s^2}\) sind es 19.3&nbsp;m, gerundet ebenfalls 19&nbsp;m.</p></li>
+  </ol>
+  <div class="alt"><b>2. Weg, Kinematik:</b> Dieselbe Formel wie in a1) mit \(a=g\) und \(s=h\): \(v^2=2\,g\,h\;\Rightarrow\;h=\dfrac{v^2}{2g}\).</div>
+  <div class="res">\(h=\dfrac{v^2}{2g}\approx 19\,\mathrm{m}\)</div>
+</section>
+
+<section class="slide sub" id="a1-b21" data-t="1 b21" data-tag="Aufgabe 1 b21" data-p="1.5 P" data-h="Kräftegleichgewicht beim Fallen?" data-viz="h1b21">
+  <div class="orig"><p class="ctx">b2) Die bei Aufgabe a) erwähnten Hagelkörner von 1.2&nbsp;g Masse entstehen in einigen Kilometern Höhe. Wegen des Luftwiderstands bewegen sich die Hagelkörner danach nicht im freien Fall, sondern über weite Strecken mit 70&nbsp;km/h.</p>
+    <p>b21) Sind die Hagelkörner dabei im Kräftegleichgewicht? Begründen Sie Ihre Antwort und führen Sie das Gesetz auf, das hier die entscheidende Rolle spielt. <i>(1.5&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Ändert sich die Geschwindigkeit auf diesen weiten Strecken? In Betrag oder Richtung?</div>
+  <div class="tip"><b>Tipp 2:</b> Kräftegleichgewicht heisst nicht Stillstand. Was sagt das Trägheitsgesetz?</div>
+  <ol class="steps">
+    <li><b>Beobachtung</b>Bewegung geradlinig mit konstanter Geschwindigkeit, Beschleunigung also null.</li>
+    <li><b>Gesetz</b>Trägheitsgesetz (1. Newtonsches Gesetz): Ist die Summe aller Kräfte null, ändern sich Betrag und Richtung der Geschwindigkeit nicht, und umgekehrt.
+      <p class="why">Der Umkehrschluss ist hier nötig: aus der gleichförmigen Bewegung auf die Kräfte.</p></li>
+    <li><b>Schluss</b>Gewichtskraft (nach unten) und Luftwiderstand (nach oben) sind gleich gross.</li>
+  </ol>
+  <div class="alt"><b>2. Weg, 2. Newtonsches Gesetz:</b> Bei konstanter Geschwindigkeit ist \(a=0\). Nach \(F_\text{res}=m\,a\) ist dann auch die resultierende Kraft null.</div>
+  <div class="res">Ja. Trägheitsgesetz: Geschwindigkeit konstant, also resultierende Kraft null.</div>
+  <div class="note">Stolperstein: Eine resultierende Kraft braucht es nur, um die Geschwindigkeit zu ändern.</div>
+</section>
+
+<section class="slide sub" id="a1-b22" data-t="1 b22" data-tag="Aufgabe 1 b22" data-p="1.5 P" data-h="Kraft des Luftwiderstandes" data-viz="h1b22">
+  <div class="orig"><p class="ctx">b2) Hagelkörner von 1.2&nbsp;g Masse bewegen sich über weite Strecken mit 70&nbsp;km/h.</p>
+    <p>b22) Wie gross ist die dabei wirkende Kraft des Luftwiderstandes (nur numerisch, aber mit Begründung)? <i>(1.5&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Verwenden Sie b21). Eine Formel für den Luftwiderstand ist nicht nötig.</div>
+  <div class="tip"><b>Tipp 2:</b> \(F_L=F_G=m\,g\) mit der Masse in kg.</div>
+  <ol class="steps">
+    <li><b>Begründung</b>Im Kräftegleichgewicht ist der Luftwiderstand gleich gross wie die Gewichtskraft: \(F_L=F_G\)
+      <p class="why">Auf das fallende Korn wirken nur diese zwei Kräfte (der Auftrieb in Luft ist vernachlässigbar). Ihre Summe ist nach b21) null.</p></li>
+    <li><b>Rechnung</b>\(F_L=m\,g=1.2\cdot10^{-3}\,\mathrm{kg}\cdot10\,\mathrm{m/s^2}=0.012\,\mathrm{N}\)</li>
+  </ol>
+  <div class="res">\(F_L=0.012\,\mathrm{N}=12\,\mathrm{mN}\), nach oben gerichtet</div>
+  <div class="note">Vergleich mit a2): Die Abdeckung bremst mit 57&nbsp;N, also mit einer fast 5000-mal grösseren Kraft.</div>
+</section>
+
+<!-- ===================== AUFGABE 2 ===================== -->
+<section class="slide full" id="a2" data-t="Aufgabe 2: ganze Aufgabe" data-g="Aufgabe 2 · Stoss und Reibung">
+  <div class="sh"><span class="tag">Aufgabe 2</span><span class="pts">10 Punkte</span><h2>Stoss und Reibung</h2></div>
+  <div class="body two"><div class="orig" style="font-size:18.5px">
+    <p>Hinweis: die Aufgaben a) und b) sind voneinander unabhängig.</p>
+    <p>Eine Kugel (Masse 0.50&nbsp;kg) rollt mit 4.0&nbsp;m/s auf einen Klotz (Masse 4.0&nbsp;kg) zu (<i>Figur 2</i>).</p>
+    <p class="sub">a) Die Kugel prallt auf den Klotz. Danach bewegt sich dieser mit 0.60&nbsp;m/s. Wie bewegt sich die Kugel nach dem Aufprall? Beantworten Sie diese Frage unter Verwendung des Begriffs Impuls.</p>
+    <p class="sub2">a1) Beschreiben Sie <u>verbal</u> Ihre Lösungsidee und begründen Sie sie. <i>(2&nbsp;P.)</i></p>
+    <p class="sub2">a2) Berechnen Sie formal die Geschwindigkeit der Kugel nach dem Aufprall. <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">a3) Berechnen Sie numerisch die Geschwindigkeit der Kugel nach dem Aufprall und ergänzen Sie den unten begonnenen Antwortsatz.<br>Nach dem Aufprall bewegt sich die Kugel mit ………...…… nach <span style="white-space:nowrap">…………….. .</span> <i>(2&nbsp;P.)</i></p>
+    <p class="sub">b) Nach dem Aufprall hat der Klotz die Geschwindigkeit 0.60&nbsp;m/s und gerät auf die leicht geneigte Ebene (<i>Figur 3</i>). Auf dieser rutscht er nach unten und kommt nach 3.0&nbsp;m und 0.10&nbsp;m tiefer zum Stillstand.<br>Wie gross ist die während des Rutschens wirkende Reibungskraft?<br>Diese Aufgabe kann unter Verwendung des Begriffs ‘Energie’ gelöst werden.</p>
+    <p class="sub2">b1) Beschreiben Sie <u>verbal</u> Ihre Lösungsidee und begründen Sie sie. <i>(2&nbsp;P.)</i></p>
+    <p class="sub2">b2) Berechnen Sie formal die Grösse der Reibungskraft. <i>(2&nbsp;P.)</i></p>
+    <p class="sub2">b3) Berechnen Sie numerisch die Grösse der Reibungskraft. <i>(1&nbsp;P.)</i></p>
+  </div>
+  <div class="R" data-auto="fig23"><p class="vcap">Figuren 2 und 3, nachgezeichnet (nicht massstäblich).</p></div></div>
+</section>
+
+<section class="slide sub" id="a2-a1" data-fig="fig2" data-t="2 a1" data-tag="Aufgabe 2 a1" data-p="2 P" data-h="Lösungsidee mit dem Impuls" data-viz="z2a1">
+  <div class="orig"><p class="ctx">Eine Kugel (Masse 0.50&nbsp;kg) rollt mit 4.0&nbsp;m/s auf einen Klotz (Masse 4.0&nbsp;kg) zu.</p>
+    <p>a) Die Kugel prallt auf den Klotz. Danach bewegt sich dieser mit 0.60&nbsp;m/s. Wie bewegt sich die Kugel nach dem Aufprall? Beantworten Sie diese Frage unter Verwendung des Begriffs Impuls.</p>
+    <p>a1) Beschreiben Sie <u>verbal</u> Ihre Lösungsidee und begründen Sie sie. <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Grösse bleibt bei jedem Stoss erhalten, auch wenn Bewegungsenergie verloren geht?</div>
+  <div class="tip"><b>Tipp 2:</b> Vergleichen Sie den Gesamtimpuls von Kugel und Klotz vor und nach dem Aufprall.</div>
+  <ol class="steps">
+    <li><b>Idee</b>Impulserhaltung: Der Gesamtimpuls ist vor und nach dem Aufprall gleich gross.</li>
+    <li><b>Begründung</b>Während des sehr kurzen Stosses wirken praktisch nur die Kräfte zwischen Kugel und Klotz, also keine äusseren Kräfte in Bewegungsrichtung.
+      <p class="why">Nach dem Wechselwirkungsgesetz sind die beiden Kräfte gleich gross und entgegengesetzt. Was der Klotz an Impuls gewinnt, verliert die Kugel. Gewichts- und Normalkraft heben sich auf.</p></li>
+    <li><b>Vorgehen</b>Vom Gesamtimpuls (vorher nur Kugel) den Impuls des Klotzes nachher abziehen. Der Rest, geteilt durch die Kugelmasse, ist die Geschwindigkeit der Kugel. Das Vorzeichen gibt die Richtung an.
+      <p class="why">Der Impuls ist ein Vektor. Positiv heisst hier: nach rechts, in der ursprünglichen Richtung der Kugel.</p></li>
+  </ol>
+  <div class="res">Impulserhaltung: Impuls der Kugel nachher = Gesamtimpuls vorher − Impuls des Klotzes nachher.</div>
+  <div class="note">Energieerhaltung hilft nicht: Der Stoss ist nicht elastisch, von 4.0&nbsp;J bleiben 0.88&nbsp;J Bewegungsenergie.</div>
+</section>
+
+<section class="slide sub" id="a2-a2" data-fig="fig2" data-t="2 a2" data-tag="Aufgabe 2 a2" data-p="1 P" data-h="Geschwindigkeit der Kugel, formal" data-viz="z2a2">
+  <div class="orig"><p class="ctx">Kugel 0.50&nbsp;kg mit 4.0&nbsp;m/s, Klotz 4.0&nbsp;kg in Ruhe; nachher Klotz mit 0.60&nbsp;m/s.</p>
+    <p>a2) Berechnen Sie formal die Geschwindigkeit der Kugel nach dem Aufprall. <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Bezeichnungen festlegen: Kugel \(m_1,\,v_1,\,u_1\) und Klotz \(m_2,\,u_2\) (\(v\) vorher, \(u\) nachher).</div>
+  <div class="tip"><b>Tipp 2:</b> Der Klotz ruht vorher, sein Impuls ist dann null.</div>
+  <ol class="steps">
+    <li><b>Impulserhaltung</b>\(m_1v_1=m_1u_1+m_2u_2\)
+      <p class="why">Links steht der Gesamtimpuls vorher (nur Kugel), rechts der Gesamtimpuls nachher. Alle Geschwindigkeiten nach rechts positiv.</p></li>
+    <li><b>Nach u₁ auflösen</b>\(m_1u_1=m_1v_1-m_2u_2\;\Rightarrow\;u_1=\dfrac{m_1v_1-m_2u_2}{m_1}\)
+      <p class="why">\(u_1\) bleibt mit positivem Vorzeichen im Ansatz. Die Richtung ergibt sich aus der Rechnung, sie muss nicht geraten werden.</p></li>
+  </ol>
+  <div class="res">\(u_1=\dfrac{m_1v_1-m_2u_2}{m_1}=v_1-\dfrac{m_2}{m_1}\,u_2\)</div>
+</section>
+
+<section class="slide sub" id="a2-a3" data-fig="fig2" data-t="2 a3" data-tag="Aufgabe 2 a3" data-p="2 P" data-h="Geschwindigkeit der Kugel, numerisch" data-viz="z2a3">
+  <div class="orig"><p class="ctx">Kugel 0.50&nbsp;kg mit 4.0&nbsp;m/s, Klotz 4.0&nbsp;kg in Ruhe; nachher Klotz mit 0.60&nbsp;m/s.</p>
+    <p>a3) Berechnen Sie numerisch die Geschwindigkeit der Kugel nach dem Aufprall und ergänzen Sie den unten begonnenen Antwortsatz.</p>
+    <p>Nach dem Aufprall bewegt sich die Kugel mit ………...…… nach <span style="white-space:nowrap">…………….. .</span> <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Berechnen Sie zuerst die beiden Impulse in \(\mathrm{kg\,m/s}\). Welcher ist grösser?</div>
+  <div class="tip"><b>Tipp 2:</b> Ein negatives Resultat ist kein Fehler, sondern die Antwort auf die Frage nach der Richtung.</div>
+  <ol class="steps">
+    <li><b>Impulse</b>\(m_1v_1=0.50\,\mathrm{kg}\cdot4.0\,\mathrm{m/s}=2.0\,\mathrm{kg\,m/s},\qquad m_2u_2=4.0\,\mathrm{kg}\cdot0.60\,\mathrm{m/s}=2.4\,\mathrm{kg\,m/s}\)</li>
+    <li><b>Einsetzen</b>\(u_1=\dfrac{2.0\,\mathrm{kg\,m/s}-2.4\,\mathrm{kg\,m/s}}{0.50\,\mathrm{kg}}=-0.80\,\mathrm{m/s}\)
+      <p class="why">Der Klotz hat nachher mehr Impuls, als die Kugel vorher hatte. Das geht nur, wenn die Kugel einen Impuls in Gegenrichtung hat.</p></li>
+    <li><b>Vorzeichen deuten</b>Minus heisst: entgegen der ursprünglichen Richtung, also nach links.</li>
+  </ol>
+  <div class="res">Nach dem Aufprall bewegt sich die Kugel mit <b>0.80&nbsp;m/s</b> nach <b>links</b> (zurück).</div>
+</section>
+
+<section class="slide sub" id="a2-b1" data-fig="fig3" data-t="2 b1" data-tag="Aufgabe 2 b1" data-p="2 P" data-h="Lösungsidee mit der Energie" data-viz="z2b1">
+  <div class="orig"><p>b) Nach dem Aufprall hat der Klotz die Geschwindigkeit 0.60&nbsp;m/s und gerät auf die leicht geneigte Ebene (<i>Figur 3</i>). Auf dieser rutscht er nach unten und kommt nach 3.0&nbsp;m und 0.10&nbsp;m tiefer zum Stillstand.</p>
+    <p>Wie gross ist die während des Rutschens wirkende Reibungskraft?</p>
+    <p>Diese Aufgabe kann unter Verwendung des Begriffs ‘Energie’ gelöst werden.</p>
+    <p>b1) Beschreiben Sie <u>verbal</u> Ihre Lösungsidee und begründen Sie sie. <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Energieformen hat der Klotz oben? Was ist davon unten noch übrig?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Reibungskraft wirkt längs des ganzen Rutschwegs. Wie hängt ihre Arbeit mit Kraft und Weg zusammen?</div>
+  <ol class="steps">
+    <li><b>Anfang und Schluss</b>Oben hat der Klotz kinetische und (bezogen auf den Haltepunkt) potenzielle Energie. Am Schluss sind beide null.</li>
+    <li><b>Begründung</b>Energie geht nicht verloren. Die ganze mechanische Energie wurde durch die Reibungsarbeit in innere Energie (Wärme) umgewandelt.
+      <p class="why">Die Normalkraft steht senkrecht auf der Bewegung und verrichtet keine Arbeit. Es bleibt nur die Reibungskraft.</p></li>
+    <li><b>Vorgehen</b>Reibungsarbeit = Reibungskraft mal Rutschweg. Also: gesamte Anfangsenergie durch den Rutschweg teilen.
+      <p class="why">Voraussetzung: Die Reibungskraft ist auf dem ganzen Weg gleich gross. Das ist auf einer ebenen Fläche mit konstanter Neigung der Fall.</p></li>
+  </ol>
+  <div class="res">Energieerhaltung: kinetische + potenzielle Energie am Anfang = Reibungsarbeit auf 3.0&nbsp;m.</div>
+</section>
+
+<section class="slide sub" id="a2-b2" data-fig="fig3" data-t="2 b2" data-tag="Aufgabe 2 b2" data-p="2 P" data-h="Reibungskraft, formal" data-viz="z2b2">
+  <div class="orig"><p class="ctx">Klotz 4.0&nbsp;kg, Anfangsgeschwindigkeit 0.60&nbsp;m/s; Stillstand nach 3.0&nbsp;m und 0.10&nbsp;m tiefer.</p>
+    <p>b2) Berechnen Sie formal die Grösse der Reibungskraft. <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Schreiben Sie die Energiebilanz aus b1) mit Formeln: \(E_\text{kin}+E_\text{pot}=W_R\).</div>
+  <div class="tip"><b>Tipp 2:</b> \(h\) ist der Höhenunterschied, \(s\) der Weg längs der Ebene. Nicht verwechseln.</div>
+  <ol class="steps">
+    <li><b>Energiebilanz</b>\(\tfrac12\,m\,v^2+m\,g\,h=F_R\cdot s\)
+      <p class="why">Links die Energie am Anfang, rechts die Reibungsarbeit. Am Schluss ist \(E_\text{kin}=0\) und \(E_\text{pot}=0\) (Nullniveau beim Haltepunkt).</p></li>
+    <li><b>Nach der Kraft auflösen</b>\(F_R=\dfrac{\tfrac12\,m\,v^2+m\,g\,h}{s}\)</li>
+    <li><b>Masse ausklammern</b>\(F_R=\dfrac{m}{s}\left(\dfrac{v^2}{2}+g\,h\right)\)</li>
+  </ol>
+  <div class="alt"><b>2. Weg, Kräfte:</b> Hangabtriebskraft \(mg\,\tfrac{h}{s}\) und Reibung ergeben die Verzögerung \(a=\tfrac{v^2}{2s}\): \({F_R-mg\,\tfrac{h}{s}=m\,\tfrac{v^2}{2s}}\). Das ist dieselbe Gleichung, durch \(s\) geteilt.</div>
+  <div class="res">\(F_R=\dfrac{\tfrac12\,m\,v^2+m\,g\,h}{s}=\dfrac{m}{s}\left(\dfrac{v^2}{2}+g\,h\right)\)</div>
+</section>
+
+<section class="slide sub" id="a2-b3" data-fig="fig3" data-t="2 b3" data-tag="Aufgabe 2 b3" data-p="1 P" data-h="Reibungskraft, numerisch" data-viz="z2b3">
+  <div class="orig"><p class="ctx">Klotz 4.0&nbsp;kg, Anfangsgeschwindigkeit 0.60&nbsp;m/s; Stillstand nach 3.0&nbsp;m und 0.10&nbsp;m tiefer.</p>
+    <p>b3) Berechnen Sie numerisch die Grösse der Reibungskraft. <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Berechnen Sie zuerst die beiden Energien einzeln in Joule.</div>
+  <ol class="steps">
+    <li><b>Energien am Anfang</b>\(E_\text{kin}=\tfrac12\cdot4.0\,\mathrm{kg}\cdot(0.60\,\mathrm{m/s})^2=0.72\,\mathrm{J},\qquad E_\text{pot}=4.0\,\mathrm{kg}\cdot10\,\mathrm{m/s^2}\cdot0.10\,\mathrm{m}=4.0\,\mathrm{J}\)
+      <p class="why">Der grössere Teil stammt aus der Höhe, obwohl diese nur 10&nbsp;cm beträgt.</p></li>
+    <li><b>Durch den Weg teilen</b>\(F_R=\dfrac{0.72\,\mathrm{J}+4.0\,\mathrm{J}}{3.0\,\mathrm{m}}=\dfrac{4.72\,\mathrm{J}}{3.0\,\mathrm{m}}\approx1.57\,\mathrm{N}\approx1.6\,\mathrm{N}\)
+      <p class="why">\(1\,\mathrm{J}=1\,\mathrm{N\,m}\), also ergibt J durch m die Einheit N.</p></li>
+  </ol>
+  <div class="res">\(F_R\approx1.6\,\mathrm{N}\)</div>
+  <div class="note">Der Lösungsschlüssel rechnet mit \(g=9.81\,\mathrm{m/s^2}\) und erhält 1.548&nbsp;N, gerundet 1.5&nbsp;N. Laut Deckblatt sind beide Werte von \(g\) zulässig.</div>
+</section>
+
+<!-- ===================== AUFGABE 3 ===================== -->
+<section class="slide full" id="a3" data-t="Aufgabe 3: ganze Aufgabe" data-g="Aufgabe 3 · Getränke im Becher">
+  <div class="sh"><span class="tag">Aufgabe 3</span><span class="pts">10 Punkte</span><h2>Getränke im Becher</h2></div>
+  <div class="body two"><div class="orig" style="font-size:17.5px">
+    <p>In einer Bar haben Lara und Chris je einen Becher mit einem Getränk vor sich auf dem Tisch (<i>Figur 4</i>). In Laras Becher befinden sich 5.00&nbsp;dl eines Getränks, das 10&nbsp;cm hoch steht. In Chris’ Becher steht das Getränk ebenfalls 10&nbsp;cm hoch und es schwimmt ein Eisstück (Masse 25&nbsp;g) darin. Die Becher haben je eine 29&nbsp;cm<sup>2</sup> grosse Bodenfläche.<br>Im Folgenden können Sie für das Getränk die Konstanten von Wasser verwenden.</p>
+    <p>Hinweis: Aufgabe a) ist von den andern Aufgaben unabhängig.</p>
+    <p class="sub">a) Wir betrachten Chris’ Becher.</p>
+    <p class="sub2">a1) Wie gross ist das Volumen des flüssigen Anteils des Getränks in Chris’ Becher (nur numerisch, aber mit Begründung)? <i>(2&nbsp;P.)</i></p>
+    <p class="sub2">a2) Das Eisstück in Chris’ Becher schmilzt langsam. Beschreiben und begründen Sie, was nun passiert, betrachten sie insbesondere die Höhe der Getränkeoberfläche. <i>(2&nbsp;P.)</i></p>
+    <p class="sub">b) Wir betrachten Laras Becher.</p>
+    <p class="sub2">b1) Wie gross ist der Flüssigkeitsdruck am Boden von Laras Becher?<br>b11) formal <i>(1&nbsp;P.)</i> &nbsp; b12) numerisch <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">b2) Wie gross ist die Kraft, die das Getränk auf den Boden von Laras Becher ausübt?<br>b21) formal <i>(1&nbsp;P.)</i> &nbsp; b22) numerisch <i>(1&nbsp;P.)</i></p>
+    <p class="sub">c) Lara hat die Hälfte ihres Getränks getrunken.</p>
+    <p class="sub2">c1) Wo liegt nun die Getränkeoberfläche in ihrem Becher – mehr als 5.0&nbsp;cm, genau bei 5.0&nbsp;cm oder weniger als 5.0&nbsp;cm über dem Becherboden?<br>Beschreiben und begründen Sie Ihre Überlegung – zu welchem Schluss kommen Sie? <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">c2) Was lässt sich über die Kraft sagen, die das Getränk nun auf den Boden ihres Bechers ausübt? Beschreiben und begründen Sie Ihre Überlegung. <i>(1&nbsp;P.)</i></p>
+  </div>
+  <div class="R" data-auto="fig4"><p class="vcap">Figur 4, nachgezeichnet: links Lara, rechts Chris mit dem schwimmenden Eisstück.</p></div></div>
+</section>
+
+<section class="slide sub" id="a3-a1" data-fig="fig4" data-t="3 a1" data-tag="Aufgabe 3 a1" data-p="2 P" data-h="Flüssiges Volumen bei schwimmendem Eis" data-viz="b3a1">
+  <div class="orig"><p class="ctx">In Laras Becher befinden sich 5.00&nbsp;dl eines Getränks, das 10&nbsp;cm hoch steht. In Chris’ Becher steht das Getränk ebenfalls 10&nbsp;cm hoch und es schwimmt ein Eisstück (Masse 25&nbsp;g) darin.</p>
+    <p>a) Wir betrachten Chris’ Becher.</p>
+    <p>a1) Wie gross ist das Volumen des flüssigen Anteils des Getränks in Chris’ Becher (nur numerisch, aber mit Begründung)? <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Beide Becher sind gleich geformt und gleich hoch gefüllt. Wie gross ist bei Chris das Volumen unterhalb der Oberfläche?</div>
+  <div class="tip"><b>Tipp 2:</b> Prinzip des Archimedes: Ein schwimmender Körper verdrängt so viel Flüssigkeit, wie er selbst wiegt.</div>
+  <ol class="steps">
+    <li><b>Flüssigkeit und eingetauchtes Eis zusammen</b>\(V_\text{total}=5.00\,\mathrm{dl}=500\,\mathrm{cm^3}\)
+      <p class="why">Gleicher Becher und gleiche Füllhöhe wie bei Lara, also gleiches Volumen bis zur Oberfläche.</p></li>
+    <li><b>Schwimmbedingung</b>\(F_A=F_G\;\Rightarrow\;\rho_W\,V_\text{verdr}\,g=m_\text{Eis}\,g\)
+      <p class="why">Das Eis schwimmt, also ist die Auftriebskraft gleich gross wie seine Gewichtskraft. Die Auftriebskraft ist die Gewichtskraft der verdrängten Flüssigkeit.</p></li>
+    <li><b>Verdrängtes Volumen</b>\(V_\text{verdr}=\dfrac{m_\text{Eis}}{\rho_W}=\dfrac{25\,\mathrm{g}}{1.0\,\mathrm{g/cm^3}}=25\,\mathrm{cm^3}\)</li>
+    <li><b>Flüssiger Anteil</b>\(V_\text{fl}=500\,\mathrm{cm^3}-25\,\mathrm{cm^3}=475\,\mathrm{cm^3}\)</li>
+  </ol>
+  <div class="res">\(V_\text{fl}=475\,\mathrm{cm^3}=4.75\,\mathrm{dl}\)</div>
+  <div class="note">Nicht das ganze Eisvolumen (rund \(27\,\mathrm{cm^3}\)) abziehen: \(2\,\mathrm{cm^3}\) ragen heraus. Versehen im Lösungsschlüssel: «4.8&nbsp;cm³» statt 4.8&nbsp;dl (gerundet).</div>
+</section>
+
+<section class="slide sub" id="a3-a2" data-fig="fig4" data-t="3 a2" data-tag="Aufgabe 3 a2" data-p="2 P" data-h="Das Eis schmilzt" data-viz="b3a2">
+  <div class="orig"><p class="ctx">Chris’ Becher: Getränk 10&nbsp;cm hoch, darin schwimmt ein Eisstück (Masse 25&nbsp;g).</p>
+    <p>a2) Das Eisstück in Chris’ Becher schmilzt langsam. Beschreiben und begründen Sie, was nun passiert, betrachten sie insbesondere die Höhe der Getränkeoberfläche. <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie viel Schmelzwasser entsteht aus 25&nbsp;g Eis?</div>
+  <div class="tip"><b>Tipp 2:</b> Vergleichen Sie dieses Volumen mit dem Volumen, das das Eis vorher verdrängt hat.</div>
+  <ol class="steps">
+    <li><b>Was passiert</b>Das Eis entzieht dem Getränk Wärme und schmilzt. Das Getränk wird kälter, der flüssige Anteil nimmt zu.</li>
+    <li><b>Schmelzwasser</b>Die Masse bleibt gleich: Aus 25&nbsp;g Eis werden 25&nbsp;g Wasser mit dem Volumen \(25\,\mathrm{cm^3}\).</li>
+    <li><b>Vergleich</b>Das schwimmende Eis hat genau \(25\,\mathrm{cm^3}\) verdrängt. Das Schmelzwasser füllt also genau den Raum, den der eingetauchte Teil des Eises eingenommen hat.
+      <p class="why">Das gilt in jedem Moment: Wenn 1&nbsp;g Eis schmilzt, sinkt das verdrängte Volumen um \(1\,\mathrm{cm^3}\) und es kommt \(1\,\mathrm{cm^3}\) Wasser dazu.</p></li>
+    <li><b>Schluss</b>Die Getränkeoberfläche bleibt auf gleicher Höhe.</li>
+  </ol>
+  <div class="res">Das Getränk kühlt ab, der flüssige Anteil wächst auf 5.00&nbsp;dl, die Oberfläche bleibt bei 10&nbsp;cm.</div>
+  <div class="note">Vernachlässigt ist die winzige Volumenänderung des Getränks beim Abkühlen. Ebenso gilt die Rechnung nur, weil das Getränk die Dichte von Wasser hat.</div>
+</section>
+
+<section class="slide sub" id="a3-b1" data-fig="fig4" data-t="3 b1" data-tag="Aufgabe 3 b1" data-p="2 P" data-h="Flüssigkeitsdruck am Boden" data-viz="b3b1">
+  <div class="orig"><p class="ctx">Laras Becher: 5.00&nbsp;dl Getränk, 10&nbsp;cm hoch, Bodenfläche 29&nbsp;cm<sup>2</sup>. Konstanten von Wasser verwenden.</p>
+    <p>b) Wir betrachten Laras Becher.</p>
+    <p>b1) Wie gross ist der Flüssigkeitsdruck am Boden von Laras Becher?</p><p>b11) formal <i>(1&nbsp;P.)</i> &nbsp;&nbsp; b12) numerisch <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Schweredruck hängt nur von Dichte, Fallbeschleunigung und Tiefe ab.</div>
+  <div class="tip"><b>Tipp 2:</b> \(\rho_W=1000\,\mathrm{kg/m^3}\), Höhe in Meter einsetzen.</div>
+  <ol class="steps">
+    <li><b>b11) formal</b>\(p=\rho\,g\,h\)
+      <p class="why">Schweredruck in der Tiefe \(h\). Weder das Volumen (5.00&nbsp;dl) noch die Bodenfläche kommen vor. Gefragt ist nur der Druck der Flüssigkeit, ohne Luftdruck.</p></li>
+    <li><b>b12) numerisch</b>\(p=1000\,\mathrm{kg/m^3}\cdot10\,\mathrm{m/s^2}\cdot0.10\,\mathrm{m}=1.0\cdot10^3\,\mathrm{Pa}\)
+      <p class="why">\(\mathrm{\dfrac{kg}{m^3}\cdot\dfrac{m}{s^2}\cdot m=\dfrac{N}{m^2}=Pa}\)</p></li>
+  </ol>
+  <div class="res">\(p=\rho\,g\,h=1.0\cdot10^3\,\mathrm{Pa}=1.0\,\mathrm{kPa}\)</div>
+  <div class="note">Der Lösungsschlüssel rechnet mit \(g=9.81\,\mathrm{m/s^2}\) und erhält \(9.8\cdot10^2\,\mathrm{Pa}\). Der Luftdruck (rund 100&nbsp;kPa) käme für den Gesamtdruck dazu.</div>
+</section>
+
+<section class="slide sub" id="a3-b2" data-fig="fig4" data-t="3 b2" data-tag="Aufgabe 3 b2" data-p="2 P" data-h="Kraft auf den Becherboden" data-viz="b3b2">
+  <div class="orig"><p class="ctx">Laras Becher: 5.00&nbsp;dl Getränk, 10&nbsp;cm hoch, Bodenfläche 29&nbsp;cm<sup>2</sup>.</p>
+    <p>b2) Wie gross ist die Kraft, die das Getränk auf den Boden von Laras Becher ausübt?</p><p>b21) formal <i>(1&nbsp;P.)</i> &nbsp;&nbsp; b22) numerisch <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Druck ist Kraft pro Fläche. Der Druck am Boden ist aus b1) bekannt.</div>
+  <div class="tip"><b>Tipp 2:</b> \(1\,\mathrm{cm^2}=10^{-4}\,\mathrm{m^2}\)</div>
+  <ol class="steps">
+    <li><b>b21) formal</b>\(F=p\cdot A=\rho\,g\,h\,A\)
+      <p class="why">Der Druck ist auf dem ganzen Boden gleich gross, weil der Boden überall gleich tief liegt.</p></li>
+    <li><b>b22) numerisch</b>\(F=1.0\cdot10^3\,\mathrm{Pa}\cdot29\cdot10^{-4}\,\mathrm{m^2}=2.9\,\mathrm{N}\)</li>
+  </ol>
+  <div class="res">\(F=\rho\,g\,h\,A=2.9\,\mathrm{N}\)</div>
+  <div class="note">Stolperstein: Das Getränk wiegt \(0.500\,\mathrm{kg}\cdot10\,\mathrm{m/s^2}=5.0\,\mathrm{N}\). Auf den Boden drücken trotzdem nur 2.9&nbsp;N. Den Rest tragen die schrägen Wände. Mit \(g=9.81\,\mathrm{m/s^2}\) (Lösungsschlüssel) sind es 2.8&nbsp;N.</div>
+</section>
+
+<section class="slide sub" id="a3-c1" data-fig="fig4" data-t="3 c1" data-tag="Aufgabe 3 c1" data-p="1 P" data-h="Füllhöhe nach der Hälfte" data-viz="b3c1">
+  <div class="orig"><p>c) Lara hat die Hälfte ihres Getränks getrunken.</p>
+    <p>c1) Wo liegt nun die Getränkeoberfläche in ihrem Becher – mehr als 5.0&nbsp;cm, genau bei 5.0&nbsp;cm oder weniger als 5.0&nbsp;cm über dem Becherboden?</p>
+    <p>Beschreiben und begründen Sie Ihre Überlegung – zu welchem Schluss kommen Sie? <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Teilen Sie den Becher in Gedanken auf halber Höhe. Welche Hälfte fasst mehr?</div>
+  <ol class="steps">
+    <li><b>Form des Bechers</b>Der Becher ist unten enger als oben. Zwischen 0 und 5.0&nbsp;cm hat deshalb weniger Platz als zwischen 5.0&nbsp;cm und 10&nbsp;cm.</li>
+    <li><b>Folgerung</b>In den unteren 5.0&nbsp;cm befindet sich weniger als die Hälfte des Getränks.</li>
+    <li><b>Schluss</b>Die verbliebene Hälfte (2.50&nbsp;dl) braucht mehr als diese 5.0&nbsp;cm.</li>
+  </ol>
+  <div class="res">Die Oberfläche liegt <b>mehr als 5.0&nbsp;cm</b> über dem Becherboden.</div>
+  <div class="note">Zur Einordnung (nicht verlangt): Für einen runden Becher mit geraden Wänden, der zu den Angaben passt, sind es rund 6.1&nbsp;cm. Versehen im Lösungsschlüssel: Dort steht, die Querschnittsfläche nehme mit der Höhe ab. Richtig ist: Sie nimmt mit der Höhe zu. Der Schluss «mehr als 5.0&nbsp;cm» stimmt.</div>
+</section>
+
+<section class="slide sub" id="a3-c2" data-fig="fig4" data-t="3 c2" data-tag="Aufgabe 3 c2" data-p="1 P" data-h="Kraft auf den Boden nach der Hälfte" data-viz="b3c2">
+  <div class="orig"><p class="ctx">c) Lara hat die Hälfte ihres Getränks getrunken.</p>
+    <p>c2) Was lässt sich über die Kraft sagen, die das Getränk nun auf den Boden ihres Bechers ausübt? Beschreiben und begründen Sie Ihre Überlegung. <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> In \(F=\rho\,g\,h\,A\) ändert sich nur eine Grösse. Welche?</div>
+  <div class="tip"><b>Tipp 2:</b> Verwenden Sie das Resultat aus c1): Ist \(h\) noch mehr oder weniger als halb so gross wie vorher?</div>
+  <ol class="steps">
+    <li><b>Abhängigkeit</b>\(F=\rho\,g\,h\,A\): Dichte, \(g\) und Bodenfläche bleiben gleich, also ist \(F\) proportional zu \(h\).</li>
+    <li><b>Kleiner als vorher</b>Die Füllhöhe hat abgenommen, also ist auch die Kraft kleiner als 2.9&nbsp;N.</li>
+    <li><b>Aber mehr als die Hälfte</b>Nach c1) ist \(h\) grösser als 5.0&nbsp;cm. Die Kraft ist also grösser als \(\tfrac12\cdot2.9\,\mathrm{N}=1.45\,\mathrm{N}\).
+      <p class="why">Entscheidend ist die Höhe, nicht die Menge des Getränks. Die Menge ist halbiert, die Höhe nicht.</p></li>
+  </ol>
+  <div class="res">Die Kraft ist kleiner als vorher, aber grösser als die Hälfte: zwischen 1.45&nbsp;N und 2.9&nbsp;N.</div>
+  <div class="note">Versehen im Lösungsschlüssel: Dort steht «Druck grösser als 1.4&nbsp;N». Gemeint ist die Kraft (Einheit N); 1.4&nbsp;N ist die Hälfte von 2.8&nbsp;N mit \(g=9.81\,\mathrm{m/s^2}\).</div>
+</section>
+
+<!-- ===================== AUFGABE 4 ===================== -->
+<section class="slide full" id="a4" data-t="Aufgabe 4: ganze Aufgabe" data-g="Aufgabe 4 · Wasserdampf und Abwärme">
+  <div class="sh"><span class="tag">Aufgabe 4</span><span class="pts">10 Punkte</span><h2>Wasserdampf und Abwärme</h2></div>
+  <div class="body two"><div class="orig" style="font-size:17px">
+    <p>Eine Firma braucht für ihre Produktion Wasserdampf von 260&nbsp;°C.</p>
+    <p class="sub">a) Welche Wärmemenge ist nötig, um 0.40&nbsp;t Wasser von 18&nbsp;°C in Dampf von 260&nbsp;°C überzuführen? (Verwenden Sie für c<sub>Dampf</sub> den Wert 1.95 kJ/kgK)<br>a1) formal <i>(2&nbsp;P.)</i> &nbsp; a2) numerisch <i>(2&nbsp;P.)</i></p>
+    <p class="sub">b) Um die Temperatur des Wasserdampfs zu kontrollieren wird ein <u>Hitzdrahtinstrument</u> verwendet: In dem Rohr, durch das der Wasserdampf geleitet wird, ist ein 40&nbsp;cm langer Metalldraht gespannt (<i>Figur 5</i>). Längenänderungen des Metalldrahts werden durch eine Messeinrichtung angezeigt.<br>Wie und um wieviel verändert sich die Länge des Drahtes (α = 18·10<sup>-6</sup> K<sup>-1</sup>), wenn die Temperatur von 260&nbsp;°C auf 240&nbsp;°C sinkt (nur numerisch, aber Rechnung begründen)? Geben Sie das Resultat in mm an. <i>(2&nbsp;P.)</i></p>
+    <p class="sub">c) Am Ende des Produktionsprozesses fallen grössere Mengen Wasser der Temperatur 50&nbsp;°C an. Während der Heizperiode kann dieses Wasser verwendet werden um das Firmengebäude zu beheizen. Ausserhalb der Heizperiode wird es durch ein Röhrensystem in den felsigen Untergrund geleitet (<i>Figur 6</i>) und kühlt sich dort ab.</p>
+    <p class="sub2">c1) Dabei wird Wärme vom Punkt A zum Punkt B transportiert. Um welche Art des Wärmetransports handelt es sich dabei? <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">c2) Auch im Punkt C im Gestein erhöht sich die Temperatur. Durch welche Art des Wärmetransports gelangt Wärme vom Punkt B zum Punkt C? <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">c3) Gibt es eine maximale Temperatur, auf die das Gestein so erwärmt werden kann? Begründen Sie Ihre Antwort. <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">c4) Beschreiben Sie, wie die Firma die im Gestein gespeicherte Wärme nutzen kann, um ihre Gebäude während der Heizperiode zu beheizen. <i>(1P.)</i></p>
+  </div>
+  <div class="R" data-auto="fig56"><p class="vcap">Figuren 5 und 6, nachgezeichnet.</p></div></div>
+</section>
+
+<section class="slide sub" id="a4-a1" data-t="4 a1" data-tag="Aufgabe 4 a1" data-p="2 P" data-h="Wärmemenge, formal" data-viz="w4a1">
+  <div class="orig"><p class="ctx">Eine Firma braucht für ihre Produktion Wasserdampf von 260&nbsp;°C.</p>
+    <p>a) Welche Wärmemenge ist nötig, um 0.40&nbsp;t Wasser von 18&nbsp;°C in Dampf von 260&nbsp;°C überzuführen? (Verwenden Sie für c<sub>Dampf</sub> den Wert 1.95 kJ/kgK)</p>
+    <p>a1) formal <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Vorgänge laufen zwischen 18&nbsp;°C und 260&nbsp;°C nacheinander ab? Es sind drei.</div>
+  <div class="tip"><b>Tipp 2:</b> Erwärmen: \(Q=c\,m\,\Delta\vartheta\). Verdampfen: \(Q=L_V\,m\), ohne Temperaturänderung.</div>
+  <ol class="steps">
+    <li><b>Wasser erwärmen, 18&nbsp;°C bis 100&nbsp;°C</b>\(Q_1=c_W\,m\,(\vartheta_S-\vartheta_1)\)
+      <p class="why">\(\vartheta_1=18\,{}^\circ\mathrm{C}\), \(\vartheta_S=100\,{}^\circ\mathrm{C}\). Annahme: Normaldruck, dann siedet Wasser bei 100&nbsp;°C.</p></li>
+    <li><b>Wasser verdampfen bei 100&nbsp;°C</b>\(Q_2=L_V\,m\)
+      <p class="why">Während des Verdampfens bleibt die Temperatur gleich. Die Wärme löst die Wasserteilchen voneinander.</p></li>
+    <li><b>Dampf erwärmen, 100&nbsp;°C bis 260&nbsp;°C</b>\(Q_3=c_\text{Dampf}\,m\,(\vartheta_2-\vartheta_S)\)
+      <p class="why">\(\vartheta_2=260\,{}^\circ\mathrm{C}\). Dampf hat eine andere spezifische Wärmekapazität als flüssiges Wasser, deshalb ein eigener Summand.</p></li>
+    <li><b>Zusammenzählen</b>\(Q=m\,\big[c_W(\vartheta_S-\vartheta_1)+L_V+c_\text{Dampf}(\vartheta_2-\vartheta_S)\big]\)</li>
+  </ol>
+  <div class="res">\(Q=m\,\big[c_W(\vartheta_S-\vartheta_1)+L_V+c_\text{Dampf}(\vartheta_2-\vartheta_S)\big]\)</div>
+</section>
+
+<section class="slide sub" id="a4-a2" data-t="4 a2" data-tag="Aufgabe 4 a2" data-p="2 P" data-h="Wärmemenge, numerisch" data-viz="w4a2">
+  <div class="orig"><p class="ctx">0.40&nbsp;t Wasser von 18&nbsp;°C in Dampf von 260&nbsp;°C überführen, c<sub>Dampf</sub> = 1.95 kJ/kgK.</p>
+    <p>a2) numerisch <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Aus der Formelsammlung: \(c_W=4182\,\mathrm{\tfrac{J}{kg\,K}}\), \(L_V=2.256\cdot10^6\,\mathrm{\tfrac{J}{kg}}\).</div>
+  <div class="tip"><b>Tipp 2:</b> \(m=0.40\,\mathrm{t}=400\,\mathrm{kg}\), \(c_\text{Dampf}=1950\,\mathrm{\tfrac{J}{kg\,K}}\). Rechnen Sie die drei Teile einzeln.</div>
+  <ol class="steps">
+    <li><b>Wasser erwärmen</b>\(Q_1=4182\,\mathrm{\tfrac{J}{kg\,K}}\cdot400\,\mathrm{kg}\cdot82\,\mathrm{K}\approx1.37\cdot10^8\,\mathrm{J}\)
+      <p class="why">Temperaturdifferenz \(100\,{}^\circ\mathrm{C}-18\,{}^\circ\mathrm{C}=82\,\mathrm{K}\).</p></li>
+    <li><b>Verdampfen</b>\(Q_2=2.256\cdot10^6\,\mathrm{\tfrac{J}{kg}}\cdot400\,\mathrm{kg}\approx9.02\cdot10^8\,\mathrm{J}\)</li>
+    <li><b>Dampf erwärmen</b>\(Q_3=1950\,\mathrm{\tfrac{J}{kg\,K}}\cdot400\,\mathrm{kg}\cdot160\,\mathrm{K}\approx1.25\cdot10^8\,\mathrm{J}\)</li>
+    <li><b>Summe</b>\(Q\approx(1.37+9.02+1.25)\cdot10^8\,\mathrm{J}=1.16\cdot10^9\,\mathrm{J}\approx1.2\cdot10^9\,\mathrm{J}\)
+      <p class="why">0.40&nbsp;t und 18&nbsp;°C haben zwei signifikante Stellen. Vor dem Addieren auf dieselbe Zehnerpotenz bringen.</p></li>
+  </ol>
+  <div class="res">\(Q\approx1.2\cdot10^9\,\mathrm{J}=1.2\,\mathrm{GJ}\)</div>
+  <div class="note">Mehr als drei Viertel der Wärme braucht das Verdampfen. Stolperstein: \(c_\text{Dampf}\) ist in kJ angegeben, \(L_V\) meist in J. Einheiten angleichen.</div>
+</section>
+
+<section class="slide sub" id="a4-b" data-fig="fig5" data-t="4 b" data-tag="Aufgabe 4 b" data-p="2 P" data-h="Längenänderung des Hitzdrahts" data-viz="w4b">
+  <div class="orig" style="font-size:18.5px"><p>b) Um die Temperatur des Wasserdampfs zu kontrollieren wird ein <u>Hitzdrahtinstrument</u> verwendet: In dem Rohr, durch das der Wasserdampf geleitet wird, ist ein 40&nbsp;cm langer Metalldraht gespannt (<i>Figur 5</i>). Längenänderungen des Metalldrahts werden durch eine Messeinrichtung angezeigt.</p>
+    <p>Wie und um wieviel verändert sich die Länge des Drahtes (α = 18·10<sup>-6</sup> K<sup>-1</sup>), wenn die Temperatur von 260&nbsp;°C auf 240&nbsp;°C sinkt (nur numerisch, aber Rechnung begründen)? Geben Sie das Resultat in mm an. <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wird ein Metall beim Abkühlen länger oder kürzer?</div>
+  <div class="tip"><b>Tipp 2:</b> \(\Delta\ell=\alpha\,\ell\,\Delta\vartheta\). Setzen Sie \(\ell\) gleich in mm ein.</div>
+  <ol class="steps">
+    <li><b>Begründung</b>Metalle dehnen sich beim Erwärmen aus und ziehen sich beim Abkühlen zusammen. Der Draht wird kürzer.</li>
+    <li><b>Längenausdehnungsgesetz</b>\(\Delta\ell=\alpha\cdot\ell\cdot\Delta\vartheta\)
+      <p class="why">Die Längenänderung ist proportional zur Länge und zur Temperaturänderung.</p></li>
+    <li><b>Temperaturänderung</b>\(\Delta\vartheta=240\,{}^\circ\mathrm{C}-260\,{}^\circ\mathrm{C}=-20\,\mathrm{K}\)
+      <p class="why">Endwert minus Anfangswert. Temperaturdifferenzen haben in °C und K denselben Zahlenwert.</p></li>
+    <li><b>Einsetzen</b>\(\Delta\ell=18\cdot10^{-6}\,\mathrm{K^{-1}}\cdot400\,\mathrm{mm}\cdot(-20\,\mathrm{K})=-0.144\,\mathrm{mm}\)</li>
+  </ol>
+  <div class="res">Der Draht wird um rund \(0.14\,\mathrm{mm}\) kürzer.</div>
+</section>
+
+<section class="slide sub" id="a4-c1" data-fig="fig6" data-t="4 c1" data-tag="Aufgabe 4 c1" data-p="1 P" data-h="Wärmetransport von A nach B" data-viz="w4c1">
+  <div class="orig"><p>c) Am Ende des Produktionsprozesses fallen grössere Mengen Wasser der Temperatur 50&nbsp;°C an. Während der Heizperiode kann dieses Wasser verwendet werden um das Firmengebäude zu beheizen. Ausserhalb der Heizperiode wird es durch ein Röhrensystem in den felsigen Untergrund geleitet (<i>Figur 6</i>) und kühlt sich dort ab.</p>
+    <p>c1) Dabei wird Wärme vom Punkt A zum Punkt B transportiert. Um welche Art des Wärmetransports handelt es sich dabei? <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Es gibt drei Arten: Wärmeleitung, Wärmeströmung (Konvektion), Wärmestrahlung. Bewegt sich hier Materie von A nach B?</div>
+  <ol class="steps">
+    <li><b>Beobachtung</b>Das warme Wasser fliesst durch die Röhren von A nach B und nimmt innere Energie mit.</li>
+    <li><b>Zuordnung</b>Wird Wärme zusammen mit strömender Materie transportiert, heisst das Konvektion (Wärmeströmung).
+      <p class="why">Hier treibt eine Pumpe die Strömung an, man spricht von erzwungener Konvektion.</p></li>
+  </ol>
+  <div class="res">Konvektion (Wärmeströmung, auch Wärmemitführung)</div>
+</section>
+
+<section class="slide sub" id="a4-c2" data-fig="fig6" data-t="4 c2" data-tag="Aufgabe 4 c2" data-p="1 P" data-h="Wärmetransport von B nach C" data-viz="w4c2">
+  <div class="orig"><p class="ctx">Wasser von 50&nbsp;°C fliesst durch ein Röhrensystem im felsigen Untergrund und kühlt sich dort ab.</p>
+    <p>c2) Auch im Punkt C im Gestein erhöht sich die Temperatur. Durch welche Art des Wärmetransports gelangt Wärme vom Punkt B zum Punkt C? <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Zwischen B und C liegt festes Gestein. Können sich die Teilchen dort von B nach C bewegen?</div>
+  <ol class="steps">
+    <li><b>Ausschliessen</b>Fels ist fest und undurchsichtig. Es gibt weder eine Strömung noch Strahlung, die von B nach C gelangt.</li>
+    <li><b>Zuordnung</b>Die Teilchen schwingen bei B stärker und stossen ihre Nachbarn an. So wandert die Energie von Teilchen zu Teilchen: Wärmeleitung.
+      <p class="why">Die Teilchen bleiben an ihrem Platz, nur die Energie wandert, und zwar von der wärmeren zur kälteren Stelle.</p></li>
+  </ol>
+  <div class="res">Wärmeleitung</div>
+</section>
+
+<section class="slide sub" id="a4-c3" data-fig="fig6" data-t="4 c3" data-tag="Aufgabe 4 c3" data-p="1 P" data-h="Maximale Temperatur des Gesteins" data-viz="w4c3">
+  <div class="orig"><p class="ctx">Wasser von 50&nbsp;°C fliesst durch ein Röhrensystem im felsigen Untergrund und kühlt sich dort ab.</p>
+    <p>c3) Gibt es eine maximale Temperatur, auf die das Gestein so erwärmt werden kann? Begründen Sie Ihre Antwort. <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> In welche Richtung fliesst Wärme von selbst? Wann hört sie auf zu fliessen?</div>
+  <ol class="steps">
+    <li><b>Richtung der Wärme</b>Wärme fliesst von selbst nur vom wärmeren zum kälteren Körper (2. Hauptsatz der Wärmelehre).</li>
+    <li><b>Grenze</b>Hat das Gestein 50&nbsp;°C erreicht, ist es gleich warm wie das Wasser. Dann fliesst keine Wärme mehr.
+      <p class="why">Es herrscht thermisches Gleichgewicht. Auch mit noch so viel Wasser von 50&nbsp;°C wird das Gestein nicht wärmer.</p></li>
+  </ol>
+  <div class="res">Ja, höchstens 50&nbsp;°C, die Temperatur des eingeleiteten Wassers.</div>
+  <div class="note">In Wirklichkeit bleibt das Gestein kühler, weil es dauernd Wärme an die weitere Umgebung abgibt.</div>
+</section>
+
+<section class="slide sub" id="a4-c4" data-fig="fig6" data-t="4 c4" data-tag="Aufgabe 4 c4" data-p="1 P" data-h="Gespeicherte Wärme im Winter nutzen" data-viz="w4c4">
+  <div class="orig"><p class="ctx">Ausserhalb der Heizperiode wurde Wasser von 50&nbsp;°C durch das Gestein geleitet, das Gestein hat sich erwärmt.</p>
+    <p>c4) Beschreiben Sie, wie die Firma die im Gestein gespeicherte Wärme nutzen kann, um ihre Gebäude während der Heizperiode zu beheizen. <i>(1P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Das Röhrensystem ist schon da. Was passiert, wenn man im Winter kaltes Wasser hindurchleitet?</div>
+  <ol class="steps">
+    <li><b>Wärme holen</b>Man pumpt kühles Wasser durch dasselbe Röhrensystem. Es ist kälter als das Gestein und nimmt von ihm Wärme auf.</li>
+    <li><b>Wärme abgeben</b>Das erwärmte Wasser fliesst durch die Heizkörper oder die Bodenheizung der Gebäude, gibt dort Wärme ab und kehrt abgekühlt ins Gestein zurück.</li>
+    <li><b>Wenn die Temperatur nicht reicht</b>Eine Wärmepumpe kann die Wärme auf eine höhere Temperatur bringen.
+      <p class="why">Wärme fliesst von selbst nur von warm nach kalt. Soll Wärme aus kühlem Gestein eine wärmere Heizung speisen, braucht es elektrische Energie für die Wärmepumpe.</p></li>
+  </ol>
+  <div class="res">Kühles Wasser durch die Röhren pumpen, im Gestein erwärmen lassen und damit die Gebäude heizen, wenn nötig mit einer Wärmepumpe.</div>
+</section>
+
+<!-- ===================== AUFGABE 5 ===================== -->
+<section class="slide full" id="a5" data-t="Aufgabe 5: ganze Aufgabe" data-g="Aufgabe 5 · Metalldraht als Widerstand">
+  <div class="sh"><span class="tag">Aufgabe 5</span><span class="pts">10 Punkte</span><h2>Metalldraht als Widerstand</h2></div>
+  <div class="body two"><div class="orig" style="font-size:18.5px">
+    <p>Ein 1.2&nbsp;m langer Metalldraht mit 0.030&nbsp;mm<sup>2</sup> Querschnittsfläche hat den Widerstand 20&nbsp;Ω.</p>
+    <p class="sub">a) Wie gross ist der spezifische Widerstand des Drahtmaterials (nur numerisch, Resultat in Ωm angeben)? <i>(2&nbsp;P.)</i></p>
+    <p class="sub">b) Wie gross ist die produzierte Leistung, wenn er an 4.5&nbsp;V angeschlossen wird?<br>b1) formal <i>(1&nbsp;P.)</i> &nbsp; b2) numerisch <i>(1&nbsp;P.)</i></p>
+    <p class="sub">c) Nun wird der Draht U-förmig zusammengefaltet (<i>Figur 7</i>).<br>Anschliessend werden die beiden Drahtenden bei <b>A</b> mit einem Pol einer 4.5&#8209;V&#8209;Batterie verbunden, der andere Batteriepol wird bei <b>B</b> angeschlossen.<br>Wie gross ist die jetzt produzierte Leistung (nur numerisch, aber Rechnung begründen)? <i>(2&nbsp;P.)</i></p>
+    <p class="sub">d) Wir biegen den 1.2&nbsp;m langen Draht zu einem Kreis (<i>Figur 8</i>) und schliessen die 4.5&#8209;V&#8209;Batterie bei <b>S</b> und bei <b>W</b> an.<br>Wie gross ist der Strom, der von <b>S</b> nach <b>W</b> fliesst (nur numerisch, aber Rechnung begründen)? <i>(2&nbsp;P.)</i></p>
+    <p class="sub">e) Man hört oft den Satz ‘der Strom fliesst dort durch, wo der Widerstand am kleinsten ist’. Ist dieser Satz richtig? Betrachten Sie <i>Figur 8</i>. Begründen Sie Ihre Antwort und machen Sie gegebenenfalls einen Verbesserungsvorschlag. <i>(2&nbsp;P.)</i></p>
+  </div>
+  <div class="R" data-auto="fig78"><p class="vcap">Figuren 7 und 8, nachgezeichnet.</p></div></div>
+</section>
+
+<section class="slide sub" id="a5-a" data-t="5 a" data-tag="Aufgabe 5 a" data-p="2 P" data-h="Spezifischer Widerstand" data-viz="e5a">
+  <div class="orig"><p>Ein 1.2&nbsp;m langer Metalldraht mit 0.030&nbsp;mm<sup>2</sup> Querschnittsfläche hat den Widerstand 20&nbsp;Ω.</p>
+    <p>a) Wie gross ist der spezifische Widerstand des Drahtmaterials (nur numerisch, Resultat in Ωm angeben)? <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Widerstand eines Drahts: \(R=\rho\,\dfrac{\ell}{A}\)</div>
+  <div class="tip"><b>Tipp 2:</b> \(1\,\mathrm{mm^2}=(10^{-3}\,\mathrm{m})^2=10^{-6}\,\mathrm{m^2}\)</div>
+  <ol class="steps">
+    <li><b>Formel umstellen</b>\(R=\rho\,\dfrac{\ell}{A}\;\Rightarrow\;\rho=\dfrac{R\,A}{\ell}\)
+      <p class="why">Der Widerstand wächst mit der Länge und sinkt mit der Querschnittsfläche. \(\rho\) beschreibt das Material.</p></li>
+    <li><b>Querschnitt umrechnen</b>\(A=0.030\,\mathrm{mm^2}=0.030\cdot10^{-6}\,\mathrm{m^2}=3.0\cdot10^{-8}\,\mathrm{m^2}\)
+      <p class="why">Beim Umrechnen von Flächen wird der Faktor \(10^{-3}\) quadriert.</p></li>
+    <li><b>Einsetzen</b>\(\rho=\dfrac{20\,\Omega\cdot3.0\cdot10^{-8}\,\mathrm{m^2}}{1.2\,\mathrm{m}}=5.0\cdot10^{-7}\,\Omega\mathrm{m}\)</li>
+  </ol>
+  <div class="res">\(\rho=5.0\cdot10^{-7}\,\Omega\mathrm{m}\)</div>
+  <div class="note">Der Wert passt zu Konstantan, einer Kupfer-Nickel-Legierung (rund \(4.9\cdot10^{-7}\,\Omega\mathrm{m}\)). In der Einheit vieler Tabellen: \(0.50\,\Omega\,\mathrm{mm^2/m}\).</div>
+</section>
+
+<section class="slide sub" id="a5-b" data-t="5 b" data-tag="Aufgabe 5 b" data-p="2 P" data-h="Leistung an 4.5 V" data-viz="e5b">
+  <div class="orig"><p class="ctx">Ein 1.2&nbsp;m langer Metalldraht mit 0.030&nbsp;mm<sup>2</sup> Querschnittsfläche hat den Widerstand 20&nbsp;Ω.</p>
+    <p>b) Wie gross ist die produzierte Leistung, wenn er an 4.5&nbsp;V angeschlossen wird?</p><p>b1) formal <i>(1&nbsp;P.)</i> &nbsp;&nbsp; b2) numerisch <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> \(P=U\,I\). Die Stromstärke ist nicht gegeben. Wie lässt sie sich durch \(U\) und \(R\) ersetzen?</div>
+  <ol class="steps">
+    <li><b>Leistung und Ohmsches Gesetz</b>\(P=U\cdot I\quad\text{mit}\quad I=\dfrac{U}{R}\)
+      <p class="why">Das formale Resultat darf nur gegebene Grössen enthalten, also \(U\) und \(R\), nicht \(I\).</p></li>
+    <li><b>b1) formal</b>\(P=\dfrac{U^2}{R}\)</li>
+    <li><b>b2) numerisch</b>\(P=\dfrac{(4.5\,\mathrm{V})^2}{20\,\Omega}\approx1.01\,\mathrm{W}\approx1.0\,\mathrm{W}\)</li>
+  </ol>
+  <div class="res">\(P=\dfrac{U^2}{R}\approx1.0\,\mathrm{W}\)</div>
+</section>
+
+<section class="slide sub" id="a5-c" data-fig="fig7" data-t="5 c" data-tag="Aufgabe 5 c" data-p="2 P" data-h="Zusammengefalteter Draht" data-viz="e5c">
+  <div class="orig" style="font-size:18.5px"><p class="ctx">Draht 1.2&nbsp;m, 20&nbsp;Ω.</p><p>c) Nun wird der Draht U-förmig zusammengefaltet (<i>Figur 7</i>).</p>
+    <p>Anschliessend werden die beiden Drahtenden bei <b>A</b> mit einem Pol einer 4.5&#8209;V&#8209;Batterie verbunden, der andere Batteriepol wird bei <b>B</b> angeschlossen.</p>
+    <p>Wie gross ist die jetzt produzierte Leistung (nur numerisch, aber Rechnung begründen)? <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Auf wie vielen Wegen kann der Strom von A nach B fliessen? Wie lang ist jeder?</div>
+  <div class="tip"><b>Tipp 2:</b> Halbe Länge, halber Widerstand. Danach die Formel für die Parallelschaltung.</div>
+  <ol class="steps">
+    <li><b>Schaltung erkennen</b>Zwei Drahthälften von je 0.60&nbsp;m verbinden A und B: Parallelschaltung.
+      <p class="why">Beide Hälften liegen zwischen denselben zwei Punkten, also an derselben Spannung von 4.5&nbsp;V.</p></li>
+    <li><b>Widerstand einer Hälfte</b>\(R_H=20\,\Omega:2=10\,\Omega\)
+      <p class="why">Der Widerstand ist proportional zur Länge.</p></li>
+    <li><b>Ersatzwiderstand</b>\(\dfrac1{R_E}=\dfrac1{10\,\Omega}+\dfrac1{10\,\Omega}=\dfrac{2}{10\,\Omega}\;\Rightarrow\;R_E=5.0\,\Omega\)</li>
+    <li><b>Leistung</b>\(P=\dfrac{U^2}{R_E}=\dfrac{(4.5\,\mathrm{V})^2}{5.0\,\Omega}=4.05\,\mathrm{W}\approx4.1\,\mathrm{W}\)</li>
+  </ol>
+  <div class="alt"><b>2. Weg, ohne Ersatzwiderstand:</b> \(P=2\cdot\tfrac{(4.5\,\mathrm{V})^2}{10\,\Omega}=2\cdot2.025\,\mathrm{W}=4.05\,\mathrm{W}\)</div>
+  <div class="res">\(P\approx4.1\,\mathrm{W}\), viermal so viel wie beim gestreckten Draht</div>
+</section>
+
+<section class="slide sub" id="a5-d" data-fig="fig8" data-t="5 d" data-tag="Aufgabe 5 d" data-p="2 P" data-h="Strom durch den Drahtkreis" data-viz="e5d">
+  <div class="orig"><p class="ctx">Draht 1.2&nbsp;m, 20&nbsp;Ω.</p><p>d) Wir biegen den 1.2&nbsp;m langen Draht zu einem Kreis (<i>Figur 8</i>) und schliessen die 4.5&#8209;V&#8209;Batterie bei <b>S</b> und bei <b>W</b> an.</p>
+    <p>Wie gross ist der Strom, der von <b>S</b> nach <b>W</b> fliesst (nur numerisch, aber Rechnung begründen)? <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Strom kann links oder rechts herum fliessen. Welcher Bruchteil des Drahts gehört zu jedem Weg?</div>
+  <div class="tip"><b>Tipp 2:</b> Der Winkel 90° entspricht einem Viertel des Kreises.</div>
+  <ol class="steps">
+    <li><b>Teilwiderstände</b>\(R_1=\tfrac14\cdot20\,\Omega=5.0\,\Omega,\qquad R_2=\tfrac34\cdot20\,\Omega=15\,\Omega\)
+      <p class="why">Der kurze Weg von S nach W ist ein Viertelkreis (90° von 360°), der lange Weg drei Viertel. Der Widerstand ist proportional zur Länge.</p></li>
+    <li><b>Ströme in den beiden Bögen</b>\(I_1=\dfrac{4.5\,\mathrm{V}}{5.0\,\Omega}=0.90\,\mathrm{A},\qquad I_2=\dfrac{4.5\,\mathrm{V}}{15\,\Omega}=0.30\,\mathrm{A}\)
+      <p class="why">Beide Bögen verbinden S und W, sind also parallel geschaltet. An beiden liegt die volle Spannung 4.5&nbsp;V.</p></li>
+    <li><b>Gesamtstrom</b>\(I=I_1+I_2=0.90\,\mathrm{A}+0.30\,\mathrm{A}=1.2\,\mathrm{A}\)
+      <p class="why">Knotenregel: In S teilt sich der Strom auf, in W kommt er wieder zusammen.</p></li>
+  </ol>
+  <div class="alt"><b>2. Weg, Ersatzwiderstand:</b> \(\dfrac1{R_E}=\dfrac1{5.0\,\Omega}+\dfrac1{15\,\Omega}=\dfrac{4}{15\,\Omega}\Rightarrow R_E=3.75\,\Omega\), \(\;I=\dfrac{4.5\,\mathrm{V}}{3.75\,\Omega}=1.2\,\mathrm{A}\).</div>
+  <div class="res">\(I=1.2\,\mathrm{A}\) (0.90&nbsp;A durch den kurzen, 0.30&nbsp;A durch den langen Bogen)</div>
+</section>
+
+<section class="slide sub" id="a5-e" data-fig="fig8" data-t="5 e" data-tag="Aufgabe 5 e" data-p="2 P" data-h="Fliesst Strom nur durch den kleinsten Widerstand?" data-viz="e5e">
+  <div class="orig"><p>e) Man hört oft den Satz ‘der Strom fliesst dort durch, wo der Widerstand am kleinsten ist’. Ist dieser Satz richtig? Betrachten Sie <i>Figur 8</i>. Begründen Sie Ihre Antwort und machen Sie gegebenenfalls einen Verbesserungsvorschlag. <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Fliesst in Figur 8 durch den langen Bogen wirklich kein Strom?</div>
+  <div class="tip"><b>Tipp 2:</b> Wie verhalten sich die beiden Ströme aus d) zueinander, wie die beiden Widerstände?</div>
+  <ol class="steps">
+    <li><b>Urteil</b>Der Satz ist so nicht richtig.</li>
+    <li><b>Begründung mit Figur 8</b>An beiden Bögen liegt dieselbe Spannung. Nach \(I=\tfrac{U}{R}\) fliesst durch beide ein Strom: 0.90&nbsp;A durch 5.0&nbsp;Ω und 0.30&nbsp;A durch 15&nbsp;Ω.
+      <p class="why">Ein Strom null wäre nur bei unendlich grossem Widerstand möglich, also bei einem unterbrochenen Draht.</p></li>
+    <li><b>Verbesserung</b>«Der Strom teilt sich auf alle Wege auf. Dort, wo der Widerstand am kleinsten ist, fliesst der grösste Strom.»
+      <p class="why">Genauer: Bei Parallelschaltung verhalten sich die Ströme umgekehrt wie die Widerstände, hier \(I_1:I_2=3:1\) bei \(R_1:R_2=1:3\).</p></li>
+  </ol>
+  <div class="res">Nein. Strom fliesst auf allen Wegen, am meisten dort, wo der Widerstand am kleinsten ist.</div>
+</section>
+
+<!-- ===================== AUFGABE 6 ===================== -->
+<section class="slide full" id="a6" data-t="Aufgabe 6: ganze Aufgabe" data-g="Aufgabe 6 · Strom und Magnetfeld">
+  <div class="sh"><span class="tag">Aufgabe 6</span><span class="pts">9 Punkte</span><h2>Strom und Magnetfeld</h2></div>
+  <div class="body two"><div class="orig" style="font-size:17px">
+    <p>Hinweis: die Aufgaben a) und b) sind voneinander unabhängig.</p>
+    <p class="sub">a) Zwischen den Punkten <b>A</b> und <b>B</b> ist ein Draht gespannt (<i>Figur 9</i>).</p>
+    <p class="sub2">a1) Eine Batterie soll so angeschlossen werden, dass der Strom von <b>A</b> nach <b>B</b> fliesst. Zeichnen Sie in <i>Figur 9</i> die Batterie mit den korrekten Schaltsymbolen ein. <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">a2) Was bedeutet es aus atomarer Sicht, wenn Strom von <b>A</b> nach <b>B</b> fliesst? <i>(1&nbsp;P.)</i></p>
+    <p class="sub2">a3) <i>Figur 10</i> zeigt nochmals den, jetzt stromdurchflossenen, Draht. Skizzieren Sie das zugehörige Magnetfeld und geben Sie dessen Richtung an (mit Begründung). <i>(2&nbsp;P.)</i></p>
+    <p class="sub">b) <i>Figur 11</i> zeigt ein homogenes Magnetfeld der Stärke 4.0&nbsp;T, das vertikal von oben nach unten verläuft (in Schrägansicht von vorne oben rechts).</p>
+    <p class="sub2">b1) Wie kann man ein homogenes Magnetfeld erzeugen (verbale Antwort mit Skizze)? <i>(2&nbsp;P.)</i></p>
+    <p class="sub2">b2) <i>Figur 13</i> zeigt nochmals das Magnetfeld von <i>Figur 11</i>. In ihm befindet sich der L&#8209;förmige Leiter von <i>Figur 12</i>, durch den ein Strom von 2.0&nbsp;A von <b>X</b> nach <b>Y</b> und weiter nach <b>Z</b> fliesst.<br>
+      b21) Geben Sie Grösse und Richtung der Kraft an, die auf das Leiterstück <b>XY</b> wirkt. (Nur numerisch, aber Rechnung begründen). <i>(2&nbsp;P.)</i><br>
+      b22) Geben Sie Grösse und Richtung der Kraft an, die auf das Leiterstück <b>YZ</b> wirkt. (Nur numerisch, aber Rechnung begründen). <i>(1&nbsp;P.)</i></p>
+  </div>
+  <div class="R" data-auto="fig6x"><p class="vcap">Figuren 9 bis 13, nachgezeichnet. Dicke Pfeile liegen vorne, dünne hinten.</p></div></div>
+</section>
+
+<section class="slide sub" id="a6-a1" data-fig="fig9" data-t="6 a1" data-tag="Aufgabe 6 a1" data-p="1 P" data-h="Batterie einzeichnen" data-viz="m6a1">
+  <div class="orig"><p>a) Zwischen den Punkten <b>A</b> und <b>B</b> ist ein Draht gespannt (<i>Figur 9</i>).</p>
+    <p>a1) Eine Batterie soll so angeschlossen werden, dass der Strom von <b>A</b> nach <b>B</b> fliesst. Zeichnen Sie in <i>Figur 9</i> die Batterie mit den korrekten Schaltsymbolen ein. <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die technische Stromrichtung ausserhalb der Batterie führt vom Pluspol zum Minuspol.</div>
+  <div class="tip"><b>Tipp 2:</b> Im Schaltsymbol ist der lange Strich der Pluspol, der kurze Strich der Minuspol.</div>
+  <ol class="steps">
+    <li><b>Stromrichtung</b>Im äusseren Stromkreis fliesst der Strom vom Pluspol zum Minuspol.
+      <p class="why">So ist die (technische) Stromrichtung vereinbart.</p></li>
+    <li><b>Anschluss</b>Der Pluspol muss mit A verbunden sein, der Minuspol mit B.</li>
+    <li><b>Symbol</b>Zwei parallele Striche quer zur Leitung: der lange (Pluspol) auf der Seite von A, der kurze (Minuspol) auf der Seite von B.</li>
+  </ol>
+  <div class="res">Pluspol (langer Strich) an A, Minuspol (kurzer Strich) an B. Skizze: Visualisierung, Batterie richtig herum gedreht.</div>
+</section>
+
+<section class="slide sub" id="a6-a2" data-fig="fig9" data-t="6 a2" data-tag="Aufgabe 6 a2" data-p="1 P" data-h="Strom aus atomarer Sicht" data-viz="m6a2">
+  <div class="orig"><p class="ctx">Zwischen den Punkten A und B ist ein Draht gespannt.</p>
+    <p>a2) Was bedeutet es aus atomarer Sicht, wenn Strom von <b>A</b> nach <b>B</b> fliesst? <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Teilchen sind in einem Metall beweglich? Welches Vorzeichen hat ihre Ladung?</div>
+  <ol class="steps">
+    <li><b>Bewegliche Teilchen</b>In einem Metall können sich nur die Leitungselektronen frei bewegen. Die positiven Atomrümpfe bleiben an ihrem Platz.</li>
+    <li><b>Richtung</b>Elektronen sind negativ geladen. Der Pluspol bei A zieht sie an, sie wandern im Draht von B nach A.
+      <p class="why">Die technische Stromrichtung ist die Bewegungsrichtung positiver Ladungen. Negative Ladungen, die von B nach A wandern, wirken nach aussen gleich wie positive, die von A nach B wandern.</p></li>
+  </ol>
+  <div class="res">Elektronen bewegen sich im Draht von B nach A, also entgegen der Stromrichtung.</div>
+</section>
+
+<section class="slide sub" id="a6-a3" data-fig="fig10" data-t="6 a3" data-tag="Aufgabe 6 a3" data-p="2 P" data-h="Magnetfeld des geraden Leiters" data-viz="m6a3">
+  <div class="orig"><p>a3) <i>Figur 10</i> zeigt nochmals den, jetzt stromdurchflossenen, Draht.</p>
+    <p>Skizzieren Sie das zugehörige Magnetfeld und geben Sie dessen Richtung an (mit Begründung). <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Form haben die Feldlinien um einen geraden Leiter?</div>
+  <div class="tip"><b>Tipp 2:</b> Rechte-Faust-Regel: Daumen in Stromrichtung, die Finger zeigen die Feldrichtung.</div>
+  <ol class="steps">
+    <li><b>Form</b>Die Feldlinien sind konzentrische Kreise um den Draht. Sie liegen in Ebenen senkrecht zum Draht.</li>
+    <li><b>Regel</b>Rechte-Faust-Regel: Zeigt der Daumen der rechten Hand in Stromrichtung (von A nach B), so zeigen die gekrümmten Finger die Richtung des Magnetfelds.
+      <p class="why">Massgebend ist die technische Stromrichtung, nicht die Bewegung der Elektronen.</p></li>
+    <li><b>Richtung in der Figur</b>Oberhalb des Drahts zeigt das Feld aus dem Blatt heraus \((\odot)\), unterhalb ins Blatt hinein \((\otimes)\).
+      <p class="why">Vor dem Draht zeigt es nach unten, hinter dem Draht nach oben. Blickt man von A nach B, verläuft das Feld im Uhrzeigersinn.</p></li>
+  </ol>
+  <div class="res">Konzentrische Kreise um den Draht; Richtung nach der Rechte-Faust-Regel: oben aus dem Blatt heraus, unten ins Blatt hinein.</div>
+  <div class="note">Mit zunehmendem Abstand wird das Feld schwächer, in der Skizze liegen die Kreise nach aussen immer weiter auseinander.</div>
+</section>
+
+<section class="slide sub" id="a6-b1" data-fig="fig11" data-t="6 b1" data-tag="Aufgabe 6 b1" data-p="2 P" data-h="Homogenes Magnetfeld erzeugen" data-viz="m6b1">
+  <div class="orig"><p>b) <i>Figur 11</i> zeigt ein homogenes Magnetfeld der Stärke 4.0&nbsp;T, das vertikal von oben nach unten verläuft (in Schrägansicht von vorne oben rechts).</p>
+    <p>b1) Wie kann man ein homogenes Magnetfeld erzeugen (verbale Antwort mit Skizze)? <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Homogen heisst: überall gleich stark und gleich gerichtet. Wie sehen die Feldlinien dann aus?</div>
+  <div class="tip"><b>Tipp 2:</b> Was passiert, wenn man viele stromdurchflossene Drahtringe hintereinander stellt?</div>
+  <ol class="steps">
+    <li><b>Anordnung</b>Man wickelt einen Draht zu einer langen, engen Spule und lässt einen Gleichstrom hindurchfliessen.</li>
+    <li><b>Feld</b>Im Innern der Spule sind die Feldlinien parallel und gleich dicht. Dort ist das Magnetfeld (fast) homogen. An den Enden und aussen ist es das nicht.
+      <p class="why">Die Felder der einzelnen Windungen addieren sich. Quer zur Achse heben sich die Anteile der Nachbarwindungen auf, übrig bleibt ein Feld längs der Achse.</p></li>
+    <li><b>Skizze</b>Spule im Schnitt, Stromrichtung in den Windungen, parallele Feldlinien im Innern (siehe Visualisierung). Für Figur 11 steht die Spule senkrecht.</li>
+  </ol>
+  <div class="alt"><b>2. Weg, Hufeisenmagnet:</b> Zwischen den Polen ist das Feld ebenfalls fast homogen. Es verläuft vom Nordpol (für Figur 11 oben) zum Südpol. Skizze: Knopf «Hufeisenmagnet».</div>
+  <div class="res">Im Innern einer langen, stromdurchflossenen Spule oder zwischen den Polen eines Hufeisenmagneten</div>
+</section>
+
+<section class="slide sub" id="a6-b21" data-fig="fig1213" data-t="6 b21" data-tag="Aufgabe 6 b21" data-p="2 P" data-h="Kraft auf das Leiterstück XY" data-viz="m6b21">
+  <div class="orig" style="font-size:18.5px"><p class="ctx">Homogenes Magnetfeld der Stärke 4.0&nbsp;T, vertikal von oben nach unten.</p>
+    <p>b2) <i>Figur 13</i> zeigt nochmals das Magnetfeld von <i>Figur 11</i>. In ihm befindet sich der L&#8209;förmige Leiter von <i>Figur 12</i>, durch den ein Strom von 2.0&nbsp;A von <b>X</b> nach <b>Y</b> und weiter nach <b>Z</b> fliesst.</p>
+    <p>b21) Geben Sie Grösse und Richtung der Kraft an, die auf das Leiterstück <b>XY</b> wirkt. (Nur numerisch, aber Rechnung begründen). <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welchen Winkel bilden der Strom in XY und das Magnetfeld?</div>
+  <div class="tip"><b>Tipp 2:</b> Drei-Finger-Regel der rechten Hand: Daumen Strom, Zeigefinger Magnetfeld, Mittelfinger Kraft.</div>
+  <ol class="steps">
+    <li><b>Begründung</b>Auf einen stromdurchflossenen Leiter im Magnetfeld wirkt die Kraft \(F=B\,I\,\ell\,\sin\varphi\). XY ist horizontal, das Feld vertikal, also \(\varphi=90^\circ\) und \(\sin\varphi=1\).</li>
+    <li><b>Grösse</b>\(F=B\,I\,\ell=4.0\,\mathrm{T}\cdot2.0\,\mathrm{A}\cdot0.60\,\mathrm{m}=4.8\,\mathrm{N}\)
+      <p class="why">\(1\,\mathrm{T}=1\,\mathrm{\dfrac{N}{A\,m}}\), also bleibt N übrig.</p></li>
+    <li><b>Richtung</b>Daumen nach rechts (Strom), Zeigefinger nach unten (Feld): Der Mittelfinger zeigt nach hinten.
+      <p class="why">Die Kraft steht senkrecht auf Strom und Feld. Es bleiben nur «nach vorne» und «nach hinten», die Regel entscheidet.</p></li>
+  </ol>
+  <div class="res">\(F=4.8\,\mathrm{N}\), horizontal nach hinten (vom Betrachter weg)</div>
+  <div class="note">Versehen im Lösungsschlüssel: Die Richtung fehlt, obwohl die Aufgabe danach fragt. Richtig: nach hinten.</div>
+</section>
+
+<section class="slide sub" id="a6-b22" data-fig="fig1213" data-t="6 b22" data-tag="Aufgabe 6 b22" data-p="1 P" data-h="Kraft auf das Leiterstück YZ" data-viz="m6b22">
+  <div class="orig"><p class="ctx">Magnetfeld 4.0&nbsp;T, vertikal nach unten; Strom 2.0&nbsp;A von X nach Y und weiter nach Z; YZ ist 0.20&nbsp;m lang.</p>
+    <p>b22) Geben Sie Grösse und Richtung der Kraft an, die auf das Leiterstück <b>YZ</b> wirkt. (Nur numerisch, aber Rechnung begründen). <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie liegt YZ im Vergleich zu den Feldlinien?</div>
+  <ol class="steps">
+    <li><b>Lage</b>YZ ist vertikal, also parallel zu den Feldlinien. Der Strom fliesst nach oben, das Feld zeigt nach unten: \(\varphi=180^\circ\).</li>
+    <li><b>Kraft</b>\(F=B\,I\,\ell\,\sin180^\circ=4.0\,\mathrm{T}\cdot2.0\,\mathrm{A}\cdot0.20\,\mathrm{m}\cdot0=0\,\mathrm{N}\)
+      <p class="why">Nur bewegte Ladungen, die sich quer zum Feld bewegen, erfahren eine Kraft. Der quer zum Feld liegende Anteil ist hier null.</p></li>
+  </ol>
+  <div class="res">\(F=0\,\mathrm{N}\). Es wirkt keine Kraft, also gibt es auch keine Richtung.</div>
+  <div class="note">Stolperstein: Wer nur \(F=B\,I\,\ell\) einsetzt, erhält fälschlich 1.6&nbsp;N. Diese Formel gilt nur für einen Leiter senkrecht zum Feld.</div>
+</section>
+
+<!-- ===================== AUFGABE 7 ===================== -->
+<section class="slide full" id="a7" data-t="Aufgabe 7: ganze Aufgabe" data-g="Aufgabe 7 · Glasprisma">
+  <div class="sh"><span class="tag">Aufgabe 7</span><span class="pts">6 Punkte</span><h2>Glasprisma</h2></div>
+  <div class="body two"><div class="orig">
+    <p><i>Figur 14</i> zeigt den oberen Teil eines rechtwinkligen Glasprismas mit der Brechzahl 1.5. Von links fällt ein Lichtstrahl auf das Prisma und trifft es im Punkt A. Danach bewegt sich der Lichtstrahl durch das Prisma und erreicht Punkt B.</p>
+    <p class="sub">a) Wie hat der Lichtstrahl seine Richtung im Punkt A geändert (verbale Antwort)? Skizzieren Sie den ungefähren Verlauf. <i>(1&nbsp;P.)</i></p>
+    <p class="sub">b) Berechnen Sie bei A den Winkel zwischen dem einfallenden Lichtstrahl und der Oberfläche des Prismas (nur numerisch). <i>(2&nbsp;P.)</i></p>
+    <p class="sub">c) Untersuchen Sie, wie der Lichtstrahl vom Punkt B wegläuft. Beschreiben Sie Ihre Überlegungen. Zeichnen Sie den weiteren Verlauf des Lichtstrahls ein. <i>(3&nbsp;P.)</i></p>
+  </div>
+  <div class="R" data-auto="fig14"><p class="vcap">Figur 14, nachgezeichnet: rechter Winkel oben, Strahl im Glas von A nach B.</p></div></div>
+</section>
+
+<section class="slide sub" id="a7-a" data-fig="fig14" data-t="7 a" data-tag="Aufgabe 7 a" data-p="1 P" data-h="Brechung im Punkt A" data-viz="o7a">
+  <div class="orig"><p><i>Figur 14</i> zeigt den oberen Teil eines rechtwinkligen Glasprismas mit der Brechzahl 1.5. Von links fällt ein Lichtstrahl auf das Prisma und trifft es im Punkt A. Danach bewegt sich der Lichtstrahl durch das Prisma und erreicht Punkt B.</p>
+    <p>a) Wie hat der Lichtstrahl seine Richtung im Punkt A geändert (verbale Antwort)? Skizzieren Sie den ungefähren Verlauf. <i>(1&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Zeichnen Sie in A das Lot (senkrecht zur Oberfläche). Auf welcher Seite ist das optisch dichtere Medium?</div>
+  <ol class="steps">
+    <li><b>Übergang</b>Das Licht geht von Luft (Brechzahl 1.0) in Glas (1.5) über, also in ein optisch dichteres Medium.</li>
+    <li><b>Folge</b>Der Strahl wird zum Lot hin gebrochen. Der Winkel zum Lot ist im Glas kleiner als in der Luft.
+      <p class="why">Im Glas ist das Licht langsamer. Nach dem Brechungsgesetz gehört zur grösseren Brechzahl der kleinere Winkel.</p></li>
+    <li><b>Skizze</b>Der einfallende Strahl liegt weiter vom Lot weg als die Verlängerung des Strahls AB. Er knickt in A nach unten ab.</li>
+  </ol>
+  <div class="res">Der Strahl wurde in A zum Lot hin gebrochen, in der Figur also nach unten abgelenkt.</div>
+  <div class="note">Skizze: In der Visualisierung die Brechzahl auf 1.5 stellen. Der einfallende Strahl kommt fast horizontal, leicht von unten.</div>
+</section>
+
+<section class="slide sub" id="a7-b" data-fig="fig14" data-t="7 b" data-tag="Aufgabe 7 b" data-p="2 P" data-h="Winkel des einfallenden Strahls" data-viz="o7b">
+  <div class="orig"><p class="ctx">Glasprisma mit der Brechzahl 1.5; im Glas bildet der Strahl bei A mit der Oberfläche den Winkel 60°.</p>
+    <p>b) Berechnen Sie bei A den Winkel zwischen dem einfallenden Lichtstrahl und der Oberfläche des Prismas (nur numerisch). <i>(2&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Das Brechungsgesetz braucht Winkel zum Lot. In der Figur ist der Winkel zur Oberfläche angegeben.</div>
+  <div class="tip"><b>Tipp 2:</b> \(n_L\sin\alpha=n_G\sin\beta\) mit \(\beta=90^\circ-60^\circ\).</div>
+  <ol class="steps">
+    <li><b>Winkel zum Lot im Glas</b>\(\beta=90^\circ-60^\circ=30^\circ\)
+      <p class="why">Das Lot steht senkrecht auf der Oberfläche.</p></li>
+    <li><b>Brechungsgesetz</b>\(n_L\sin\alpha=n_G\sin\beta\;\Rightarrow\;\sin\alpha=\dfrac{1.5\cdot\sin30^\circ}{1.0}=0.75\)</li>
+    <li><b>Winkel zum Lot in der Luft</b>\(\alpha=\arcsin(0.75)\approx48.6^\circ\)
+      <p class="why">Taschenrechner im Gradmodus. \(\alpha\gt\beta\) passt zu a): zum Lot hin gebrochen.</p></li>
+    <li><b>Winkel zur Oberfläche</b>\(90^\circ-48.6^\circ\approx41.4^\circ\approx41^\circ\)</li>
+  </ol>
+  <div class="res">Der Winkel zwischen einfallendem Strahl und Oberfläche beträgt rund 41°.</div>
+  <div class="note">Versehen im Lösungsschlüssel: Er gibt 49° an. Das ist der Einfallswinkel zum Lot. Gefragt ist der Winkel zur Oberfläche, also \(90^\circ-48.6^\circ\approx41.4^\circ\).</div>
+</section>
+
+<section class="slide sub" id="a7-c" data-fig="fig14" data-t="7 c" data-tag="Aufgabe 7 c" data-p="3 P" data-h="Was geschieht im Punkt B?" data-viz="o7c">
+  <div class="orig"><p class="ctx">Glasprisma mit der Brechzahl 1.5; im Glas bildet der Strahl bei B mit der Oberfläche den Winkel 30°.</p>
+    <p>c) Untersuchen Sie, wie der Lichtstrahl vom Punkt B wegläuft. Beschreiben Sie Ihre Überlegungen. Zeichnen Sie den weiteren Verlauf des Lichtstrahls ein. <i>(3&nbsp;P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Versuchen Sie, den Austrittswinkel mit dem Brechungsgesetz zu berechnen. Was meldet der Taschenrechner?</div>
+  <div class="tip"><b>Tipp 2:</b> Vergleichen Sie den Einfallswinkel mit dem Grenzwinkel der Totalreflexion.</div>
+  <ol class="steps">
+    <li><b>Einfallswinkel in B</b>\(\varepsilon=90^\circ-30^\circ=60^\circ\) zum Lot, von Glas nach Luft</li>
+    <li><b>Grenzwinkel</b>\(\sin\varepsilon_g=\dfrac{n_L}{n_G}=\dfrac{1.0}{1.5}\;\Rightarrow\;\varepsilon_g\approx41.8^\circ\)
+      <p class="why">Beim Grenzwinkel wäre der Austrittswinkel genau 90°.</p></li>
+    <li><b>Vergleich</b>\(60^\circ\gt41.8^\circ\): Totalreflexion. Der Strahl verlässt das Glas in B nicht.
+      <p class="why">Schon beim Grenzwinkel läuft der gebrochene Strahl der Oberfläche entlang. Bei grösserem Einfallswinkel gibt es keinen gebrochenen Strahl mehr, alles Licht wird reflektiert.</p></li>
+    <li><b>Weiterer Verlauf</b>Reflexionsgesetz: Ausfallswinkel = Einfallswinkel = 60°. Der reflektierte Strahl bildet mit der Oberfläche wieder 30° und läuft im Glas steil nach unten.</li>
+  </ol>
+  <div class="alt"><b>2. Weg, Brechungsgesetz:</b> \(\sin\gamma=1.5\cdot\sin60^\circ\approx1.30&gt;1\) ist unmöglich, also Totalreflexion.</div>
+  <div class="res">In B tritt Totalreflexion auf. Der Strahl bleibt im Glas und läuft unter 30° zur Oberfläche (60° zum Lot) weiter nach unten.</div>
+</section>
+
+<!-- ===================== RESULTATE ===================== -->
+<section class="slide full" id="resultate" data-t="Alle Resultate" data-g="Schluss">
+  <div class="sh"><h2>Alle Resultate auf einen Blick</h2><span class="pts">\(g=10\,\mathrm{m/s^2}\)</span></div>
+  <div class="body two">
+    <table class="rt" style="font-size:15.5px">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>1 a1</td><td>\(a=\frac{v^2}{2s}\approx4.7\cdot10^4\,\mathrm{m/s^2}\)</td><td>2</td></tr>
+      <tr><td>1 a2</td><td>\(F\approx57\,\mathrm{N}\)</td><td>1</td></tr>
+      <tr><td>1 a3</td><td>\(t=\frac{2s}{v}\approx4.1\cdot10^{-4}\,\mathrm{s}\)</td><td>2</td></tr>
+      <tr><td>1 b1</td><td>\(h=\frac{v^2}{2g}\approx19\,\mathrm{m}\)</td><td>2</td></tr>
+      <tr><td>1 b21</td><td>ja, Trägheitsgesetz</td><td>1.5</td></tr>
+      <tr><td>1 b22</td><td>\(F_L=m\,g=0.012\,\mathrm{N}\)</td><td>1.5</td></tr>
+      <tr><td>2 a1</td><td>Impulserhaltung</td><td>2</td></tr>
+      <tr><td>2 a2</td><td>\(u_1=\frac{m_1v_1-m_2u_2}{m_1}\)</td><td>1</td></tr>
+      <tr><td>2 a3</td><td>0.80&nbsp;m/s nach links</td><td>2</td></tr>
+      <tr><td>2 b1</td><td>\(E_\mathrm{kin}+E_\mathrm{pot}\) = Reibungsarbeit</td><td>2</td></tr>
+      <tr><td>2 b2</td><td>\(F_R=\frac{m}{s}\left(\frac{v^2}{2}+g\,h\right)\)</td><td>2</td></tr>
+      <tr><td>2 b3</td><td>\(F_R\approx1.6\,\mathrm{N}\)</td><td>1</td></tr>
+      <tr><td>3 a1</td><td>\(475\,\mathrm{cm^3}=4.75\,\mathrm{dl}\)</td><td>2</td></tr>
+      <tr><td>3 a2</td><td>Oberfläche bleibt auf gleicher Höhe</td><td>2</td></tr>
+      <tr><td>3 b1</td><td>\(p=\rho\,g\,h=1.0\cdot10^3\,\mathrm{Pa}\)</td><td>2</td></tr>
+      <tr><td>3 b2</td><td>\(F=p\,A=2.9\,\mathrm{N}\)</td><td>2</td></tr>
+      <tr><td>3 c1</td><td>mehr als 5.0&nbsp;cm</td><td>1</td></tr>
+      <tr><td>3 c2</td><td>kleiner als vorher, aber mehr als die Hälfte</td><td>1</td></tr>
+      <tr><td>4 a1</td><td>\(Q=m[c_W(\vartheta_S-\vartheta_1)+L_V+c_\mathrm{Dampf}(\vartheta_2-\vartheta_S)]\)</td><td>2</td></tr>
+      <tr><td>4 a2</td><td>\(Q\approx1.2\cdot10^9\,\mathrm{J}\)</td><td>2</td></tr>
+    </table>
+    <table class="rt" style="font-size:15.5px">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>4 b</td><td>rund 0.14&nbsp;mm kürzer</td><td>2</td></tr>
+      <tr><td>4 c1</td><td>Konvektion (Wärmeströmung)</td><td>1</td></tr>
+      <tr><td>4 c2</td><td>Wärmeleitung</td><td>1</td></tr>
+      <tr><td>4 c3</td><td>ja, höchstens 50&nbsp;°C</td><td>1</td></tr>
+      <tr><td>4 c4</td><td>kühles Wasser im Gestein erwärmen, Gebäude heizen</td><td>1</td></tr>
+      <tr><td>5 a</td><td>\(\rho=5.0\cdot10^{-7}\,\Omega\mathrm{m}\)</td><td>2</td></tr>
+      <tr><td>5 b</td><td>\(P=\frac{U^2}{R}\approx1.0\,\mathrm{W}\)</td><td>2</td></tr>
+      <tr><td>5 c</td><td>\(P\approx4.1\,\mathrm{W}\)</td><td>2</td></tr>
+      <tr><td>5 d</td><td>\(I=1.2\,\mathrm{A}\)</td><td>2</td></tr>
+      <tr><td>5 e</td><td>nein, Strom fliesst auf allen Wegen</td><td>2</td></tr>
+      <tr><td>6 a1</td><td>Pluspol an A, Minuspol an B</td><td>1</td></tr>
+      <tr><td>6 a2</td><td>Elektronen wandern von B nach A</td><td>1</td></tr>
+      <tr><td>6 a3</td><td>Kreise um den Draht, Rechte-Faust-Regel</td><td>2</td></tr>
+      <tr><td>6 b1</td><td>lange Spule (innen) oder Hufeisenmagnet</td><td>2</td></tr>
+      <tr><td>6 b21</td><td>4.8&nbsp;N nach hinten</td><td>2</td></tr>
+      <tr><td>6 b22</td><td>0&nbsp;N</td><td>1</td></tr>
+      <tr><td>7 a</td><td>zum Lot hin gebrochen</td><td>1</td></tr>
+      <tr><td>7 b</td><td>rund 41°</td><td>2</td></tr>
+      <tr><td>7 c</td><td>Totalreflexion, 60° zum Lot</td><td>3</td></tr>
+      <tr><td><b>Total</b></td><td></td><td><b>65</b></td></tr>
+    </table>
+  </div>
+</section>
+</div><!-- /deck -->
+<div id="idx" aria-label="Index"></div>
+<div id="bar">
+  <button type="button" id="bPrev">‹ Zurück</button>
+  <button type="button" id="bNext" class="prim">Weiter ›</button>
+  <div id="prog"><i></i></div>
+  <span id="cnt"></span>
+  <button type="button" id="bIdx">Index</button>
+  <button type="button" id="bFs">Vollbild</button>
+</div>
+</div><!-- /stage -->
+
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>
+"use strict";
+/* ---------- kleine Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const fx=(v,d=2)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('-','−');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let uid=0; const redraws=[];
+function canvas(host,w=600,h=440){const c=el('canvas','vcv');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').scale(2,2);host.append(c);return c;}
+function cap(host,t){host.append(el('p','vcap',t));}
+function ui(host,draw){const box=el('div','vctl');host.append(box);let row;
+  const api={box,
+    slider(label,min,max,step,val,f=v=>v){const id='ctl'+(++uid),r=el('label','sl');r.htmlFor=id;
+      r.innerHTML=`<span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output for="${id}"></output>`;
+      box.append(r);const inp=r.children[1],o=r.children[2];o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');
+      inp.addEventListener('input',()=>{o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();});
+      return {get v(){return +inp.value},set(v){inp.value=v;o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();},min,max};},
+    btn(label,fn){if(!row){row=el('div','vrow');box.append(row);}const b=el('button','vb',label);b.type='button';b.onclick=fn;row.append(b);return b;},
+    out(){const o=el('div','vout');box.append(o);return o;},
+    run(s,from,to,ms=2600){if(still){s.set(to);return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);s.set(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else s.set(to);})(t0);}
+  };return api;}
+/* Koordinatensystem auf einem Canvas-Ausschnitt r, Weltfenster b */
+function plot(ctx,r,b){const sx=r.w/(b.x1-b.x0),sy=r.h/(b.y1-b.y0);
+  const X=x=>r.l+(x-b.x0)*sx,Y=y=>r.t+r.h-(y-b.y0)*sy;
+  const dec=g=>Math.max(0,Math.min(3,Math.ceil(-Math.log10(g)-1e-9)));
+  const P={X,Y,sx,sy,
+    begin(gx=1,gy=1,nx=1,ny=1){ctx.save();ctx.beginPath();ctx.rect(r.l,r.t,r.w,r.h);ctx.clip();
+      ctx.fillStyle=col('paper');ctx.fillRect(r.l,r.t,r.w,r.h);ctx.setLineDash([]);
+      ctx.lineWidth=1;ctx.strokeStyle=col('line');ctx.beginPath();
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++){ctx.moveTo(X(i*gx),r.t);ctx.lineTo(X(i*gx),r.t+r.h);}
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++){ctx.moveTo(r.l,Y(i*gy));ctx.lineTo(r.l+r.w,Y(i*gy));}
+      ctx.stroke();ctx.strokeStyle=col('ink');ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(r.l,Y(0));ctx.lineTo(r.l+r.w,Y(0));ctx.moveTo(X(0),r.t);ctx.lineTo(X(0),r.t+r.h);ctx.stroke();
+      ctx.fillStyle=col('mute');ctx.font='13px sans-serif';ctx.textAlign='center';
+      const y0=Math.min(Math.max(Y(0)+15,r.t+12),r.t+r.h-4),x0=Math.min(Math.max(X(0)-6,r.l+22),r.l+r.w-4);
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++)if(i&&i%nx==0)ctx.fillText((i*gx).toFixed(dec(gx)).replace('-','−'),X(i*gx),y0);
+      ctx.textAlign='right';
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++)if(i&&i%ny==0)ctx.fillText((i*gy).toFixed(dec(gy)).replace('-','−'),x0,Y(i*gy)+4);},
+    end(){ctx.restore();},
+    path(pts,c,lw=2.5,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    fn(f,c,lw=2.5,a=b.x0,z=b.x1,dash){const pts=[];for(let i=0;i<=320;i++){const x=a+(z-a)*i/320,y=f(x);if(isFinite(y))pts.push([x,Math.max(b.y0-50/sy,Math.min(b.y1+50/sy,y))]);}P.path(pts,c,lw,dash);},
+    seg(x1,y1,x2,y2,c,lw=2,dash){P.path([[x1,y1],[x2,y2]],c,lw,dash);},
+    line(x,y,m,c,lw=2,dash){P.seg(b.x0,y+m*(b.x0-x),b.x1,y+m*(b.x1-x),c,lw,dash);},
+    area(f,g,a,z,fill){ctx.beginPath();for(let i=0;i<=160;i++){const x=a+(z-a)*i/160;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)));}
+      for(let i=160;i>=0;i--){const x=a+(z-a)*i/160;ctx.lineTo(X(x),Y(g(x)));}ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;},
+    circ(cx,cy,rad,c,lw=2.5,dash,a0=0,a1=2*Math.PI){ctx.beginPath();ctx.ellipse(X(cx),Y(cy),rad*sx,rad*sy,0,-a1,-a0);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    pt(x,y,c,lab,dx=9,dy=-9){ctx.beginPath();ctx.arc(X(x),Y(y),5.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();if(lab)P.txt(lab,X(x)+dx,Y(y)+dy,c,dx<0?'right':'left',15,true,true);},
+    txt(s,x,y,c,al='left',px=14,bold,scr){ctx.font=(bold?'bold ':'')+px+'px sans-serif';ctx.textAlign=al;const xx=scr?x:X(x),yy=scr?y:Y(y);
+      ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,xx,yy);ctx.fillStyle=c;ctx.fillText(s,xx,yy);}
+  };return P;}
+
+/* ---------- Visualisierungen ---------- */
+const VIZ={};
+/* >>>>>> AB HIER: Visualisierungen dieser Prüfung (für jede Prüfung neu schreiben; bonbon/urne/V/vek/plot dürfen als Muster übernommen werden) */
+/* ---- Zeichenhelfer ---- */
+const VOLL={l:0,t:0,w:600,h:440};
+const bg=(c,h=440)=>{c.setLineDash([]);c.globalAlpha=1;c.fillStyle=col('paper');c.fillRect(0,0,600,h);};
+const ln=(c,p,s,lw=2,d)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.strokeStyle=s;c.lineWidth=lw;c.setLineDash(d||[]);c.stroke();c.setLineDash([]);};
+const pf=(c,p,f,al=1)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.globalAlpha=al;c.fillStyle=f;c.fill();c.globalAlpha=1;};
+const re=(c,x,y,w,h,f,al=1)=>{c.globalAlpha=al;c.fillStyle=f;c.fillRect(x,y,w,h);c.globalAlpha=1;};
+const kr=(c,x,y,r,f,s,al=1)=>{c.beginPath();c.arc(x,y,r,0,7);if(f){c.globalAlpha=al;c.fillStyle=f;c.fill();c.globalAlpha=1;}if(s){c.strokeStyle=s;c.lineWidth=1.5;c.stroke();}};
+const ar=(c,x1,y1,x2,y2,s,lw=3,h=12)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<1)return;const w=Math.atan2(y2-y1,x2-x1),k=Math.min(h,L*.9);
+  ln(c,[[x1,y1],[x2-k*.7*Math.cos(w),y2-k*.7*Math.sin(w)]],s,lw);pf(c,[[x2,y2],[x2-k*Math.cos(w-.4),y2-k*Math.sin(w-.4)],[x2-k*Math.cos(w+.4),y2-k*Math.sin(w+.4)]],s);};
+const tx=(c,s,x,y,f,al='left',px=15,b=false,it=false)=>{c.font=(it?'italic ':'')+(b?'bold ':'')+px+'px sans-serif';c.textAlign=al;c.lineWidth=4;c.lineJoin='round';c.strokeStyle=col('paper');c.strokeText(s,x,y);c.fillStyle=f;c.fillText(s,x,y);};
+const ach=(p,r,xl,yl,dx=8)=>{p.txt(xl,r.l+r.w-6,p.Y(0)-8,col('ink'),'right',14,false,true);p.txt(yl,p.X(0)+dx,r.t+15,col('ink'),'left',14,false,true);};
+/* Dauerbewegung: läuft nur, solange die Folie sichtbar ist */
+function takt(u,cv,lab,fn){let on=false,t0=0;const b=u.btn('▶ '+lab,()=>{on=!on;b.setAttribute('aria-pressed',on);b.textContent=(on?'❚❚ ':'▶ ')+lab;if(on){t0=performance.now();requestAnimationFrame(f);}});
+  function f(t){if(!on)return;if(!cv.isConnected||!cv.offsetParent){on=false;b.setAttribute('aria-pressed',false);b.textContent='▶ '+lab;return;}fn(Math.max(0,Math.min(.05,(t-t0)/1000)));t0=t;requestAnimationFrame(f);}return b;}
+const bild=(H,f)=>h=>{const cv=canvas(h,600,H),c=cv.getContext('2d');const d=()=>{bg(c,H);f(c);};d();return d;};
+
+/* ---- Aufgabe 1: Hagelschutz ---- */
+const korn=(c,x,y,r,al=1)=>{kr(c,x,y,r,'#bfd9ef','#5a7fa5',al);};
+const vH=70/3.6, mH=1.2e-3;
+VIZ.fig1=bild(170,c=>{const i=col('ink');re(c,190,60,200,52,col('mute'),.45);ln(c,[[190,58],[390,58]],i,4);ln(c,[[190,114],[390,114]],i,4);
+  tx(c,'Folie',410,63,i);tx(c,'Folie',410,119,i);tx(c,'Kunststoffplatte',20,91,i);c.setLineDash([]);ar(c,138,86,196,86,i,1.5,10);tx(c,'Figur 1',290,152,col('mute'),'center',15,false,true);});
+function matte(c,yO,tiefe,r,x=105){ /* Abdeckung mit Delle: Oberfläche bei yO, Eindringtiefe in px */
+  const pts=[[20,yO]];for(let k=-30;k<=30;k++)pts.push([x+k*2.6,yO+tiefe*Math.exp(-Math.pow(k/14,2)/1.2)]);pts.push([200,yO]);
+  pf(c,[...pts,[200,yO+150],[20,yO+150]],col('mute'),.4);ln(c,pts,col('ink'),3);ln(c,[[20,yO+150],[200,yO+150]],col('ink'),3);}
+VIZ.h1a1=h=>{cap(h,'Links der Aufprall in Zeitlupe, rechts die nötige Verzögerung. Was geschieht mit a, wenn der Bremsweg halb so lang wird?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Bremsweg s',2,20,.1,12,v=>v.toFixed(1)+' mm'),k=u.slider('Zeitlupe',0,1,.01,0,v=>Math.round(v*100)+' %');const o=u.out();
+  u.btn('▶ Aufprall',()=>u.run(k,0,1,2600));u.btn('s = 4.0 mm',()=>s.set(4));
+  function draw(){bg(c);const f=5,d=s.v*f*(2*k.v-k.v*k.v),r=34,y0=200;matte(c,y0,d,r);ln(c,[[22,y0],[190,y0]],col('mute'),1,[4,4]);korn(c,105,y0-r+d,r);
+    const v=70*(1-k.v);ar(c,105,y0-r+d-30,105,y0-r+d-30+v*.9,col('c3'),4);tx(c,'v = '+fx(v,0)+' km/h',105,y0-r*2-40,col('c3'),'center',15,true);
+    ln(c,[[180,y0],[180,y0+s.v*f]],col('c2'),3);tx(c,'s',186,y0+s.v*f/2+5,col('c2'),'left',15,true);
+    const R={l:235,t:10,w:360,h:420},p=plot(c,R,{x0:-3.2,x1:21.5,y0:-9,y1:104});p.begin(2,10,2,2);ach(p,R,'s in mm','a in 1000 m/s²',60);const a=x=>vH*vH/2/x;p.fn(a,col('c3'),3,1.7,21.5);
+    p.seg(s.v,0,s.v,a(s.v),col('c4'),1.5,[4,4]);p.seg(0,a(s.v),s.v,a(s.v),col('c4'),1.5,[4,4]);p.pt(s.v,a(s.v),col('c2'));p.end();
+    o.innerHTML=`s = ${fx(s.v,1)} mm → a ≈ <b>${String(Math.round(a(s.v)*100)*10).replace(/(\d)(?=(\d{3})$)/,'$1\u202f')} m/s²</b>, das ist rund ${Math.round(a(s.v)*10)*10}-mal g`;}
+  draw();return draw;};
+VIZ.h1a2=h=>{cap(h,'Bremsweg 4.0 mm und 70 km/h bleiben fest. Wie hängt die Kraft von der Masse des Hagelkorns ab?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const m=u.slider('Masse m',.2,3,.1,2.2,v=>v.toFixed(1)+' g');const o=u.out(),a=vH*vH/2/4e-3;u.btn('▶ Masse vergrössern',()=>u.run(m,.2,3,4000));u.btn('m = 1.2 g',()=>m.set(1.2));
+  function draw(){bg(c);const F=m.v*a/1000,r=32*Math.cbrt(m.v/1.2),y0=300;matte(c,y0-20,20,r);korn(c,105,y0-r,r);ar(c,105,y0-r,105,y0-r-F*1.25,col('c2'),5,14);tx(c,'F',116,y0-r-F*1.25+14,col('c2'),'left',17,true);
+    
+    const R={l:235,t:10,w:360,h:420},p=plot(c,R,{x0:-.45,x1:3.3,y0:-13,y1:158});p.begin(.5,20,1,1);ach(p,R,'m in g','F in N');p.seg(0,0,3.3,3.3*a/1000,col('c3'),3);p.seg(m.v,0,m.v,F,col('c4'),1.5,[4,4]);p.seg(0,F,m.v,F,col('c4'),1.5,[4,4]);p.pt(m.v,F,col('c2'));p.end();
+    o.innerHTML=`F = m · a = <b>${fx(F,0)} N</b>, so viel wie die Gewichtskraft von ${fx(F/10,1)} kg. Das Korn selbst wiegt ${fx(m.v*10,0)} mN.`;}
+  draw();return draw;};
+VIZ.h1a3=h=>{cap(h,'Die Fläche unter dem t-v-Diagramm ist der Weg. Wann ist sie auf 4.0 mm angewachsen?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const T=2*4e-3/vH*1000;const t=u.slider('Zeit t',0,T,T/200,.1,v=>v.toFixed(2)+' ms');const o=u.out();u.btn('▶ Zeitlupe',()=>u.run(t,0,T,4000));
+  function draw(){bg(c);const f=14,v=vH*(1-t.v/T),s=(vH+v)/2*t.v,r=34,y0=200;matte(c,y0,s*f,r);ln(c,[[22,y0],[190,y0]],col('mute'),1,[4,4]);korn(c,105,y0-r+s*f,r);ar(c,105,y0-r*2-60+s*f,105,y0-r*2-60+s*f+v*2.6,col('c3'),4);
+    ln(c,[[182,y0],[182,y0+4*f]],col('c2'),3);tx(c,'4.0 mm',120,y0+4*f+32,col('c2'),'left',14,true);
+    const R={l:235,t:10,w:360,h:420},p=plot(c,R,{x0:-.075,x1:.56,y0:-2,y1:23});p.begin(.05,2.5,2,2);ach(p,R,'t in ms','v in m/s');p.seg(0,vH,T,0,col('c3'),3);p.area(x=>vH*(1-x/T),x=>0,0,Math.max(1e-6,t.v),col('c4'));p.seg(t.v,0,t.v,v,col('c4'),2);p.pt(t.v,v,col('c2'));p.end();
+    o.innerHTML=`v = <b>${fx(v,1)} m/s</b> &nbsp; Fläche = zurückgelegter Weg = <b>${fx(s,2)} mm</b>`+(t.v>=T*.997?' <span class="hit">Stillstand</span>':'');}
+  draw();return draw;};
+VIZ.h1b1=h=>{cap(h,'Freier Fall ohne Luftwiderstand. Lesen Sie ab: Wird die Geschwindigkeit bei doppelter Höhe auch doppelt so gross?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const H=u.slider('Fallstrecke h',0,28,.1,8,v=>v.toFixed(1)+' m');const o=u.out();const q=x=>3.6*Math.sqrt(20*Math.max(0,x));
+  u.btn('▶ fallen lassen',()=>{if(still){H.set(28);return;}const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,t-t0)/3000);H.set(28*k*k);if(k<1)requestAnimationFrame(f);})(t0);});
+  function draw(){bg(c);const y=v=>30+v*13.6;ln(c,[[70,y(0)],[70,y(28)]],col('ink'),2);for(let i=0;i<=28;i+=4){ln(c,[[64,y(i)],[70,y(i)]],col('ink'),1.5);tx(c,i+' m',58,y(i)+5,col('mute'),'right',13);}
+    korn(c,115,y(H.v),13);const v=q(H.v);if(v>2)ar(c,155,y(H.v),155,Math.min(432,y(H.v)+v*.55),col('c3'),4);
+    const R={l:215,t:10,w:380,h:420},p=plot(c,R,{x0:-3.6,x1:30.5,y0:-8,y1:96});p.begin(2,10,2,1);ach(p,R,'h in m','v in km/h');p.fn(q,col('c3'),3,0,30.5);p.seg(0,70,30.5,70,col('c2'),2,[7,5]);p.txt('70 km/h',4.6,73,col('c2'),'center',14,true);p.pt(H.v,v,col('c4'));p.end();
+    o.innerHTML=`Nach ${fx(H.v,1)} m: v = <b>${fx(v,0)} km/h</b> = ${fx(v/3.6,1)} m/s`+(Math.abs(v-70)<.35?' <span class="hit">gesuchte Geschwindigkeit</span>':'');}
+  draw();return draw;};
+VIZ.h1b21=h=>{cap(h,'Modell: Der Luftwiderstand wächst mit v². Beobachten Sie die zwei Kraftpfeile. Was passiert mit v, wenn sie gleich lang sind?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const t=u.slider('Zeit t',0,8,.02,.8,v=>v.toFixed(1)+' s');const o=u.out();u.btn('▶ fallen lassen',()=>u.run(t,0,8,6000));const q=x=>70*Math.tanh(10*x/vH);
+  function draw(){bg(c);const v=q(t.v),a=(v/70)**2,x=105,y=215;for(let i=0;i<8;i++){const yy=((i*62-t.v*v*2)%440+440)%440;ln(c,[[25+(i%3)*8,yy],[25+(i%3)*8,yy+10+v*.35]],col('line'),2);ln(c,[[185-(i%2)*10,yy+25],[185-(i%2)*10,yy+35+v*.35]],col('line'),2);}
+    korn(c,x,y,24);ar(c,x,y,x,y+130,col('c1'),5,14);if(a>.01)ar(c,x,y,x,y-130*a,col('c2'),5,14);tx(c,'Gewichtskraft',x,y+152,col('c1'),'center',14,true);tx(c,'Luftwiderstand',x,y-130*a-(a>.3?12:34),col('c2'),'center',14,true);
+    const R={l:215,t:10,w:380,h:420},p=plot(c,R,{x0:-.9,x1:8.5,y0:-7,y1:88});p.begin(1,10,1,1);ach(p,R,'t in s','v in km/h');p.seg(0,70,8.5,70,col('mute'),1.5,[6,5]);p.fn(q,col('c3'),3,0,8.5);p.pt(t.v,v,col('c4'));p.end();
+    o.innerHTML=`v = <b>${fx(v,0)} km/h</b> &nbsp; resultierende Kraft = <b>${fx((1-a)*100,0)} %</b> der Gewichtskraft`+(a>.99?' <span class="hit">Gleichgewicht</span>':'');}
+  draw();return draw;};
+VIZ.h1b22=h=>{cap(h,'Bei welcher Geschwindigkeit ist der Luftwiderstand gleich gross wie die Gewichtskraft? (Modell: F wächst mit v²)');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const V=u.slider('Geschwindigkeit',0,90,1,40,v=>v+' km/h');const o=u.out();u.btn('▶ schneller werden',()=>u.run(V,0,90,5000));u.btn('70 km/h',()=>V.set(70));const q=v=>12*(v/70)**2;
+  function draw(){bg(c);const x=105,y=235,F=q(V.v);korn(c,x,y,24);ar(c,x,y,x,y+108,col('c1'),5,14);if(F>.2)ar(c,x,y,x,y-9*F,col('c2'),5,14);tx(c,'Gewichtskraft',x,y+130,col('c1'),'center',14,true);tx(c,'Luftwiderstand',x,y-Math.max(30,9*F)-12,col('c2'),'center',14,true);
+    const R={l:215,t:10,w:380,h:420},p=plot(c,R,{x0:-11,x1:97,y0:-2,y1:23.2});p.begin(10,2,2,2);ach(p,R,'v in km/h','F in mN');p.seg(0,12,97,12,col('c1'),2.5);p.txt('Gewichtskraft',4,12.5,col('c1'),'left',14,true);p.fn(q,col('c2'),3,0,97);p.pt(V.v,F,col('c4'));p.end();
+    o.innerHTML=`Luftwiderstand <b>${fx(F,1)} mN</b>, Gewichtskraft <b>12.0 mN</b> `+(V.v==70?'<span class="hit">Gleichgewicht</span>':F<12?'→ das Korn wird schneller':'→ das Korn wird langsamer');}
+  draw();return draw;};
+
+/* ---- Aufgabe 2: Stoss und Reibung ---- */
+const klotz=(c,x,y,w,b=0)=>{c.save();c.translate(x,y);c.rotate(b);c.fillStyle=col('ink');c.fillRect(-w,-w*1.55,2*w,w*1.55);c.restore();};
+const f2=(c,oy=0)=>{pf(c,[[60,oy+90],[400,oy+90],[570,oy+118],[60,oy+118]],col('mute'),.5);kr(c,95,oy+75,15,col('ink'));ar(c,125,oy+75,180,oy+75,col('ink'),2);klotz(c,350,oy+90,24);tx(c,'Figur 2',300,oy+146,col('mute'),'center',15,false,true);};
+const f3=(c,oy=0)=>{const i=col('ink');pf(c,[[110,oy+100],[570,oy+160],[110,oy+160]],col('mute'),.5);klotz(c,140,oy+103,24,Math.atan2(60,460));
+  ln(c,[[70,oy+100],[110,oy+100]],i,1.3,[8,4,2,4]);ln(c,[[70,oy+145],[455,oy+145]],i,1.3,[8,4,2,4]);ln(c,[[66,oy+100],[58,oy+104],[58,oy+118],[52,oy+122],[58,oy+126],[58,oy+141],[66,oy+145]],i,1.5);tx(c,'0.10 m',4,oy+95,i,'left',14);
+  ln(c,[[172,oy+92],[176,oy+80],[308,oy+97],[314,oy+90],[318,oy+98],[448,oy+115],[450,oy+130]],i,1.5);tx(c,'3.0 m',318,oy+78,i,'center',14);tx(c,'Figur 3',300,oy+190,col('mute'),'center',15,false,true);};
+VIZ.fig2=bild(160,c=>f2(c));VIZ.fig3=bild(205,c=>f3(c));VIZ.fig23=bild(400,c=>{f2(c,0);f3(c,180);});
+/* Stossszene: t<0 vor, t>0 nach dem Aufprall; 45 px je Meter */
+function szStoss(c,t,y=95){pf(c,[[10,y],[590,y],[590,y+14],[10,y+14]],col('mute'),.5);const f=45,xk=330;const kb=t<0?4*t:-.8*t,kl=t<0?0:.6*t;
+  klotz(c,xk+24+f*kl,y,24);kr(c,xk-15+f*kb,y-15,15,col('c3'));if(t<-.02)ar(c,xk+f*kb+4,y-15,xk+f*kb+50,y-15,col('c3'),3);else if(t>.02){ar(c,xk-32+f*kb,y-15,xk-32+f*kb-20,y-15,col('c3'),3);ar(c,xk+f*kl+50,y-18,xk+f*kl+68,y-18,col('c2'),3);}}
+VIZ.z2a1=h=>{cap(h,'Die Pfeile unten sind die Impulse. Welcher der drei Pfeile bleibt beim Aufprall unverändert?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const t=u.slider('Zeit',-1.4,1.8,.02,-1,v=>v<0?'vorher':v>0?'nachher':'Aufprall');const o=u.out();u.btn('▶ abspielen',()=>u.run(t,-1.4,1.8,5000));
+  function draw(){bg(c);szStoss(c,t.v);const n=t.v>0,pk=n?-.4:2,pl=n?2.4:0,X=v=>210+v*130;ln(c,[[X(0),135],[X(0),415]],col('mute'),1.5,[4,4]);
+    [['Kugel',pk,'c3',175],['Klotz',pl,'c2',245]].forEach(([s,v,k,y])=>{tx(c,s,20,y+5,col(k),'left',16,true);if(v)ar(c,X(0),y,X(v),y,col(k),7,18);else{kr(c,X(0),y,4,col(k));tx(c,'Impuls null (Ruhe)',X(0)+14,y+5,col('mute'),'left',14);}});
+    tx(c,'Summe',20,325,col('c1'),'left',16,true);if(n){ar(c,X(0),312,X(2.4),312,col('c2'),4,13);ar(c,X(2.4),324,X(2),324,col('c3'),4,13);}else ar(c,X(0),312,X(2),312,col('c3'),4,13);ar(c,X(0),348,X(2),348,col('c1'),7,18);
+    ln(c,[[X(0),395],[X(1),395]],col('ink'),2);ln(c,[[X(0),390],[X(0),400]],col('ink'),2);ln(c,[[X(1),390],[X(1),400]],col('ink'),2);tx(c,'1 kg m/s',X(.5),417,col('ink'),'center',13);
+    o.innerHTML='Gesamtimpuls = <b>2.0 kg m/s</b> nach rechts. '+(n?'Der Klotz hat mehr als das. Wohin zeigt also der Impuls der Kugel?':'Er steckt ganz in der Kugel.');}
+  draw();return draw;};
+VIZ.z2a2=h=>{cap(h,'Je schneller der Klotz wegfährt, desto weniger Impuls bleibt der Kugel. Ab welcher Klotzgeschwindigkeit prallt sie zurück?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Klotz nachher u₂',0,.88,.01,.25,v=>v.toFixed(2)+' m/s');const o=u.out();u.btn('▶ u₂ vergrössern',()=>u.run(s,0,.88,5000));u.btn('u₂ = 0.60 m/s',()=>s.set(.6));
+  function draw(){const p=plot(c,VOLL,{x0:-.085,x1:1.04,y0:-4.6,y1:4.85});p.begin(.1,1,99,1);[.2,.4,.6,.8,1].forEach(x=>p.txt(x.toFixed(1),p.X(x),p.Y(0)+(x<.5?15:-7),col('mute'),'center',13,false,true));p.txt('u₂ in m/s',1.03,-.5,col('ink'),'right',14);p.txt('u₁ der Kugel in m/s',.015,4.5,col('ink'),'left',14);
+    p.txt('Kugel rollt weiter nach rechts',.42,3.2,col('mute'),'left',14);p.txt('Kugel prallt nach links zurück',.05,-2.4,col('mute'),'left',14);
+    p.seg(0,4,.889,4-8*.889,col('c3'),3);p.seg(.889,-4.6,.889,3,col('mute'),1.5,[6,5]);p.txt('elastischer Stoss',.88,-4.2,col('mute'),'right',13);
+    const w=4-8*s.v;p.seg(s.v,0,s.v,w,col('c4'),3);p.pt(s.v,w,col('c2'));p.end();
+    o.innerHTML=`u₁ = 4.0 m/s − (4.0 kg / 0.50 kg) · ${fx(s.v,2)} m/s = <b>${fx(w,2)} m/s</b>`+(Math.abs(w)<.01?' die Kugel bleibt stehen':w<0?' nach links':' nach rechts')+(s.v<.445?'. So müsste sie durch den Klotz hindurch.':'');}
+  draw();return draw;};
+VIZ.z2a3=h=>{cap(h,'Unten das t-x-Diagramm. Die Steigung ist die Geschwindigkeit. Woran erkennt man die Umkehr der Kugel?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const t=u.slider('Zeit t',-1.4,2.4,.02,-1,v=>v.toFixed(2)+' s');const o=u.out();u.btn('▶ abspielen',()=>u.run(t,-1.4,2.4,5500));
+  function draw(){bg(c);szStoss(c,t.v,75);const R={l:0,t:110,w:600,h:330},p=plot(c,R,{x0:-1.6,x1:2.7,y0:-6.6,y1:2.6});p.begin(.5,1,2,1);p.txt('t in s',2.67,.25,col('ink'),'right',14);p.txt('x in m',.04,2.1,col('ink'),'left',14);
+    const kb=x=>x<0?4*x:-.8*x,kl=x=>x<0?0:.6*x;p.path([[-1.65,-6.6],[0,0],[2.7,-2.16]],col('c3'),1.5,[4,5]);p.path([[-1.6,0],[0,0],[2.7,1.62]],col('c2'),1.5,[4,5]);
+    const a=t.v<0?[[-1.4,-5.6],[t.v,kb(t.v)]]:[[-1.4,-5.6],[0,0],[t.v,kb(t.v)]],b=t.v<0?[[-1.4,0],[t.v,0]]:[[-1.4,0],[0,0],[t.v,kl(t.v)]];p.path(a,col('c3'),4);p.path(b,col('c2'),4);p.pt(t.v,kb(t.v),col('c3'));p.pt(t.v,kl(t.v),col('c2'));p.txt('Kugel',-1.1,-5.5,col('c3'),'left',15,true);p.txt('Klotz',1.7,1.75,col('c2'),'right',15,true);p.end();
+    o.innerHTML=t.v<0?'vor dem Stoss: Kugel <b>4.0 m/s</b>, Klotz <b>0 m/s</b>':t.v==0?'Aufprall':`nach dem Stoss: Klotz <b>0.60 m/s</b>, Kugel in ${fx(t.v,2)} s um ${fx(.8*t.v,2)} m nach links`;}
+  draw();return draw;};
+/* schiefe Ebene, x = Weg in m */
+const EB={x0:70,y0:80,L:480,n:Math.atan2(48,480)};
+function ebene(c,x,ziel=true){const {x0,y0,L,n}=EB,X=s=>x0+s*L/4*Math.cos(n),Y=s=>y0+s*L/4*Math.sin(n);pf(c,[[20,Y(0)-5],[X(4.1),Y(4.1)],[X(4.1),158],[20,158]],col('mute'),.5);klotz(c,X(x),Y(x),20,n);
+  for(let i=0;i<=4;i++){tx(c,i+' m',X(i),Y(i)+22,col('ink'),'center',13);}if(ziel)ln(c,[[X(3),Y(3)-52],[X(3),Y(3)+6]],col('c1'),2,[5,4]);return [X,Y];}
+VIZ.z2b1=h=>{cap(h,'Die Länge des ganzen Balkens ist die Gesamtenergie (4.72 J). Welche Energieform wächst, welche verschwinden?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Weg',0,3,.01,.6,v=>v.toFixed(2)+' m');const o=u.out();u.btn('▶ rutschen lassen',()=>{if(still)return s.set(3);const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,t-t0)/4500);s.set(3*(2*k-k*k));if(k<1)requestAnimationFrame(f);})(t0);});
+  function draw(){bg(c);ebene(c,s.v);tx(c,'Neigung überhöht',588,22,col('mute'),'right',12);const r=1-s.v/3,E=[['kinetische Energie',.72*r,'c3'],['potenzielle Energie',4*r,'c4'],['innere Energie (Wärme)',4.72*(1-r),'c2']],f=104;let x=36;
+    ln(c,[[35,180],[35+4.72*f,180],[35+4.72*f,226],[35,226],[35,180]],col('ink'),1.5);E.forEach(e=>{re(c,x,181,e[1]*f,44,col(e[2]),.85);x+=e[1]*f;});
+    E.forEach((e,i)=>{const y=262+i*56;tx(c,e[0],35,y,col(e[2]),'left',15,true);re(c,35,y+8,e[1]*f,18,col(e[2]),.85);tx(c,fx(e[1],2)+' J',35+e[1]*f+8,y+22,col('ink'),'left',14);});
+    o.innerHTML=`Summe: ${fx(E[0][1],2)} J + ${fx(E[1][1],2)} J + ${fx(E[2][1],2)} J = <b>4.72 J</b>`+(s.v>=2.995?' <span class="hit">Stillstand</span>':'');}
+  draw();return draw;};
+VIZ.z2b2=h=>{cap(h,'Zwei Anteile: Anfangsgeschwindigkeit (blau) und Höhe (orange). Welcher Anteil überwiegt, und wie wirkt ein längerer Weg?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const H=u.slider('Höhe h',0,.25,.01,.2,v=>v.toFixed(2)+' m'),s=u.slider('Weg s',1.5,6,.1,4.4,v=>v.toFixed(1)+' m');const o=u.out();u.btn('▶ Weg verlängern',()=>u.run(s,1.5,6,4000));u.btn('Werte der Aufgabe',()=>{H.set(.1);s.set(3);});
+  function draw(){const p=plot(c,VOLL,{x0:-.7,x1:6.6,y0:-.6,y1:8.2});p.begin(1,1,1,1);ach(p,VOLL,'s in m','Reibungskraft in N');const a=x=>40*H.v/x,b=x=>(40*H.v+.72)/x;p.area(x=>a(x),x=>0,1.2,6.6,col('c4'));p.area(b,a,1.2,6.6,col('c3'));p.fn(b,col('ink'),2.5,1.2,6.6);p.fn(a,col('c4'),1.5,1.2,6.6);
+    p.seg(s.v,0,s.v,a(s.v),col('c4'),13);p.seg(s.v,a(s.v),s.v,b(s.v),col('c3'),13);p.end();
+    o.innerHTML=`Anteil Höhe <b>${fx(a(s.v),2)} N</b> + Anteil Geschwindigkeit <b>${fx(.72/s.v,2)} N</b> = <b>${fx(b(s.v),2)} N</b>`;}
+  draw();return draw;};
+VIZ.z2b3=h=>{cap(h,'Suchen Sie durch Probieren die Reibungskraft, bei der der Klotz genau nach 3.0 m stehen bleibt (grüne Marke).');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const F=u.slider('Reibungskraft',1,3,.01,2.2,v=>v.toFixed(2)+' N'),k=u.slider('Ablauf',0,1,.01,1,v=>Math.round(v*100)+' %');const o=u.out();u.btn('▶ rutschen lassen',()=>u.run(k,0,1,2600));
+  function draw(){bg(c);const d=F.v-4/3,st=d>0?.72/d:1/0,x=Math.min(st,4)*k.v;ebene(c,x);const R={l:0,t:165,w:600,h:275},p=plot(c,R,{x0:-.45,x1:4.35,y0:-.13,y1:1.25});p.begin(.5,.2,1,1);ach(p,R,'Weg in m','kinetische Energie in J');
+    p.seg(3,0,3,1,col('c1'),2,[5,4]);p.seg(0,.72,4,.72-4*d,col('c3'),1.5,[5,5]);p.seg(0,.72,x,Math.max(0,.72-x*d),col('c3'),4);p.pt(x,Math.max(0,.72-x*d),col('c2'));p.end();
+    o.innerHTML=st>4?`Bei ${fx(F.v,2)} N rutscht der Klotz über 4 m hinaus${d<=0?' und wird immer schneller':''}. Reibung zu klein.`:`Stillstand nach <b>${fx(st,2)} m</b> `+(Math.abs(st-3)<.09?'<span class="hit">passt</span>':st<3?'Reibung zu gross.':'Reibung etwas zu klein.');}
+  draw();return draw;};
+
+/* ---- Aufgabe 3: Becher. Modell: runder Kegelstumpf, Boden 29 cm², 5.00 dl bei 10 cm Höhe ---- */
+const B0=3.03825, BK=.183193, rB=(z,k=BK)=>B0+k*z, vB=(z,k=BK)=>Math.PI*z/3*(B0*B0+B0*rB(z,k)+rB(z,k)**2);
+const hB=V=>{let a=0,b=12;for(let i=0;i<40;i++){const m=(a+b)/2;vB(m)<V?a=m:b=m;}return a;};
+const wasser='#2f7fd0';
+function becher(c,x,y,S,z,k=BK,rand=12.8){const P=(h,s)=>[x+s*rB(h,k)*S,y-h*S];if(z>0){pf(c,[P(0,-1),P(z,-1),P(z,1),P(0,1)],wasser,.38);ln(c,[P(z,-1),P(z,1)],wasser,2);}
+  ln(c,[P(rand,-1),P(0,-1),P(0,1),P(rand,1)],col('ink'),2.5);}
+const eis=(c,x,y,a)=>{re(c,x-a/2,y,a,a,'#e4f1fb',.92);ln(c,[[x-a/2,y],[x+a/2,y],[x+a/2,y+a],[x-a/2,y+a],[x-a/2,y]],'#6b93b8',2);};
+VIZ.fig4=bild(330,c=>{const i=col('ink');re(c,30,268,540,16,col('mute'),.4);becher(c,170,268,18,10);becher(c,430,268,18,10);eis(c,430,268-180-4.5,54);tx(c,'Lara',170,24,i,'center',16);tx(c,'Chris',430,24,i,'center',16);
+  ln(c,[[258,88],[342,88]],i,1.5,[5,4]);ar(c,300,180,300,264,i,1.5,10);ar(c,300,180,300,92,i,1.5,10);tx(c,'10 cm',308,184,i,'left',15);tx(c,'29 cm²',300,312,i,'center',15);ar(c,268,307,190,274,i,1.3,10);ar(c,332,307,410,274,i,1.3,10);tx(c,'Figur 4',40,316,col('mute'),'left',15,false,true);});
+VIZ.b3a1=h=>{cap(h,'Heben Sie das Eis in Gedanken heraus, ohne dass Getränk nachfliesst. Wie gross ist das Loch, das zurückbleibt?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const m=u.slider('Masse des Eises',5,60,1,45,v=>v+' g'),k=u.slider('Eis anheben',0,1,.01,0,v=>Math.round(v*100)+' %');const o=u.out();u.btn('▶ herausheben',()=>u.run(k,0,1,2500));u.btn('m = 25 g',()=>m.set(25));
+  function draw(){bg(c);const S=26,x=300,y=410,a=Math.cbrt(m.v/.917)*S,t=m.v/(a/S)**2*S,ys=y-10*S;becher(c,x,y,S,10);re(c,x-a/2,ys-1,a,t+1,col('paper'));ln(c,[[x-a/2,ys],[x-a/2,ys+t],[x+a/2,ys+t],[x+a/2,ys]],col('c2'),2,[5,4]);
+    const yy=ys+t-a-k.v*(t+18);eis(c,x,yy,a);tx(c,m.v+' cm³',x+a/2+10,ys+t/2+5,col('c2'),'left',15,true);if(k.v>.8)tx(c,'Loch',x,ys+t/2+5,col('c2'),'center',15);tx(c,'10 cm',x-155,ys+5,col('mute'),'right',14);
+    ln(c,[[x-150,ys],[x-128,ys]],col('mute'),1.5);o.innerHTML=`bis zur Oberfläche 500 cm³ = flüssig <b>${500-m.v} cm³</b> + verdrängt <b>${m.v} cm³</b>`;}
+  draw();return draw;};
+VIZ.b3a2=h=>{cap(h,'Lassen Sie das Eis schmelzen. Vergleichen Sie rechts das verdrängte Volumen mit dem Schmelzwasser.');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const k=u.slider('geschmolzen',0,1,.01,0,v=>Math.round(v*100)+' %');const o=u.out();u.btn('▶ schmelzen lassen',()=>u.run(k,0,1,5000));
+  function draw(){bg(c);const S=24,x=175,y=400,m=25*(1-k.v),ys=y-10*S;becher(c,x,y,S,10);if(m>.05){const a=Math.cbrt(m/.917)*S,t=m/(a/S)**2*S;re(c,x-a/2,ys-1,a,t+1,col('paper'));eis(c,x,ys+t-a,a);}
+    ln(c,[[20,ys],[330,ys]],col('c1'),1.5,[6,5]);tx(c,'10 cm',334,ys+5,col('c1'),'left',14,true);const f=9,bx=430,by=400;re(c,bx,by-m*f,90,m*f,'#a9cbe6');re(c,bx,by-25*f,90,k.v*25*f,wasser,.8);ln(c,[[bx,by],[bx,by-25*f],[bx+90,by-25*f],[bx+90,by],[bx,by]],col('ink'),1.5);
+    tx(c,'Raum unter der Oberfläche',588,135,col('ink'),'right',14);tx(c,'25 cm³',bx+45,162,col('ink'),'center',14,true);tx(c,'Schmelzwasser (dunkel)',588,418,col('mute'),'right',13);tx(c,'vom Eis verdrängt (hell)',588,434,col('mute'),'right',13);
+    o.innerHTML=`Eis verdrängt <b>${fx(m,1)} cm³</b> &nbsp; Schmelzwasser <b>${fx(25-m,1)} cm³</b> &nbsp; Oberfläche bei <b>10.0 cm</b>`;}
+  draw();return draw;};
+VIZ.b3b1=h=>{cap(h,'Das Messgerät zeigt den Druck der Flüssigkeit über der Tiefe. Hat die Breite des Bechers einen Einfluss?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const t=u.slider('Tiefe',0,10,.1,3,v=>v.toFixed(1)+' cm');const o=u.out();u.btn('▶ absenken',()=>u.run(t,0,10,4000));
+  function draw(){bg(c);const S=22,x=130,y=390,ys=y-10*S,yy=ys+t.v*S-(t.v>9.7?5:0);becher(c,x,y,S,10);ln(c,[[x,60],[x,yy]],col('ink'),2);kr(c,x,yy,7,col('c2'),col('ink'));if(t.v>.6){ln(c,[[x+22,ys],[x+22,yy]],col('c4'),2.5);tx(c,'Tiefe',x+28,(ys+yy)/2+5,col('c4'),'left',14,true);}
+    const R={l:275,t:10,w:320,h:420},p=plot(c,R,{x0:-1.9,x1:11,y0:-90,y1:1120});p.begin(1,100,2,2);ach(p,R,'Tiefe in cm','p in Pa');p.seg(0,0,11,1100,col('c3'),2,[6,5]);p.seg(0,0,t.v,100*t.v,col('c3'),4);p.pt(t.v,100*t.v,col('c2'));p.end();
+    o.innerHTML=`p = 1000 kg/m³ · 10 m/s² · ${fx(t.v/100,3)} m = <b>${fx(100*t.v,0)} Pa</b>`+(t.v>9.99?' <span class="hit">am Boden</span>':'');}
+  draw();return draw;};
+VIZ.b3b2=h=>{cap(h,'Boden und Füllhöhe bleiben gleich, nur die Wände werden geneigt. Wie ändern sich Gewichtskraft und Kraft auf den Boden?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const k=u.slider('Neigung der Wand',-.15,.35,.001,.33,v=>v<-.005?'nach innen':v<.005?'senkrecht':'nach aussen');const o=u.out();u.btn('Laras Becher',()=>k.set(.183));u.btn('Zylinder',()=>k.set(0));u.btn('▶ Wand schwenken',()=>u.run(k,-.15,.35,4500));
+  function draw(){bg(c);const S=22,x=190,y=290,V=vB(10,k.v);becher(c,x,y,S,10,k.v,12);const F=2.9,f=22;for(let i=-2;i<=2;i++)ar(c,x+i*26,y-26,x+i*26,y-3,col('c2'),2.5,9);ar(c,x,y+6,x,y+6+F*f*1.6,col('c2'),6,16);tx(c,'Kraft auf den Boden',x+14,y+70,col('c2'),'left',14,true);
+    ln(c,[[385,400],[590,400]],col('ink'),2);re(c,405,400-V/100*36,70,V/100*36,col('c1'),.85);re(c,505,400-F*36,70,F*36,col('c2'),.85);tx(c,fx(V/100,1)+' N',440,392-V/100*36,col('c1'),'center',15,true);tx(c,'2.9 N',540,392-F*36,col('c2'),'center',15,true);tx(c,'Gewicht',440,420,col('c1'),'center',14);tx(c,'Boden',540,420,col('c2'),'center',14);
+    o.innerHTML=`Volumen ${fx(V/100,2)} dl &nbsp; Gewichtskraft <b>${fx(V/100,1)} N</b> &nbsp; Kraft auf den Boden <b>2.9 N</b>`;}
+  draw();return draw;};
+VIZ.b3c1=h=>{cap(h,'Trinken Sie den Becher langsam aus. Bei welchem Volumen liegt die Oberfläche genau auf halber Höhe?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const V=u.slider('Volumen',0,5,.05,4.4,v=>v.toFixed(2)+' dl');const o=u.out();u.btn('▶ trinken',()=>u.run(V,5,0,5000));u.btn('Hälfte: 2.50 dl',()=>V.set(2.5));
+  function draw(){bg(c);const S=28,x=300,y=410,z=V.v>0?hB(V.v*100):0;becher(c,x,y,S,z);const g=(w,s,k)=>{ln(c,[[90,y-w*S],[510,y-w*S]],col(k),1.6,[7,5]);tx(c,s,84,y-w*S+5,col(k),'right',14,true);};g(10,'10 cm','mute');g(5,'5.0 cm','c2');
+    ar(c,530,y,530,y-Math.max(1,z*S),col('c3'),3);tx(c,fx(z,1)+' cm',540,y-z*S/2+5,col('c3'),'left',14,true);tx(c,'unten eng: 1.9 dl',x,y-2.3*S,col('ink'),'center',14);tx(c,'oben weit: 3.1 dl',x,y-7.4*S,col('ink'),'center',14);
+    o.innerHTML=`Füllhöhe <b>${fx(z,1)} cm</b> bei ${fx(V.v,2)} dl `+(Math.abs(V.v-2.5)<.01?'<span class="hit">halbes Volumen, aber mehr als 5.0 cm</span>':'');}
+  draw();return draw;};
+VIZ.b3c2=h=>{cap(h,'Die blaue Kurve zeigt die Kraft auf den Boden. Bei halbem Volumen: Liegt sie über oder unter der gestrichelten Geraden?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const V=u.slider('Volumen',0,5,.05,4.4,v=>v.toFixed(2)+' dl');const o=u.out();u.btn('▶ trinken',()=>u.run(V,5,0,5000));u.btn('Hälfte: 2.50 dl',()=>V.set(2.5));const q=v=>v<=0?0:.29*hB(v*100);
+  function draw(){const p=plot(c,VOLL,{x0:-.6,x1:5.6,y0:-.27,y1:3.4});p.begin(.5,.5,2,1);ach(p,VOLL,'Volumen in dl','Kraft auf den Boden in N');p.seg(0,0,5,2.9,col('mute'),2,[7,5]);p.txt('wenn die Kraft proportional',2.65,.62,col('mute'),'left',13);p.txt('zum Volumen wäre',2.65,.48,col('mute'),'left',13);
+    p.fn(q,col('c3'),3,0,5);p.seg(V.v,0,V.v,q(V.v),col('c4'),2,[5,4]);p.seg(0,q(V.v),V.v,q(V.v),col('c4'),2,[5,4]);p.pt(V.v,q(V.v),col('c2'));p.end();
+    o.innerHTML=`${fx(V.v/5*100,0)} % des Getränks → Kraft <b>${fx(q(V.v),2)} N</b>, das sind <b>${fx(q(V.v)/2.9*100,0)} %</b> von 2.9 N`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 4: Wärme ---- */
+const mischF=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+const TF=T=>mischF([47,110,210],[222,60,40],Math.max(0,Math.min(1,(T-10)/42)));
+const Q1=137.17,Q2=902.4,Q3=124.8,QT=Q1+Q2+Q3;
+VIZ.w4a1=h=>{cap(h,'Es wird gleichmässig Wärme zugeführt. Warum steigt die Temperatur auf dem langen mittleren Stück nicht?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const q=u.slider('zugeführt',0,Math.round(QT),1,60,v=>v+' MJ');const o=u.out();u.btn('▶ heizen',()=>u.run(q,0,Math.round(QT),7000));
+  const T=x=>x<Q1?18+82*x/Q1:x<Q1+Q2?100:100+160*(x-Q1-Q2)/Q3;
+  function draw(){const p=plot(c,VOLL,{x0:-140,x1:1290,y0:-24,y1:300});p.begin(100,20,2,2);ach(p,VOLL,'Q in MJ','Temperatur in °C');p.path([[0,18],[Q1,100],[Q1+Q2,100],[QT,260]],col('mute'),2,[6,5]);
+    const pts=[[0,18]];if(q.v>Q1)pts.push([Q1,100]);if(q.v>Q1+Q2)pts.push([Q1+Q2,100]);pts.push([Math.min(q.v,QT),Math.min(260,T(q.v))]);p.path(pts,col('c2'),4);p.pt(pts[pts.length-1][0],pts[pts.length-1][1],col('c3'));
+    p.txt('Q₁',95,50,col('c3'),'left',16,true);p.txt('Q₂',590,107,col('c3'),'center',16,true);p.txt('Q₃',1090,190,col('c3'),'right',16,true);
+    const bx=p.X(180),by=p.Y(286),f=q.v<Q1?0:q.v<Q1+Q2?(q.v-Q1)/Q2:1;re(c,bx,by,300,180,col('bg'));ln(c,[[bx,by],[bx+300,by],[bx+300,by+180],[bx,by+180],[bx,by]],col('mute'),1.5);
+    for(let i=0;i<40;i++){const fl=i/40<f,rx=(i*.618034+.13*Math.sin(i*5.3)+1)%1,ry=(i*.381966*i+.29*i)%1;const X=fl?bx+12+rx*276:bx+20+(i%10)*28.5,Y=fl?by+12+ry*105:by+168-Math.floor(i/10)*13;kr(c,X,Y,5.5,fl?col('c2'):wasser);}
+    p.txt(f==0?'flüssiges Wasser':f<1?'Wasser und Dampf':'Dampf',bx+150,by+200,col('ink'),'center',14,true,true);p.end();
+    o.innerHTML=`${q.v<Q1?'1. Wasser erwärmen':q.v<Q1+Q2?'2. verdampfen: '+Math.round(f*100)+' % sind Dampf':'3. Dampf erwärmen'} &nbsp; Temperatur <b>${fx(Math.min(260,T(q.v)),0)} °C</b>`;}
+  draw();return draw;};
+VIZ.w4a2=h=>{cap(h,'Verändern Sie die Endtemperatur des Dampfs. Welcher der drei Teile bestimmt die Grössenordnung?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const T=u.slider('Endtemperatur',100,400,5,150,v=>v+' °C'),m=u.slider('Masse',.1,.5,.05,.25,v=>v.toFixed(2)+' t');const o=u.out();u.btn('Werte der Aufgabe',()=>{T.set(260);m.set(.4);});u.btn('▶ heisser',()=>u.run(T,100,400,4000));
+  function draw(){bg(c);const k=m.v*1000,E=[['Wasser erwärmen (18 °C bis 100 °C)',4182*82*k/1e6,'c3'],['verdampfen bei 100 °C',2.256*k,'c1'],[`Dampf erwärmen (100 °C bis ${T.v} °C)`,1950*(T.v-100)*k/1e6,'c2']],f=.35;let x=25,s=0;
+    E.forEach((e,i)=>{const y=40+i*82;tx(c,e[0],25,y,col(e[2]),'left',15,true);re(c,25,y+10,e[1]*f,30,col(e[2]),.85);tx(c,fx(e[1],0)+' MJ',33+e[1]*f,y+31,col('ink'),'left',15);s+=e[1];});
+    tx(c,'zusammen',25,310,col('ink'),'left',15,true);E.forEach(e=>{re(c,x,322,e[1]*f,44,col(e[2]),.85);x+=e[1]*f;});ln(c,[[25,322],[x,322],[x,366],[25,366],[25,322]],col('ink'),1.5);
+    ln(c,[[25,385],[25+1600*f,385]],col('mute'),1.5);for(let i=0;i<=1600;i+=200){ln(c,[[25+i*f,380],[25+i*f,390]],col('mute'),1.5);tx(c,i,25+i*f,406,col('mute'),'center',13);}tx(c,'Q in MJ',25+1600*f,428,col('mute'),'right',13);
+    o.innerHTML=`Q = <b>${fx(s,0)} MJ</b> = ${fx(s/1000,2)} GJ, davon ${Math.round(E[1][1]/s*100)} % fürs Verdampfen`;}
+  draw();return draw;};
+const f5=(c,oy=0)=>{const i=col('ink');ln(c,[[230,oy+45],[540,oy+45]],i,4);ln(c,[[230,oy+135],[540,oy+135]],i,4);ln(c,[[430,oy+45],[430,oy+135]],i,2.5);re(c,400,oy+137,60,34,col('mute'));tx(c,'Rohr',300,oy+30,i,'center',15);tx(c,'Dampf',185,oy+95,i,'center',15);ar(c,235,oy+90,320,oy+90,col('mute'),9,22);
+  tx(c,'Metalldraht (40 cm)',30,oy+120,i,'left',14);ar(c,168,oy+116,424,oy+112,i,1.2,9);tx(c,'Messeinrichtung',30,oy+162,i,'left',14);ar(c,145,oy+157,394,oy+155,i,1.2,9);tx(c,'Figur 5',300,oy+195,col('mute'),'center',15,false,true);};
+const R6=[130,165,200,235,270];
+const f6=(c,oy=0,lab=true)=>{const i=col('ink');re(c,60,oy+55,480,265,col('mute'),.35);ln(c,[[45,oy+38],[110,oy+38],[110,oy+270]],i,5);ln(c,[[490,oy+270],[490,oy+38],[530,oy+38]],i,5);R6.forEach(y=>ln(c,[[110,oy+y],[490,oy+y]],i,4.5));ar(c,530,oy+38,552,oy+38,i,5,16);ar(c,52,oy+38,86,oy+38,i,5,16);
+  if(lab){tx(c,'A',128,oy+24,i,'left',16,true);kr(c,110,oy+38,5,col('c2'));tx(c,'B',300,oy+302,i,'center',16,true);kr(c,300,oy+270,5,col('c2'));kr(c,420,oy+300,5,col('c2'));tx(c,'C',432,oy+306,i,'left',16,true);}};
+VIZ.fig5=bild(205,c=>f5(c));VIZ.fig6=bild(350,c=>{f6(c);tx(c,'Figur 6',300,342,col('mute'),'center',15,false,true);});VIZ.fig56=bild(560,c=>{f5(c,0);f6(c,205);tx(c,'Figur 6',300,547,col('mute'),'center',15,false,true);});
+VIZ.w4b=h=>{cap(h,'Links der Draht, seine Längenänderung ist rund 370-fach vergrössert. In welche Richtung geht der Zeiger beim Abkühlen?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const T=u.slider('Temperatur',200,300,1,285,v=>v+' °C');const o=u.out();u.btn('260 °C',()=>T.set(260));u.btn('▶ abkühlen auf 240 °C',()=>u.run(T,260,240,3500));const q=t=>18e-6*400*(t-260);
+  function draw(){bg(c);const d=q(T.v),y0=290,f=300;ln(c,[[30,30],[200,30]],col('ink'),5);ln(c,[[100,30],[100,y0+d*f*.8]],TF(10+42*(T.v-200)/100),4);ln(c,[[100,y0+d*f*.8],[128,y0+d*f*.8]],col('c2'),3);tx(c,'Draht',90,150,col('ink'),'right',14);
+    ln(c,[[132,y0-.4*f*.8],[132,y0+.3*f*.8]],col('mute'),1.5);for(let i=-4;i<=3;i++){const y=y0+i*.1*f*.8;ln(c,[[132,y],[140,y]],col('mute'),1.5);tx(c,fx(i/10,1),145,y+5,i?col('mute'):col('ink'),'left',13);}tx(c,'mm',188,y0+5,col('mute'),'left',13);
+    const R={l:225,t:10,w:370,h:420},p=plot(c,R,{x0:187,x1:308,y0:-.5,y1:.36});c.save();p.begin(10,.1,99,99);p.seg(187,0,308,0,col('ink'),1.6);[200,220,240,260,280,300].forEach(x=>p.txt(x,x==260?257:x,x<=260?.015:-.035,col('mute'),x==260?'right':'center',13));[-.4,-.3,-.2,-.1,.1,.2,.3].forEach(y=>p.txt(fx(y,1),189,y-.008,col('mute'),'left',13));
+    p.txt('Temperatur in °C',306,-.46,col('ink'),'right',14);p.txt('Längenänderung in mm',198,.335,col('ink'),'left',14);p.seg(187,q(187),308,q(308),col('c3'),3);p.seg(T.v,0,T.v,d,col('c4'),2,[5,4]);p.pt(T.v,d,col('c2'));p.end();c.restore();
+    o.innerHTML=`gegenüber 260 °C: <b>${d>0?'+':''}${fx(d,3)} mm</b> `+(Math.abs(d)<1e-9?'':d<0?'(kürzer)':'(länger)');}
+  draw();return draw;};
+/* Wasser im Röhrensystem: Weg s 0..1 auf Sprosse j */
+function rohrP(s,j){const y=R6[j],L1=y-38,L=65+L1+380+L1+40;let d=s*L;if(d<65)return [45+d,38];d-=65;if(d<L1)return [110,38+d];d-=L1;if(d<380)return [110+d,y];d-=380;if(d<L1)return [490,y-d];d-=L1;return [490+d,38];}
+const sB=(65+232+190)/(65+232+380+232+40);
+function rohr(c,ph,Ta,Tb){f6(c,0,true);for(let j=0;j<5;j++)for(let i=0;i<12;i++){const s=(i/12+ph)%1,q=rohrP(s,j);kr(c,q[0],q[1],5,TF(Ta+(Tb-Ta)*s),col('paper'));}}
+VIZ.w4c1=h=>{cap(h,'Verfolgen Sie ein Wasserpaket (grosser Punkt). Wer bringt die Wärme von A nach B: das Wasser selbst oder nur die Energie?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Weg des Pakets',0,1,.005,.02,v=>v<.1?'vor A':Math.abs(v-sB)<.02?'bei B':Math.round(v*100)+' %');const o=u.out();let ph=0;u.btn('▶ von A nach B',()=>u.run(s,.068,sB,4500));takt(u,cv,'Strömung',d=>{ph+=d*.12;draw();});
+  function draw(){bg(c);const T=x=>50-26*x;rohr(c,ph,50,24);const q=rohrP(s.v,4);kr(c,q[0],q[1],13,TF(T(s.v)),col('ink'));tx(c,'warm',45,20,col('mute'),'left',14);tx(c,'rot: warm, blau: kühl',300,360,col('mute'),'center',14);
+    o.innerHTML=`Temperatur des Wasserpakets (schematisch): <b>${fx(T(s.v),0)} °C</b>. Es bewegt sich mit seiner inneren Energie.`;}
+  draw();return draw;};
+const erfc=x=>{const t=1/(1+.5*x);return t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));};
+VIZ.w4c2=h=>{cap(h,'Vergrösserter Ausschnitt im Fels zwischen B und C. Verlassen die Teilchen ihren Platz? Was wandert?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const t=u.slider('Heizdauer',0,1,.01,.04,v=>v<.05?'Beginn':Math.round(v*100)+' %');const o=u.out();let ph=0;takt(u,cv,'Schwingung',d=>{ph+=d;draw();});u.btn('▶ Wärme wandert',()=>u.run(t,0,1,6000));
+  const T=x=>12+38*erfc(x/(.02+1.3*Math.sqrt(t.v)));
+  function draw(){bg(c);re(c,14,20,46,250,TF(50));tx(c,'Rohr (B)',14,290,col('ink'),'left',14,true);for(let i=0;i<13;i++)for(let j=0;j<6;j++){const T0=T(i/12),A=1+(T0-10)*.17,x=90+i*39,y=42+j*41;if(i<12)ln(c,[[x,y],[x+39,y]],col('line'),1.5);if(j<5)ln(c,[[x,y],[x,y+41]],col('line'),1.5);
+      kr(c,x+A*Math.sin(ph*17+i*2.1+j*1.7),y+A*Math.cos(ph*15+i*1.3+j*2.9),11,TF(T0));}tx(c,'C',558,290,col('ink'),'center',15,true);
+    const R={l:0,t:305,w:600,h:135},p=plot(c,R,{x0:-.16,x1:1.12,y0:-18.5,y1:68});p.begin(.25,10,99,2);p.fn(T,col('c2'),3,0,1);p.txt('Temperatur in °C',.02,57,col('ink'),'left',13);p.pt(0,50,col('c2'));p.pt(1,T(1),col('c4'));p.txt('B',.02,-15,col('ink'),'left',14,true);p.txt('C',1,-15,col('ink'),'center',14,true);p.end();
+    o.innerHTML=`Temperatur bei C: <b>${fx(T(1),0)} °C</b> (schematisch). Je wärmer, desto stärker schwingen die Teilchen.`;}
+  draw();return draw;};
+VIZ.w4c3=h=>{cap(h,'Schematischer Verlauf: Das Gestein nähert sich einer Grenze. Wovon hängt diese Grenze ab?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const W=u.slider('Wassertemperatur',20,80,1,66,v=>v+' °C'),t=u.slider('Heizdauer',0,6,.05,1,v=>v.toFixed(1));const o=u.out();u.btn('▶ lange heizen',()=>u.run(t,0,6,5000));u.btn('Wasser 50 °C',()=>W.set(50));
+  function draw(){const p=plot(c,VOLL,{x0:-.7,x1:6.5,y0:-8,y1:96});p.begin(1,10,99,1);ach(p,VOLL,'Heizdauer (beliebige Einheit)','Temperatur in °C');const q=x=>W.v-(W.v-12)*Math.exp(-x/1.3);p.seg(0,W.v,6.5,W.v,col('c2'),2.5,[7,5]);p.txt('Wasser',.15,W.v+2,col('c2'),'left',14,true);p.fn(q,col('mute'),1.5,0,6.5,[4,5]);p.fn(q,col('c3'),4,0,Math.max(.01,t.v));p.pt(t.v,q(t.v),col('c3'));p.txt('Gestein',Math.min(5.2,t.v+.2),q(t.v)-7,col('c3'),'left',14,true);p.end();
+    o.innerHTML=`Gestein <b>${fx(q(t.v),1)} °C</b>, Wasser <b>${W.v} °C</b>, Unterschied ${fx(W.v-q(t.v),1)} K. Je kleiner der Unterschied, desto weniger Wärme fliesst.`;}
+  draw();return draw;};
+VIZ.w4c4=h=>{cap(h,'Wechseln Sie die Jahreszeit und lassen Sie das Wasser strömen. Wo ist es im Winter kälter: vor oder nach dem Gestein?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const J=u.slider('Jahreszeit',1,2,1,1,v=>v==1?'Sommer':'Winter');const o=u.out();let ph=0;takt(u,cv,'Strömung',d=>{ph+=d*.12;draw();});
+  function draw(){bg(c);const w=J.v==2;c.save();c.translate(0,110);re(c,60,55,480,265,TF(w?34:20),.45);rohr2(c,ph,w?14:50,w?32:24);tx(c,w?'Gestein gibt Wärme ab':'Gestein nimmt Wärme auf',300,300,col('ink'),'center',15,true);c.restore();
+    if(w){pf(c,[[215,60],[300,14],[385,60]],col('c4'),.8);re(c,228,60,144,72,col('c4'),.35);tx(c,'Gebäude',300,92,col('ink'),'center',15,true);tx(c,'20 °C',300,114,col('ink'),'center',14);ln(c,[[490,148],[490,100],[376,100]],TF(32),5);ar(c,430,100,376,100,TF(32),5,16);ln(c,[[224,100],[110,100],[110,148]],TF(14),5);ar(c,110,115,110,145,TF(14),5,16);tx(c,'warm',440,86,col('ink'),'center',14);tx(c,'kühl',160,86,col('ink'),'center',14);tx(c,'evtl. mit',390,122,col('mute'),'left',13);tx(c,'Wärmepumpe',390,138,col('mute'),'left',13);}
+    else{tx(c,'Wasser aus der Produktion, 50 °C',30,125,col('ink'),'left',14);ar(c,45,148,86,148,col('ink'),5,16);tx(c,'abgekühlt',500,125,col('ink'),'left',14);ar(c,500,148,552,148,col('ink'),5,16);}
+    o.innerHTML=w?'Winter: Kühles Wasser strömt ins Gestein und kommt <b>wärmer</b> zurück. Damit wird geheizt.':'Sommer: Warmes Wasser strömt ins Gestein und kommt <b>kühler</b> zurück. Das Gestein speichert die Wärme.';}
+  draw();return draw;};
+function rohr2(c,ph,Ta,Tb){const i=col('ink');ln(c,[[110,38],[110,270]],i,5);ln(c,[[490,270],[490,38]],i,5);R6.forEach(y=>ln(c,[[110,y],[490,y]],i,4.5));for(let j=0;j<5;j++)for(let k=0;k<12;k++){const s=(k/12+ph)%1,q=rohrP(s,j);if(q[0]<110||q[0]>490)continue;kr(c,q[0],q[1],5.5,TF(Ta+(Tb-Ta)*s),col('paper'));}}
+
+/* ---- Aufgabe 5: Draht ---- */
+/* Punkte, die mit Stromrichtung auf einem Linienzug wandern */
+function strom(c,pts,ph,f,r=4.5,gap=34){const seg=[];let L=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push([L,l,pts[i-1],pts[i]]);L+=l;}
+  const n=Math.max(1,Math.round(L/gap));for(let k=0;k<n;k++){const d=(((k/n)*L+ph)%L+L)%L,s=seg.find(q=>d<=q[0]+q[1])||seg[seg.length-1],w=(d-s[0])/s[1];kr(c,s[2][0]+(s[3][0]-s[2][0])*w,s[2][1]+(s[3][1]-s[2][1])*w,r,f,col('paper'));}}
+/* Batterie waagrecht, plus: 1 = Pluspol links */
+function batt(c,x,y,plus=1,s=1){const i=col('ink'),g=7*s;ln(c,[[x-g*plus,y-20*s],[x-g*plus,y+20*s]],i,2.5);ln(c,[[x+g*plus,y-10*s],[x+g*plus,y+10*s]],i,6);tx(c,'+',x-(g+14)*plus,y-10*s,col('c2'),'center',18,true);tx(c,'−',x+(g+14)*plus,y-10*s,col('c3'),'center',18,true);}
+VIZ.e5a=h=>{cap(h,'Für welchen spezifischen Widerstand hat der Draht (1.2 m, 0.030 mm²) genau 20 Ω? Welches Metall liegt am nächsten?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const r=u.slider('ρ in 10⁻⁶ Ωm',.01,1.2,.01,.85,v=>v.toFixed(2));const o=u.out();u.btn('▶ durchlaufen',()=>u.run(r,.01,1.2,5000));const M=[['Kupfer',.017],['Eisen',.1],['Konstantan',.49],['Chromnickel',1.1]];
+  function draw(){const p=plot(c,VOLL,{x0:-.13,x1:1.4,y0:-5,y1:54});p.begin(.1,5,2,2);ach(p,VOLL,'ρ in 10⁻⁶ Ωm','R des Drahts in Ω');p.seg(0,20,1.4,20,col('c1'),2,[7,5]);p.txt('20 Ω',1.2,21,col('c1'),'left',14,true);p.seg(0,0,1.35,54,col('c3'),3);
+    M.forEach(([n,v],i)=>{p.seg(v,0,v,40*v,col('mute'),1.5,[3,4]);p.txt(n,v+.015,i==0?11:i==1?1.2:40*v/2-4,col('mute'),'left',13);});p.pt(r.v,40*r.v,col('c2'));p.end();
+    o.innerHTML=`R = ρ · ℓ / A = <b>${fx(40*r.v,1)} Ω</b> `+(Math.abs(r.v-.5)<.004?'<span class="hit">passt</span>':r.v<.5?'zu klein':'zu gross');}
+  draw();return draw;};
+VIZ.e5b=h=>{cap(h,'Verdoppeln Sie die Spannung, zum Beispiel von 2 V auf 4 V. Wie verändert sich die Leistung?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const U=u.slider('Spannung U',0,6,.1,2,v=>v.toFixed(1)+' V');const o=u.out();u.btn('▶ hochdrehen',()=>u.run(U,0,6,4000));u.btn('U = 4.5 V',()=>U.set(4.5));
+  function draw(){const p=plot(c,VOLL,{x0:-.65,x1:6.6,y0:-.18,y1:2.05});p.begin(.5,.1,2,2);ach(p,VOLL,'U in V','P in W');p.fn(x=>x*x/20,col('c3'),3,0,6.4);const P=U.v*U.v/20;p.seg(U.v,0,U.v,P,col('c4'),2,[5,4]);p.seg(0,P,U.v,P,col('c4'),2,[5,4]);p.pt(U.v,P,col('c2'));
+    c.save();c.shadowColor='#ff8a20';c.shadowBlur=70*P;const x0=p.X(.55),y0=p.Y(1.45);ln(c,[[x0,y0],[x0+200,y0]],mischF([110,110,120],[240,110,20],Math.min(1,P/1.5)),6);c.restore();p.txt('Draht, 20 Ω',x0+100,y0+30,col('mute'),'center',14,false,true);p.end();
+    o.innerHTML=`I = U / R = <b>${fx(U.v/20,3)} A</b> &nbsp; P = U² / R = <b>${fx(P,2)} W</b>`;}
+  draw();return draw;};
+const fg7=(c,oy=0)=>{const i=col('ink');ln(c,[[40,oy+50],[260,oy+50]],i,2.5);ar(c,295,oy+50,355,oy+50,col('mute'),9,22);tx(c,'A',392,oy+56,i,'center',17,true);tx(c,'B',566,oy+56,i,'center',17,true);
+  c.beginPath();c.moveTo(415,oy+56);c.lineTo(530,oy+58);c.arc(531,oy+52,6,Math.PI/2,-Math.PI/2,true);c.lineTo(415,oy+46);c.strokeStyle=i;c.lineWidth=2.5;c.stroke();tx(c,'Figur 7',150,oy+92,col('mute'),'center',15,false,true);};
+const fg8=(c,oy=0)=>{const i=col('ink'),x=320,y=oy+130,r=108;c.beginPath();c.arc(x,y,r,0,7);c.strokeStyle=i;c.lineWidth=4;c.stroke();ln(c,[[x-r,y],[x,y],[x,y+r]],i,1.5,[7,5]);c.beginPath();c.arc(x,y,26,Math.PI/2,Math.PI);c.setLineDash([4,3]);c.lineWidth=1.3;c.stroke();c.setLineDash([]);tx(c,'90°',x-36,y+40,i,'center',14);
+  tx(c,'W',x-r-52,y+6,i,'center',17,true);ar(c,x-r-36,y,x-r-6,y,i,1.5,10);tx(c,'S',x+18,y+r+46,i,'center',17,true);ar(c,x+12,y+r+30,x+2,y+r+7,i,1.5,10);tx(c,'Figur 8',120,y+r+40,col('mute'),'center',15,false,true);};
+VIZ.fig7=bild(110,c=>fg7(c));VIZ.fig8=bild(300,c=>fg8(c));VIZ.fig78=bild(430,c=>{fg7(c);fg8(c,120);});
+VIZ.e5c=h=>{cap(h,'Vergleichen Sie die drei Schaltungen. Wie ändert sich der Strom aus der Batterie von Bild zu Bild?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const m=u.slider('Schaltung',1,3,1,1,v=>['gestreckt','eine Hälfte','gefaltet'][v-1]);const o=u.out();let ph=0;takt(u,cv,'Strom',d=>{ph+=d*130;draw();});
+  function draw(){bg(c);const i=col('ink'),k=m.v,xA=120,xB=k==1?480:300,y=130,I=k==1?.225:k==2?.45:.9,yb=330;ln(c,[[xA,y],[xA-50,y],[xA-50,yb],[xB+50,yb],[xB+50,y],[xB,y]],i,1.8);
+    const xm=(xA+xB)/2;re(c,xm-9,yb-6,18,12,col('paper'));batt(c,xm,yb,1);tx(c,'4.5 V',xm,yb+44,i,'center',15);
+    const W=k==1?[[[xA,y],[xB,y]]]:k==2?[[[xA,y],[xB,y]]]:[[[xA,y],[xA,y-28],[xB,y-28],[xB,y]],[[xA,y],[xA,y+28],[xB,y+28],[xB,y]]];
+    W.forEach((w,j)=>{ln(c,w,col(j?'c3':'c2'),6);strom(c,w,ph*(k==1?.35:.7),col('c4'));});strom(c,[[xm-24,yb],[xA-50,yb],[xA-50,y],[xA,y]],ph*(k==1?.35:k==2?.7:1.4),col('c4'));strom(c,[[xB,y],[xB+50,y],[xB+50,yb],[xm+24,yb]],ph*(k==1?.35:k==2?.7:1.4),col('c4'));
+    kr(c,xA,y,6,i);kr(c,xB,y,6,i);tx(c,k==1?'Anfang':'A',xA-8,y-14,i,'right',16,true);tx(c,k==1?'Ende':'B',xB+10,y-14,i,'left',16,true);
+    if(k==1)tx(c,'1.2 m, 20 Ω',xm,y-20,col('c2'),'center',15,true);else{tx(c,'0.60 m, 10 Ω',xm,y-(k==3?46:20),col('c2'),'center',15,true);if(k==3)tx(c,'0.60 m, 10 Ω',xm,y+58,col('c3'),'center',15,true);}
+    if(k==2)tx(c,'nur zum Vergleich',xm,y+30,col('mute'),'center',14);tx(c,'Strom aus der Batterie: '+fx(I,k==1?3:2)+' A',300,425,i,'center',15,true);
+    o.innerHTML=[`ein Weg mit 20 Ω: P = 4.5 V · 0.225 A ≈ <b>1.0 W</b>`,`ein Weg mit 10 Ω: P = 4.5 V · 0.45 A ≈ <b>2.0 W</b>`,`zwei Wege mit je 10 Ω: P = 4.5 V · 0.90 A ≈ <b>4.1 W</b>`][k-1];}
+  draw();return draw;};
+VIZ.e5d=h=>{cap(h,'Verschieben Sie den Anschluss W auf dem Kreis. Bei welcher Lage ist der Gesamtstrom am kleinsten?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const w=u.slider('Winkel S bis W',30,330,5,210,v=>v+'°');const o=u.out();let ph=0;takt(u,cv,'Strom',d=>{ph+=d*50;draw();});u.btn('W wie in Figur 8 (90°)',()=>w.set(90));
+  function draw(){bg(c);const x=300,y=215,r=145,f=w.v/360,R1=20*f,R2=20-R1,I1=4.5/R1,I2=4.5/R2,A=Math.PI/2,P=a=>[x+r*Math.cos(a),y+r*Math.sin(a)],arc=(a,b)=>{const q=[];for(let i=0;i<=60;i++)q.push(P(a+(b-a)*i/60));return q;},E=A+f*2*Math.PI;
+    const b1=arc(A,E),b2=arc(A,E-2*Math.PI);ln(c,b1,col('c2'),6);ln(c,b2,col('c3'),6);strom(c,b1,ph*I1*1.6,col('c4'));strom(c,b2,ph*I2*1.6,col('c4'));const S=P(A),W=P(E);kr(c,S[0],S[1],8,col('ink'));kr(c,W[0],W[1],8,col('ink'));
+    ar(c,x,y+r+62,x,y+r+12,col('c4'),4,14);tx(c,'S',x+18,y+r+28,col('ink'),'left',17,true);tx(c,'I',x-14,y+r+48,col('c4'),'right',16,true,true);const o1=[x+(r+12)*Math.cos(E),y+(r+12)*Math.sin(E)],o2=[x+(r+58)*Math.cos(E),y+(r+58)*Math.sin(E)];ar(c,o1[0],o1[1],o2[0],o2[1],col('c4'),4,14);tx(c,'W',x+(r-26)*Math.cos(E),y+(r-26)*Math.sin(E)+6,col('ink'),'center',17,true);
+    tx(c,`R₁ = ${fx(R1,1)} Ω`,x,y-34,col('c2'),'center',15,true);tx(c,`I₁ = ${fx(I1,2)} A`,x,y-12,col('c2'),'center',15,true);tx(c,`R₂ = ${fx(R2,1)} Ω`,x,y+20,col('c3'),'center',15,true);tx(c,`I₂ = ${fx(I2,2)} A`,x,y+42,col('c3'),'center',15,true);
+    o.innerHTML=`I = I₁ + I₂ = ${fx(I1,2)} A + ${fx(I2,2)} A = <b>${fx(I1+I2,2)} A</b>`+(w.v==90?' <span class="hit">Figur 8</span>':'');}
+  draw();return draw;};
+VIZ.e5e=h=>{cap(h,'Zwei Wege an 4.5 V. Lässt sich R₁ so gross machen, dass dort gar kein Strom mehr fliesst?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const R=u.slider('Widerstand R₁',2,100,1,30,v=>v+' Ω');const o=u.out();let ph=0;u.btn('R₁ = 5 Ω (Figur 8)',()=>R.set(5));takt(u,cv,'Strom',d=>{ph+=d*60;draw();});
+  function draw(){bg(c);const I1=4.5/R.v,I2=.3,i=col('ink'),W=[[[90,120],[90,70],[510,70],[510,120]],[[90,120],[90,170],[510,170],[510,120]]];ln(c,W[0],col('c2'),2+I1*7);ln(c,W[1],col('c3'),2+I2*7);re(c,250,54,100,32,col('paper'));re(c,250,154,100,32,col('paper'));ln(c,[[250,54],[350,54],[350,86],[250,86],[250,54]],col('c2'),2.5);ln(c,[[250,154],[350,154],[350,186],[250,186],[250,154]],col('c3'),2.5);
+    strom(c,[[90,120],[90,70],[248,70]],ph*I1*1.6,col('c4'));strom(c,[[352,70],[510,70],[510,120]],ph*I1*1.6,col('c4'));strom(c,[[90,120],[90,170],[248,170]],ph*I2*1.6,col('c4'));strom(c,[[352,170],[510,170],[510,120]],ph*I2*1.6,col('c4'));
+    tx(c,R.v+' Ω',300,75,i,'center',15,true);tx(c,'15 Ω',300,175,i,'center',15,true);tx(c,'S',62,126,i,'center',17,true);tx(c,'W',540,126,i,'center',17,true);kr(c,90,120,7,i);kr(c,510,120,7,i);
+    const f=175;[['I₁ (oben)',I1,'c2',250],['I₂ (unten)',I2,'c3',330]].forEach(([n,v,k,y])=>{tx(c,n,25,y+20,col(k),'left',15,true);re(c,115,y,v*f,30,col(k),.85);tx(c,fx(v,2)+' A',123+v*f,y+21,i,'left',15);});tx(c,'Breite der Linien = Stromstärke',300,415,col('mute'),'center',14);
+    o.innerHTML=`Anteile: oben <b>${fx(100*I1/(I1+I2),0)} %</b>, unten <b>${fx(100*I2/(I1+I2),0)} %</b> &nbsp; I₁ : I₂ = R₂ : R₁ = 15 : ${R.v}`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 6: Strom und Magnetfeld ---- */
+const f9=(c,oy,t,x0=120,x1=480)=>{const i=col('ink');ln(c,[[x0,oy],[x1,oy]],i,2);tx(c,'A',x0-22,oy+6,i,'center',17,true);tx(c,'B',x1+22,oy+6,i,'center',17,true);tx(c,t,40,oy+34,col('mute'),'left',15,false,true);};
+const feldS=(c,ox,oy,L=130,dx=78)=>{const i=col('ink');[[56,0,1.3],[28,46,2],[0,92,3.2]].forEach(([sx,sy,w])=>{for(let k=0;k<4;k++)ar(c,ox+sx+k*dx,oy+sy,ox+sx+k*dx,oy+sy+L,i,w,11);});};
+const leiter=(c,x,y,f=1)=>{const i=col('ink');re(c,x,y-4,150*f,8,i);re(c,x+150*f-8,y-46*f,8,46*f+4,i);};
+const f12=(c,oy)=>{const i=col('ink');leiter(c,220,oy+60);tx(c,'X',220,oy+86,i,'center',16,true);tx(c,'Y',372,oy+86,i,'center',16,true);tx(c,'Z',386,oy+24,i,'left',16,true);tx(c,'0.60 m',262,oy+18,i,'center',14);ar(c,264,oy+24,268,oy+54,i,1.2,9);tx(c,'0.20 m',418,oy+46,i,'left',14);ar(c,414,oy+41,376,oy+37,i,1.2,9);tx(c,'Figur 12',120,oy+64,col('mute'),'center',15,false,true);};
+const f13=(c,oy)=>{feldS(c,170,oy+10,130,72);leiter(c,212,oy+116);tx(c,'Figur 13',110,oy+220,col('mute'),'center',15,false,true);};
+VIZ.fig9=bild(90,c=>f9(c,36,'Figur 9'));VIZ.fig10=bild(90,c=>f9(c,36,'Figur 10'));VIZ.fig11=bild(255,c=>{feldS(c,160,14,130,84);tx(c,'Figur 11',90,235,col('mute'),'center',15,false,true);});VIZ.fig1213=bild(350,c=>{f12(c,0);f13(c,105);});
+VIZ.fig6x=bild(640,c=>{f9(c,26,'Figur 9');f9(c,76,'Figur 10');feldS(c,170,98,120,78);tx(c,'Figur 11',110,300,col('mute'),'center',15,false,true);f12(c,314);f13(c,399);});
+VIZ.m6a1=h=>{cap(h,'Drehen Sie die Batterie. Bei welcher Lage fliesst der Strom im Draht von A nach B?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Batterie',1,2,1,1,v=>v==1?'− links':'+ links');const o=u.out();let ph=0;u.btn('Batterie umdrehen',()=>s.set(3-s.v));takt(u,cv,'Strom',d=>{ph+=d*70;draw();});
+  function draw(){bg(c);const i=col('ink'),d=s.v==2?1:-1,y=110,yb=320;ln(c,[[120,y],[480,y]],i,4);ln(c,[[120,y],[60,y],[60,yb],[292,yb]],i,2);ln(c,[[480,y],[540,y],[540,yb],[308,yb]],i,2);re(c,288,yb-8,24,16,col('paper'));batt(c,300,yb,d,1.4);
+    kr(c,120,y,6,i);kr(c,480,y,6,i);tx(c,'A',120,y-18,i,'center',18,true);tx(c,'B',480,y-18,i,'center',18,true);const w=[[270,yb],[60,yb],[60,y],[540,y],[540,yb],[330,yb]];strom(c,w,d*ph,col('c4'),5,60);
+    ar(c,300-50*d,y-34,300+50*d,y-34,col('c4'),5,16);tx(c,'Strom',300,y-52,col('c4'),'center',15,true);tx(c,'langer Strich: Pluspol',300,yb+62,col('mute'),'center',14);tx(c,'kurzer, dicker Strich: Minuspol',300,yb+82,col('mute'),'center',14);
+    o.innerHTML=d>0?'Der Strom fliesst im Draht <b>von A nach B</b>. <span class="hit">richtig angeschlossen</span>':'Der Strom fliesst im Draht <b>von B nach A</b>. Batterie umdrehen.';}
+  draw();return draw;};
+VIZ.m6a2=h=>{cap(h,'Blick in den Draht. Vergleichen Sie die Wanderrichtung der Elektronen mit dem Strompfeil. Was tun die Atomrümpfe?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Strom',-1,1,.1,0,v=>Math.abs(v)<.05?'kein Strom':v>0?'A nach B':'B nach A');const o=u.out();let T=0;const E=[...Array(26)].map((_,i)=>({x:(i*97)%520,y:((i*53)%200),p:i*1.9}));
+  u.btn('Strom A nach B',()=>s.set(1));takt(u,cv,'Zeit laufen lassen',d=>{T+=d;E.forEach(e=>{e.x=((e.x-s.v*60*d)%520+520)%520;});draw();});
+  function draw(){bg(c);const x0=40,y0=100;re(c,x0,y0,520,230,col('mute'),.22);ln(c,[[x0,y0],[x0+520,y0]],col('ink'),2);ln(c,[[x0,y0+230],[x0+520,y0+230]],col('ink'),2);for(let i=0;i<9;i++)for(let j=0;j<4;j++){const x=x0+30+i*57.5,y=y0+32+j*55;kr(c,x,y,14,col('c2'),null,.45);tx(c,'+',x,y+6,col('ink'),'center',17,true);}
+    E.forEach(e=>{const x=x0+Math.max(8,Math.min(512,e.x+7*Math.sin(T*9+e.p))),y=y0+15+e.y+7*Math.cos(T*11+e.p*2);kr(c,x,y,7,col('c3'),col('paper'));if(Math.abs(s.v)>.05)ar(c,x-9*Math.sign(s.v),y,x-(9+16*Math.abs(s.v))*Math.sign(s.v),y,col('c3'),2,8);});
+    tx(c,'A',18,222,col('ink'),'center',18,true);tx(c,'B',582,222,col('ink'),'center',18,true);if(Math.abs(s.v)>.05){ar(c,300-90*s.v,60,300+90*s.v,60,col('c4'),6,18);tx(c,'technische Stromrichtung',300,40,col('c4'),'center',15,true);}
+    kr(c,120,375,14,col('c2'),null,.45);tx(c,'+',120,381,col('ink'),'center',17,true);tx(c,'Atomrumpf (fest)',142,380,col('ink'),'left',14);kr(c,350,375,7,col('c3'));tx(c,'Leitungselektron (−)',366,380,col('ink'),'left',14);
+    o.innerHTML=Math.abs(s.v)<.05?'Kein Strom: Die Elektronen bewegen sich ungeordnet, im Mittel wandern sie nicht.':`Strom von <b>${s.v>0?'A nach B':'B nach A'}</b>, Elektronen wandern von <b>${s.v>0?'B nach A':'A nach B'}</b>.`;}
+  draw();return draw;};
+/* 3D-Szene: x nach rechts, y nach hinten, z nach oben */
+function raum(cv,S,m,az0,el0,redraw){const c=cv.getContext('2d');const R={az:az0,el:el0,c};let drag=false;
+  R.pr=p=>{const x=p[0]-m[0],y=p[1]-m[1],z=p[2]-m[2],x1=x*Math.cos(R.az)-y*Math.sin(R.az),y1=x*Math.sin(R.az)+y*Math.cos(R.az);return [300+S*x1,222-S*(z*Math.cos(R.el)+y1*Math.sin(R.el))];};
+  R.ln=(a,b,s,w=2,d)=>ln(c,[R.pr(a),R.pr(b)],s,w,d);R.path=(q,s,w=2,d)=>ln(c,q.map(R.pr),s,w,d);R.ar=(a,b,s,w=3,k=13)=>{const p=R.pr(a),q=R.pr(b);ar(c,p[0],p[1],q[0],q[1],s,w,k);};R.tx=(s,p,f,dx=8,dy=-8,b=true)=>{const q=R.pr(p);tx(c,s,q[0]+dx,q[1]+dy,f,'left',16,b);};R.kr=(p,r,f)=>{const q=R.pr(p);kr(c,q[0],q[1],r,f);};
+  R.reset=()=>{R.az=az0;R.el=el0;redraw();};cv.style.cursor='grab';cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);});cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('pointermove',e=>{if(!drag)return;R.az+=e.movementX*.008;R.el=Math.max(-1.4,Math.min(1.4,R.el+e.movementY*.006));redraw();});return R;}
+VIZ.m6a3=h=>{cap(h,'Führen Sie die Kompassnadel um den Draht. In welche Richtung zeigt sie oberhalb, in welche unterhalb? (Ziehen dreht die Szene.)');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const w=u.slider('Ort der Nadel',0,360,5,40,v=>({0:'vorne',90:'oben',180:'hinten',270:'unten',360:'vorne'})[v]||v+'°');let dir=1,sk=false;const o=u.out(),R=raum(cv,52,[0,0,0],-.55,.35,()=>draw());
+  u.btn('▶ um den Draht',()=>u.run(w,0,360,6000));u.btn('Strom umkehren',()=>{dir=-dir;draw();});const b=u.btn('Skizze wie Figur 10',()=>{sk=!sk;b.setAttribute('aria-pressed',sk);draw();});u.btn('Blick von A nach B',()=>{R.az=Math.PI/2+.0001;R.el=0;draw();});u.btn('Ansicht zurücksetzen',()=>R.reset());
+  function draw(){bg(c);const i=col('ink'),B=col('c3'),I=col('c4');
+    if(sk){ln(c,[[90,220],[510,220]],i,3);tx(c,'A',66,226,i,'center',18,true);tx(c,'B',534,226,i,'center',18,true);ar(c,300-24*dir,220,300+24*dir,220,I,5,16);tx(c,'Strom',300,250,I,'center',15,true);
+      [170,430].forEach(x=>[30,62,112].forEach((r,k)=>{c.beginPath();c.ellipse(x,220,r*.3,r,0,0,7);c.strokeStyle=B;c.lineWidth=2.5;c.stroke();const e=7/r*dir,q=f=>[x-r*.3*Math.cos(f),220-r*Math.sin(f)],a=q(.6+e),b=q(.6-e);ar(c,a[0],a[1],b[0],b[1],B,2.5,13);ln(c,[[x-4,220],[x+r*.3-1,220]],i,3);}));
+      [235,300,365].forEach((x,k)=>[62,112].forEach(d=>{const a=[[x,220-d,dir>0],[x,220+d,dir<0]];a.forEach(([X,Y,out])=>{kr(c,X,Y,10,null,B);if(out)kr(c,X,Y,3.5,B);else{ln(c,[[X-6,Y-6],[X+6,Y+6]],B,2);ln(c,[[X-6,Y+6],[X+6,Y-6]],B,2);}});}));
+      tx(c,'⊙ aus dem Blatt heraus, ⊗ ins Blatt hinein',300,400,col('mute'),'center',14);tx(c,'Kreise um den Draht, perspektivisch gezeichnet',300,60,col('mute'),'center',14);
+      o.innerHTML=`Skizze: oberhalb des Drahts <b>${dir>0?'aus dem Blatt heraus':'ins Blatt hinein'}</b>, unterhalb <b>${dir>0?'ins Blatt hinein':'aus dem Blatt heraus'}</b>.`;return;}
+    const P=(x,r,a)=>[x,-r*Math.cos(a),r*Math.sin(a)];/* a=0 vorne, 90° oben */
+    [-2.4,0,2.4].forEach(x=>[.9,1.7,2.8].forEach((r,k)=>{const q=[];for(let j=0;j<=60;j++)q.push(P(x,r,j/60*2*Math.PI));R.path(q,B,x==0?2.6-k*.5:1.2);[.6,2.7,4.8].forEach(a=>{const s=.12*dir;R.ar(P(x,r,a+s),P(x,r,a-s),B,x==0?2.4:1.4,x==0?13:9);});}));
+    R.ln([-4.6,0,0],[4.6,0,0],i,4);R.ar([-dir*.9+3.4,0,0],[dir*.9+3.4,0,0],I,6,17);R.tx('A',[-4.6,0,0],i,Math.abs(Math.cos(R.az))>.2?-20:-32,6);if(Math.abs(Math.cos(R.az))>.2){R.tx('B',[4.6,0,0],i,8,6);R.tx('Strom',[3.1,0,0],I,-4,32);}
+    if(Math.abs(Math.cos(R.az))<=.2){const [X,Y]=R.pr([0,0,0]);kr(c,X,Y,11,col('paper'),I);if(dir*Math.sin(R.az)>0){ln(c,[[X-6,Y-6],[X+6,Y+6]],I,2.5);ln(c,[[X-6,Y+6],[X+6,Y-6]],I,2.5);}else kr(c,X,Y,4,I);tx(c,'Strom',X,Y+30,I,'center',14,true);}
+    const a=w.v*Math.PI/180,r=1.7,m=P(0,r,a),t=[0,-Math.sin(a)*dir,-Math.cos(a)*dir],q=(k)=>m.map((v,j)=>v+t[j]*k);R.ln(q(-.62),q(0),col('mute'),7);R.ar(q(0),q(.75),col('c2'),7,18);R.kr(m,5,i);
+    const l=t[2]>.7?'nach oben':t[2]<-.7?'nach unten':t[1]<-.7?'nach vorne':'nach hinten';o.innerHTML=`Kompassnadel (rote Spitze = Feldrichtung) zeigt vor allem <b>${l}</b>.`;}
+  draw();return draw;};
+VIZ.m6b1=h=>{cap(h,'Berechnetes Feld einer Spule im Längsschnitt. Fügen Sie Windungen hinzu: Wo wird das Feld gleichmässig?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const N=u.slider('Windungen',1,21,2,1,v=>v);const o=u.out();u.btn('▶ Windungen hinzufügen',()=>{if(huf)hb.click();u.run(N,1,21,5000);});let huf=false;const hb=u.btn('Hufeisenmagnet',()=>{huf=!huf;hb.setAttribute('aria-pressed',huf);draw();});
+  const a=1,dz=.3,M=28,sg=[...Array(M)].map((_,k)=>{const f=(k+.5)/M*2*Math.PI;return [a*Math.cos(f),a*Math.sin(f),-Math.sin(f)*a*2*Math.PI/M,Math.cos(f)*a*2*Math.PI/M];});
+  const Bf=(x,r,n)=>{let bx=0,br=0;for(let q=0;q<n;q++){const X=x-(q-(n-1)/2)*dz;for(const s of sg){const ry=r-s[0],rz=-s[1],d=Math.pow(X*X+ry*ry+rz*rz,1.5)+1e-9;bx+=(s[2]*rz-s[3]*ry)/d;br+=(s[3]*X)/d;}}return [bx,br];};/* Stromschleifen in der y-z-Ebene, Achse x */
+  function magnet(){const i=col('ink');[['c2',-1],['c1',1]].forEach(([k,s])=>{c.beginPath();c.moveTo(430,215+s*70);c.lineTo(250,215+s*70);c.arc(250,215,70,s*Math.PI/2,Math.PI,s>0?false:true);c.lineTo(110,215);c.arc(250,215,140,Math.PI,s*Math.PI/2,s>0?true:false);c.lineTo(430,215+s*140);c.closePath();c.globalAlpha=.75;c.fillStyle=col(k);c.fill();c.globalAlpha=1;c.strokeStyle=i;c.lineWidth=1.5;c.stroke();});
+    tx(c,'N',400,117,i,'center',22,true);tx(c,'S',400,328,i,'center',22,true);for(let x=275;x<=420;x+=29)ar(c,x,148,x,281,col('c3'),3,14);[[442,34],[462,62]].forEach(([x,b])=>{c.beginPath();c.moveTo(430,215-(x-430)*2-66);c.bezierCurveTo(x+b,170,x+b,260,430,215+(x-430)*2+66);c.strokeStyle=col('c3');c.lineWidth=2;c.stroke();ar(c,430+(x-430+b)*.75,212,430+(x-430+b)*.75,222,col('c3'),2,12);});
+    tx(c,'innen parallel und gleich dicht',300,400,col('c3'),'center',15,true);tx(c,'am Rand nach aussen gewölbt',300,422,col('mute'),'center',14);o.innerHTML='Skizze: Feldlinien vom <b>Nordpol</b> zum <b>Südpol</b>. Zwischen den Polen ist das Feld fast homogen.';}
+  function draw(){bg(c);if(huf)return magnet();const n=N.v,F=78,cx=300,cy=215,mx=Math.abs(Bf(0,0,n)[0]);
+    for(let j=-4;j<=4;j++)for(let i=-7;i<=7;i++){const x=i*.5,r=j*.62;const nah=Math.abs(Math.abs(r)-1)<.25&&Math.abs(x)<(n-1)/2*dz+.25;if(nah)continue;const [bx,br]=Bf(x,r,n),b=Math.hypot(bx,br),L=Math.min(1.15,Math.pow(b/mx,.6))*30,X=cx+x*F,Y=cy-r*F,ux=bx/b,uy=br/b;c.globalAlpha=Math.max(.45,Math.min(1,b/mx));ar(c,X-ux*L/2,Y+uy*L/2,X+ux*L/2,Y-uy*L/2,col('c3'),2.2,9);c.globalAlpha=1;}
+    for(let q=0;q<n;q++){const X=cx+(q-(n-1)/2)*dz*F;[-1,1].forEach(s=>{kr(c,X,cy-s*F,10,col('paper'),col('c4'));if(s>0)kr(c,X,cy-F,3.5,col('c4'));else{ln(c,[[X-5,cy+F-5],[X+5,cy+F+5]],col('c4'),2);ln(c,[[X-5,cy+F+5],[X+5,cy+F-5]],col('c4'),2);}});}
+    tx(c,'Strom: ⊙ aus dem Blatt, ⊗ ins Blatt',300,432,col('c4'),'center',14);const e=Math.abs(Bf(.75,0,n)[0])/mx*100;
+    o.innerHTML=`Feldstärke auf der Achse, dreiviertel Radius neben der Mitte: <b>${fx(e,0)} %</b> des Werts in der Mitte`+(e>98.5?' <span class="hit">fast homogen</span>':'');}
+  draw();return draw;};
+function lSzene(h,mode){cap(h,mode=='xy'?'Magnetfeld blau, Strom orange, Kraft rot. Was geschieht mit der Kraft, wenn der Strom umgekehrt wird? (Ziehen dreht die Szene.)':'Kippen Sie das Leiterstück YZ. Bei welcher Lage verschwindet die Kraft, bei welcher ist sie am grössten? (Ziehen dreht die Szene.)');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=mode=='xy'?u.slider('Strom I',-3,3,.1,.8,v=>v.toFixed(1)+' A'):u.slider('Kippwinkel',0,90,1,60,v=>v+'°');const o=u.out(),R=raum(cv,mode=='xy'?62:88,mode=='xy'?[0,.4,.2]:[.4,.4,.7],-.45,.42,()=>draw());
+  if(mode=='xy'){u.btn('I = 2.0 A',()=>s.set(2));u.btn('▶ Strom verändern',()=>u.run(s,-3,3,5000));}else{u.btn('▶ aufrichten',()=>u.run(s,90,0,4000));u.btn('YZ vertikal (Figur 13)',()=>s.set(0));}u.btn('Blick von oben',()=>{R.az=0;R.el=Math.PI/2;draw();});u.btn('Ansicht zurücksetzen',()=>R.reset());
+  function draw(){bg(c);const B=col('c3'),I=col('c4'),F=col('c2'),i=col('ink');const G=mode=='xy'?[[-3,-1,1,3],[-1.4,.6,2.6],1.9,-1.7]:[[-1.6,0,1.6],[-.9,.7,2.1],2.1,-.9];G[1].slice().reverse().forEach(y=>G[0].forEach(x=>{if(R.el>1.5){const [X,Y]=R.pr([x,y,0]);kr(c,X,Y,8,null,B);ln(c,[[X-5,Y-5],[X+5,Y+5]],B,1.5);ln(c,[[X-5,Y+5],[X+5,Y-5]],B,1.5);return;}c.globalAlpha=.6;R.ar([x,y,G[2]],[x,y,G[3]],B,2,11);c.globalAlpha=1;}));R.tx('B',[G[0][G[0].length-1],G[1][2],G[2]],B,R.el>1.5?14:8,4);
+    if(mode=='xy'){const X=[-2,0,0],Y=[1,0,0],Z=[1,0,1],k=s.v;R.ln(X,Y,i,7);R.ln(Y,Z,i,7);R.tx('X',X,i,-22,16);R.tx('Y',Y,i,8,18);R.tx('Z',Z,i,8,0);if(Math.abs(k)>.05)R.ar([-.5-.55*Math.sign(k),0,0],[-.5+.55*Math.sign(k),0,0],I,5,16);
+      const f=4*k*.6,m=[-.5,f*.36,0];if(Math.abs(k)>.05){R.ar([-.5,0,0],m,F,6,17);R.tx('F',m,F,-22,4);}o.innerHTML=`F = 4.0 T · ${fx(Math.abs(k),1)} A · 0.60 m = <b>${fx(Math.abs(f),1)} N</b> ${Math.abs(k)<.05?'':k>0?'nach hinten':'nach vorne'}`+(k==2?' <span class="hit">Aufgabe</span>':'');}
+    else{const a=s.v*Math.PI/180,Z=[1.4*Math.sin(a),0,1.4*Math.cos(a)];R.ln([-1.6,0,0],[0,0,0],i,4);R.ln([0,0,0],Z,i,7);R.tx('X',[-1.6,0,0],i,-20,16);R.tx('Y',[0,0,0],i,-6,24);R.tx('Z',Z,i,10,0);R.ar(Z.map(v=>v*.25),Z.map(v=>v*.75),I,5,16);
+      const f=1.6*Math.sin(a),m=Z.map(v=>v/2),e=[m[0],f*1.1,m[2]];if(f>.02){R.ar(m,e,F,6,17);R.tx('F',e,F,8,-4);}R.path([...Array(20)].map((_,k)=>[.6*Math.sin(a*k/19),0,.6*Math.cos(a*k/19)]),i,1.5,[3,3]);
+      o.innerHTML=`F = 4.0 T · 2.0 A · 0.20 m · sin ${s.v}° = <b>${fx(f,2)} N</b>`+(s.v==0?' <span class="hit">parallel zum Feld, keine Kraft</span>':s.v==90?' quer zum Feld, grösste Kraft':'');}}
+  draw();return draw;}
+VIZ.m6b21=h=>lSzene(h,'xy');VIZ.m6b22=h=>lSzene(h,'yz');
+
+/* ---- Aufgabe 7: Prisma. Winkel mathematisch (Gegenuhrzeigersinn, y nach oben) ---- */
+const PA=[218,152],PB=[470,220],PS=[308,60],PG=Math.PI/180; /* Spitze oben, Seitenflächen 45° */
+(()=>{const d=130/Math.SQRT2,e=130*Math.sqrt(3)/Math.SQRT2;PA[0]=PS[0]-d;PA[1]=PS[1]+d;PB[0]=PS[0]+e;PB[1]=PS[1]+e;})();
+const hin=(p,w,L)=>[p[0]+L*Math.cos(w*PG),p[1]-L*Math.sin(w*PG)];
+const prisma=(c,yb=325)=>{const h=yb-PS[1];pf(c,[PS,[PS[0]+h,yb],[PS[0]-h,yb]],col('mute'),.4);ln(c,[[PS[0]-h,yb],PS,[PS[0]+h,yb]],col('ink'),1.8);};
+const bogen=(c,p,r,a,b,s,w=2)=>{c.beginPath();c.arc(p[0],p[1],r,-Math.max(a,b)*PG,-Math.min(a,b)*PG);c.strokeStyle=s;c.lineWidth=w;c.stroke();};
+const im=(p,w,yb=325)=>{/* Strecke von p in Richtung w bis zum Rand des Prismas */let t=2;for(;t<900;t++){const q=hin(p,w,t);if(q[1]>yb||q[1]-PS[1]<Math.abs(q[0]-PS[0])-.01&&t>4)break;}return t;};
+VIZ.fig14=bild(360,c=>{const i=col('ink');prisma(c);ln(c,[PA,PB],i,4);const m=[(PA[0]+PB[0])/2,(PA[1]+PB[1])/2];ar(c,m[0]-10,m[1]-2.7,m[0]+12,m[1]+3.2,i,4,20);bogen(c,PA,42,-15,45,i,1.5);bogen(c,PB,50,135,165,i,1.5);tx(c,'A',PA[0]-20,PA[1]-6,i,'center',17,true);tx(c,'B',PB[0]+18,PB[1]+2,i,'center',17,true);
+  tx(c,'60°',PA[0]-6,PA[1]-64,i,'center',15);ar(c,PA[0]+2,PA[1]-58,PA[0]+22,PA[1]-14,i,1.2,9);tx(c,'30°',PB[0]+34,PB[1]-54,i,'center',15);ar(c,PB[0]+18,PB[1]-46,PB[0]-32,PB[1]-15,i,1.2,9);tx(c,'Figur 14',300,350,col('mute'),'center',15,false,true);});
+VIZ.o7a=h=>{cap(h,'Der einfallende Strahl bleibt gleich, nur die Brechzahl ändert sich. Wohin wandert der Strahl im Glas, zum Lot hin oder vom Lot weg?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const n=u.slider('Brechzahl n',1,2,.01,1,v=>v.toFixed(2));const o=u.out();u.btn('▶ n vergrössern',()=>u.run(n,1,2,5000));u.btn('n = 1.5 (Glas)',()=>n.set(1.5));const al=Math.asin(.75)/PG;
+  function draw(){bg(c);prisma(c,415);const b=Math.asin(.75/n.v)/PG,wi=al-45,wr=b-45;ln(c,[hin(PA,135,110),hin(PA,-45,150)],col('mute'),1.8,[7,5]);const q=hin(PA,135,110);tx(c,'Lot',q[0]-6,q[1]-6,col('mute'),'right',15,true);
+    const e=hin(PA,wi+180,200);ln(c,[e,PA],col('c4'),4);const m=hin(PA,wi+180,90);ar(c,e[0],e[1],m[0],m[1],col('c4'),4,16);ln(c,[PA,hin(PA,wi,240)],col('c4'),1.6,[4,5]);const L=im(PA,wr,415),z=hin(PA,wr,L),y=hin(PA,wr,L*.55);ln(c,[PA,z],col('c2'),4);ar(c,PA[0],PA[1],y[0],y[1],col('c2'),4,16);
+    kr(c,PA[0],PA[1],5,col('ink'));tx(c,'A',PA[0]-4,PA[1]+28,col('ink'),'center',17,true);tx(c,'Luft',60,60,col('mute'),'center',15);tx(c,n.v<1.005?'(noch) Luft':'Medium mit n = '+fx(n.v,2),300,385,col('ink'),'center',15);
+    o.innerHTML=`Winkel zum Lot: vor A <b>${fx(al,1)}°</b>, nach A <b>${fx(b,1)}°</b> `+(n.v<1.005?'→ keine Ablenkung':'→ Knick um '+fx(al-b,1)+'° zum Lot hin');}
+  draw();return draw;};
+VIZ.o7b=h=>{cap(h,'Verändern Sie den einfallenden Strahl, bis er im Glas den Winkel 60° mit der Oberfläche bildet (gestrichelte Linie zu B).');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const w=u.slider('Winkel in Luft',5,90,.1,70,v=>v.toFixed(1)+'°');const o=u.out();u.btn('▶ drehen',()=>u.run(w,90,5,6000));
+  function draw(){bg(c);prisma(c,415);const al=90-w.v,b=Math.asin(Math.sin(al*PG)/1.5)/PG,wi=al-45,wr=b-45,hit=Math.abs(b-30)<.25;ln(c,[hin(PA,135,110),hin(PA,-45,130)],col('mute'),1.8,[7,5]);ln(c,[PA,PB],col('c1'),2,[7,5]);
+    const e=hin(PA,wi+180,200),m=hin(PA,wi+180,100);ln(c,[e,PA],col('c4'),4);ar(c,e[0],e[1],m[0],m[1],col('c4'),4,16);const L=im(PA,wr,415),z=hin(PA,wr,L),y=hin(PA,wr,L*.45);ln(c,[PA,z],hit?col('c1'):col('c2'),4);ar(c,PA[0],PA[1],y[0],y[1],hit?col('c1'):col('c2'),4,16);
+    bogen(c,PA,62,225-w.v,225,col('c4'),2.5);const ql=hin(PA,225-w.v/2,88);tx(c,fx(w.v,1)+'°',ql[0]-8,ql[1]+5,col('c4'),'center',15,true);bogen(c,PA,52,wr,45,col('c2'),2.5);const qr=hin(PA,(wr+45)/2,80);tx(c,fx(90-b,1)+'°',qr[0]+2,qr[1]+5,col('c2'),'center',15,true);
+    kr(c,PA[0],PA[1],5,col('ink'));kr(c,PB[0],PB[1],5,col('c1'));tx(c,'A',PA[0]+4,PA[1]-14,col('ink'),'right',17,true);tx(c,'B',PB[0]+12,PB[1]-2,col('c1'),'left',17,true);tx(c,'Glas, n = 1.5',PS[0],395,col('ink'),'center',15);
+    o.innerHTML=`zur Oberfläche: Luft <b>${fx(w.v,1)}°</b>, Glas <b>${fx(90-b,1)}°</b> &nbsp; zum Lot: ${fx(al,1)}° und ${fx(b,1)}°`+(hit?' <span class="hit">trifft B</span>':'');}
+  draw();return draw;};
+VIZ.o7c=h=>{cap(h,'Machen Sie den Strahl bei B flacher. Ab welchem Winkel tritt kein Licht mehr aus?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const g=u.slider('Winkel zur Fläche',15,85,.5,75,v=>v.toFixed(1)+'°');const o=u.out();u.btn('▶ flacher werden',()=>u.run(g,85,15,6000));u.btn('30° (Figur 14)',()=>g.set(30));
+  function draw(){bg(c);prisma(c,415);const e=90-g.v,sn=1.5*Math.sin(e*PG),tot=sn>=1,wb=135+g.v,L0=im(PB,wb,415),q0=hin(PB,wb,L0),m=hin(PB,wb,L0*.45);ln(c,[hin(PB,45,95),hin(PB,-135,150)],col('mute'),1.8,[7,5]);const ql=hin(PB,45,95);tx(c,'Lot',ql[0]+4,ql[1]-6,col('mute'),'left',15,true);
+    const wr=-45-g.v,Lr=im(PB,wr,415),r=hin(PB,wr,Lr),rm=hin(PB,wr,Lr*.6);c.globalAlpha=tot?1:.45;ln(c,[PB,r],col('c2'),tot?4:2);ar(c,PB[0],PB[1],rm[0],rm[1],col('c2'),tot?4:2,16);c.globalAlpha=1;
+    if(!tot){const wa=45-Math.asin(sn)/PG,a=hin(PB,wa,95);ar(c,PB[0],PB[1],a[0],a[1],col('c4'),4,16);}ln(c,[q0,PB],col('c3'),4);ar(c,q0[0],q0[1],m[0],m[1],col('c3'),4,16);
+    bogen(c,PB,48,135,wb,col('c3'),2.5);if(tot)bogen(c,PB,48,wr,-45,col('c2'),2.5);if(g.v>=24){const t=hin(PB,135+g.v/2,100);tx(c,fx(g.v,1)+'°',t[0],t[1]+5,col('c3'),'center',14,true);if(tot){const z=hin(PB,-45-g.v/2,100);tx(c,fx(g.v,1)+'°',z[0],z[1]+5,col('c2'),'center',14,true);}}kr(c,PB[0],PB[1],5,col('ink'));tx(c,'B',PB[0]-3,PB[1]-14,col('ink'),'center',17,true);tx(c,'Luft',560,60,col('mute'),'center',15);tx(c,'Glas, n = 1.5',70,402,col('ink'),'center',15);
+    o.innerHTML=`Einfallswinkel zum Lot <b>${fx(e,1)}°</b>, Grenzwinkel 41.8° → `+(tot?'<span class="hit">Totalreflexion</span>':`Austritt unter ${fx(Math.asin(sn)/PG,1)}° zum Lot, schwache Reflexion`);}
+  draw();return draw;};
+
+/* <<<<<< ENDE der prüfungsspezifischen Visualisierungen. Ab hier Engine: NICHT ändern. */
+/* ---------- Folien aufbauen ---------- */
+const slides=$$('.slide');let cur=0;
+slides.forEach(sl=>{if(!sl.classList.contains('sub'))return;const d=sl.dataset;
+  const alt=$('.alt',sl),tips=$$('.tip',sl),steps=$$('.steps li',sl),res=$('.res',sl),note=$('.note',sl),orig=$('.orig',sl),ol=$('.steps',sl);
+  const sh=el('div','sh',`<span class="tag">${d.tag}</span><span class="pts">${d.p}</span><h2>${d.h}</h2>`),cols=el('div','cols'),L=el('div','L'),R=el('div','R empty'),bb=el('div','bb');
+  tips.forEach((t,i)=>{const b=el('button','t','Tipp '+(i+1));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=t.classList.toggle('on');b.setAttribute('aria-pressed',on);};bb.append(b);});
+  const vb=el('button','v','Visualisierung');vb.type='button';vb.setAttribute('aria-pressed','false');bb.append(vb);
+  const nb=el('button','go','Nächster Schritt');nb.type='button';nb.onclick=()=>step(1);bb.append(nb);
+  const ab=el('button','','Alle Schritte');ab.type='button';ab.onclick=()=>{while(sl._n<sl._max)step(1);};bb.append(ab);
+  const wb=el('button','w','Begründungen');wb.type='button';wb.setAttribute('aria-pressed','false');wb.onclick=()=>{const on=wb.getAttribute('aria-pressed')!='true';wb.setAttribute('aria-pressed',on);$$('.why',sl).forEach(w=>w.classList.toggle('on',on));$$('.wb',sl).forEach(x=>x.setAttribute('aria-pressed',on));};bb.append(wb);
+  steps.forEach(li=>{const w=$('.why',li);if(!w)return;const b=el('button','wb','Warum?');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=w.classList.toggle('on');b.setAttribute('aria-pressed',on);};li.prepend(b);});
+  function showViz(on){vb.setAttribute('aria-pressed',on);R.innerHTML='';R.classList.toggle('empty',!on);
+    R.style.gap='';
+    if(on){sl._draw=VIZ[d.viz](R);}
+    else if(d.fig){R.classList.remove('empty');sl._draw=VIZ[d.fig](R);cap(R,d.figcap||'Abbildung aus der Aufgabe, nachgezeichnet.');const b=el('button','vopen','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(b);}
+    else{sl._draw=null;const b=el('button','','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(el('div','','Hier erscheint auf Wunsch eine bewegliche Darstellung.'),b);R.style.gap='14px';}}
+  vb.onclick=()=>showViz(vb.getAttribute('aria-pressed')!='true');
+  if(alt){const zb=el('button','','2. Weg');zb.type='button';zb.setAttribute('aria-pressed','false');zb.onclick=()=>{const on=alt.classList.toggle('on');zb.setAttribute('aria-pressed',on);if(on)alt.scrollIntoView({block:'nearest'});};bb.append(zb);}
+  L.append(orig,bb,...tips,ol,res);if(alt)L.append(alt);if(note)L.append(note);cols.append(L,R);sl.append(sh,cols);showViz(false);
+  sl._n=0;sl._max=steps.length+1;sl._set=n=>{if(n>0&&sl._n==0){tips.forEach(t=>t.classList.remove('on'));$$('.bb .t',sl).forEach(b=>b.setAttribute('aria-pressed','false'));}sl._n=n;steps.forEach((li,i)=>li.classList.toggle('on',i<n));const all=n>=sl._max;res.classList.toggle('on',all);if(note)note.classList.toggle('on',all);nb.disabled=all;nb.style.opacity=all?.4:1;
+    const last=n>0?(all?(note||res):steps[n-1]):null;if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest'});};
+  sl._tip=()=>{const b=$$('.bb .t',sl).find(x=>x.getAttribute('aria-pressed')!='true')||$('.bb .t',sl);if(b)b.click();};sl._viz=()=>vb.click();sl._why=()=>wb.click();
+});
+$$('[data-auto]').forEach(r=>{const c=$('.vcap',r);r._draw=VIZ[r.dataset.auto](r);if(c)r.append(c);});
+
+/* ---------- Navigation ---------- */
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+function go(i,end){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;const s=slides[cur];s.classList.add('on');
+  if(s._set&&end===false)s._set(0);
+  $('#prog i').style.width=(100*cur/(slides.length-1))+'%';$('#cnt').textContent=(cur+1)+' / '+slides.length;$('#where').textContent=s.dataset.tag||s.dataset.t||'';
+  $('#idx').classList.remove('on');try{history.replaceState(null,'','#'+s.id);}catch(e){location.hash=s.id;}}
+function step(d){const s=slides[cur];if(d>0){if(s._set&&s._n<s._max)s._set(s._n+1);else if(cur<slides.length-1)go(cur+1);}
+  else{if(s._set&&s._n>0)s._set(s._n-1);else if(cur>0)go(cur-1);}}
+$('#bNext').onclick=()=>step(1);$('#bPrev').onclick=()=>step(-1);
+$('#bFs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+const idx=$('#idx');(function(){let box;slides.forEach((s,i)=>{if(s.dataset.g||!box){idx.append(el('h3','',s.dataset.g||'Einstieg'));box=el('div','il');idx.append(box);}
+  const b=el('button','',s.dataset.t+(s.dataset.h?' · '+s.dataset.h:''));b.type='button';b.onclick=()=>go(i);b.dataset.i=i;box.append(b);});})();
+$('#bIdx').onclick=()=>{const on=idx.classList.toggle('on');$$('button',idx).forEach(b=>b.classList.toggle('cur',+b.dataset.i==cur));if(on){const c=$('.cur',idx);if(c)c.focus();}};
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const s=slides[cur],k=e.key;
+  if(k=='ArrowRight'||k==' '||k=='PageDown'){e.preventDefault();step(1);}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();step(-1);}
+  else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);else if(k=='Escape')idx.classList.remove('on');
+  else if(/^i$/i.test(k))$('#bIdx').click();else if(/^f$/i.test(k))$('#bFs').click();
+  else if(/^t$/i.test(k)&&s._tip)s._tip();else if(/^v$/i.test(k)&&s._viz)s._viz();else if(/^b$/i.test(k)&&s._why)s._why();});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id==location.hash);go(i<0?0:i);}
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id==location.hash);if(i>=0&&i!=cur)go(i);});
+function redrawAll(){slides.forEach(s=>{if(s._draw)s._draw();});$$('[data-auto]').forEach(r=>r._draw&&r._draw());}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+fromHash();
+</script>
+</body>
+</html>

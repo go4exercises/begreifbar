@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matura Physik Sommer 2026</title>
+<meta name="claude:search" content="Animierte Präsentation zur Schweizerischen Maturitätsprüfung Physik, Grundlagenfach, Sommer 2026. Jede Aufgabe steht im Originalwortlaut; Tipps, bewegliche Visualisierungen und ein schrittweiser Lösungsweg mit Begründungen lassen sich einblenden. Foliensatz im Querformat mit Zurück, Weiter, Index und Vollbild.">
+<link rel="stylesheet" href="../schriften.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<style>
+/* Layout: feste Bühne 1600×900, auf das Fenster skaliert; links Aufgabe/Tipps/Lösung, rechts Visualisierung */
+:root{
+  --bg:#eef1f8; --paper:#ffffff; --ink:#16233b; --mute:#5a6780; --line:#d5dbe8; --acc:#1d5fd1; --accbg:#e6eefc;
+  --tip:#a65a05; --tipbg:#fff3d9; --why:#6b3fa0; --whybg:#f3ecfb; --ok:#17794a; --okbg:#e3f5eb;
+  --c1:#17794a; --c2:#c8322b; --c3:#1d5fd1; --c4:#d9860b; --c5:#6b3fa0;
+  --fd:"Bitter",Georgia,serif; --fb:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);font-size:21px;line-height:1.38;display:flex;flex-direction:column}
+#top{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute)}
+#top b{font-family:var(--fd);color:var(--ink);font-size:18px}
+#top .sp{flex:1}
+#deck{flex:1;position:relative;min-height:0}
+#bar{height:58px;flex:none;display:flex;align-items:center;gap:10px;padding:0 30px;border-top:1px solid var(--line);font-size:17px}
+#bar button,.bb button,.vb{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 15px}
+#bar button:hover,.bb button:hover,.vb:hover{border-color:var(--acc)}
+#bar .prim{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+#prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 12px}
+#prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#cnt{color:var(--mute);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+.slide{position:absolute;inset:0;padding:22px 30px 14px;display:none;flex-direction:column;gap:14px}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;gap:14px;flex:none}
+.sh h2{font-family:var(--fd);font-size:31px;margin:0;text-wrap:balance}
+.tag{background:var(--acc);color:var(--paper);border-radius:7px;padding:2px 11px;font-weight:700;font-size:18px;white-space:nowrap}
+.pts{color:var(--mute);font-size:18px;white-space:nowrap}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 632px;gap:24px}
+.L{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding-right:6px}
+.orig{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:9px 18px;font-size:20px}
+.orig::before{content:"Originaltext";display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.orig p{margin:.25em 0}
+.orig .ctx{color:var(--mute);font-size:18px}
+.orig .ctx::before{content:"Kontext: ";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.orig .sub{padding-left:1.6em;text-indent:-1.6em}
+.orig .sub2{padding-left:3.6em;text-indent:-2em}
+.bb{display:flex;flex-wrap:wrap;gap:7px;font-size:16.5px}
+.bb button{padding:6px 12px}
+.bb button[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc)}
+.bb .t[aria-pressed="true"]{background:var(--tipbg);border-color:var(--tip)}
+.bb .go{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+.tip,.note{display:none;background:var(--tipbg);border-radius:9px;padding:8px 15px;font-size:19px;animation:pop .3s ease}
+.tip.on,.note.on{display:block}
+.tip b:first-child{color:var(--tip)}
+.note{background:transparent;border:1.5px dashed var(--line);color:var(--mute);font-size:17px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.steps li{display:none;counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 50px;position:relative;font-size:19px}
+.steps li.on{display:block;animation:pop .35s ease}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:27px;height:27px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700;font-size:16px;display:grid;place-items:center}
+.steps li>b{display:block;font-size:16px;color:var(--mute);font-weight:400}
+.wb{float:right;margin:0 0 2px 10px;border:1.5px solid var(--why);color:var(--why);background:transparent;border-radius:14px;font-size:14px;padding:1px 11px}
+.wb[aria-pressed="true"]{background:var(--whybg)}
+.why{display:none;clear:both;margin:6px 0 1px;background:var(--whybg);border-radius:8px;padding:6px 12px;font-size:17px}
+.why.on{display:block;animation:pop .3s ease}
+.why::before{content:"Begründung: ";color:var(--why);font-weight:700}
+.alt{display:none;background:var(--accbg);border-radius:9px;padding:8px 15px;font-size:18px;animation:pop .3s ease}
+.alt.on{display:block}
+.alt b:first-child{color:var(--acc)}
+.res{display:none;background:var(--okbg);border:1.5px solid var(--ok);border-radius:10px;padding:8px 16px;font-size:20px}
+.res.on{display:block;animation:pop .4s ease}
+.res::before{content:"Ergebnis ";color:var(--ok);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.R{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.R.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;color:var(--mute);text-align:center}
+.R.empty button{border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:9px 20px;font-weight:700}
+.R .vopen{align-self:flex-start;border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:8px 18px;font-weight:700;font-size:17px}
+.vcv{display:block;border-radius:8px;touch-action:none}
+.vcap{font-size:15px;color:var(--mute);margin:0}
+.vctl{display:flex;flex-direction:column;gap:5px;font-size:16px}
+.sl{display:grid;grid-template-columns:150px 1fr 118px;align-items:center;gap:10px}
+.sl input{width:100%;accent-color:var(--acc)}
+.sl output{font-variant-numeric:tabular-nums;text-align:right}
+.vrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.vb{font-size:15px;padding:4px 12px}
+.vout{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:6px 11px;font-size:16px;min-height:34px}
+.vout b{color:var(--acc)}
+.vout .hit{color:var(--ok);font-weight:700}
+
+.full .orig{font-size:20px;max-width:1260px}
+.full .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.title{justify-content:center;gap:20px;padding-left:110px}
+.title h1{font-family:var(--fd);font-size:68px;line-height:1.08;margin:0;max-width:1200px;text-wrap:balance}
+.title .k{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:19px}
+.title dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:0;font-size:20px;max-width:1150px}
+.title dt{color:var(--mute)} .title dd{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:10px;font-size:17px}
+.keys span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 13px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid6 a{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:inherit;display:block}
+.grid6 a:hover{border-color:var(--acc)}
+.grid6 b{font-family:var(--fd);display:block}
+.grid6 span{color:var(--mute);font-size:17px}
+table.rt{border-collapse:collapse;font-size:16.5px;width:100%;align-self:start}
+table.rt .katex{font-size:1em}
+table.rt td,table.rt th{border-bottom:1px solid var(--line);padding:2px 10px;text-align:left;vertical-align:top}
+table.rt th{color:var(--mute);font-weight:400;font-size:15px}
+.two,.full .body.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+#idx{position:absolute;inset:46px 0 58px;background:var(--bg);z-index:5;padding:22px 30px;overflow-y:auto;display:none}
+#idx.on{display:block}
+#idx h3{font-family:var(--fd);margin:14px 0 6px;font-size:20px}
+#idx .il{display:flex;flex-wrap:wrap;gap:8px}
+#idx button{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 14px;font-size:17px;text-align:left}
+#idx button.cur{border-color:var(--acc);background:var(--accbg)}
+.katex{font-size:1.06em}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="top"><b>Physik begreifbar</b><span>Präsentationen · Maturitätsprüfung Physik Sommer 2026</span><span class="sp"></span><span id="where"></span></div>
+<div id="deck">
+<section class="slide title" id="start" data-t="Titel">
+  <div class="k">Schweizerische Maturitätsprüfung · Session Sommer 2026</div>
+  <h1>Physik, Grundlagenfach: alle sieben Aufgaben Schritt für Schritt</h1>
+  <dl>
+    <dt>Prüfungsort</dt><dd>Zug und Bern</dd>
+    <dt>Dauer</dt><dd>80 Minuten</dd>
+    <dt>Hilfsmittel</dt><dd>Formelsammlung und Taschenrechner gemäss Weisungen SMK</dd>
+    <dt>Punkte</dt><dd>Maximal 45 Punkte.</dd>
+    <dt>Lösungen</dt><dd>Resultate mit dem Lösungsschlüssel abgeglichen. 6 Versehen des Schlüssels (Teilaufgaben 1 c, 3 a, 4 a, 4 c, 4 e, 7 c) sind auf den Folien vermerkt.</dd>
+    <dt>Prüfungsautoren</dt><dd>Christian Stulz, Hanno Gassmann, Thomas Lehmann (Schweizerische Maturitätskommission SMK)</dd>
+  </dl>
+  <div class="keys"><span>→ oder Leertaste: nächster Schritt</span><span>←: zurück</span><span>T: Tipp</span><span>V: Visualisierung</span><span>B: Begründungen</span><span>I: Index</span><span>F: Vollbild</span></div>
+</section>
+
+<section class="slide full" id="anweisungen" data-t="Anweisungen und Übersicht">
+  <div class="sh"><h2>Fachspezifische Anweisungen und Übersicht</h2></div>
+  <div class="body">
+    <div class="orig" style="font-size:18px;max-width:none">
+      <p class="sub">1. Antworten, Lösungen und Resultate sind direkt auf die Aufgabenblätter zu schreiben. Bitte unterstreichen Sie jeweils Ihr Resultat.</p>
+      <p class="sub">2. Sollten Sie mehr Platz als vorgesehen benötigen, ist dafür hinten eine leere Zusatzseite beigefügt. Machen Sie auf dem Aufgabenblatt unbedingt einen entsprechenden Verweis. Eigene Zusatzblätter dürfen nicht verwendet werden.</p>
+      <p class="sub">3. Eine formale Lösung muss nur gegeben werden, wo dies ausdrücklich verlangt ist. Der Lösungsweg muss ersichtlich sein, ein Resultat ohne Herleitung ergibt keine Punkte. Das Resultat darf dann nur noch gegebene Grössen enthalten.</p>
+      <p class="sub">4. Bei numerischen Lösungen muss der Rechenweg ersichtlich sein, auch wenn zur Berechnung ein Rechner verwendet wird – ein Resultat ohne Herleitung ergibt keine Punkte. Resultate müssen die physikalische Einheit enthalten und eine sinnvolle Genauigkeit aufweisen (d. h. die richtige Anzahl signifikanter Stellen). Für die Fallbeschleunigung dürfen Sie 10 m/s² verwenden.</p>
+      <p class="sub">5. Verbale Antworten müssen in klaren Sätzen in korrektem Deutsch gegeben werden.</p>
+      <p class="sub">6. Die Darstellung soll klar und verständlich sein (leserliche Schrift) – Unleserliches und Unverständliches ergibt keine Punkte.</p>
+      <p class="sub">7. Die Serie umfasst 7 Aufgaben, das Punktemaximum beträgt 45 Punkte.</p>
+    </div>
+    <div class="grid6" style="grid-template-columns:repeat(4,1fr)">
+      <a href="#a1"><b>Aufgabe 1 · 7 P</b><span>Motorrad und Auto</span></a>
+      <a href="#a2"><b>Aufgabe 2 · 6 P</b><span>Skateboarder in der Halfpipe</span></a>
+      <a href="#a3"><b>Aufgabe 3 · 5 P</b><span>Satelliten</span></a>
+      <a href="#a4"><b>Aufgabe 4 · 7 P</b><span>Staumauer am Grimselsee</span></a>
+      <a href="#a5"><b>Aufgabe 5 · 8 P</b><span>Babybadewasser abkühlen</span></a>
+      <a href="#a6"><b>Aufgabe 6 · 8 P</b><span>Elektrische Schaltung</span></a>
+      <a href="#a7"><b>Aufgabe 7 · 4 P</b><span>Nuklearmedizin</span></a>
+    </div>
+    <p class="vcap">Die Aufgaben haben im Original keine Titel; die Kurztitel stammen von uns. Alle Folien rechnen wie erlaubt mit \(g=10\,\mathrm{m/s^2}\). So ist jede Teilaufgabe aufgebaut: Originaltext, dann nach Wunsch Tipps und eine bewegliche Visualisierung, dann der Lösungsweg Schritt für Schritt, mit einblendbaren Begründungen.</p>
+  </div>
+</section>
+
+<!-- ===================== AUFGABE 1 ===================== -->
+<section class="slide full" id="a1" data-t="Aufgabe 1: ganze Aufgabe" data-g="Aufgabe 1 · Motorrad und Auto">
+  <div class="sh"><span class="tag">Aufgabe 1</span><span class="pts">7 Punkte</span><h2>Motorrad und Auto</h2></div>
+  <div class="body"><div class="orig">
+    <p>Ein Motorrad steht an einer Ampel (Ort \(s=0\,\mathrm{m}\) zur Zeit \(t=0\,\mathrm{s}\)). Als die Ampel auf Grün schaltet, beschleunigt das Motorrad aus dem Stillstand mit einer konstanten Beschleunigung von \(3.0\,\mathrm{m/s^2}\).</p>
+    <p class="sub">a) Nach welcher Zeit hat das Motorrad eine Geschwindigkeit von 54 km/h erreicht? <i>(1 P.)</i><br>Formale Lösung: &nbsp; Numerische Lösung:</p>
+    <p class="sub">b) Welche Strecke hat das Motorrad in dieser Zeit zurückgelegt? <i>(1 P.)</i><br>Formale Lösung: &nbsp; Numerische Lösung:</p>
+    <p class="sub">c) Geschwindigkeit und Beschleunigung sind physikalisch gesehen <b>Vektoren</b>, werden in einfachen Rechnungen aber oft nur als <b>Skalare</b> angegeben. Erklären Sie in ein bis zwei Sätzen, was eine vektorielle Grösse auszeichnet und was ein negatives Vorzeichen bei der Beschleunigung für die Bewegung des Motorrads bedeuten würde. <i>(2 P.)</i></p>
+    <p class="sub">d) Skizzieren Sie das \(t-v-\)Diagramm (Geschwindigkeit als Funktion der Zeit) für die ersten 6 s der Bewegung des Motorrads. Beschriften Sie die Achsen mit den passenden Zahlen und physikalischen Einheiten. <i>(1 P.)</i></p>
+    <p class="sub">e) Genau in dem Moment, in dem das Motorrad losfährt (\(t=0\,\mathrm{s}\)), fährt ein Auto auf der Nebenspur mit einer konstanten (momentanen und mittleren) Geschwindigkeit von 36 km/h an ihm vorbei. Zeichnen Sie das \(t-v-\)Diagramm für die Bewegung des Autos in dasselbe Koordinatensystem von Teilaufgabe d) ein und beschriften Sie es mit "Auto". <i>(0.5 P.)</i></p>
+    <p class="sub">f) Skizzieren Sie qualitativ das \(t-s-\)Diagramm (Ort als Funktion der Zeit) für das Motorrad und das Auto in ein gemeinsames, neues Koordinatensystem für die ersten paar Sekunden. Achten Sie auf die korrekte Form der beiden Kurven. <i>(1.5 P.)</i></p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a1-a" data-t="1 a" data-tag="Aufgabe 1 a" data-p="1 P" data-h="Zeit bis 54 km/h" data-viz="m1a">
+  <div class="orig"><p class="ctx">Als die Ampel auf Grün schaltet, beschleunigt das Motorrad aus dem Stillstand mit einer konstanten Beschleunigung von \(3.0\,\mathrm{m/s^2}\).</p>
+    <p>a) Nach welcher Zeit hat das Motorrad eine Geschwindigkeit von 54 km/h erreicht? <i>(1 P.)</i><br>Formale Lösung: &nbsp; Numerische Lösung:</p></div>
+  <div class="tip"><b>Tipp 1:</b> Beschleunigung heisst: Um wie viel ändert sich die Geschwindigkeit pro Sekunde? Hier sind es \(3.0\,\mathrm{m/s}\) in jeder Sekunde.</div>
+  <div class="tip"><b>Tipp 2:</b> Rechnen Sie 54 km/h zuerst in m/s um: durch 3.6 teilen.</div>
+  <ol class="steps">
+    <li><b>Formel und formale Lösung</b>\(a=\dfrac{\Delta v}{\Delta t}=\dfrac{v}{t}\;\Rightarrow\;t=\dfrac{v}{a}\)
+      <p class="why">Die Bewegung ist gleichmässig beschleunigt und beginnt bei \(t=0\) aus dem Stillstand, also ist \(\Delta v=v\) und \(\Delta t=t\).</p></li>
+    <li><b>Geschwindigkeit umrechnen</b>\(v=54\,\mathrm{km/h}=\dfrac{54}{3.6}\,\mathrm{m/s}=15\,\mathrm{m/s}\)
+      <p class="why">\(1\,\mathrm{m/s}=3.6\,\mathrm{km/h}\), denn in einer Stunde (3600 s) kommt man 3600 m = 3.6 km weit.</p></li>
+    <li><b>Numerische Lösung</b>\(t=\dfrac{15\,\mathrm{m/s}}{3.0\,\mathrm{m/s^2}}=5.0\,\mathrm{s}\)</li>
+  </ol>
+  <div class="res">\(t=\dfrac{v}{a}=5.0\,\mathrm{s}\)</div>
+  <div class="note">Stolperstein: Wer 54 durch 3.0 teilt, erhält 18. Das ist keine Zeit in Sekunden, weil km/h und m/s² nicht zusammenpassen.</div>
+</section>
+
+<section class="slide sub" id="a1-b" data-t="1 b" data-tag="Aufgabe 1 b" data-p="1 P" data-h="Zurückgelegte Strecke" data-viz="m1b">
+  <div class="orig"><p class="ctx">Motorrad aus dem Stillstand, konstante Beschleunigung \(3.0\,\mathrm{m/s^2}\), Geschwindigkeit nachher 54 km/h.</p>
+    <p>b) Welche Strecke hat das Motorrad in dieser Zeit zurückgelegt? <i>(1 P.)</i><br>Formale Lösung: &nbsp; Numerische Lösung:</p></div>
+  <div class="tip"><b>Tipp 1:</b> Für die gleichmässig beschleunigte Bewegung aus dem Stillstand gilt \(s=\tfrac12\,a\,t^2\).</div>
+  <div class="tip"><b>Tipp 2:</b> Das formale Resultat darf nur gegebene Grössen enthalten. Ersetzen Sie \(t\) durch \(\dfrac{v}{a}\).</div>
+  <ol class="steps">
+    <li><b>Formel</b>\(s=\dfrac12\,a\,t^2\qquad\text{mit}\qquad t=\dfrac{v}{a}\)
+      <p class="why">Die Geschwindigkeit wächst gleichmässig von 0 auf \(v\). Die mittlere Geschwindigkeit ist \(\tfrac{v}{2}\), also \(s=\tfrac{v}{2}\,t=\tfrac12\,a\,t^2\).</p></li>
+    <li><b>Formale Lösung</b>\(s=\dfrac12\,a\left(\dfrac{v}{a}\right)^2=\dfrac{v^2}{2a}\)
+      <p class="why">Anweisung 3 verlangt, dass nur gegebene Grössen vorkommen. Gegeben sind \(v\) und \(a\). Vorteil: Ein Rundungsfehler bei \(t\) pflanzt sich nicht fort.</p></li>
+    <li><b>Numerische Lösung</b>\(s=\dfrac{(15\,\mathrm{m/s})^2}{2\cdot 3.0\,\mathrm{m/s^2}}=\dfrac{225\,\mathrm{m^2/s^2}}{6.0\,\mathrm{m/s^2}}=37.5\,\mathrm{m}\approx 38\,\mathrm{m}\)
+      <p class="why">Die Angaben haben zwei signifikante Stellen, das Resultat also auch.</p></li>
+  </ol>
+  <div class="res">\(s=\dfrac{v^2}{2a}=37.5\,\mathrm{m}\approx 38\,\mathrm{m}\)</div>
+  <div class="alt"><b>2. Weg, mit der Zeit aus a):</b> \(s=\tfrac12\,a\,t^2=\tfrac12\cdot 3.0\,\mathrm{m/s^2}\cdot(5.0\,\mathrm{s})^2=37.5\,\mathrm{m}\). Oder als Fläche im \(t\)-\(v\)-Diagramm: \(\tfrac12\cdot 5.0\,\mathrm{s}\cdot 15\,\mathrm{m/s}\).</div>
+  <div class="note">Stolperstein: \(s=v\cdot t=75\,\mathrm{m}\) wäre doppelt so viel. Die 15 m/s werden erst ganz am Schluss erreicht.</div>
+</section>
+
+<section class="slide sub" id="a1-c" data-t="1 c" data-tag="Aufgabe 1 c" data-p="2 P" data-h="Vektor und negatives Vorzeichen" data-viz="m1c">
+  <div class="orig"><p>c) Geschwindigkeit und Beschleunigung sind physikalisch gesehen <b>Vektoren</b>, werden in einfachen Rechnungen aber oft nur als <b>Skalare</b> angegeben. Erklären Sie in ein bis zwei Sätzen, was eine vektorielle Grösse auszeichnet und was ein negatives Vorzeichen bei der Beschleunigung für die Bewegung des Motorrads bedeuten würde. <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Vergleichen Sie die Angaben «25 °C» und «15 m/s nach Norden». Was hat die zweite, was die erste nicht hat?</div>
+  <div class="tip"><b>Tipp 2:</b> Bei einer geradlinigen Bewegung bleibt von der Richtung nur das Vorzeichen übrig. Wohin zeigt eine negative Beschleunigung?</div>
+  <ol class="steps">
+    <li><b>Vektor</b>Eine vektorielle Grösse hat neben ihrem Betrag (Zahl mit Einheit) auch eine Richtung. Ein Skalar hat nur einen Zahlenwert mit Einheit.
+      <p class="why">Man zeichnet Vektoren als Pfeile: Die Länge zeigt den Betrag, die Pfeilspitze die Richtung. Weitere Vektoren sind Kraft und Impuls, Skalare sind Masse, Zeit und Temperatur.</p></li>
+    <li><b>Negatives Vorzeichen</b>Bei \(a&lt;0\) zeigt die Beschleunigung gegen die positive Richtung, hier also gegen die Fahrtrichtung.
+      <p class="why">Auf einer Geraden gibt es nur zwei Richtungen. Darum genügt das Vorzeichen: plus in Fahrtrichtung, minus dagegen.</p></li>
+    <li><b>Bedeutung für das Motorrad</b>Das vorwärts fahrende Motorrad würde gleichmässig langsamer, es würde bremsen.
+      <p class="why">Der Pfeil von \(\Delta\vec v=\vec a\,\Delta t\) zeigt nach hinten und verkürzt den Pfeil von \(\vec v\).</p></li>
+  </ol>
+  <div class="res">Ein Vektor hat Betrag und Richtung. Eine negative Beschleunigung ist gegen die Fahrtrichtung gerichtet: Das Motorrad bremst.</div>
+  <div class="note">Aus dem Stillstand mit \(a&lt;0\) beschleunigt, würde es rückwärts immer schneller. Der Lösungsschlüssel erklärt nur das Vorzeichen, die verlangte Antwort zum Vektor fehlt dort.</div>
+</section>
+
+<section class="slide sub" id="a1-d" data-fig="achsV" data-figcap="Leeres Koordinatensystem der Prüfung, nachgezeichnet." data-t="1 d" data-tag="Aufgabe 1 d" data-p="1 P" data-h="t-v-Diagramm des Motorrads" data-viz="m1d">
+  <div class="orig"><p class="ctx">Motorrad aus dem Stillstand mit \(a=3.0\,\mathrm{m/s^2}\).</p>
+    <p>d) Skizzieren Sie das \(t-v-\)Diagramm (Geschwindigkeit als Funktion der Zeit) für die ersten 6 s der Bewegung des Motorrads. Beschriften Sie die Achsen mit den passenden Zahlen und physikalischen Einheiten. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Grösse gehört nach rechts, welche nach oben? «\(t\)-\(v\)» nennt zuerst die waagrechte Achse.</div>
+  <div class="tip"><b>Tipp 2:</b> \(v=a\cdot t\) hat dieselbe Form wie \(y=m\cdot x\). Berechnen Sie den Wert bei \(t=6\,\mathrm{s}\).</div>
+  <ol class="steps">
+    <li><b>Achsen</b>waagrecht \(t\) in s (0 bis 6), senkrecht \(v\) in m/s (0 bis 18)
+      <p class="why">Der grösste Wert ist \(v(6\,\mathrm{s})=18\,\mathrm{m/s}\). Danach richtet sich die Einteilung.</p></li>
+    <li><b>Funktion</b>\(v(t)=a\cdot t=3.0\,\mathrm{m/s^2}\cdot t\)
+      <p class="why">Das ist eine Ursprungsgerade, weil das Motorrad aus dem Stillstand startet und die Beschleunigung konstant ist.</p></li>
+    <li><b>Zwei Punkte</b>\(v(0\,\mathrm{s})=0\,\mathrm{m/s}\qquad v(6\,\mathrm{s})=3.0\,\mathrm{m/s^2}\cdot 6\,\mathrm{s}=18\,\mathrm{m/s}\)</li>
+    <li><b>Zeichnen</b>Strecke von (0 s; 0 m/s) nach (6 s; 18 m/s). Kontrolle: Sie geht durch <span style="white-space:nowrap">(5 s; 15 m/s)</span> aus a).
+      <p class="why">Die Steigung der Geraden ist die Beschleunigung: \(\dfrac{18\,\mathrm{m/s}}{6\,\mathrm{s}}=3.0\,\mathrm{m/s^2}\).</p></li>
+  </ol>
+  <div class="res">Steigende Gerade durch den Ursprung bis zum Punkt (6 s; 18 m/s).</div>
+</section>
+
+<section class="slide sub" id="a1-e" data-fig="achsV2" data-figcap="Koordinatensystem mit der Geraden des Motorrads aus d)." data-t="1 e" data-tag="Aufgabe 1 e" data-p="0.5 P" data-h="t-v-Diagramm des Autos" data-viz="m1e">
+  <div class="orig"><p>e) Genau in dem Moment, in dem das Motorrad losfährt (\(t=0\,\mathrm{s}\)), fährt ein Auto auf der Nebenspur mit einer konstanten (momentanen und mittleren) Geschwindigkeit von 36 km/h an ihm vorbei. Zeichnen Sie das \(t-v-\)Diagramm für die Bewegung des Autos in dasselbe Koordinatensystem von Teilaufgabe d) ein und beschriften Sie es mit "Auto". <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Geschwindigkeit des Autos ändert sich nicht. Wie sieht der Graph einer konstanten Funktion aus?</div>
+  <div class="tip"><b>Tipp 2:</b> Die senkrechte Achse ist in m/s beschriftet, also zuerst umrechnen.</div>
+  <ol class="steps">
+    <li><b>Umrechnen</b>\(v_A=36\,\mathrm{km/h}=\dfrac{36}{3.6}\,\mathrm{m/s}=10\,\mathrm{m/s}\)</li>
+    <li><b>Zeichnen</b>waagrechte Gerade auf der Höhe 10 m/s, beschriftet mit «Auto»
+      <p class="why">Konstante Geschwindigkeit bedeutet: zu jeder Zeit derselbe Wert. Schon bei \(t=0\) fährt das Auto 10 m/s, die Gerade beginnt also auf der \(v\)-Achse und nicht im Ursprung.</p></li>
+    <li><b>Kontrolle: Schnittpunkt mit dem Motorrad</b>\(a\,t=v_A\;\Rightarrow\;t=\dfrac{10\,\mathrm{m/s}}{3.0\,\mathrm{m/s^2}}\approx 3.3\,\mathrm{s}\)
+      <p class="why">Dort sind beide gleich schnell. Nicht verlangt, hilft aber beim genauen Zeichnen.</p></li>
+  </ol>
+  <div class="res">Waagrechte Gerade bei \(v=10\,\mathrm{m/s}\), beschriftet mit «Auto».</div>
+  <div class="note">Stolperstein: Der Schnittpunkt im \(t\)-\(v\)-Diagramm heisst gleiche <i>Geschwindigkeit</i>, nicht gleicher Ort. Das Auto liegt dann noch vorne.</div>
+</section>
+
+<section class="slide sub" id="a1-f" data-fig="achsS" data-figcap="Leeres Koordinatensystem der Prüfung, nachgezeichnet." data-t="1 f" data-tag="Aufgabe 1 f" data-p="1.5 P" data-h="t-s-Diagramm von Motorrad und Auto" data-viz="m1f">
+  <div class="orig"><p class="ctx">Motorrad aus dem Stillstand mit \(3.0\,\mathrm{m/s^2}\), Auto konstant 36 km/h, beide bei \(t=0\,\mathrm{s}\) am Ort \(s=0\,\mathrm{m}\).</p>
+    <p>f) Skizzieren Sie qualitativ das \(t-s-\)Diagramm (Ort als Funktion der Zeit) für das Motorrad und das Auto in ein gemeinsames, neues Koordinatensystem für die ersten paar Sekunden. Achten Sie auf die korrekte Form der beiden Kurven. <i>(1.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Schreiben Sie für beide \(s\) als Funktion von \(t\) auf. Welche ist linear, welche quadratisch?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Steigung im \(t\)-\(s\)-Diagramm ist die Geschwindigkeit. Wie gross ist sie für das Motorrad bei \(t=0\)?</div>
+  <ol class="steps">
+    <li><b>Auto</b>\(s_A(t)=v_A\cdot t\): Gerade durch den Ursprung mit konstanter Steigung
+      <p class="why">Bei konstanter Geschwindigkeit legt das Auto in jeder Sekunde gleich viel zurück, nämlich 10 m.</p></li>
+    <li><b>Motorrad</b>\(s_M(t)=\tfrac12\,a\,t^2\): Parabelbogen mit Scheitel im Ursprung, nach oben geöffnet
+      <p class="why">Bei \(t=0\) steht das Motorrad, die Kurve beginnt also waagrecht. Dann wird sie immer steiler, weil die Geschwindigkeit wächst.</p></li>
+    <li><b>Lage zueinander</b>Zuerst liegt die Gerade oben, später schneidet die Parabel sie von unten.
+      <p class="why">Am Anfang ist das Auto schneller und fährt voraus. Ab 3.3 s ist das Motorrad schneller und holt auf.</p></li>
+    <li><b>Überholpunkt (nicht verlangt)</b>\(\tfrac12\,a\,t^2=v_A\,t\;\Rightarrow\;t=\dfrac{2v_A}{a}=\dfrac{2\cdot 10\,\mathrm{m/s}}{3.0\,\mathrm{m/s^2}}\approx 6.7\,\mathrm{s},\quad s\approx 67\,\mathrm{m}\)</li>
+  </ol>
+  <div class="res">Auto: Ursprungsgerade. Motorrad: Parabel, die im Ursprung waagrecht beginnt und die Gerade später schneidet.</div>
+</section>
+
+<!-- ===================== AUFGABE 2 ===================== -->
+<section class="slide full" id="a2" data-t="Aufgabe 2: ganze Aufgabe" data-g="Aufgabe 2 · Skateboarder in der Halfpipe">
+  <div class="sh"><span class="tag">Aufgabe 2</span><span class="pts">6 Punkte</span><h2>Skateboarder in der Halfpipe</h2></div>
+  <div class="body"><div class="orig" style="font-size:19px">
+    <p>Ein Skateboarder (Masse 65 kg inkl. Skateboard) durchfährt eine Halfpipe. Im tiefsten Punkt der Bahn bewegt er sich auf einem Kreisbogen mit 3.5 m Radius. Seine Geschwindigkeit beträgt dort 7.2 m/s.</p>
+    <p class="sub">a) Berechnen Sie die Grösse seiner Gewichtskraft. Fertigen Sie eine Skizze an, in der Sie den Skateboarder im tiefsten Punkt als einfachen Punkt darstellen. Zeichnen Sie die Gewichtskraft dort gut sichtbar ein, beschriftet mit \(F_G\). <i>(1 P.)</i></p>
+    <p class="sub">b) Damit sich der Skateboarder auf dem Kreisbogen bewegen kann, ist eine Zentripetalkraft \(F_Z\) nötig.</p>
+    <p class="sub2">b1) Erklären Sie verbal, welche Bedeutung die Zentripetalkraft in dieser Situation hat. <i>(0.5 P.)</i></p>
+    <p class="sub2">b2) Berechnen Sie die Zentripetalkraft formal. <i>(0.5 P.)</i></p>
+    <p class="sub2">b3) Berechnen Sie die Zentripetalkraft numerisch. <i>(0.5 P.)</i></p>
+    <p class="sub2">b4) Zeichnen Sie \(F_Z\) als Vektor (korrekter Angriffspunkt) in Ihrer Skizze von Teilaufgabe a) gut sichtbar ein, beschriftet mit \(F_Z\). <i>(0.5 P.)</i></p>
+    <p class="sub">c) Die Bahn der Halfpipe übt im tiefsten Punkt eine vertikale Normalkraft \(F_N\) auf den Skateboarder aus.</p>
+    <p style="padding-left:1.6em">Welche Richtung hat diese Kraft \(F_N\)? Beschreiben Sie Ihre Überlegungen zu dieser Frage. <i>(1 P.)</i></p>
+    <p style="padding-left:1.6em">Wie gross ist \(F_N\)? Begründen Sie Ihre Antwort durch eine Rechnung. <i>(0.5 P.)</i></p>
+    <p class="sub">d) Aus welcher Höhe muss der Skater theoretisch (ohne Reibung) starten, damit er zuunterst in der Halfpipe die Geschwindigkeit von 7.2 m/s erreicht. <i>(1.5 P.)</i><br>Formale Lösung: &nbsp; Numerische Lösung:</p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a2-a" data-t="2 a" data-tag="Aufgabe 2 a" data-p="1 P" data-h="Gewichtskraft mit Skizze" data-viz="h2a">
+  <div class="orig"><p class="ctx">Ein Skateboarder (Masse 65 kg inkl. Skateboard) durchfährt eine Halfpipe. Im tiefsten Punkt der Bahn bewegt er sich auf einem Kreisbogen mit 3.5 m Radius. Seine Geschwindigkeit beträgt dort 7.2 m/s.</p>
+    <p>a) Berechnen Sie die Grösse seiner Gewichtskraft. Fertigen Sie eine Skizze an, in der Sie den Skateboarder im tiefsten Punkt als einfachen Punkt darstellen. Zeichnen Sie die Gewichtskraft dort gut sichtbar ein, beschriftet mit \(F_G\). <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Masse und Gewichtskraft sind verschiedene Grössen: Die Masse misst man in kg, die Gewichtskraft in N.</div>
+  <div class="tip"><b>Tipp 2:</b> Für die Skizze: Wo greift die Kraft an, und wohin zeigt sie?</div>
+  <ol class="steps">
+    <li><b>Formel</b>\(F_G=m\cdot g\)
+      <p class="why">\(g=10\,\mathrm{m/s^2}\) ist laut Deckblatt erlaubt. Radius und Geschwindigkeit spielen für die Gewichtskraft keine Rolle.</p></li>
+    <li><b>Numerische Lösung</b>\(F_G=65\,\mathrm{kg}\cdot 10\,\mathrm{m/s^2}=650\,\mathrm{N}=6.5\cdot 10^2\,\mathrm{N}\)</li>
+    <li><b>Skizze</b>Bahnbogen zeichnen, Skateboarder als Punkt im tiefsten Punkt. Der Pfeil \(F_G\) beginnt in diesem Punkt und zeigt senkrecht nach unten.
+      <p class="why">Die Gewichtskraft greift am Skateboarder an und zeigt immer zum Erdmittelpunkt.</p></li>
+  </ol>
+  <div class="res">\(F_G=m\,g=6.5\cdot 10^2\,\mathrm{N}\), vom Skateboarder senkrecht nach unten</div>
+  <div class="note">Mit \(g=9.81\,\mathrm{m/s^2}\) erhält man \(F_G=638\,\mathrm{N}\approx 6.4\cdot 10^2\,\mathrm{N}\).</div>
+</section>
+
+<section class="slide sub" id="a2-b1" data-t="2 b1" data-tag="Aufgabe 2 b1" data-p="0.5 P" data-h="Bedeutung der Zentripetalkraft" data-viz="h2b1">
+  <div class="orig"><p class="ctx">b) Damit sich der Skateboarder auf dem Kreisbogen bewegen kann, ist eine Zentripetalkraft \(F_Z\) nötig.</p>
+    <p>b1) Erklären Sie verbal, welche Bedeutung die Zentripetalkraft in dieser Situation hat. <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Was würde der Skateboarder nach dem Trägheitsprinzip tun, wenn gar keine Kraft auf ihn wirkte?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Zentripetalkraft ist keine zusätzliche Kraft neben Gewichtskraft und Normalkraft. Was hat sie mit diesen zwei Kräften zu tun?</div>
+  <ol class="steps">
+    <li><b>Ohne Kraft</b>Ohne resultierende Kraft würde sich der Skateboarder geradlinig weiterbewegen.
+      <p class="why">Trägheitsprinzip (1. newtonsches Gesetz): Ohne resultierende Kraft bleibt die Geschwindigkeit in Betrag und Richtung gleich.</p></li>
+    <li><b>Aufgabe der Zentripetalkraft</b>Sie zeigt zum Mittelpunkt des Kreisbogens und ändert dauernd die Richtung der Geschwindigkeit. So bleibt der Skateboarder auf der Kreisbahn.
+      <p class="why">Im tiefsten Punkt steht sie senkrecht auf der Geschwindigkeit. Sie ändert deshalb deren Richtung, nicht deren Betrag.</p></li>
+    <li><b>Herkunft</b>Sie ist die Resultierende aus der Normalkraft der Bahn und der Gewichtskraft.
+      <p class="why">«Zentripetalkraft» beschreibt eine Aufgabe, keine eigene Kraftart. Bei der Halfpipe drückt die Bahn, bei einem Hammerwerfer zieht das Seil.</p></li>
+  </ol>
+  <div class="res">Die Zentripetalkraft ist die resultierende Kraft zum Kreismittelpunkt. Sie lenkt den Skateboarder um und hält ihn auf dem Kreisbogen.</div>
+</section>
+
+<section class="slide sub" id="a2-b2" data-t="2 b2" data-tag="Aufgabe 2 b2" data-p="0.5 P" data-h="Zentripetalkraft formal" data-viz="h2b2">
+  <div class="orig"><p class="ctx">Skateboarder: Masse 65 kg, Kreisbogen mit 3.5 m Radius, Geschwindigkeit im tiefsten Punkt 7.2 m/s.</p>
+    <p>b2) Berechnen Sie die Zentripetalkraft formal. <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Nach Newton ist \(F=m\cdot a\). Wie gross ist die Beschleunigung bei einer Kreisbewegung?</div>
+  <ol class="steps">
+    <li><b>Zentripetalbeschleunigung</b>\(a_Z=\dfrac{v^2}{r}\)
+      <p class="why">Auch wer mit konstantem Tempo im Kreis fährt, wird beschleunigt, denn die Richtung der Geschwindigkeit ändert sich. Die Formel steht in der Formelsammlung.</p></li>
+    <li><b>Formale Lösung</b>\(F_Z=m\cdot a_Z=\dfrac{m\,v^2}{r}\)
+      <p class="why">Alle Grössen rechts sind gegeben: \(m\), \(v\) und \(r\). Weil \(v\) im Quadrat steht, wirkt sich die Geschwindigkeit am stärksten aus.</p></li>
+  </ol>
+  <div class="res">\(F_Z=\dfrac{m\,v^2}{r}\)</div>
+  <div class="note">Die Form \(F_Z=m\,\omega^2 r\) ist gleichwertig, aber hier unpraktisch: \(\omega\) ist nicht gegeben.</div>
+</section>
+
+<section class="slide sub" id="a2-b3" data-t="2 b3" data-tag="Aufgabe 2 b3" data-p="0.5 P" data-h="Zentripetalkraft numerisch" data-viz="h2b3">
+  <div class="orig"><p class="ctx">Skateboarder: Masse 65 kg, Kreisbogen mit 3.5 m Radius, Geschwindigkeit im tiefsten Punkt 7.2 m/s.</p>
+    <p>b3) Berechnen Sie die Zentripetalkraft numerisch. <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Alle Angaben sind schon in kg, m und m/s. Vergessen Sie das Quadrat bei \(v\) nicht.</div>
+  <ol class="steps">
+    <li><b>Einsetzen</b>\(F_Z=\dfrac{m\,v^2}{r}=\dfrac{65\,\mathrm{kg}\cdot(7.2\,\mathrm{m/s})^2}{3.5\,\mathrm{m}}\)</li>
+    <li><b>Ausrechnen</b>\(F_Z=\dfrac{65\cdot 51.84}{3.5}\,\mathrm{\dfrac{kg\,m}{s^2}}\approx 963\,\mathrm{N}\approx 9.6\cdot 10^2\,\mathrm{N}\)
+      <p class="why">Einheit: \(\mathrm{\dfrac{kg\cdot m^2/s^2}{m}=\dfrac{kg\,m}{s^2}=N}\). Zwei signifikante Stellen wie bei den Angaben.</p></li>
+    <li><b>Vergleich</b>\(\dfrac{F_Z}{F_G}=\dfrac{963\,\mathrm{N}}{650\,\mathrm{N}}\approx 1.5\)
+      <p class="why">Die Zentripetalkraft ist rund das Anderthalbfache der Gewichtskraft. Das ist in einer Halfpipe plausibel.</p></li>
+  </ol>
+  <div class="res">\(F_Z\approx 9.6\cdot 10^2\,\mathrm{N}\)</div>
+</section>
+
+<section class="slide sub" id="a2-b4" data-t="2 b4" data-tag="Aufgabe 2 b4" data-p="0.5 P" data-h="Zentripetalkraft einzeichnen" data-viz="h2b4">
+  <div class="orig"><p>b4) Zeichnen Sie \(F_Z\) als Vektor (korrekter Angriffspunkt) in Ihrer Skizze von Teilaufgabe a) gut sichtbar ein, beschriftet mit \(F_Z\). <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Auf wen wirkt die Kraft? Dort beginnt der Pfeil.</div>
+  <div class="tip"><b>Tipp 2:</b> Wo liegt der Mittelpunkt des Kreisbogens, vom tiefsten Punkt aus gesehen?</div>
+  <ol class="steps">
+    <li><b>Angriffspunkt</b>Der Pfeil beginnt beim Skateboarder im tiefsten Punkt, wie \(F_G\).
+      <p class="why">Die Kraft wirkt auf den Skateboarder. Der Kreismittelpunkt ist nur das Ziel der Richtung, dort greift nichts an.</p></li>
+    <li><b>Richtung</b>Der Pfeil zeigt zum Kreismittelpunkt, hier also senkrecht nach oben.</li>
+    <li><b>Länge</b>\(F_Z:F_G=963\,\mathrm{N}:650\,\mathrm{N}\approx 1.5\). Der Pfeil \(F_Z\) ist rund 1.5-mal so lang.
+      <p class="why">Beispiel: Massstab 1 cm für 200 N, dann ist \(F_G\) 3.3 cm und \(F_Z\) 4.8 cm lang.</p></li>
+  </ol>
+  <div class="res">\(F_Z\) greift am Skateboarder an, zeigt senkrecht nach oben, rund 1.5-mal so lang wie \(F_G\).</div>
+</section>
+
+<section class="slide sub" id="a2-c1" data-t="2 c (1)" data-tag="Aufgabe 2 c (1)" data-p="1 P" data-h="Richtung der Normalkraft" data-viz="h2c1">
+  <div class="orig"><p>c) Die Bahn der Halfpipe übt im tiefsten Punkt eine vertikale Normalkraft \(F_N\) auf den Skateboarder aus.</p>
+    <p>Welche Richtung hat diese Kraft \(F_N\)? Beschreiben Sie Ihre Überlegungen zu dieser Frage. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Kann eine Bahn den Skateboarder zu sich heranziehen, oder kann sie nur drücken?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Resultierende \(F_Z\) zeigt nach oben, \(F_G\) zeigt nach unten. Was folgt für die dritte Kraft?</div>
+  <ol class="steps">
+    <li><b>Beteiligte Kräfte</b>Auf den Skateboarder wirken nur \(F_G\) (nach unten) und \(F_N\). Zusammen ergeben sie \(F_Z\).
+      <p class="why">Ohne Reibung und Luftwiderstand gibt es im tiefsten Punkt keine weiteren Kräfte.</p></li>
+    <li><b>Schluss auf die Richtung</b>\(F_Z\) zeigt nach oben zum Kreismittelpunkt. Weil \(F_G\) nach unten zeigt, muss \(F_N\) nach oben zeigen.
+      <p class="why">Zwei Kräfte nach unten könnten nie eine Resultierende nach oben ergeben.</p></li>
+    <li><b>Zweite Überlegung</b>Der Skateboarder drückt auf die Bahn, die Bahn drückt mit gleicher Kraft senkrecht zur Unterlage zurück.
+      <p class="why">Wechselwirkungsprinzip (3. newtonsches Gesetz). «Normal» heisst hier senkrecht zur Fläche. Im tiefsten Punkt ist die Bahn waagrecht, also ist \(F_N\) vertikal.</p></li>
+  </ol>
+  <div class="res">\(F_N\) zeigt senkrecht nach oben, zum Kreismittelpunkt.</div>
+</section>
+
+<section class="slide sub" id="a2-c2" data-t="2 c (2)" data-tag="Aufgabe 2 c (2)" data-p="0.5 P" data-h="Betrag der Normalkraft" data-viz="h2c2">
+  <div class="orig"><p class="ctx">Im tiefsten Punkt: \(F_G=650\,\mathrm{N}\) nach unten, resultierende Kraft \(F_Z\approx 963\,\mathrm{N}\) nach oben.</p>
+    <p>Wie gross ist \(F_N\)? Begründen Sie Ihre Antwort durch eine Rechnung. <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Normalkraft hat zwei Aufgaben: das Gewicht tragen und den Skateboarder auf die Kreisbahn zwingen.</div>
+  <ol class="steps">
+    <li><b>Kräftebilanz, nach oben positiv</b>\(F_N-F_G=F_Z\)
+      <p class="why">Die Zentripetalkraft ist die Resultierende der Kräfte \(F_N\) und \(F_G\).</p></li>
+    <li><b>Formale Lösung</b>\(F_N=F_G+F_Z=m\,g+\dfrac{m\,v^2}{r}\)</li>
+    <li><b>Numerische Lösung</b>\(F_N=650\,\mathrm{N}+963\,\mathrm{N}=1613\,\mathrm{N}\approx 1.6\cdot 10^3\,\mathrm{N}\)
+      <p class="why">Mit den ungerundeten Werten rechnen und erst am Schluss runden.</p></li>
+  </ol>
+  <div class="res">\(F_N=F_G+F_Z\approx 1.6\cdot 10^3\,\mathrm{N}\)</div>
+  <div class="note">Stolperstein: \(F_N=F_G\) gilt nur im Stillstand oder bei geradliniger Fahrt auf ebener Bahn. Hier drückt die Bahn etwa 2.5-mal so stark, der Skateboarder fühlt sich entsprechend schwer.</div>
+</section>
+
+<section class="slide sub" id="a2-d" data-t="2 d" data-tag="Aufgabe 2 d" data-p="1.5 P" data-h="Starthöhe ohne Reibung" data-viz="h2d">
+  <div class="orig"><p>d) Aus welcher Höhe muss der Skater theoretisch (ohne Reibung) starten, damit er zuunterst in der Halfpipe die Geschwindigkeit von 7.2 m/s erreicht. <i>(1.5 P.)</i><br>Formale Lösung: &nbsp; Numerische Lösung:</p></div>
+  <div class="tip"><b>Tipp 1:</b> Ohne Reibung bleibt die mechanische Energie erhalten. Welche Energieform hat er oben, welche unten?</div>
+  <div class="tip"><b>Tipp 2:</b> Setzen Sie die Energie oben und die Energie unten gleich. Welche Grösse kürzt sich?</div>
+  <ol class="steps">
+    <li><b>Energieerhaltung</b>\(E_{pot}(\text{oben})=E_{kin}(\text{unten})\;\Rightarrow\;m\,g\,h=\dfrac12\,m\,v^2\)
+      <p class="why">Der Skater startet aus der Ruhe, oben ist \(E_{kin}=0\). Das Nullniveau der Höhe liegt im tiefsten Punkt, dort ist \(E_{pot}=0\).</p></li>
+    <li><b>Formale Lösung</b>\(h=\dfrac{v^2}{2g}\)
+      <p class="why">Beide Seiten durch \(m\,g\) teilen. Die Masse fällt weg: Ein schwererer Skater müsste gleich hoch starten.</p></li>
+    <li><b>Numerische Lösung</b>\(h=\dfrac{(7.2\,\mathrm{m/s})^2}{2\cdot 10\,\mathrm{m/s^2}}=2.59\,\mathrm{m}\approx 2.6\,\mathrm{m}\)</li>
+  </ol>
+  <div class="res">\(h=\dfrac{v^2}{2g}\approx 2.6\,\mathrm{m}\) über dem tiefsten Punkt</div>
+  <div class="note">Stolperstein: \(s=\tfrac12 a t^2\) und \(v=a\,t\) gelten auf der gekrümmten Bahn nicht, weil die Beschleunigung nicht konstant ist. Der Energiesatz gilt trotzdem.</div>
+</section>
+
+<!-- ===================== AUFGABE 3 ===================== -->
+<section class="slide full" id="a3" data-t="Aufgabe 3: ganze Aufgabe" data-g="Aufgabe 3 · Satelliten">
+  <div class="sh"><span class="tag">Aufgabe 3</span><span class="pts">5 Punkte</span><h2>Satelliten</h2></div>
+  <div class="body"><div class="orig">
+    <p>Ein Kommunikationssatellit (Masse 1.2 t) umkreist die Erde auf einer Kreisbahn in einer Höhe \(h_1\) von \(3.6\cdot 10^4\,\mathrm{km}\) über der Erdoberfläche. Die Internationale Raumstation ISS umkreist die Erde auf einer wesentlich tieferen Kreisbahn in einer Höhe \(h_2\) von \(420\,\mathrm{km}\).</p>
+    <p><i>(Zur Verfügung stehende Daten für diese Aufgabe: Erdmasse \(M=6.0\cdot 10^{24}\,\mathrm{kg}\), Erdradius \(R=6.4\cdot 10^3\,\mathrm{km}\), Gravitationskonstante \(G=6.67\cdot 10^{-11}\,\mathrm{N\,m^2/kg^2}\))</i></p>
+    <p class="sub">a) Newtonsches Gravitationsgesetz: Berechnen Sie mit dem Gravitationsgesetz die Kraft, mit der die Erde den Kommunikationssatelliten anzieht.<br>Formale Lösung: <i>(0.5 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+    <p class="sub">b) Keplersche Gesetze: Geben Sie den Inhalt der drei keplerschen Gesetze verbal in Stichworten an. <i>(1.5 P.)</i></p>
+    <p class="sub">c) Anwendung des 3. Keplerschen Gesetzes: Der Kommunikationssatellit auf der Höhe \(h_1\) benötigt für eine Umrundung der Erde exakt 24 h (sogenannte geostationäre Bahn). Berechnen Sie mit Hilfe des dritten Keplerschen Gesetzes die Zeit, welche die ISS (Höhe \(h_2\)) für eine Umrundung der Erde benötigt.<br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung <i>(Resultat in Minuten)</i>: <i>(1 P.)</i></p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a3-a" data-t="3 a" data-tag="Aufgabe 3 a" data-p="0.5 P + 1 P" data-h="Anziehungskraft auf den Satelliten" data-viz="g3a">
+  <div class="orig"><p class="ctx">Satellit: Masse 1.2 t, Höhe \(h_1=3.6\cdot 10^4\,\mathrm{km}\) über der Erdoberfläche. Erdmasse <span style="white-space:nowrap">\(M=6.0\cdot 10^{24}\,\mathrm{kg}\),</span> Erdradius \(R=6.4\cdot 10^3\,\mathrm{km}\), \(G=6.67\cdot 10^{-11}\,\mathrm{N\,m^2/kg^2}\).</p>
+    <p>a) Newtonsches Gravitationsgesetz: Berechnen Sie mit dem Gravitationsgesetz die Kraft, mit der die Erde den Kommunikationssatelliten anzieht. Formale Lösung: <i>(0.5 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Im Gravitationsgesetz steht der Abstand der <i>Mittelpunkte</i>, nicht die Höhe über dem Boden.</div>
+  <div class="tip"><b>Tipp 2:</b> Alles in kg und m umrechnen: \(1.2\,\mathrm{t}=1200\,\mathrm{kg}\), \(1\,\mathrm{km}=10^3\,\mathrm{m}\).</div>
+  <ol class="steps">
+    <li><b>Formale Lösung</b>\(F=G\,\dfrac{m\,M}{r^2}=G\,\dfrac{m\,M}{(R+h_1)^2}\)
+      <p class="why">Die Erde wirkt nach aussen so, als wäre ihre ganze Masse im Mittelpunkt vereinigt. Der Abstand ist deshalb Erdradius plus Höhe.</p></li>
+    <li><b>Bahnradius</b>\(r=R+h_1=6.4\cdot 10^6\,\mathrm{m}+36\cdot 10^6\,\mathrm{m}=4.24\cdot 10^7\,\mathrm{m}\)</li>
+    <li><b>Numerische Lösung</b>\(F=6.67\cdot 10^{-11}\,\mathrm{\dfrac{N\,m^2}{kg^2}}\cdot\dfrac{1200\,\mathrm{kg}\cdot 6.0\cdot 10^{24}\,\mathrm{kg}}{(4.24\cdot 10^7\,\mathrm{m})^2}\approx 267\,\mathrm{N}\approx 2.7\cdot 10^2\,\mathrm{N}\)
+      <p class="why">Kontrolle der Einheiten: \(\mathrm{kg^2}\) und \(\mathrm{m^2}\) kürzen sich, es bleibt N. Zwei signifikante Stellen wie bei \(m\), \(M\), \(R\) und \(h_1\). Plausibel: Am Boden wären es rund \(12\,000\,\mathrm{N}\). Dort ist \(r\) etwa 6.6-mal kleiner, die Kraft also \(6.6^2\approx 44\)-mal grösser.</p></li>
+  </ol>
+  <div class="res">\(F=G\,\dfrac{m\,M}{(R+h_1)^2}\approx 2.7\cdot 10^2\,\mathrm{N}\)</div>
+  <div class="note">Im Lösungsschlüssel steht im Nenner \(42.4\cdot 10^7\,\mathrm{m}\). Richtig ist \(42.4\cdot 10^6\,\mathrm{m}\), das Resultat dort stimmt. Stolperstein: \(R\) vergessen (ergäbe 370 N).</div>
+</section>
+
+<section class="slide sub" id="a3-b" data-t="3 b" data-tag="Aufgabe 3 b" data-p="1.5 P" data-h="Die drei keplerschen Gesetze" data-viz="g3b">
+  <div class="orig"><p>b) Keplersche Gesetze: Geben Sie den Inhalt der drei keplerschen Gesetze verbal in Stichworten an. <i>(1.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die drei Gesetze beschreiben der Reihe nach die Form der Bahn, das Tempo auf der Bahn und den Vergleich zweier Bahnen.</div>
+  <ol class="steps">
+    <li><b>1. Gesetz (Bahnform)</b>Planeten bewegen sich auf Ellipsen. In einem der beiden Brennpunkte steht die Sonne.
+      <p class="why">Ein Kreis ist der Spezialfall, bei dem beide Brennpunkte zusammenfallen. Die Bahnen der Satelliten in dieser Aufgabe sind solche Kreise, mit der Erde im Zentrum.</p></li>
+    <li><b>2. Gesetz (Flächensatz)</b>Die Verbindungsstrecke Sonne–Planet überstreicht in gleichen Zeiten gleich grosse Flächen.
+      <p class="why">In Sonnennähe ist die Strecke kurz, der Planet muss sich deshalb schneller bewegen als in Sonnenferne.</p></li>
+    <li><b>3. Gesetz (Umlaufzeiten)</b>Die Quadrate der Umlaufzeiten verhalten sich wie die Kuben der grossen Halbachsen: \(\dfrac{T_1^2}{T_2^2}=\dfrac{a_1^3}{a_2^3}\)
+      <p class="why">Für alle Körper, die denselben Zentralkörper umkreisen, ist \(\dfrac{T^2}{a^3}\) gleich gross. Bei Kreisbahnen ist \(a\) der Bahnradius \(r\). Das wird in c) gebraucht.</p></li>
+  </ol>
+  <div class="res">1. Ellipsen mit der Sonne in einem Brennpunkt. 2. In gleichen Zeiten gleiche Flächen. <span style="white-space:nowrap">3. \(T^2\) ist proportional zu \(a^3\).</span></div>
+  <div class="note">Die Gesetze gelten auch für Satelliten um die Erde: «Sonne» durch «Erde» ersetzen.</div>
+</section>
+
+<section class="slide sub" id="a3-c" data-t="3 c" data-tag="Aufgabe 3 c" data-p="1 P + 1 P" data-h="Umlaufzeit der ISS" data-viz="g3c">
+  <div class="orig"><p class="ctx">\(h_1=3.6\cdot 10^4\,\mathrm{km}\), \(h_2=420\,\mathrm{km}\), Erdradius \(R=6.4\cdot 10^3\,\mathrm{km}\).</p>
+    <p>c) Anwendung des 3. Keplerschen Gesetzes: Der Kommunikationssatellit auf der Höhe \(h_1\) benötigt für eine Umrundung der Erde exakt 24 h (sogenannte geostationäre Bahn). Berechnen Sie mit Hilfe des dritten Keplerschen Gesetzes die Zeit, welche die ISS (Höhe \(h_2\)) für eine Umrundung der Erde benötigt. Formale Lösung: <i>(1 P.)</i> Numerische Lösung <i>(Resultat in Minuten)</i>: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Für beide Satelliten ist \(\dfrac{T^2}{r^3}\) gleich gross. \(r\) ist wieder der Abstand zum Erdmittelpunkt.</div>
+  <div class="tip"><b>Tipp 2:</b> Weil nur das Verhältnis der Radien vorkommt, dürfen beide in km stehen.</div>
+  <ol class="steps">
+    <li><b>3. keplersches Gesetz und formale Lösung</b>\(\dfrac{T_2^2}{T_1^2}=\dfrac{r_2^3}{r_1^3}\;\Rightarrow\;T_2=T_1\cdot\sqrt{\left(\dfrac{r_2}{r_1}\right)^3}=T_1\cdot\sqrt{\left(\dfrac{R+h_2}{R+h_1}\right)^3}\)
+      <p class="why">Beide umkreisen denselben Zentralkörper, die Erde. Bei Kreisbahnen ist die grosse Halbachse der Bahnradius.</p></li>
+    <li><b>Radien</b>\(r_1=6400\,\mathrm{km}+36\,000\,\mathrm{km}=42\,400\,\mathrm{km}\qquad r_2=6400\,\mathrm{km}+420\,\mathrm{km}=6820\,\mathrm{km}\)</li>
+    <li><b>Numerische Lösung</b>\(T_2=24\cdot 60\,\mathrm{min}\cdot\sqrt{\left(\dfrac{6820\,\mathrm{km}}{42\,400\,\mathrm{km}}\right)^3}=1440\,\mathrm{min}\cdot 0.0645\approx 93\,\mathrm{min}\)
+      <p class="why">Plausibel: Die ISS ist viel näher bei der Erde, muss schneller fliegen und hat erst noch den kürzeren Weg. Sie umrundet die Erde rund 15- bis 16-mal pro Tag.</p></li>
+  </ol>
+  <div class="res">\(T_2\approx 93\,\mathrm{min}\)</div>
+  <div class="note">Stolperstein: Mit den Höhen statt den Bahnradien käme man auf unsinnige 1.8 min.</div>
+</section>
+
+<!-- ===================== AUFGABE 4 ===================== -->
+<section class="slide full" id="a4" data-t="Aufgabe 4: ganze Aufgabe" data-g="Aufgabe 4 · Staumauer am Grimselsee">
+  <div class="sh"><span class="tag">Aufgabe 4</span><span class="pts">7 Punkte</span><h2>Staumauer am Grimselsee</h2></div>
+  <div class="body"><div class="orig" style="font-size:19px">
+    <p>Die neue Staumauer Spitallamm am Grimselsee wurde von 2019 bis September 2025 als Ersatz für das 90 Jahre alte Vorgängerbauwerk errichtet. Die ca. 113 m hohe und 212 m lange doppelt gekrümmte Bogenmauer sichert die Stromproduktion der Kraftwerke Oberhasli AG (KWO). Für das Wasser im Stausee wird eine Wassertiefe von \(z=105\,\mathrm{m}\) und eine Stauseefläche von \(2.4\,\mathrm{km^2}\) und eine Dichte von \(\rho=1.0\;10^3\,\mathrm{kg/m^3}\) angenommen. Der Luftdruck sei konstant \(p_0=0.8\cdot 10^5\,\mathrm{Pa}\).</p>
+    <p class="sub">a) Wie gross ist der Wasserdruck am Boden des Stausees?<br>Formale Lösung: <i>(0.5 P.)</i> &nbsp; Numerische Lösung: <i>(0.5 P.)</i></p>
+    <p class="sub">b) Wie würde sich der Wasserdruck an der tiefsten Stelle des Stausees vor der Staumauer verändern, falls durch einen Bergrutsch im hinteren Teil des Stausees ein Viertel des Wasservolumens verloren ginge, die Wassertiefe im vorderen Teil des Stausees aber unverändert bliebe. Verbale Lösung in ein bis zwei Sätzen: <i>(1 P.)</i></p>
+    <p class="sub">c) Die Erhöhung der Staumauer um 23 m würde eine zusätzliche Speicherkapazität von rund 240 GWh ergeben. Wie lange könnte damit der Ausfall des KKW Beznau mit einer Leistung von 1.05 GW überbrückt werden?<br>Numerische Lösung <i>(Resultat in Tagen)</i>: <i>(1 P.)</i></p>
+    <p class="sub">d) Im Stausee schwimmt eine kugelförmige Boje mit einer Messsonde mit einer Masse von 25 kg. Welches Wasservolumen verdrängt die Boje?<br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+    <p class="sub">e) Die Staumauer wird nun als eine senkrecht stehende, rechteckige Fläche (\(212\,\mathrm{m}\times 105\,\mathrm{m}\)) modelliert, hinter der das Wasser ruht. Welchen Betrag hat die Kraft, die das Wasser und die Luft auf diesen Bereich der Staumauer ausübt?<br><i>(Hinweis: Berechnen Sie den mittleren Druck auf die Staumauer.)</i><br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a4-a" data-t="4 a" data-tag="Aufgabe 4 a" data-p="0.5 P + 0.5 P" data-h="Druck am Boden des Stausees" data-viz="w4a">
+  <div class="orig"><p class="ctx">Wassertiefe \(z=105\,\mathrm{m}\), Dichte \(\rho=1.0\;10^3\,\mathrm{kg/m^3}\). Der Luftdruck sei konstant <span style="white-space:nowrap">\(p_0=0.8\cdot 10^5\,\mathrm{Pa}\).</span></p>
+    <p>a) Wie gross ist der Wasserdruck am Boden des Stausees? Formale Lösung: <i>(0.5 P.)</i> Numerische Lösung: <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Druck nimmt mit der Tiefe gleichmässig zu. Wie gross ist er schon an der Wasseroberfläche?</div>
+  <div class="tip"><b>Tipp 2:</b> Schweredruck einer Flüssigkeitssäule: \(\rho\,g\,z\). Dazu kommt der Luftdruck, der auf den See drückt.</div>
+  <ol class="steps">
+    <li><b>Formale Lösung</b>\(p=p_0+\rho\,g\,z\)
+      <p class="why">Auf dem Seeboden lasten die Wassersäule mit dem Schweredruck \(\rho g z\) und darüber die Luft mit dem Druck \(p_0\).</p></li>
+    <li><b>Schweredruck</b>\(\rho\,g\,z=1.0\cdot 10^3\,\mathrm{kg/m^3}\cdot 10\,\mathrm{m/s^2}\cdot 105\,\mathrm{m}=10.5\cdot 10^5\,\mathrm{Pa}\)
+      <p class="why">Einheit: \(\mathrm{\dfrac{kg}{m^3}\cdot\dfrac{m}{s^2}\cdot m=\dfrac{N}{m^2}=Pa}\). Faustregel: je 10 m Wassertiefe rund 1 bar mehr.</p></li>
+    <li><b>Numerische Lösung</b>\(p=0.8\cdot 10^5\,\mathrm{Pa}+10.5\cdot 10^5\,\mathrm{Pa}=11.3\cdot 10^5\,\mathrm{Pa}\approx 1.1\cdot 10^6\,\mathrm{Pa}\)</li>
+  </ol>
+  <div class="res">\(p=p_0+\rho\,g\,z\approx 1.1\cdot 10^6\,\mathrm{Pa}\) (rund 11 bar)</div>
+  <div class="note">Der Lösungsschlüssel rechnet \(1.05\,\mathrm{bar}+0.8\,\mathrm{bar}=2\,\mathrm{bar}\). Das ist ein Versehen: \(10.5\cdot 10^5\,\mathrm{Pa}\) sind 10.5 bar, zusammen also 11.3 bar. Schon in 10 m Tiefe wären es rund 2 bar. Die Seefläche wird nicht gebraucht.</div>
+</section>
+
+<section class="slide sub" id="a4-b" data-t="4 b" data-tag="Aufgabe 4 b" data-p="1 P" data-h="Bergrutsch im hinteren Teil des Sees" data-viz="w4b">
+  <div class="orig"><p>b) Wie würde sich der Wasserdruck an der tiefsten Stelle des Stausees vor der Staumauer verändern, falls durch einen Bergrutsch im hinteren Teil des Stausees ein Viertel des Wasservolumens verloren ginge, die Wassertiefe im vorderen Teil des Stausees aber unverändert bliebe. Verbale Lösung in ein bis zwei Sätzen: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Grössen stehen in \(p=p_0+\rho\,g\,z\)? Kommt das Volumen darin vor?</div>
+  <ol class="steps">
+    <li><b>Antwort</b>Der Druck an der tiefsten Stelle vor der Staumauer würde sich nicht verändern.</li>
+    <li><b>Begründung</b>Der Druck in ruhendem Wasser hängt nur von der Tiefe (sowie von Dichte, \(g\) und Luftdruck) ab, nicht vom Wasservolumen. Die Tiefe bleibt laut Text gleich.
+      <p class="why">Das ist das hydrostatische Paradoxon: In verbundenen Gefässen beliebiger Form ist der Druck in gleicher Tiefe gleich gross. Ein schmaler Schacht mit 105 m Wasser drückt am Boden gleich stark wie ein See.</p></li>
+  </ol>
+  <div class="res">Der Druck bleibt gleich, weil er nur von der Wassertiefe abhängt und nicht vom Wasservolumen.</div>
+  <div class="note">Gemeint ist das ruhende Wasser nach dem Bergrutsch. Während des Rutsches gäbe es Wellen und damit kurzzeitige Druckschwankungen.</div>
+</section>
+
+<section class="slide sub" id="a4-c" data-t="4 c" data-tag="Aufgabe 4 c" data-p="1 P" data-h="Wie lange reicht der Speicher?" data-viz="w4c">
+  <div class="orig"><p>c) Die Erhöhung der Staumauer um 23 m würde eine zusätzliche Speicherkapazität von rund 240 GWh ergeben. Wie lange könnte damit der Ausfall des KKW Beznau mit einer Leistung von 1.05 GW überbrückt werden? Numerische Lösung <i>(Resultat in Tagen)</i>: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> GWh ist eine Energie, GW eine Leistung. Leistung ist Energie pro Zeit.</div>
+  <div class="tip"><b>Tipp 2:</b> Lassen Sie die Einheiten stehen: GWh geteilt durch GW ergibt direkt Stunden.</div>
+  <ol class="steps">
+    <li><b>Formel</b>\(P=\dfrac{E}{t}\;\Rightarrow\;t=\dfrac{E}{P}\)</li>
+    <li><b>In Stunden</b>\(t=\dfrac{240\,\mathrm{GWh}}{1.05\,\mathrm{GW}}\approx 229\,\mathrm{h}\)
+      <p class="why">1 GWh ist die Energie, die bei einer Leistung von 1 GW in einer Stunde umgesetzt wird. Eine Umrechnung in Joule ist hier nicht nötig.</p></li>
+    <li><b>In Tagen</b>\(t=\dfrac{229\,\mathrm{h}}{24\,\mathrm{h/d}}\approx 9.5\,\mathrm{d}\)</li>
+  </ol>
+  <div class="res">\(t=\dfrac{E}{P}\approx 9.5\) Tage</div>
+  <div class="note">Der Lösungsschlüssel bricht bei 228.6 h ab, die verlangte Umrechnung in Tage fehlt dort. Die 23 m werden für die Rechnung nicht gebraucht.</div>
+</section>
+
+<section class="slide sub" id="a4-d" data-t="4 d" data-tag="Aufgabe 4 d" data-p="1 P + 1 P" data-h="Verdrängtes Wasser der Boje" data-viz="w4d">
+  <div class="orig"><p class="ctx">Dichte des Wassers \(\rho=1.0\;10^3\,\mathrm{kg/m^3}\).</p>
+    <p>d) Im Stausee schwimmt eine kugelförmige Boje mit einer Messsonde mit einer Masse von 25 kg. Welches Wasservolumen verdrängt die Boje? Formale Lösung: <i>(1 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Boje schwimmt, sie sinkt nicht und steigt nicht. Was gilt dann für die Kräfte?</div>
+  <div class="tip"><b>Tipp 2:</b> Archimedes: Die Auftriebskraft ist so gross wie die Gewichtskraft des verdrängten Wassers.</div>
+  <ol class="steps">
+    <li><b>Schwimmbedingung</b>\(F_A=F_G\)
+      <p class="why">Die Boje ist in Ruhe, also heben sich Auftriebskraft und Gewichtskraft auf.</p></li>
+    <li><b>Kräfte einsetzen</b>\(\rho\,V\,g=m\,g\)
+      <p class="why">\(\rho V\) ist die Masse des verdrängten Wassers. \(\rho\) ist die Dichte des Wassers, nicht die der Boje.</p></li>
+    <li><b>Formale Lösung</b>\(V=\dfrac{m}{\rho}\)
+      <p class="why">\(g\) kürzt sich. Die Boje verdrängt genau so viel Wasser, wie sie selbst wiegt.</p></li>
+    <li><b>Numerische Lösung</b>\(V=\dfrac{25\,\mathrm{kg}}{1.0\cdot 10^3\,\mathrm{kg/m^3}}=0.025\,\mathrm{m^3}=25\,\mathrm{l}\)</li>
+  </ol>
+  <div class="res">\(V=\dfrac{m}{\rho}=0.025\,\mathrm{m^3}\) (25 Liter)</div>
+  <div class="note">Die 25 kg werden als Gesamtmasse von Boje und Messsonde gelesen. Gesucht ist nur das Volumen unter Wasser. Wie gross die ganze Kugel ist, geht aus den Angaben nicht hervor.</div>
+</section>
+
+<section class="slide sub" id="a4-e" data-t="4 e" data-tag="Aufgabe 4 e" data-p="1 P + 1 P" data-h="Kraft auf die Staumauer" data-viz="w4e">
+  <div class="orig" style="font-size:19px"><p class="ctx">\(\rho=1.0\;10^3\,\mathrm{kg/m^3}\), \(p_0=0.8\cdot 10^5\,\mathrm{Pa}\).</p>
+    <p>e) Die Staumauer wird nun als eine senkrecht stehende, rechteckige Fläche <span style="white-space:nowrap">(\(212\,\mathrm{m}\times 105\,\mathrm{m}\))</span> modelliert, hinter der das Wasser ruht. Welchen Betrag hat die Kraft, die das Wasser und die Luft auf diesen Bereich der Staumauer ausübt? <i>(Hinweis: Berechnen Sie den mittleren Druck auf die Staumauer.)</i> Formale Lösung: <i>(1 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> \(F=p\cdot A\) gilt für konstanten Druck. Hier wächst der Druck mit der Tiefe, deshalb rechnet man mit dem mittleren Druck.</div>
+  <div class="tip"><b>Tipp 2:</b> Der Druck wächst linear. Der Mittelwert liegt genau in halber Tiefe.</div>
+  <ol class="steps">
+    <li><b>Mittlerer Druck</b>\(\bar p=\tfrac12\left[\,p_0+(p_0+\rho\,g\,z)\,\right]=p_0+\tfrac12\,\rho\,g\,z\)
+      <p class="why">Oben herrscht der Druck \(p_0\), unten \(p_0+\rho g z\). Weil der Druck linear zunimmt, ist der Mittelwert das arithmetische Mittel der beiden Randwerte.</p></li>
+    <li><b>Formale Lösung</b>\(F=\bar p\cdot A=\left(p_0+\tfrac12\,\rho\,g\,z\right)\cdot b\,z\qquad(b=212\,\mathrm{m})\)</li>
+    <li><b>Werte</b>\(\bar p=0.8\cdot 10^5\,\mathrm{Pa}+5.25\cdot 10^5\,\mathrm{Pa}=6.05\cdot 10^5\,\mathrm{Pa}\qquad A=212\,\mathrm{m}\cdot 105\,\mathrm{m}=22\,260\,\mathrm{m^2}\)</li>
+    <li><b>Numerische Lösung</b>\(F=6.05\cdot 10^5\,\mathrm{N/m^2}\cdot 22\,260\,\mathrm{m^2}\approx 1.347\cdot 10^{10}\,\mathrm{N}\approx 1.3\cdot 10^{10}\,\mathrm{N}\)
+      <p class="why">Das entspricht der Gewichtskraft von rund 1.3 Millionen Tonnen.</p></li>
+  </ol>
+  <div class="res">\(F=\left(p_0+\tfrac12\,\rho\,g\,z\right)\cdot b\,z\approx 1.3\cdot 10^{10}\,\mathrm{N}\)</div>
+  <div class="note">Der Luftdruck gehört dazu, weil nach der Kraft von Wasser <i>und</i> Luft gefragt ist. (Zieht man die Luft auf der Talseite ab, bleiben netto \(1.2\cdot 10^{10}\,\mathrm{N}\).) Der Lösungsschlüssel setzt \(5.8\cdot 10^5\,\mathrm{Pa}\) statt \(6.05\cdot 10^5\,\mathrm{Pa}\) ein; auf eine Stelle gerundet ergibt beides \(1\cdot 10^{10}\,\mathrm{N}\).</div>
+</section>
+
+<!-- ===================== AUFGABE 5 ===================== -->
+<section class="slide full" id="a5" data-t="Aufgabe 5: ganze Aufgabe" data-g="Aufgabe 5 · Babybadewasser abkühlen">
+  <div class="sh"><span class="tag">Aufgabe 5</span><span class="pts">8 Punkte</span><h2>Babybadewasser abkühlen</h2></div>
+  <div class="body"><div class="orig">
+    <p>Die Badetemperatur für Babys sollte höchstens 37 °C betragen. Diese Temperatur bezeichnen wir im Folgenden als Babybadetemperatur. Wir untersuchen eine Babywanne mit 24 kg Wasser von 42 °C und verschiedene Möglichkeiten zur Abkühlung des Wassers. Der Wärmeaustausch mit der Wanne und der Umgebung soll bei den Berechnungen vernachlässigt werden.</p>
+    <p class="sub">a) Erklären Sie den Unterschied zwischen den Begriffen Temperatur und Wärme. <i>(1 P.)</i></p>
+    <p class="sub">b) Welche Wärme müsste dem Wasser entzogen werden, um es um 1.0 K abzukühlen (formale und numerische Lösung)? <i>(1 P.)</i></p>
+    <p>In den folgenden Aufgaben (c,d und e) untersuchen wir das Abkühlen des Wassers durch ein Kühlaggregat, das Hinzufügen von kaltem Wasser oder das Hinzufügen von Eis.</p>
+    <p class="sub">c) Welche Leistung müsste ein in das Wasser getauchtes Kühlaggregat haben, um das Wasser in 5 min auf die Babybadetemperatur abzukühlen?<br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+    <p class="sub">d) Wie viel kg Wasser von 12 °C müssten Sie zu 24 kg Wasser von 42 °C geben, um auf die Babybadetemperatur zu kommen?<br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+    <p class="sub">e) Welche Masse müsste ein ins Wasser gegebener Eisklotz von \(-2.0\) °C haben, damit das Wasser die Babybadetemperatur erreicht?<br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a5-a" data-t="5 a" data-tag="Aufgabe 5 a" data-p="1 P" data-h="Temperatur und Wärme" data-viz="q5a">
+  <div class="orig"><p>a) Erklären Sie den Unterschied zwischen den Begriffen Temperatur und Wärme. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Eine Tasse und eine Wanne voll Wasser haben beide 40 °C. Was ist gleich, was nicht, wenn beide auf 20 °C abkühlen?</div>
+  <div class="tip"><b>Tipp 2:</b> In welchen Einheiten misst man die zwei Grössen?</div>
+  <ol class="steps">
+    <li><b>Temperatur</b>Sie beschreibt den Zustand eines Körpers, nämlich wie heftig sich seine Teilchen im Mittel bewegen. Einheit: K oder °C.
+      <p class="why">Die Temperatur ist ein Mass für die mittlere kinetische Energie der Teilchen. Sie hängt nicht davon ab, wie viele Teilchen es sind.</p></li>
+    <li><b>Wärme</b>Sie ist Energie, die wegen eines Temperaturunterschieds von einem Körper auf einen anderen übergeht. Einheit: J.
+      <p class="why">Wärme beschreibt einen Vorgang, keinen Zustand. Ein Körper «hat» deshalb keine Wärme, sondern innere Energie. Von selbst fliesst Wärme immer vom heisseren zum kälteren Körper.</p></li>
+    <li><b>Zusammenhang</b>\(Q=m\,c\,\Delta T\): Zugeführte Wärme erhöht meist die Temperatur, bei grosser Masse aber nur wenig.
+      <p class="why">Beim Schmelzen und Sieden wird Wärme zugeführt, ohne dass die Temperatur steigt. Das zeigt besonders deutlich, dass die Begriffe verschieden sind (siehe e).</p></li>
+  </ol>
+  <div class="res">Temperatur ist ein Mass für die mittlere Bewegungsenergie der Teilchen (Zustand, in K oder °C). Wärme ist übertragene Energie (in J), die vom heisseren zum kälteren Körper fliesst.</div>
+  <div class="note">Der Lösungsschlüssel nennt Wärme kurz «ein anderes Wort für Energie». Genauer ist Wärme nur die Energie, die wegen eines Temperaturunterschieds übertragen wird.</div>
+</section>
+
+<section class="slide sub" id="a5-b" data-t="5 b" data-tag="Aufgabe 5 b" data-p="1 P" data-h="Wärme für 1.0 K Abkühlung" data-viz="q5b">
+  <div class="orig"><p class="ctx">Babywanne mit 24 kg Wasser von 42 °C.</p>
+    <p>b) Welche Wärme müsste dem Wasser entzogen werden, um es um 1.0 K abzukühlen (formale und numerische Lösung)? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die spezifische Wärmekapazität sagt, wie viel Joule es pro Kilogramm und pro Kelvin braucht.</div>
+  <div class="tip"><b>Tipp 2:</b> Formelsammlung: Für Wasser ist \(c_W=4182\,\mathrm{\dfrac{J}{kg\,K}}\).</div>
+  <ol class="steps">
+    <li><b>Formale Lösung</b>\(Q=m\cdot c_W\cdot\Delta T\)
+      <p class="why">Doppelt so viel Wasser oder doppelt so grosse Temperaturänderung braucht doppelt so viel Wärme.</p></li>
+    <li><b>Numerische Lösung</b>\(Q=24\,\mathrm{kg}\cdot 4182\,\mathrm{\dfrac{J}{kg\,K}}\cdot 1.0\,\mathrm{K}\approx 1.0\cdot 10^5\,\mathrm{J}=0.10\,\mathrm{MJ}\)
+      <p class="why">Genauer sind es 100 368 J. Eine Temperaturdifferenz ist in K und in °C dieselbe Zahl.</p></li>
+  </ol>
+  <div class="res">\(Q=m\,c_W\,\Delta T\approx 1.0\cdot 10^5\,\mathrm{J}\) (rund 100 kJ)</div>
+  <div class="note">Stolperstein: Nicht 1.0 K in −272 °C umrechnen. Es geht um eine Differenz, nicht um eine Temperatur.</div>
+</section>
+
+<section class="slide sub" id="a5-c" data-t="5 c" data-tag="Aufgabe 5 c" data-p="1 P + 1 P" data-h="Leistung des Kühlaggregats" data-viz="q5c">
+  <div class="orig"><p class="ctx">24 kg Wasser von 42 °C, Babybadetemperatur 37 °C, kein Wärmeaustausch mit Wanne und Umgebung.</p>
+    <p>c) Welche Leistung müsste ein in das Wasser getauchtes Kühlaggregat haben, um das Wasser in 5 min auf die Babybadetemperatur abzukühlen? Formale Lösung: <i>(1 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Zuerst die Wärme für die Abkühlung um 5 K, dann durch die Zeit teilen.</div>
+  <div class="tip"><b>Tipp 2:</b> \(1\,\mathrm{W}=1\,\mathrm{J/s}\). Rechnen Sie die 5 min in Sekunden um.</div>
+  <ol class="steps">
+    <li><b>Formeln</b>\(P=\dfrac{Q}{t}\qquad\text{und}\qquad Q=m\,c_W\,\Delta T\)
+      <p class="why">Leistung ist hier entzogene Wärme pro Zeit.</p></li>
+    <li><b>Formale Lösung</b>\(P=\dfrac{m\,c_W\,(\vartheta_1-\vartheta_2)}{t}\)
+      <p class="why">\(\vartheta_1=42\,\mathrm{^\circ C}\) ist die Anfangstemperatur, \(\vartheta_2=37\,\mathrm{^\circ C}\) die Babybadetemperatur.</p></li>
+    <li><b>Numerische Lösung</b>\(P=\dfrac{24\,\mathrm{kg}\cdot 4182\,\mathrm{\frac{J}{kg\,K}}\cdot 5\,\mathrm{K}}{300\,\mathrm{s}}\approx 1.67\cdot 10^3\,\mathrm{W}\approx 1.7\,\mathrm{kW}\)
+      <p class="why">\(5\,\mathrm{min}=5\cdot 60\,\mathrm{s}=300\,\mathrm{s}\).</p></li>
+  </ol>
+  <div class="res">\(P=\dfrac{m\,c_W\,(\vartheta_1-\vartheta_2)}{t}\approx 1.7\,\mathrm{kW}\)</div>
+  <div class="note">Der Lösungsschlüssel rundet auf eine signifikante Stelle: 2 kW. Gemeint ist die Kühlleistung, also die dem Wasser entzogene Wärme pro Zeit.</div>
+</section>
+
+<section class="slide sub" id="a5-d" data-t="5 d" data-tag="Aufgabe 5 d" data-p="1 P + 1 P" data-h="Kaltes Wasser dazugeben" data-viz="q5d">
+  <div class="orig"><p class="ctx">Babybadetemperatur 37 °C, kein Wärmeaustausch mit Wanne und Umgebung.</p>
+    <p>d) Wie viel kg Wasser von 12 °C müssten Sie zu 24 kg Wasser von 42 °C geben, um auf die Babybadetemperatur zu kommen? Formale Lösung: <i>(1 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Energieerhaltung: Was das warme Wasser an Wärme abgibt, nimmt das kalte auf.</div>
+  <div class="tip"><b>Tipp 2:</b> Das warme Wasser kühlt um 5 K ab. Um wie viel erwärmt sich das kalte?</div>
+  <ol class="steps">
+    <li><b>Wärmebilanz</b>\(Q_{\text{ab}}=Q_{\text{auf}}\;\Rightarrow\;m_1\,c_W\,(\vartheta_1-\vartheta_M)=m_2\,c_W\,(\vartheta_M-\vartheta_2)\)
+      <p class="why">\(m_1,\vartheta_1\): warmes Wasser, \(m_2,\vartheta_2\): kaltes Wasser, \(\vartheta_M=37\,\mathrm{^\circ C}\): Mischtemperatur. Beide Klammern sind positiv geschrieben.</p></li>
+    <li><b>Formale Lösung</b>\(m_2=m_1\cdot\dfrac{\vartheta_1-\vartheta_M}{\vartheta_M-\vartheta_2}\)
+      <p class="why">\(c_W\) kürzt sich, weil beides Wasser ist.</p></li>
+    <li><b>Numerische Lösung</b>\(m_2=24\,\mathrm{kg}\cdot\dfrac{42\,\mathrm{^\circ C}-37\,\mathrm{^\circ C}}{37\,\mathrm{^\circ C}-12\,\mathrm{^\circ C}}=24\,\mathrm{kg}\cdot\dfrac{5\,\mathrm{K}}{25\,\mathrm{K}}=4.8\,\mathrm{kg}\)
+      <p class="why">Das kalte Wasser wird 5-mal so stark erwärmt, wie das warme abkühlt. Darum genügt ein Fünftel der Masse.</p></li>
+  </ol>
+  <div class="res">\(m_2=m_1\cdot\dfrac{\vartheta_1-\vartheta_M}{\vartheta_M-\vartheta_2}=4.8\,\mathrm{kg}\)</div>
+</section>
+
+<section class="slide sub" id="a5-e" data-t="5 e" data-tag="Aufgabe 5 e" data-p="1 P + 1 P" data-h="Eis dazugeben" data-viz="q5e">
+  <div class="orig"><p class="ctx">24 kg Wasser von 42 °C, Babybadetemperatur 37 °C, keine Verluste an die Umgebung.</p>
+    <p>e) Welche Masse müsste ein ins Wasser gegebener Eisklotz von \(-2.0\) °C haben, damit das Wasser die Babybadetemperatur erreicht? Formale Lösung: <i>(1 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Das Eis nimmt in drei Etappen Wärme auf: erwärmen bis 0 °C, schmelzen, Schmelzwasser erwärmen bis 37 °C.</div>
+  <div class="tip"><b>Tipp 2:</b> Formelsammlung: \(c_E=2200\,\mathrm{\frac{J}{kg\,K}}\), \(L_f=3.338\cdot 10^5\,\mathrm{\frac{J}{kg}}\), \(c_W=4182\,\mathrm{\frac{J}{kg\,K}}\).</div>
+  <ol class="steps">
+    <li><b>Wärmebilanz</b>\(m_1c_W(\vartheta_1-\vartheta_M)=m_E\,c_E\,(0\,\mathrm{^\circ C}-\vartheta_E)+m_E\,L_f+m_E\,c_W\,(\vartheta_M-0\,\mathrm{^\circ C})\)
+      <p class="why">Links: Abgabe des Badewassers. Rechts: Eis von \(\vartheta_E=-2.0\,\mathrm{^\circ C}\) auf 0 °C erwärmen, bei 0 °C schmelzen, Schmelzwasser auf \(\vartheta_M=37\,\mathrm{^\circ C}\) erwärmen.</p></li>
+    <li><b>Formale Lösung</b>\(m_E=\dfrac{m_1\,c_W\,(\vartheta_1-\vartheta_M)}{c_E\,(0\,\mathrm{^\circ C}-\vartheta_E)+L_f+c_W\,(\vartheta_M-0\,\mathrm{^\circ C})}\)
+      <p class="why">\(m_E\) steht in jedem Summanden rechts und lässt sich ausklammern.</p></li>
+    <li><b>Zähler und Nenner</b>\(24\cdot 4182\cdot 5\,\mathrm{J}=5.02\cdot 10^5\,\mathrm{J}\qquad(4400+333\,800+154\,734)\,\mathrm{\tfrac{J}{kg}}=4.93\cdot 10^5\,\mathrm{\tfrac{J}{kg}}\)</li>
+    <li><b>Numerische Lösung</b>\(m_E=\dfrac{5.02\cdot 10^5\,\mathrm{J}}{4.93\cdot 10^5\,\mathrm{J/kg}}\approx 1.0\,\mathrm{kg}\)
+      <p class="why">Das ist nur rund ein Fünftel der Masse des kalten Wassers in d), vor allem wegen der grossen Schmelzwärme. Leicht andere Tabellenwerte für \(c_E\) und \(L_f\) ändern am gerundeten Resultat nichts.</p></li>
+  </ol>
+  <div class="res">\(m_E=\dfrac{m_1\,c_W\,(\vartheta_1-\vartheta_M)}{c_E\,(0\,\mathrm{^\circ C}-\vartheta_E)+L_f+c_W\,(\vartheta_M-0\,\mathrm{^\circ C})}\approx 1.0\,\mathrm{kg}\)</div>
+  <div class="note">Stolperstein: Wer die Erwärmung des Schmelzwassers vergisst, erhält 1.5 kg.</div>
+</section>
+
+<!-- ===================== AUFGABE 6 ===================== -->
+<section class="slide full" id="a6" data-t="Aufgabe 6: ganze Aufgabe" data-g="Aufgabe 6 · Elektrische Schaltung">
+  <div class="sh"><span class="tag">Aufgabe 6</span><span class="pts">8 Punkte</span><h2>Elektrische Schaltung</h2></div>
+  <div class="body" style="display:grid;grid-template-columns:minmax(0,1fr) 632px;gap:24px;align-items:start"><div class="orig" style="font-size:19px">
+    <p>In einer elektrischen Schaltung gelten für die eingebauten Widerstände die folgenden Werte: \(R_1=1.0\,\Omega\), \(R_2=2.0\,\Omega\), \(R_3=3.0\,\Omega\) und \(R_4=4.0\,\Omega\). Die Schaltung ist an eine Batterie mit der Spannung \(U_{Bat}=9.0\,\mathrm{V}\) angeschlossen (siehe Skizze).</p>
+    <p class="sub">a) Berechnen Sie den Ersatzwiderstand (Gesamtwiderstand) obiger Schaltung.<br>Formale Lösung: <i>(2 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+    <p class="sub">b) Wie viele Elektronen fliessen in 5.0 ms durch den Widerstand \(R_1\) (Gesamtstrom)?<br><i>(Hinweis: Falls Sie das Resultat von a) nicht haben, rechnen Sie mit einem Ersatzwiderstand von 10 Ω weiter)<br>(Zweiter Hinweis: Berechnen Sie zuerst den Gesamtstrom. Daraus ergibt sich die Ladung, die in der Zeit durch die Schaltung fliesst. Damit können die Anzahl Elektronen bestimmen)</i><br>Formale Lösung: <i>(1.5 P.)</i> &nbsp; Numerische Lösung: <i>(1.5 P.)</i></p>
+    <p class="sub">c) Wie gross ist die elektrische Leistung der gesamten Schaltung?<br><i>(Hinweis: Falls Sie das Resultat von a) nicht haben, rechnen Sie mit einem \(I_{tot}=10\,\mathrm{A}\)).</i><br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+  </div>
+  <div class="R" data-auto="schalt"><p class="vcap">Skizze der Prüfung, nachgezeichnet, Plus- und Minuszeichen ergänzt. Der Pfeil zeigt die technische Stromrichtung: vom Pluspol (langer Strich) aussen herum zum Minuspol (dicker Strich).</p></div></div>
+</section>
+
+<section class="slide sub" id="a6-a" data-fig="schalt" data-figcap="Skizze der Prüfung, nachgezeichnet. Plus- und Minuszeichen ergänzt." data-t="6 a" data-tag="Aufgabe 6 a" data-p="2 P + 1 P" data-h="Ersatzwiderstand" data-viz="r6a">
+  <div class="orig"><p class="ctx">\(R_1=1.0\,\Omega\), \(R_2=2.0\,\Omega\), \(R_3=3.0\,\Omega\), \(R_4=4.0\,\Omega\), Batterie mit \(U_{Bat}=9.0\,\mathrm{V}\) (siehe Skizze).</p>
+    <p>a) Berechnen Sie den Ersatzwiderstand (Gesamtwiderstand) obiger Schaltung. Formale Lösung: <i>(2 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Folgen Sie dem Strom. Wo muss er ganz durch, wo teilt er sich auf?</div>
+  <div class="tip"><b>Tipp 2:</b> Von innen nach aussen: zuerst \(R_3\) und \(R_4\) zu einem Widerstand zusammenfassen, dann alles in Serie addieren.</div>
+  <ol class="steps">
+    <li><b>Parallelschaltung</b>\(\dfrac{1}{R_{34}}=\dfrac{1}{R_3}+\dfrac{1}{R_4}\;\Rightarrow\;R_{34}=\dfrac{R_3\,R_4}{R_3+R_4}\)
+      <p class="why">\(R_3\) und \(R_4\) haben beide Anschlüsse gemeinsam (die zwei Knotenpunkte). Der Strom teilt sich auf, also sind sie parallel.</p></li>
+    <li><b>Serieschaltung, formale Lösung</b>\(R=R_1+R_2+R_{34}=R_1+R_2+\dfrac{R_3\,R_4}{R_3+R_4}\)
+      <p class="why">Der ganze Strom fliesst nacheinander durch \(R_1\), \(R_2\) und die Parallelgruppe.</p></li>
+    <li><b>Parallelgruppe berechnen</b>\(R_{34}=\dfrac{3.0\,\Omega\cdot 4.0\,\Omega}{3.0\,\Omega+4.0\,\Omega}=\dfrac{12}{7}\,\Omega\approx 1.71\,\Omega\)
+      <p class="why">Kontrolle: Parallel geschaltet ist der Ersatzwiderstand immer kleiner als der kleinste Einzelwiderstand, hier kleiner als 3.0 Ω.</p></li>
+    <li><b>Numerische Lösung</b>\(R=1.0\,\Omega+2.0\,\Omega+1.71\,\Omega=\dfrac{33}{7}\,\Omega\approx 4.7\,\Omega\)</li>
+  </ol>
+  <div class="res">\(R=R_1+R_2+\dfrac{R_3\,R_4}{R_3+R_4}\approx 4.7\,\Omega\)</div>
+  <div class="note">Stolperstein: \(\tfrac{1}{R_3}+\tfrac{1}{R_4}\approx 0.58\,\Omega^{-1}\) ist erst der Kehrwert von \(R_{34}\).</div>
+</section>
+
+<section class="slide sub" id="a6-b" data-fig="schalt" data-figcap="Skizze der Prüfung, nachgezeichnet. Plus- und Minuszeichen ergänzt." data-t="6 b" data-tag="Aufgabe 6 b" data-p="1.5 P + 1.5 P" data-h="Anzahl Elektronen" data-viz="r6b">
+  <div class="orig" style="font-size:18px"><p>b) Wie viele Elektronen fliessen in 5.0 ms durch den Widerstand \(R_1\) (Gesamtstrom)? <i>(Hinweis: Falls Sie das Resultat von a) nicht haben, rechnen Sie mit einem Ersatzwiderstand von 10 Ω weiter)<br>(Zweiter Hinweis: Berechnen Sie zuerst den Gesamtstrom. Daraus ergibt sich die Ladung, die in der Zeit durch die Schaltung fliesst. Damit können die Anzahl Elektronen bestimmen)</i> Formale Lösung: <i>(1.5 P.)</i> Numerische Lösung: <i>(1.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Drei Formeln hintereinander: \(I=\dfrac{U}{R}\), dann \(Q=I\cdot t\), dann \(N=\dfrac{Q}{e}\).</div>
+  <div class="tip"><b>Tipp 2:</b> Elementarladung \(e=1.60\cdot 10^{-19}\,\mathrm{C}\), \(5.0\,\mathrm{ms}=5.0\cdot 10^{-3}\,\mathrm{s}\).</div>
+  <ol class="steps">
+    <li><b>Formeln</b>\(I=U_{Bat}/R\qquad Q=I\cdot t\qquad N=Q/e\)
+      <p class="why">Ohmsches Gesetz, Definition der Stromstärke (Ladung pro Zeit), und jedes Elektron trägt den Ladungsbetrag \(e\).</p></li>
+    <li><b>Formale Lösung</b>\(N=\dfrac{U_{Bat}\cdot t}{R\cdot e}\qquad\text{mit}\qquad R=R_1+R_2+\dfrac{R_3\,R_4}{R_3+R_4}\)</li>
+    <li><b>Strom und Ladung</b>\(I=9.0\,\mathrm{V}/4.71\,\Omega\approx 1.91\,\mathrm{A}\qquad Q=1.91\,\mathrm{A}\cdot 5.0\cdot 10^{-3}\,\mathrm{s}\approx 9.55\cdot 10^{-3}\,\mathrm{C}\)
+      <p class="why">\(1\,\mathrm{A}=1\,\mathrm{C/s}\). Mit 4.714 Ω weiterrechnen, nicht mit dem gerundeten Wert 4.7 Ω.</p></li>
+    <li><b>Numerische Lösung</b>\(N=\dfrac{9.55\cdot 10^{-3}\,\mathrm{C}}{1.60\cdot 10^{-19}\,\mathrm{C}}\approx 6.0\cdot 10^{16}\)
+      <p class="why">Eine Anzahl hat keine Einheit. Die Einheit C kürzt sich.</p></li>
+  </ol>
+  <div class="res">\(N\approx 6.0\cdot 10^{16}\) Elektronen</div>
+  <div class="note">Mit dem Ersatzwert \(R=10\,\Omega\): \(I=0.90\,\mathrm{A}\), \(Q=4.5\cdot 10^{-3}\,\mathrm{C}\), \(N\approx 2.8\cdot 10^{16}\).</div>
+</section>
+
+<section class="slide sub" id="a6-c" data-fig="schalt" data-figcap="Skizze der Prüfung, nachgezeichnet. Plus- und Minuszeichen ergänzt." data-t="6 c" data-tag="Aufgabe 6 c" data-p="1 P + 1 P" data-h="Leistung der Schaltung" data-viz="r6c">
+  <div class="orig"><p>c) Wie gross ist die elektrische Leistung der gesamten Schaltung?<br><i>(Hinweis: Falls Sie das Resultat von a) nicht haben, rechnen Sie mit einem \(I_{tot}=10\,\mathrm{A}\)).</i> Formale Lösung: <i>(1 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Elektrische Leistung: \(P=U\cdot I\). Welche Spannung und welcher Strom gehören zur ganzen Schaltung?</div>
+  <div class="tip"><b>Tipp 2:</b> Für die formale Lösung \(I\) durch \(\dfrac{U}{R}\) ersetzen.</div>
+  <ol class="steps">
+    <li><b>Formel</b>\(P=U_{Bat}\cdot I\qquad\text{mit}\qquad I=\dfrac{U_{Bat}}{R}\)</li>
+    <li><b>Formale Lösung</b>\(P=\dfrac{U_{Bat}^2}{R}\qquad\text{mit}\qquad R=R_1+R_2+\dfrac{R_3\,R_4}{R_3+R_4}\)
+      <p class="why">\(U_{Bat}\) ist gegeben, \(R\) stammt aus a). Für die ganze Schaltung braucht es die ganze Batteriespannung und den Ersatzwiderstand.</p></li>
+    <li><b>Numerische Lösung</b>\(P=\dfrac{(9.0\,\mathrm{V})^2}{4.71\,\Omega}\approx 17\,\mathrm{W}\)
+      <p class="why">Oder mit dem Strom aus b): \(P=9.0\,\mathrm{V}\cdot 1.91\,\mathrm{A}\approx 17\,\mathrm{W}\). Einheit: \(\mathrm{V\cdot A=W}\).</p></li>
+  </ol>
+  <div class="res">\(P=\dfrac{U_{Bat}^2}{R}\approx 17\,\mathrm{W}\)</div>
+  <div class="note">Mit dem Ersatzwert \(I_{tot}=10\,\mathrm{A}\): \(P=9.0\,\mathrm{V}\cdot 10\,\mathrm{A}=90\,\mathrm{W}\).</div>
+</section>
+
+<!-- ===================== AUFGABE 7 ===================== -->
+<section class="slide full" id="a7" data-t="Aufgabe 7: ganze Aufgabe" data-g="Aufgabe 7 · Nuklearmedizin">
+  <div class="sh"><span class="tag">Aufgabe 7</span><span class="pts">4 Punkte</span><h2>Nuklearmedizin</h2></div>
+  <div class="body"><div class="orig">
+    <p>In der Nuklearmedizin wird zur Diagnostik häufig das metastabile Nuklid Technetium-99m (Tc-99m) verwendet. Es besitzt eine Halbwertszeit von \(T_{1/2}=6\,\mathrm{h}\).</p>
+    <p class="sub">a) Wie viele Prozente der in den menschlichen Körper gespritzten Tc-99m-Substanz sind einen Tag nach der Injektion noch vorhanden?<br>Formale Lösung: <i>(1 P.)</i> &nbsp; Numerische Lösung: <i>(1 P.)</i></p>
+    <p>Für therapeutische Zwecke werden hingegen oft Beta-Minus-Strahler eingesetzt, wie beispielsweise das in der Schilddrüsenbehandlung verwendete Nuklid Iod-131 (I-131).</p>
+    <p class="sub">b) Notieren Sie die vollständige Reaktionsgleichung für die Kernumwandlung von Iod-131. <i>(1 P.)</i></p>
+    <p class="sub">c) Erklären Sie in Worten und mit der Reaktionsgleichung für den Vorgang im Kern, wie das Beta – Teilchen entsteht. <i>(1 P.)</i></p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a7-a" data-t="7 a" data-tag="Aufgabe 7 a" data-p="1 P + 1 P" data-h="Restanteil nach einem Tag" data-viz="n7a">
+  <div class="orig"><p class="ctx">In der Nuklearmedizin wird zur Diagnostik häufig das metastabile Nuklid Technetium-99m (Tc-99m) verwendet. Es besitzt eine Halbwertszeit von \(T_{1/2}=6\,\mathrm{h}\).</p>
+    <p>a) Wie viele Prozente der in den menschlichen Körper gespritzten Tc-99m-Substanz sind einen Tag nach der Injektion noch vorhanden? Formale Lösung: <i>(1 P.)</i> Numerische Lösung: <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie oft passt die Halbwertszeit in einen Tag?</div>
+  <div class="tip"><b>Tipp 2:</b> In jeder Halbwertszeit halbiert sich, was <i>noch da</i> ist: 100 %, 50 %, …</div>
+  <ol class="steps">
+    <li><b>Zerfallsgesetz und formale Lösung</b>\(N(t)=N_0\cdot\left(\dfrac12\right)^{t/T_{1/2}}\;\Rightarrow\;\dfrac{N(t)}{N_0}=\left(\dfrac12\right)^{t/T_{1/2}}\)
+      <p class="why">Nach jeder Halbwertszeit kommt ein Faktor \(\tfrac12\) dazu. Der Exponent zählt die Halbwertszeiten. Der Schlüssel schreibt gleichwertig \(N_0\cdot 2^{-t/T_{1/2}}\).</p></li>
+    <li><b>Numerische Lösung</b>\(\dfrac{N}{N_0}=\left(\dfrac12\right)^{24\,\mathrm{h}/6\,\mathrm{h}}=\left(\dfrac12\right)^4=\dfrac{1}{16}=0.0625\approx 6\,\%\)
+      <p class="why">Ein Tag hat 24 h, das sind genau 4 Halbwertszeiten: 100&nbsp;% → 50&nbsp;% → 25&nbsp;% → 12.5&nbsp;% → 6.25&nbsp;%.</p></li>
+  </ol>
+  <div class="res">Es sind noch \(\left(\tfrac12\right)^{4}=6.25\,\%\approx 6\,\%\) vorhanden.</div>
+  <div class="alt"><b>2. Weg, mit der e-Funktion:</b> \(\lambda=\dfrac{\ln 2}{T_{1/2}}\), \(\;\dfrac{N}{N_0}=e^{-\lambda t}=e^{-\ln 2\,\cdot\,24/6}=0.0625\). Gleichwertig, falls Ihre Formelsammlung diese Form angibt.</div>
+  <div class="note">Betrachtet wird nur der Zerfall. In Wirklichkeit scheidet der Körper zusätzlich Substanz aus, es ist also noch weniger vorhanden.</div>
+</section>
+
+<section class="slide sub" id="a7-b" data-t="7 b" data-tag="Aufgabe 7 b" data-p="1 P" data-h="Reaktionsgleichung von Iod-131" data-viz="n7b">
+  <div class="orig"><p class="ctx">Für therapeutische Zwecke werden hingegen oft Beta-Minus-Strahler eingesetzt, wie beispielsweise das in der Schilddrüsenbehandlung verwendete Nuklid Iod-131 (I-131).</p>
+    <p>b) Notieren Sie die vollständige Reaktionsgleichung für die Kernumwandlung von <span style="white-space:nowrap">Iod-131.</span> <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Suchen Sie Iod im Periodensystem. Die Ordnungszahl ist \(Z=53\), die Massenzahl steht im Namen.</div>
+  <div class="tip"><b>Tipp 2:</b> Die Summe der oberen Zahlen und die Summe der unteren Zahlen müssen links und rechts gleich sein. Das Elektron trägt \(A=0\) und \(Z=-1\).</div>
+  <ol class="steps">
+    <li><b>Ausgangskern</b>\({}^{131}_{\;53}\mathrm{I}\)</li>
+    <li><b>Erhaltung der Massenzahl</b>\(131=A+0\;\Rightarrow\;A=131\)
+      <p class="why">Beim Beta-Minus-Zerfall bleibt die Zahl der Nukleonen gleich.</p></li>
+    <li><b>Erhaltung der Ladung</b>\(53=Z+(-1)\;\Rightarrow\;Z=54\), das ist Xenon (Xe)
+      <p class="why">Das ausgesandte Elektron trägt eine negative Ladung weg, im Kern bleibt eine positive mehr.</p></li>
+    <li><b>Gleichung</b>\({}^{131}_{\;53}\mathrm{I}\;\longrightarrow\;{}^{131}_{\;54}\mathrm{Xe}+{}^{\;\;0}_{-1}\mathrm{e}+\bar\nu_e\)
+      <p class="why">Vollständig ist die Gleichung erst mit dem Elektron-Antineutrino. Es hat keine Ladung und die Massenzahl 0, trägt aber einen Teil der Energie fort.</p></li>
+  </ol>
+  <div class="res">\({}^{131}_{\;53}\mathrm{I}\;\longrightarrow\;{}^{131}_{\;54}\mathrm{Xe}+{}^{\;\;0}_{-1}\mathrm{e}+\bar\nu_e\)</div>
+  <div class="note">Der Xenonkern entsteht meist angeregt und gibt danach Gammastrahlung ab.</div>
+</section>
+
+<section class="slide sub" id="a7-c" data-t="7 c" data-tag="Aufgabe 7 c" data-p="1 P" data-h="Wie das Beta-Teilchen entsteht" data-viz="n7c">
+  <div class="orig"><p>c) Erklären Sie in Worten und mit der Reaktionsgleichung für den Vorgang im Kern, wie das Beta – Teilchen entsteht. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Vergleichen Sie Iod-131 und Xenon-131: Wie viele Protonen und Neutronen haben sie?</div>
+  <div class="tip"><b>Tipp 2:</b> Im Kern gibt es keine Elektronen. Das Teilchen muss also bei einer Umwandlung neu entstehen.</div>
+  <ol class="steps">
+    <li><b>In Worten</b>Im Kern wandelt sich ein Neutron in ein Proton um. Dabei entstehen ein Elektron und ein Antineutrino.
+      <p class="why">I-131 hat 53 Protonen und 78 Neutronen, Xe-131 hat 54 Protonen und 77 Neutronen. Der Kern hatte einen Neutronenüberschuss, der so abgebaut wird.</p></li>
+    <li><b>Reaktionsgleichung</b>\({}^{1}_{0}\mathrm{n}\;\longrightarrow\;{}^{1}_{1}\mathrm{p}+{}^{\;\;0}_{-1}\mathrm{e}+\bar\nu_e\)
+      <p class="why">Ladung: \(0=1+(-1)+0\). Massenzahl: \(1=1+0+0\). Beide Bilanzen stimmen.</p></li>
+    <li><b>Beta-Teilchen</b>Das Proton bleibt im Kern. Das Elektron verlässt den Kern sofort mit hoher Geschwindigkeit, es ist das Beta-Minus-Teilchen.</li>
+  </ol>
+  <div class="res">Ein Neutron wandelt sich in ein Proton, ein Elektron (Beta-Teilchen) und ein Antineutrino um: \({}^{1}_{0}\mathrm{n}\to{}^{1}_{1}\mathrm{p}+{}^{\;\;0}_{-1}\mathrm{e}+\bar\nu_e\)</div>
+  <div class="note">Stolperstein: Das Beta-Teilchen stammt nicht aus der Atomhülle und war auch nicht vorher im Kern vorhanden. Der Lösungsschlüssel erklärt den Vorgang nur in Worten, die verlangte Reaktionsgleichung fehlt dort.</div>
+</section>
+
+<section class="slide full" id="resultate" data-t="Alle Resultate" data-g="Schluss">
+  <div class="sh"><h2>Alle Resultate auf einen Blick</h2></div>
+  <div class="body two">
+    <table class="rt">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>1 a</td><td>\(t=\frac{v}{a}=5.0\,\mathrm{s}\)</td><td>1</td></tr>
+      <tr><td>1 b</td><td>\(s=\frac{v^2}{2a}\approx 38\,\mathrm{m}\)</td><td>1</td></tr>
+      <tr><td>1 c</td><td>Betrag und Richtung; \(a&lt;0\): Motorrad bremst</td><td>2</td></tr>
+      <tr><td>1 d</td><td>Ursprungsgerade bis (6 s; 18 m/s)</td><td>1</td></tr>
+      <tr><td>1 e</td><td>waagrechte Gerade bei 10 m/s</td><td>0.5</td></tr>
+      <tr><td>1 f</td><td>Auto: Gerade, Motorrad: Parabel</td><td>1.5</td></tr>
+      <tr><td>2 a</td><td>\(F_G=m\,g=6.5\cdot 10^2\,\mathrm{N}\), nach unten</td><td>1</td></tr>
+      <tr><td>2 b1</td><td>Resultierende zum Kreismittelpunkt, hält auf der Kreisbahn</td><td>0.5</td></tr>
+      <tr><td>2 b2</td><td>\(F_Z=\frac{m v^2}{r}\)</td><td>0.5</td></tr>
+      <tr><td>2 b3</td><td>\(F_Z\approx 9.6\cdot 10^2\,\mathrm{N}\)</td><td>0.5</td></tr>
+      <tr><td>2 b4</td><td>vom Skateboarder senkrecht nach oben</td><td>0.5</td></tr>
+      <tr><td>2 c</td><td>\(F_N\) nach oben; \(F_N=F_G+F_Z\approx 1.6\cdot 10^3\,\mathrm{N}\)</td><td>1 + 0.5</td></tr>
+      <tr><td>2 d</td><td>\(h=\frac{v^2}{2g}\approx 2.6\,\mathrm{m}\)</td><td>1.5</td></tr>
+      <tr><td>3 a</td><td>\(F=G\frac{mM}{(R+h_1)^2}\approx 2.7\cdot 10^2\,\mathrm{N}\)</td><td>1.5</td></tr>
+      <tr><td>3 b</td><td>Ellipsen; gleiche Flächen; \(T^2\sim a^3\)</td><td>1.5</td></tr>
+      <tr><td>3 c</td><td>\(T_2\approx 93\,\mathrm{min}\)</td><td>2</td></tr>
+    </table>
+    <table class="rt">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>4 a</td><td>\(p=p_0+\rho g z\approx 1.1\cdot 10^6\,\mathrm{Pa}\)</td><td>1</td></tr>
+      <tr><td>4 b</td><td>keine Veränderung, nur die Tiefe zählt</td><td>1</td></tr>
+      <tr><td>4 c</td><td>\(t=\frac{E}{P}\approx 9.5\) Tage</td><td>1</td></tr>
+      <tr><td>4 d</td><td>\(V=\frac{m}{\rho}=0.025\,\mathrm{m^3}\)</td><td>2</td></tr>
+      <tr><td>4 e</td><td>\(F=\left(p_0+\frac12\rho g z\right) b\,z\approx 1.3\cdot 10^{10}\,\mathrm{N}\)</td><td>2</td></tr>
+      <tr><td>5 a</td><td>Temperatur: Zustand (K); Wärme: übertragene Energie (J)</td><td>1</td></tr>
+      <tr><td>5 b</td><td>\(Q=m c_W\Delta T\approx 1.0\cdot 10^5\,\mathrm{J}\)</td><td>1</td></tr>
+      <tr><td>5 c</td><td>\(P\approx 1.7\,\mathrm{kW}\)</td><td>2</td></tr>
+      <tr><td>5 d</td><td>\(m_2=4.8\,\mathrm{kg}\)</td><td>2</td></tr>
+      <tr><td>5 e</td><td>\(m_E\approx 1.0\,\mathrm{kg}\)</td><td>2</td></tr>
+      <tr><td>6 a</td><td>\(R=R_1+R_2+\frac{R_3R_4}{R_3+R_4}\approx 4.7\,\Omega\)</td><td>3</td></tr>
+      <tr><td>6 b</td><td>\(N=\frac{U_{Bat}\,t}{R\,e}\approx 6.0\cdot 10^{16}\)</td><td>3</td></tr>
+      <tr><td>6 c</td><td>\(P=\frac{U_{Bat}^2}{R}\approx 17\,\mathrm{W}\)</td><td>2</td></tr>
+      <tr><td>7 a</td><td>\(\left(\frac12\right)^{4}=6.25\,\%\approx 6\,\%\)</td><td>2</td></tr>
+      <tr><td>7 b</td><td>\({}^{131}_{\;53}\mathrm{I}\to{}^{131}_{\;54}\mathrm{Xe}+{}^{\;\;0}_{-1}\mathrm{e}+\bar\nu_e\)</td><td>1</td></tr>
+      <tr><td>7 c</td><td>\({}^{1}_{0}\mathrm{n}\to{}^{1}_{1}\mathrm{p}+{}^{\;\;0}_{-1}\mathrm{e}+\bar\nu_e\)</td><td>1</td></tr>
+      <tr><td><b>Total</b></td><td></td><td><b>45</b></td></tr>
+    </table>
+  </div>
+</section>
+</div><!-- /deck -->
+<div id="idx" aria-label="Index"></div>
+<div id="bar">
+  <button type="button" id="bPrev">‹ Zurück</button>
+  <button type="button" id="bNext" class="prim">Weiter ›</button>
+  <div id="prog"><i></i></div>
+  <span id="cnt"></span>
+  <button type="button" id="bIdx">Index</button>
+  <button type="button" id="bFs">Vollbild</button>
+</div>
+</div><!-- /stage -->
+
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>
+"use strict";
+/* ---------- kleine Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const fx=(v,d=2)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('-','−');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let uid=0; const redraws=[];
+function canvas(host,w=600,h=440){const c=el('canvas','vcv');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').scale(2,2);host.append(c);return c;}
+function cap(host,t){host.append(el('p','vcap',t));}
+function ui(host,draw){const box=el('div','vctl');host.append(box);let row;
+  const api={box,
+    slider(label,min,max,step,val,f=v=>v){const id='ctl'+(++uid),r=el('label','sl');r.htmlFor=id;
+      r.innerHTML=`<span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output for="${id}"></output>`;
+      box.append(r);const inp=r.children[1],o=r.children[2];o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');
+      inp.addEventListener('input',()=>{o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();});
+      return {get v(){return +inp.value},set(v){inp.value=v;o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();},min,max};},
+    btn(label,fn){if(!row){row=el('div','vrow');box.append(row);}const b=el('button','vb',label);b.type='button';b.onclick=fn;row.append(b);return b;},
+    out(){const o=el('div','vout');box.append(o);return o;},
+    run(s,from,to,ms=2600){if(still){s.set(to);return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);s.set(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else s.set(to);})(t0);}
+  };return api;}
+/* Koordinatensystem auf einem Canvas-Ausschnitt r, Weltfenster b */
+function plot(ctx,r,b){const sx=r.w/(b.x1-b.x0),sy=r.h/(b.y1-b.y0);
+  const X=x=>r.l+(x-b.x0)*sx,Y=y=>r.t+r.h-(y-b.y0)*sy;
+  const dec=g=>Math.max(0,Math.min(3,Math.ceil(-Math.log10(g)-1e-9)));
+  const P={X,Y,sx,sy,
+    begin(gx=1,gy=1,nx=1,ny=1){ctx.save();ctx.beginPath();ctx.rect(r.l,r.t,r.w,r.h);ctx.clip();
+      ctx.fillStyle=col('paper');ctx.fillRect(r.l,r.t,r.w,r.h);ctx.setLineDash([]);
+      ctx.lineWidth=1;ctx.strokeStyle=col('line');ctx.beginPath();
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++){ctx.moveTo(X(i*gx),r.t);ctx.lineTo(X(i*gx),r.t+r.h);}
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++){ctx.moveTo(r.l,Y(i*gy));ctx.lineTo(r.l+r.w,Y(i*gy));}
+      ctx.stroke();ctx.strokeStyle=col('ink');ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(r.l,Y(0));ctx.lineTo(r.l+r.w,Y(0));ctx.moveTo(X(0),r.t);ctx.lineTo(X(0),r.t+r.h);ctx.stroke();
+      ctx.fillStyle=col('mute');ctx.font='13px sans-serif';ctx.textAlign='center';
+      const y0=Math.min(Math.max(Y(0)+15,r.t+12),r.t+r.h-4),x0=Math.min(Math.max(X(0)-6,r.l+22),r.l+r.w-4);
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++)if(i&&i%nx==0)ctx.fillText((i*gx).toFixed(dec(gx)).replace('-','−'),X(i*gx),y0);
+      ctx.textAlign='right';
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++)if(i&&i%ny==0)ctx.fillText((i*gy).toFixed(dec(gy)).replace('-','−'),x0,Y(i*gy)+4);},
+    end(){ctx.restore();},
+    path(pts,c,lw=2.5,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    fn(f,c,lw=2.5,a=b.x0,z=b.x1,dash){const pts=[];for(let i=0;i<=320;i++){const x=a+(z-a)*i/320,y=f(x);if(isFinite(y))pts.push([x,Math.max(b.y0-50/sy,Math.min(b.y1+50/sy,y))]);}P.path(pts,c,lw,dash);},
+    seg(x1,y1,x2,y2,c,lw=2,dash){P.path([[x1,y1],[x2,y2]],c,lw,dash);},
+    line(x,y,m,c,lw=2,dash){P.seg(b.x0,y+m*(b.x0-x),b.x1,y+m*(b.x1-x),c,lw,dash);},
+    area(f,g,a,z,fill){ctx.beginPath();for(let i=0;i<=160;i++){const x=a+(z-a)*i/160;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)));}
+      for(let i=160;i>=0;i--){const x=a+(z-a)*i/160;ctx.lineTo(X(x),Y(g(x)));}ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;},
+    circ(cx,cy,rad,c,lw=2.5,dash,a0=0,a1=2*Math.PI){ctx.beginPath();ctx.ellipse(X(cx),Y(cy),rad*sx,rad*sy,0,-a1,-a0);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    pt(x,y,c,lab,dx=9,dy=-9){ctx.beginPath();ctx.arc(X(x),Y(y),5.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();if(lab)P.txt(lab,X(x)+dx,Y(y)+dy,c,dx<0?'right':'left',15,true,true);},
+    txt(s,x,y,c,al='left',px=14,bold,scr){ctx.font=(bold?'bold ':'')+px+'px sans-serif';ctx.textAlign=al;const xx=scr?x:X(x),yy=scr?y:Y(y);
+      ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,xx,yy);ctx.fillStyle=c;ctx.fillText(s,xx,yy);}
+  };return P;}
+
+/* ---------- Visualisierungen ---------- */
+const VIZ={};
+/* >>>>>> AB HIER: Visualisierungen dieser Prüfung (für jede Prüfung neu schreiben; bonbon/urne/V/vek/plot dürfen als Muster übernommen werden) */
+/* ---- gemeinsame Helfer ---- */
+const clr=(c,H=440)=>{c.setLineDash([]);c.globalAlpha=1;c.fillStyle=col('paper');c.fillRect(0,0,600,H);};
+const ln=(c,x1,y1,x2,y2,k,lw=2,d)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=k;c.lineWidth=lw;c.setLineDash(d||[]);c.stroke();c.setLineDash([]);};
+const arr=(c,x1,y1,x2,y2,k,lw=3.5)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const w=Math.atan2(y2-y1,x2-x1),h=Math.min(14,L*.6);ln(c,x1,y1,x2-h*.7*Math.cos(w),y2-h*.7*Math.sin(w),k,lw);
+  c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(w-.42),y2-h*Math.sin(w-.42));c.lineTo(x2-h*Math.cos(w+.42),y2-h*Math.sin(w+.42));c.closePath();c.fillStyle=k;c.fill();};
+/* Text mit Tiefstellung: 'F_G' oder 'p_{ab}' */
+const tx=(c,s,x,y,k,al='left',px=15,b=true)=>{const ps=[];String(s).replace(/_(\{([^}]*)\}|(.))|([^_]+)/g,(m,a,g,o,n)=>{ps.push(n!=null?[n,0]:[g||o,1]);});
+  const f=q=>(b?'bold ':'')+(q?Math.round(px*.72):px)+'px sans-serif';let W=0;ps.forEach(p=>{c.font=f(p[1]);p[2]=c.measureText(p[0]).width;W+=p[2];});
+  let X=al=='center'?x-W/2:al=='right'?x-W:x;c.textAlign='left';c.lineWidth=4;c.lineJoin='round';c.strokeStyle=col('paper');ps.forEach(p=>{c.font=f(p[1]);c.strokeText(p[0],X,y+(p[1]?px*.28:0));X+=p[2];});
+  X-=W;c.fillStyle=k;ps.forEach(p=>{c.font=f(p[1]);c.fillText(p[0],X,y+(p[1]?px*.28:0));X+=p[2];});};
+const dot=(c,x,y,r,k,st)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=k;c.fill();if(st){c.strokeStyle=st;c.lineWidth=1.5;c.stroke();}};
+const box=(c,x,y,w,h,k,al=1,st)=>{c.globalAlpha=al;c.fillStyle=k;c.fillRect(x,y,w,h);c.globalAlpha=1;if(st){c.strokeStyle=st;c.lineWidth=1.8;c.setLineDash([]);c.strokeRect(x,y,w,h);}};
+const mk=(h,t,H=440)=>{cap(h,t);const cv=canvas(h,600,H),c=cv.getContext('2d');return [cv,c];};
+/* Fahrzeuge, Seitenansicht, Fahrtrichtung rechts; x = vorderer Punkt, y = Strasse */
+function moto(c,x,y,k){c.save();c.translate(x-17,y);c.strokeStyle=k;c.lineWidth=2.6;c.setLineDash([]);[[-11,-7],[11,-7]].forEach(p=>{c.beginPath();c.arc(p[0],p[1],6,0,7);c.stroke();});
+  c.beginPath();c.moveTo(-11,-7);c.lineTo(-4,-15);c.lineTo(5,-15);c.lineTo(11,-7);c.moveTo(5,-15);c.lineTo(8,-21);c.moveTo(-5,-15);c.lineTo(0,-26);c.lineTo(8,-20);c.stroke();dot(c,2,-31,5,k);c.restore();}
+function auto(c,x,y,k){c.save();c.translate(x-22,y);c.fillStyle=k;c.beginPath();c.moveTo(-22,-6);c.lineTo(-22,-14);c.lineTo(-13,-15);c.lineTo(-7,-24);c.lineTo(8,-24);c.lineTo(15,-15);c.lineTo(22,-13);c.lineTo(22,-6);c.closePath();c.fill();
+  [-12,12].forEach(d=>dot(c,d,-6,6,col('ink'),col('paper')));c.restore();}
+function strasse(c,y,x0,px,max,step,lab=true){ln(c,x0-12,y,x0+max*px+10,y,col('ink'),2);for(let m=0;m<=max;m+=step){ln(c,x0+m*px,y,x0+m*px,y+7,col('mute'),1.4);if(lab)tx(c,m+(m+step>max?' m':''),x0+m*px,y+21,col('mute'),'center',13,false);}}
+
+/* ---- Aufgabe 1 ---- */
+VIZ.m1a=h=>{const [cv,c]=mk(h,'Bei welcher Zeit steht der Zeiger auf 54 km/h? Vergleichen Sie die äussere Skala (km/h) mit der inneren (m/s).'),u=ui(h,()=>draw());
+  const t=u.slider('Zeit t',0,8,0.1,2,v=>v.toFixed(1)+' s');u.btn('▶ losfahren',()=>u.run(t,0,8,6000));const o=u.out();
+  function draw(){clr(c);const v=3*t.v,k=v*3.6,cx=300,cy=215,R=165,w=z=>(-210+240*z/100)*Math.PI/180;
+    c.beginPath();c.arc(cx,cy,R,w(0),w(100));c.strokeStyle=col('line');c.lineWidth=14;c.stroke();c.beginPath();c.arc(cx,cy,R,w(0),w(k));c.strokeStyle=col('c3');c.lineWidth=14;c.stroke();
+    for(let z=0;z<=100;z+=10){const a=w(z);ln(c,cx+(R-8)*Math.cos(a),cy+(R-8)*Math.sin(a),cx+(R+10)*Math.cos(a),cy+(R+10)*Math.sin(a),col('ink'),2);tx(c,z,cx+(R+25)*Math.cos(a),cy+(R+25)*Math.sin(a)+5,col('ink'),'center',15);}
+    for(let m=0;m<=25;m+=5){const a=w(m*3.6);ln(c,cx+(R-24)*Math.cos(a),cy+(R-24)*Math.sin(a),cx+(R-12)*Math.cos(a),cy+(R-12)*Math.sin(a),col('c4'),2.5);tx(c,m,cx+(R-38)*Math.cos(a),cy+(R-38)*Math.sin(a)+5,col('c4'),'center',14);}
+    const a=w(k);ln(c,cx,cy,cx+(R-52)*Math.cos(a),cy+(R-52)*Math.sin(a),col('c2'),5);dot(c,cx,cy,10,col('ink'));tx(c,'aussen km/h',cx,cy+52,col('ink'),'center',14,false);tx(c,'innen m/s',cx,cy+72,col('c4'),'center',14,false);
+    strasse(c,405,45,5,100,20);moto(c,45+1.5*t.v*t.v*5,404,col('c2'));
+    o.innerHTML=`v = 3.0 m/s² · ${fx(t.v,1)} s = <b>${fx(v,1)} m/s</b> = <b>${fx(k,1)} km/h</b>`+(Math.abs(k-54)<.01?' <span class="hit">→ 54 km/h erreicht</span>':'');}
+  draw();return draw;};
+VIZ.m1b=h=>{const [cv,c]=mk(h,'Die Fläche unter der Geraden im t-v-Diagramm ist die zurückgelegte Strecke. Wie wächst sie, wenn sich die Zeit verdoppelt?'),u=ui(h,()=>draw());
+  const t=u.slider('Zeit t',0,6,0.1,2,v=>v.toFixed(1)+' s');u.btn('▶ Fläche füllen',()=>u.run(t,0,6,5000));[2,4].forEach(z=>u.btn('t = '+z+' s',()=>t.set(z)));const o=u.out();
+  function draw(){clr(c);const p=plot(c,{l:0,t:0,w:600,h:320},{x0:-.7,x1:7.4,y0:-2.6,y1:20.5}),z=t.v;p.begin(1,5,1,1);if(z>0)p.area(x=>3*x,()=>0,0,z,col('c3'));p.fn(x=>3*x,col('c2'),3,0,6.6);p.seg(z,0,z,3*z,col('c4'),2,[5,4]);p.pt(z,3*z,col('c2'));p.end();
+    tx(c,'v in m/s',64,18,col('ink'),'left',14);tx(c,'t in s',590,272,col('ink'),'right',14);
+    strasse(c,395,40,9,60,10);const s=1.5*z*z;box(c,40,389,s*9,6,col('c3'),.6);moto(c,40+s*9,388,col('c2'));
+    o.innerHTML=`Fläche = ½ · ${fx(z,1)} s · ${fx(3*z,1)} m/s = <b>${fx(s,1)} m</b>`;}
+  draw();return draw;};
+VIZ.m1c=h=>{const [cv,c]=mk(h,'Das Motorrad fährt mit 12 m/s vorbei. Was macht der Pfeil von v, wenn der Pfeil von a nach hinten zeigt?',400),u=ui(h,()=>draw());
+  const a=u.slider('Beschleunigung a',-3,3,0.5,1.5,v=>v.toFixed(1)+' m/s²'),t=u.slider('Zeit t',0,4,0.05,1.5,v=>v.toFixed(2)+' s');
+  u.btn('▶ fahren',()=>u.run(t,0,4,4000));u.btn('a = −3 m/s²',()=>a.set(-3));u.btn('a = 0',()=>a.set(0));u.btn('a = +3 m/s²',()=>a.set(3));const o=u.out();
+  function draw(){clr(c,400);const f=q=>12*q+.5*a.v*q*q,v=12+a.v*t.v,x=f(t.v),px=6.6,x0=62;
+    arr(c,40,40,150,40,col('mute'),2);tx(c,'positive Richtung (Fahrtrichtung)',160,45,col('mute'),'left',14,false);
+    strasse(c,215,x0,px,75,15);for(let q=0;q<=t.v+1e-9;q+=.5)dot(c,x0+f(q)*px,215,4,col('c4'),col('paper'));
+    moto(c,x0+x*px,211,col('ink'));const X=x0+x*px-17;
+    arr(c,100,285,100+v*17,285,col('c3'),6);tx(c,'v',78,290,col('c3'),'center',19);tx(c,fx(v,1)+' m/s',112+v*17,290,col('c3'),'left',15);
+    if(a.v)arr(c,300,345,300+a.v*35,345,col('c2'),6);else dot(c,300,345,5,col('c2'));tx(c,'a',a.v<0?320:280,350,col('c2'),'center',19);tx(c,(a.v>0?'+':'')+fx(a.v,1)+' m/s²',300,380,col('c2'),'center',15);
+    tx(c,'gelbe Punkte: Ort alle 0.5 s',x0,150-20,col('c4'),'left',13,false);
+    o.innerHTML=`v = 12 m/s ${a.v<0?'−':'+'} ${fx(Math.abs(a.v),1)} m/s² · ${fx(t.v)} s = <b>${fx(v,1)} m/s</b> → `+(a.v<0?'<b>wird langsamer</b>':a.v>0?'<b>wird schneller</b>':'<b>bleibt gleich schnell</b>');}
+  draw();return draw;};
+function leer(ylab){return h=>{const cv=canvas(h,600,400),c=cv.getContext('2d');function draw(){clr(c,400);arr(c,60,385,60,25,col('ink'),1.8);arr(c,35,350,580,350,col('ink'),1.8);}draw();return draw;};}
+VIZ.achsV=leer();VIZ.achsS=leer();
+const tv=(c,H=440)=>plot(c,{l:0,t:0,w:600,h:H},{x0:-.75,x1:7.4,y0:-2.6,y1:20.6});
+const tvAx=(c,H)=>{tx(c,'v in m/s',66,17,col('ink'),'left',14);tx(c,'t in s',592,H-72,col('ink'),'right',14);};
+VIZ.achsV2=h=>{const cv=canvas(h,600,420),c=cv.getContext('2d');function draw(){clr(c,420);const p=tv(c,420);p.begin(1,2,1,1);p.fn(x=>3*x,col('c2'),3,0,6);p.end();tvAx(c,420);tx(c,'Motorrad',p.X(3.55),p.Y(13.3),col('c2'),'right',15);}draw();return draw;};
+VIZ.m1d=h=>{const [cv,c]=mk(h,'Verändern Sie die Beschleunigung. Was passiert mit der Steigung, was mit dem Startpunkt?',400),u=ui(h,()=>draw());
+  const a=u.slider('Beschleunigung a',1,3,0.5,2,v=>v.toFixed(1)+' m/s²'),t=u.slider('Zeit t',0,6,0.1,3,v=>v.toFixed(1)+' s');u.btn('▶ zeichnen',()=>u.run(t,0,6,4000));u.btn('Wert der Aufgabe',()=>a.set(3));const o=u.out();
+  function draw(){clr(c,400);const p=tv(c,400),z=t.v,A=a.v;p.begin(1,2,1,1);p.fn(x=>A*x,col('mute'),1.3,0,6,[5,5]);if(z>0)p.seg(0,0,z,A*z,col('c2'),4);
+    if(z>=1.5){p.seg(z-1,A*(z-1),z,A*(z-1),col('c4'),2);p.seg(z,A*(z-1),z,A*z,col('c4'),2);p.txt('1 s',z-.5,A*(z-1)-1.0,col('c4'),'center',14,true);p.txt(fx(A,1)+' m/s',z+.12,A*(z-.5)-.2,col('c4'),'left',14,true);}
+    p.pt(z,A*z,col('c2'));p.end();tvAx(c,400);o.innerHTML=`v(${fx(z,1)} s) = ${fx(A,1)} m/s² · ${fx(z,1)} s = <b>${fx(A*z,1)} m/s</b>. Pro Sekunde kommen <b>${fx(A,1)} m/s</b> dazu.`;}
+  draw();return draw;};
+VIZ.m1e=h=>{const [cv,c]=mk(h,'Schieben Sie die Zeitlinie. Wann ist das Motorrad gleich schnell wie das Auto? Wer hat bis dann mehr Fläche, also mehr Weg?'),u=ui(h,()=>draw());
+  const t=u.slider('Zeit t',0,6,0.1,1.5,v=>v.toFixed(1)+' s');u.btn('▶ laufen lassen',()=>u.run(t,0,6,5000));const o=u.out();
+  function draw(){clr(c);const p=tv(c),z=t.v;p.begin(1,2,1,1);if(z>0){p.area(()=>10,()=>0,0,z,col('c3'));p.area(x=>3*x,()=>0,0,z,col('c2'));}p.fn(x=>3*x,col('c2'),3.5,0,6);p.seg(0,10,6,10,col('c3'),3.5);p.seg(z,0,z,19,col('mute'),1.5,[5,4]);p.pt(z,3*z,col('c2'));p.pt(z,10,col('c3'));p.end();
+    tvAx(c,440);tx(c,'Motorrad',p.X(6)+8,p.Y(18)+5,col('c2'),'left',15);tx(c,'Auto',p.X(6)+8,p.Y(10)+5,col('c3'),'left',15);
+    const d=3*z-10;o.innerHTML=`Motorrad <b>${fx(3*z,1)} m/s</b>, Auto <b>10.0 m/s</b> → `+(Math.abs(d)<.15?'<span class="hit">fast gleich schnell</span>':d<0?'Auto ist schneller':'Motorrad ist schneller')+`<br>Weg: Motorrad <b>${fx(1.5*z*z,1)} m</b>, Auto <b>${fx(10*z,1)} m</b>`;}
+  draw();return draw;};
+VIZ.m1f=h=>{const [cv,c]=mk(h,'Oben die Strasse, unten das t-s-Diagramm. Wo ist die Motorradkurve gleich steil wie die Autogerade, und was heisst das?'),u=ui(h,()=>draw());
+  const t=u.slider('Zeit t',0,8,0.05,2.5,v=>v.toFixed(2)+' s');u.btn('▶ fahren lassen',()=>u.run(t,0,8,7000));const o=u.out();
+  function draw(){clr(c);const z=t.v,sM=1.5*z*z,sA=10*z,px=4.75;strasse(c,86,68,px,100,20);ln(c,56,45,555,45,col('line'),1.5);auto(c,68+sA*px,42,col('c3'));moto(c,68+sM*px,84,col('c2'));
+    const p=plot(c,{l:0,t:120,w:600,h:320},{x0:-.95,x1:9.2,y0:-13,y1:108});p.begin(1,20,1,1);p.fn(x=>10*x,col('c3'),1.4,0,8,[5,5]);p.fn(x=>1.5*x*x,col('c2'),1.4,0,8,[5,5]);if(z>0){p.seg(0,0,z,sA,col('c3'),3.5);p.fn(x=>1.5*x*x,col('c2'),3.5,0,z);}
+    p.seg(z,0,z,Math.max(sA,sM),col('mute'),1.2,[4,4]);p.pt(z,sA,col('c3'));p.pt(z,sM,col('c2'));p.end();tx(c,'s in m',66,136,col('ink'),'left',14);tx(c,'t in s',592,396,col('ink'),'right',14);tx(c,'Motorrad',p.X(8)+7,p.Y(96)+5,col('c2'),'left',14);tx(c,'Auto',p.X(8)+7,p.Y(80)+8,col('c3'),'left',14);
+    const d=sM-sA;o.innerHTML=`Auto: <b>${fx(sA,1)} m</b> (10.0 m/s) &nbsp; Motorrad: <b>${fx(sM,1)} m</b> (${fx(3*z,1)} m/s)<br>`+(z==0?'Beide starten am gleichen Ort.':Math.abs(d)<1?'<span class="hit">Sie sind praktisch auf gleicher Höhe.</span>':d<0?`Das Auto liegt ${fx(-d,1)} m vorne.`:`Das Motorrad liegt ${fx(d,1)} m vorne.`);}
+  draw();return draw;};
+
+/* ---- Aufgabe 2: Halfpipe. Kreisbogen r = 3.5 m ---- */
+const HP={m:65,g:10,r:3.5,v:7.2};HP.FG=650;HP.FZ=65*7.2*7.2/3.5;HP.FN=HP.FG+HP.FZ;
+function pipe(c,cx,cy,R,a=1.35,ctr=true){c.beginPath();c.arc(cx,cy,R+4,Math.PI/2-a,Math.PI/2+a);c.strokeStyle=col('mute');c.lineWidth=7;c.setLineDash([]);c.stroke();
+  if(ctr){ln(c,cx-6,cy,cx+6,cy,col('mute'),2);ln(c,cx,cy-6,cx,cy+6,col('mute'),2);tx(c,'M',cx-10,cy-6,col('mute'),'right',14);}}
+const FS=.1; /* px pro N */
+const masst=(c,x,y)=>{ln(c,x,y,x+50,y,col('mute'),2);ln(c,x,y-5,x,y+5,col('mute'),2);ln(c,x+50,y-5,x+50,y+5,col('mute'),2);tx(c,'500 N',x+58,y+5,col('mute'),'left',13,false);};
+VIZ.h2a=h=>{const [cv,c]=mk(h,'Verändern Sie Masse und Ort. Welche der beiden Grössen m und F_G bleibt auf dem Mond gleich?'.replace('F_G','F<sub>G</sub>'),400),u=ui(h,()=>draw());
+  const m=u.slider('Masse m',30,110,1,40,v=>v+' kg'),g=u.slider('Fallbeschleunigung',1.6,10,0.1,10,v=>v.toFixed(1)+' m/s²');u.btn('Mond (1.6)',()=>g.set(1.6));u.btn('Mars (3.7)',()=>g.set(3.7));u.btn('Erde (10)',()=>g.set(10));const o=u.out();
+  function draw(){clr(c,400);const cx=300,cy=20,R=235,y=cy+R;pipe(c,cx,cy,R,1.2);masst(c,30,380);const F=m.v*g.v;arr(c,cx,y,cx,y+F*FS*1,col('c2'),5);dot(c,cx,y,9,col('ink'),col('paper'));tx(c,'F_G',cx+14,y+Math.max(24,F*FS*.7)+8,col('c2'),'left',19);
+    tx(c,'Skateboarder',cx,y-22,col('ink'),'center',14,false);o.innerHTML=`F<sub>G</sub> = ${m.v} kg · ${fx(g.v,1)} m/s² = <b>${fx(F,0)} N</b> &nbsp; (Masse: ${m.v} kg)`;}
+  draw();return draw;};
+VIZ.h2b1=h=>{const [cv,c]=mk(h,'Was passiert, wenn die Zentripetalkraft im tiefsten Punkt plötzlich fehlt? Zuerst überlegen, dann ausprobieren.'),u=ui(h,()=>draw());let on=true;
+  const s=u.slider('Ort auf der Bahn',-3.6,3.6,0.05,-2.4,v=>v.toFixed(2)+' m');u.btn('▶ durchfahren',()=>u.run(s,-3.6,3.6,3600));const b=u.btn('Kraft fehlt ab dem tiefsten Punkt',()=>{on=!on;b.setAttribute('aria-pressed',!on);draw();});b.setAttribute('aria-pressed',false);const o=u.out();
+  function draw(){clr(c);const cx=300,cy=70,R=280,k=80;pipe(c,cx,cy,R,1.1);const q=s.v;let x,y,vx,vy;const free=!on&&q>0;if(free){x=cx+q*k;y=cy+R;vx=1;vy=0;ln(c,cx,cy+R,590,cy+R,col('c4'),2,[6,5]);}else{const f=q/3.5;x=cx+R*Math.sin(f);y=cy+R*Math.cos(f);vx=Math.cos(f);vy=-Math.sin(f);}
+    x=Math.min(x,560);arr(c,x,y,x+vx*85,y+vy*85,col('c3'),4);tx(c,'v',x+vx*85+vy*30,y+vy*85-vx*30+6,col('c3'),'center',17);
+    if(!free){ln(c,x,y,cx,cy,col('line'),1.5,[4,4]);const dx=(cx-x)/R,dy=(cy-y)/R;arr(c,x,y,x+dx*110,y+dy*110,col('c1'),5);tx(c,'F_Z',x+dx*110+(q>0?-14:14),y+dy*110+4,col('c1'),q>0?'right':'left',18);}
+    dot(c,x,y,9,col('ink'),col('paper'));tx(c,'Vereinfacht: Tempo konstant, nur die resultierende Kraft gezeichnet',300,425,col('mute'),'center',13,false);
+    o.innerHTML=free?'Keine resultierende Kraft: Die Geschwindigkeit bleibt gleich, die Bewegung verläuft <b>geradlinig</b> (Gedankenversuch ohne Bahn und ohne Gewicht).':'F<sub>Z</sub> zeigt zu M und steht senkrecht auf v. Sie dreht den Pfeil v, ohne ihn zu verlängern.';}
+  draw();return draw;};
+VIZ.h2b2=h=>{const [cv,c]=mk(h,'Verdoppeln Sie eine Grösse nach der andern. Welche verändert F<sub>Z</sub> am stärksten, welche in die andere Richtung?',330),u=ui(h,()=>draw());
+  const f=v=>'× '+v.toFixed(1),m=u.slider('Masse m',.5,2,.1,1,f),v=u.slider('Tempo v',.5,2,.1,1,f),r=u.slider('Radius r',.5,2,.1,1,f);u.btn('nur m × 2',()=>{v.set(1);r.set(1);m.set(2);});u.btn('nur v × 2',()=>{m.set(1);r.set(1);v.set(2);});u.btn('nur r × 2',()=>{m.set(1);v.set(1);r.set(2);});u.btn('alles × 1',()=>{m.set(1);v.set(1);r.set(1);});const o=u.out();
+  function draw(){clr(c,330);const k=m.v*v.v*v.v/r.v,B=(y,t,q,kk)=>{tx(c,t,95,y+20,kk,'right',18);box(c,110,y,Math.min(q,4.6)*100,28,kk,.8);tx(c,'× '+fx(q),Math.min(118+Math.min(q,4.6)*100,540),y+20,col('ink'),'left',15);if(q>4.6)tx(c,'reicht weiter →',540,y-6,col('mute'),'right',13,false);};
+    ln(c,210,25,210,305,col('mute'),1.5,[5,4]);tx(c,'Aufgabe: × 1',210,18,col('mute'),'center',13,false);B(40,'m',m.v,col('c4'));B(100,'v',v.v,col('c3'));B(160,'r',r.v,col('c5'));B(245,'F_Z',k,col('c1'));
+    o.innerHTML=`F<sub>Z</sub> verändert sich um den Faktor ${fx(m.v,1)} · ${fx(v.v,1)}² / ${fx(r.v,1)} = <b>${fx(k)}</b>`;}
+  draw();return draw;};
+VIZ.h2b3=h=>{const [cv,c]=mk(h,'Bei welchem Tempo ist die Zentripetalkraft gleich gross wie die Gewichtskraft von 650 N?',400),u=ui(h,()=>draw());
+  const v=u.slider('Tempo v',0,8,.1,3,x=>x.toFixed(1)+' m/s'),r=u.slider('Radius r',2,6,.1,3.5,x=>x.toFixed(1)+' m');u.btn('▶ v erhöhen',()=>u.run(v,0,8,4000));u.btn('r = 3.5 m',()=>r.set(3.5));const o=u.out();
+  function draw(){clr(c,400);const p=plot(c,{l:0,t:0,w:600,h:400},{x0:-.95,x1:8.9,y0:-200,y1:2200}),F=x=>65*x*x/r.v;p.begin(1,200,1,2);p.seg(0,650,8.5,650,col('c2'),2,[7,5]);p.fn(F,col('c1'),3,0,8.5);p.seg(v.v,0,v.v,F(v.v),col('c4'),1.6,[4,4]);p.pt(v.v,F(v.v),col('c1'));p.end();
+    tx(c,'F_G = 650 N',p.X(.2),p.Y(650)-8,col('c2'),'left',14);tx(c,'F_Z in N',72,18,col('ink'),'left',14);tx(c,'v in m/s',592,350,col('ink'),'right',14);o.innerHTML=`F<sub>Z</sub> = 65 kg · (${fx(v.v,1)} m/s)² / ${fx(r.v,1)} m = <b>${fx(F(v.v),0)} N</b>`;}
+  draw();return draw;};
+VIZ.h2b4=h=>{const [cv,c]=mk(h,'Setzen Sie den Pfeil F<sub>Z</sub> selbst: Angriffspunkt, Richtung und Länge. Die Ausgabe sagt, was noch nicht stimmt.',390),u=ui(h,()=>draw());let q=0;
+  const w=u.slider('Richtung',0,345,15,30,v=>v+'°'),l=u.slider('Länge / F<sub>G</sub>',.5,2.5,.1,1,v=>'× '+v.toFixed(1));const bs=['Kreismittelpunkt M','Skateboarder','Bahn links'].map((s,i)=>u.btn(s,()=>{q=i;draw();}));const o=u.out();
+  function draw(){bs.forEach((b,i)=>b.setAttribute('aria-pressed',i==q));clr(c,390);const cx=300,cy=72,R=215,y=cy+R;pipe(c,cx,cy,R,1.25);const P=[[cx,cy],[cx,y],[cx+R*Math.sin(-.8),cy+R*Math.cos(.8)]][q],a=w.v*Math.PI/180,L=65*l.v;
+    arr(c,cx,y,cx,y+65,col('c2'),5);tx(c,'F_G',cx+14,y+55,col('c2'),'left',18);arr(c,P[0],P[1],P[0]+L*Math.cos(a),P[1]-L*Math.sin(a),col('c1'),5);tx(c,'F_Z',P[0]+L*Math.cos(a)+14,P[1]-L*Math.sin(a)+(a>3.2?16:4),col('c1'),'left',18);dot(c,cx,y,9,col('ink'),col('paper'));
+    const f=[];if(q!=1)f.push('Angriffspunkt: Auf wen wirkt die Kraft?');if(w.v!=90)f.push('Richtung: Sie muss vom Skateboarder zu M zeigen.');if(Math.abs(l.v-1.5)>.06)f.push('Länge: Vergleichen Sie 963 N mit 650 N.');o.innerHTML=f.length?f.join('<br>'):'<span class="hit">Stimmt: am Skateboarder, senkrecht nach oben, rund 1.5-mal so lang wie F<sub>G</sub>.</span>';}
+  draw();return draw;};
+VIZ.h2c1=h=>{const [cv,c]=mk(h,'Die Bahn drückt immer senkrecht zu ihrer Oberfläche. Wo zeigt F<sub>N</sub> genau senkrecht nach oben?'),u=ui(h,()=>draw());
+  const s=u.slider('Winkel zur Mitte',-70,70,1,-45,v=>v+'°');u.btn('▶ durchfahren',()=>u.run(s,-70,70,5000));const o=u.out();
+  function draw(){clr(c);const cx=300,cy=30,R=280,f=s.v*Math.PI/180,x=cx+R*Math.sin(f),y=cy+R*Math.cos(f);pipe(c,cx,cy,R,1.35);masst(c,30,425);const v2=7.2*7.2-2*10*3.5*(1-Math.cos(f)),FN=65*(10*Math.cos(f)+v2/3.5);
+    ln(c,x-125*Math.cos(f),y+125*Math.sin(f),x+125*Math.cos(f),y-125*Math.sin(f),col('c4'),2,[7,5]);ln(c,x,y,cx,cy,col('line'),1.5,[4,4]);
+    arr(c,x,y,x,y+65,col('c2'),5);tx(c,'F_G',x+(f<0?-12:12),y+62,col('c2'),f<0?'right':'left',18);const dx=-Math.sin(f),dy=-Math.cos(f);arr(c,x,y,x+dx*FN*FS,y+dy*FN*FS,col('c3'),5);tx(c,'F_N',x+dx*(FN*FS+20),y+dy*(FN*FS+20)+5,col('c3'),'center',18);dot(c,x,y,9,col('ink'),col('paper'));
+    o.innerHTML=`Winkel zwischen F<sub>N</sub> und der Senkrechten: <b>${Math.abs(s.v)}°</b>`+(s.v==0?' <span class="hit">→ F<sub>N</sub> zeigt senkrecht nach oben</span>':'')+`<br>Gestrichelt: Tangente an die Bahn. Ohne Reibung, v<sub>unten</sub> = 7.2 m/s.`;}
+  draw();return draw;};
+VIZ.h2c2=h=>{const [cv,c]=mk(h,'Rechts werden die Kräfte addiert: F<sub>N</sub> nach oben, F<sub>G</sub> nach unten, der Rest ist F<sub>Z</sub>. Wie gross ist F<sub>N</sub> bei v = 0?'),u=ui(h,()=>draw());
+  const v=u.slider('Tempo unten',0,8,.1,3,x=>x.toFixed(1)+' m/s');u.btn('▶ schneller werden',()=>u.run(v,0,8,4000));u.btn('v = 0',()=>v.set(0));u.btn('v = 7.2 m/s',()=>v.set(7.2));const o=u.out();
+  function draw(){clr(c);const FZ=65*v.v*v.v/3.5,FN=650+FZ,k=.14,x=165,y=350;c.beginPath();c.arc(x,y-330,334,Math.PI/2-.45,Math.PI/2+.45);c.strokeStyle=col('mute');c.lineWidth=7;c.stroke();
+    arr(c,x,y,x,y-FN*k,col('c3'),5);tx(c,'F_N',x-14,y-FN*k+18,col('c3'),'right',18);arr(c,x,y,x,y+650*k,col('c2'),5);tx(c,'F_G',x+14,y+80,col('c2'),'left',18);
+    dot(c,x,y,9,col('ink'),col('paper'));tx(c,'am Skateboarder',x,20,col('mute'),'center',14,false);ln(c,310,10,310,430,col('line'),1.5);
+    const b=390;tx(c,'Addition',b+45,20,col('mute'),'center',14,false);ln(c,b-25,y,b+140,y,col('line'),1.5);arr(c,b,y,b,y-FN*k,col('c3'),6);arr(c,b+45,y-FN*k,b+45,y-FZ*k,col('c2'),6);if(FZ>15){arr(c,b+90,y,b+90,y-FZ*k,col('c1'),6);}
+    tx(c,'F_N',b-12,y-FN*k/2+5,col('c3'),'right',18);tx(c,'F_G',b+57,y-(FZ+325)*k+5,col('c2'),'left',18);if(FZ>90)tx(c,'F_Z',b+102,y-FZ*k/2+5,col('c1'),'left',18);
+    o.innerHTML=`F<sub>N</sub> = F<sub>G</sub> + F<sub>Z</sub> = 650 N + ${fx(FZ,0)} N = <b>${fx(FN,0)} N</b> &nbsp; (das ${fx(FN/650,1)}-Fache von F<sub>G</sub>)`;}
+  draw();return draw;};
+VIZ.h2d=h=>{const [cv,c]=mk(h,'Wählen Sie eine Starthöhe und lassen Sie den Skater los. Wie hoch muss er starten, damit es unten 7.2 m/s sind?',400),u=ui(h,()=>draw());
+  const H=u.slider('Starthöhe h',.2,3.4,.1,1.2,v=>v.toFixed(1)+' m'),t=u.slider('Fortschritt',0,100,1,0,v=>v+' %');u.btn('▶ loslassen',()=>u.run(t,0,100,3500));u.btn('ganz unten',()=>t.set(50));const o=u.out();
+  function draw(){clr(c,400);const cx=255,cy=60,R=235,pm=R/3.5,f0=-Math.acos(1-H.v/3.5),f=f0*Math.cos(Math.PI*t.v/100),x=cx+R*Math.sin(f),y=cy+R*Math.cos(f),yb=cy+R,hh=3.5*(1-Math.cos(f)),v=Math.sqrt(Math.max(0,20*(H.v-hh)));
+    pipe(c,cx,cy,R,1.52,false);ln(c,10,yb,500,yb,col('line'),1.5,[5,4]);const ys=yb-H.v*pm;ln(c,cx+R*Math.sin(f0),ys,cx-R*Math.sin(f0),ys,col('c4'),1.5,[5,5]);ln(c,cx,ys,cx,yb,col('c4'),2);tx(c,'h',cx+9,(ys+yb)/2+5,col('c4'),'left',18);
+    if(v>.05){const s=v*13;arr(c,x,y,x+s*Math.cos(f),y-s*Math.sin(f),col('c3'),4.5);}dot(c,x,y,10,col('ink'),col('paper'));
+    const E=3.4*pm*.9,B=(X,q,k,s)=>{box(c,X,yb-q/3.4*E,34,q/3.4*E,k,.85);tx(c,s,X+17,yb+20,k,'center',14);};B(520,hh,col('c4'),'E_{pot}');B(560,Math.max(0,H.v-hh),col('c3'),'E_{kin}');
+    tx(c,'keine Reibung: Die Summe der beiden Balken bleibt gleich',300,382,col('mute'),'center',13,false);
+    o.innerHTML=`Höhe jetzt <b>${fx(hh)} m</b>, Tempo <b>${fx(v,1)} m/s</b>`+(t.v==50?` &nbsp; Unten: v = √(2 · 10 m/s² · ${fx(H.v,1)} m)`:'')+(t.v==50&&Math.abs(v-7.2)<.06?' <span class="hit">✓</span>':'');}
+  draw();return draw;};
+
+/* ---- Aufgabe 3 ---- */
+const GM=6.67e-11*6e24;
+VIZ.g3a=h=>{const [cv,c]=mk(h,'Die Erde ist im Massstab der Achse gezeichnet. Verdoppeln Sie den Abstand vom Mittelpunkt: Auf welchen Bruchteil sinkt die Kraft?'),u=ui(h,()=>draw());
+  const H=u.slider('Höhe h',0,40,.2,6.4,v=>v.toFixed(1)+' · 10³ km');u.btn('▶ aufsteigen',()=>u.run(H,0,40,6000));u.btn('r = 2R',()=>H.set(6.4));u.btn('r = 4R',()=>H.set(19.2));const o=u.out();
+  function draw(){clr(c);const p=plot(c,{l:0,t:150,w:600,h:290},{x0:-7.2,x1:49.5,y0:-1.5,y1:13});p.begin(5,2,2,1);const F=r=>GM*1200/Math.pow(r*1e6,2)/1e3,r=6.4+H.v;p.fn(F,col('c2'),3,6.4,49);p.seg(6.4,0,6.4,12.5,col('mute'),1.3,[4,4]);p.seg(r,0,r,F(r),col('c4'),3);p.pt(r,F(r),col('c2'));p.end();
+    tx(c,'F in kN',p.X(0)+8,167,col('ink'),'left',14);tx(c,'r in 10³ km',592,386,col('ink'),'right',14);tx(c,'Erdoberfläche',p.X(6.4)+7,186,col('mute'),'left',13,false);
+    const X=p.X(0),y=74,R=6.4*p.sx;dot(c,X,y,R,col('c3'));dot(c,X,y,3,col('paper'));tx(c,'Erde',X-R+4,y+R+17,col('c3'),'left',13);const xs=p.X(r);ln(c,X,y,xs,y,col('mute'),1.4,[4,4]);tx(c,'r',(X+xs)/2+(H.v<3?0:R/2),y-10,col('ink'),'center',16);
+    box(c,xs-5,y-6,10,12,col('ink'));box(c,xs-18,y-3,11,6,col('c4'));box(c,xs+7,y-3,11,6,col('c4'));const L=Math.max(9,F(r)*13);if(xs-24-L>X+R)arr(c,xs-22,y+20,xs-22-L,y+20,col('c2'),4);
+    o.innerHTML=`r = (6.4 + ${fx(H.v,1)}) · 10³ km = <b>${fx(r,1)} · 10³ km</b> = ${fx(r/6.4,1)} R &nbsp; F = <b>${F(r)<1?fx(F(r)*1000,0)+' N':fx(F(r),2)+' kN'}</b><br>Anteil der Kraft am Boden: 1/${fx(r/6.4,1)}² ≈ <b>${fx(F(r)/F(6.4)*100,1)} %</b>`;}
+  draw();return draw;};
+const kepE=(M,e)=>{let E=M;for(let i=0;i<30;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return E;};
+VIZ.g3b=h=>{const [cv,c]=mk(h,'Wählen Sie ein Gesetz und lassen Sie den Planeten laufen. Was fällt Ihnen beim Tempo in Sonnennähe auf?',400),u=ui(h,()=>draw());let g=1;
+  const t=u.slider('Zeit',0,2,.01,.12,v=>v.toFixed(2)+' T'),e=u.slider('Exzentrizität ε',0,.75,.05,.55,v=>v.toFixed(2));u.btn('▶ laufen lassen',()=>u.run(t,0,2,9000));const bs=[1,2,3].map(i=>u.btn(i+'. Gesetz',()=>{g=i;draw();}));const o=u.out();
+  function draw(){bs.forEach((b,i)=>b.setAttribute('aria-pressed',g==i+1));clr(c,400);const ec=e.v,A=185,B=A*Math.sqrt(1-ec*ec),cx=g==3?300+A*ec*.0:300,cy=195,S=[cx+A*ec,cy];
+    const pos=(M,a=A)=>{const E=kepE(M,ec),b=a*Math.sqrt(1-ec*ec);return [S[0]-a*ec+a*Math.cos(E),cy-b*Math.sin(E)];},ell=(a,k)=>{c.beginPath();c.ellipse(S[0]-a*ec,cy,a,a*Math.sqrt(1-ec*ec),0,0,7);c.strokeStyle=k;c.lineWidth=2.2;c.setLineDash([]);c.stroke();};
+    const M=t.v*2*Math.PI,P=pos(M);
+    if(g==2){for(let i=0;i<10;i+=1){const a=i/10,done=t.v>=1||a<t.v;if(!done)continue;const z=t.v>=1?.1:Math.min(.1,t.v-a);c.beginPath();c.moveTo(...S);for(let j=0;j<=16;j++)c.lineTo(...pos((a+z*j/16)*2*Math.PI));c.closePath();c.fillStyle=i%2?col('c4'):col('c1');c.globalAlpha=.45;c.fill();c.globalAlpha=1;}}
+    ell(A,col('c3'));if(g==1&&ec>0){const F2=[cx-A*ec,cy];ln(c,...S,...P,col('c4'),2);ln(c,...F2,...P,col('c1'),2);dot(c,...F2,5,col('mute'));tx(c,'leerer Brennpunkt',F2[0]-6,cy+24,col('mute'),'left',13,false);}
+    if(g==2)ln(c,...S,...P,col('ink'),2);
+    let T2='';if(g==3){const a2=A*.6;ell(a2,col('c1'));const Q=pos(M/Math.pow(.6,1.5),a2);dot(c,...Q,8,col('c1'),col('paper'));tx(c,'Umläufe: innen '+fx(t.v/Math.pow(.6,1.5),1)+', aussen '+fx(t.v,1),300,392,col('ink'),'center',14,false);}
+    dot(c,...S,14,'#f0a020',col('paper'));tx(c,'Sonne',S[0],cy+34,col('ink'),'center',13,false);dot(c,...P,9,col('c3'),col('paper'));
+    if(g==1){const a=Math.hypot(P[0]-S[0],P[1]-S[1])/A,b=Math.hypot(P[0]-2*cx+S[0],P[1]-cy)/A;o.innerHTML=ec==0?'ε = 0: Beide Brennpunkte fallen zusammen, die Ellipse ist ein <b>Kreis</b>.':`Abstände zu den Brennpunkten: ${fx(a)} a + ${fx(b)} a = <b>${fx(a+b)} a</b>. Diese Summe ist auf der ganzen Ellipse gleich.`;}
+    if(g==2)o.innerHTML='Jeder farbige Sektor gehört zu einem Zehntel der Umlaufzeit. Alle Sektoren haben <b>dieselbe Fläche</b>.';
+    if(g==3)o.innerHTML=`Vergleich mit der äusseren Bahn (a = 1, T = 1): innen a = 0.60, T = ${fx(Math.pow(.6,1.5),3)}. &nbsp; T²/a³ = ${fx(Math.pow(.6,1.5),3)}²/0.60³ = <b>1.00</b>, aussen 1²/1³ = <b>1.00</b>.`;}
+  draw();return draw;};
+VIZ.g3c=h=>{const [cv,c]=mk(h,'Blick auf den Nordpol, alles massstäblich. Senken Sie die Höhe bis zur ISS (420 km). Wie oft umrundet sie die Erde, während der andere Satellit einmal herumkommt?',400),u=ui(h,()=>draw());
+  const H=u.slider('Höhe h<sub>2</sub>',420,20000,20,10000,v=>v.toLocaleString('de-CH')+' km'),t=u.slider('Zeit',0,24,.05,3,v=>v.toFixed(2)+' h');u.btn('▶ 24 h laufen lassen',()=>u.run(t,0,24,14000));u.btn('▶ 3 h',()=>u.run(t,0,3,8000));const o=u.out();
+  function draw(){clr(c,400);const cx=300,cy=200,k=182/42.4,r2=(6400+H.v)/1000,T=1440*Math.pow(r2/42.4,1.5);const w1=t.v/24*2*Math.PI,w2=t.v*60/T*2*Math.PI;
+    [[42.4,'c4'],[r2,'c2']].forEach(([r,q])=>{c.beginPath();c.arc(cx,cy,r*k,0,7);c.strokeStyle=col(q);c.lineWidth=1.8;c.setLineDash([5,4]);c.stroke();c.setLineDash([]);});
+    dot(c,cx,cy,6.4*k,col('c3'));ln(c,cx,cy,cx+6.4*k*Math.cos(w1),cy-6.4*k*Math.sin(w1),col('paper'),2.5);const A=[cx+42.4*k*Math.cos(w1),cy-42.4*k*Math.sin(w1)],B=[cx+r2*k*Math.cos(w2),cy-r2*k*Math.sin(w2)];
+    ln(c,cx+6.4*k*Math.cos(w1),cy-6.4*k*Math.sin(w1),...A,col('line'),1.5);dot(c,...A,8,col('c4'),col('paper'));dot(c,...B,8,col('c2'),col('paper'));
+    dot(c,22,24,7,col('c4'));tx(c,'geostationär, 24 h',36,29,col('ink'),'left',14,false);dot(c,22,50,7,col('c2'));tx(c,'Satellit in Höhe h_2',36,55,col('ink'),'left',14,false);
+    o.innerHTML=`r<sub>2</sub> = <b>${Math.round(r2*1000).toLocaleString('de-CH')} km</b> &nbsp; T<sub>2</sub> = 1440 min · √((r<sub>2</sub>/r<sub>1</sub>)³) = <b>${fx(T,0)} min</b><br>Umläufe bisher: <b>${fx(t.v*60/T,1)}</b>`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 4 ---- */
+function mauer(c,x,y0,y1,w=34){c.beginPath();c.moveTo(x,y0-14);c.lineTo(x+w*.5,y0-14);c.lineTo(x+w*1.3,y1);c.lineTo(x,y1);c.closePath();c.fillStyle=col('mute');c.globalAlpha=.75;c.fill();c.globalAlpha=1;}
+VIZ.w4a=h=>{const [cv,c]=mk(h,'Tauchen Sie ab. Welchen Druck zeigt das Manometer schon an der Oberfläche, und um wie viel steigt er auf je 10 m?'),u=ui(h,()=>draw());
+  const z=u.slider('Tiefe z',0,105,1,30,v=>v+' m');u.btn('▶ abtauchen',()=>u.run(z,0,105,5000));[0,10,20].forEach(q=>u.btn(q+' m',()=>z.set(q)));const o=u.out();
+  function draw(){clr(c);const y0=70,k=3.1,yb=y0+105*k,y=y0+z.v*k;box(c,10,y0,190,105*k,col('c3'),.22);ln(c,10,y0,200,y0,col('c3'),2);ln(c,6,yb,244,yb,col('ink'),3);mauer(c,200,y0,yb);
+    tx(c,'Luft: 0.8 · 10⁵ Pa',14,40,col('mute'),'left',14,false);ln(c,60,y0,60,y,col('mute'),1.5);dot(c,60,y,11,col('c2'),col('paper'));tx(c,'Sonde',78,Math.max(y0+20,Math.min(y+5,yb-8)),col('ink'),'left',14);
+    const p=plot(c,{l:262,t:0,w:338,h:440},{x0:-3.1,x1:13.4,y0:-(440-y0)/k,y1:y0/k});c.save();const P=d=>.8+.1*d;
+    for(let q=0;q<=12;q+=2){ln(c,p.X(q),y0,p.X(q),yb,col('line'),1);if(q)tx(c,q,p.X(q),y0-10,col('mute'),'center',13,false);}for(let d=0;d<=100;d+=20){ln(c,p.X(0),y0+d*k,p.X(13),y0+d*k,col('line'),1);if(d)tx(c,d+' m',p.X(0)-7,y0+d*k+5,col('mute'),'right',13,false);}
+    ln(c,p.X(0),y0,p.X(13),y0,col('ink'),1.8);ln(c,p.X(0),y0,p.X(0),yb,col('ink'),1.8);c.restore();tx(c,'Druck p in 10⁵ Pa',p.X(13),y0-32,col('ink'),'right',14);
+    box(c,p.X(0),y-4,.8*p.sx,8,col('c4'),.9);box(c,p.X(.8),y-4,.1*z.v*p.sx,8,col('c3'),.9);ln(c,p.X(.8),y0,p.X(11.3),yb,col('c2'),3);dot(c,p.X(P(z.v)),y,6,col('c2'),col('paper'));ln(c,p.X(.8),y0,p.X(.8),yb,col('c4'),1.5,[4,4]);
+    tx(c,'gelb: Luftdruck',p.X(7.2),y0+28,col('c4'),'left',13);tx(c,'blau: Schweredruck',p.X(7.2)-6,y0+48,col('c3'),'left',13);
+    o.innerHTML=`p = 0.8 · 10⁵ Pa + ${fx(.1*z.v,1)} · 10⁵ Pa = <b>${fx(P(z.v),1)} · 10⁵ Pa</b>`;}
+  draw();return draw;};
+VIZ.w4b=h=>{const [cv,c]=mk(h,'Lassen Sie hinten Gestein in den See rutschen. Beobachten Sie das Manometer an der tiefsten Stelle: Reagiert es?',400),u=ui(h,()=>draw());
+  const s=u.slider('Volumenverlust',0,25,1,0,v=>v+' %'),z=u.slider('Wassertiefe vorne',60,105,1,105,v=>v+' m');u.btn('▶ Bergrutsch',()=>u.run(s,0,25,3500));const o=u.out();
+  function draw(){clr(c,400);const yb=330,k=2.15,y0=yb-z.v*k,yt=yb-105*k,x0=30,x1=160,xd=470;/* Fläche bei 105 m: 105*(310+65) */const D=105,shift=s.v/100*2*(xd-x1+(x1-x0)/2);
+    c.beginPath();c.moveTo(x0,yt);c.lineTo(x1+shift,yb);c.lineTo(xd,yb);c.lineTo(xd,yt);c.closePath();c.save();c.clip();box(c,0,y0,600,yb-y0,col('c3'),.3);ln(c,0,y0,xd,y0,col('c3'),2.5);c.restore();
+    c.beginPath();c.moveTo(0,yt-22);c.lineTo(x0,yt);c.lineTo(x1,yb);c.lineTo(0,yb);c.closePath();c.fillStyle=col('mute');c.globalAlpha=.55;c.fill();if(shift>1){c.beginPath();c.moveTo(x0,yt);c.lineTo(x1+shift,yb);c.lineTo(x1,yb);c.closePath();c.fillStyle=col('c4');c.globalAlpha=.8;c.fill();}c.globalAlpha=1;
+    ln(c,0,yb,600,yb,col('ink'),3);mauer(c,xd,yt,yb,40);const p=.8+z.v/10;ln(c,455,yb-6,455,yb+20,col('c2'),2);dot(c,455,yb-6,6,col('c2'),col('paper'));
+    c.beginPath();c.roundRect(355,yb+20,200,38,8);c.fillStyle=col('paper');c.fill();c.strokeStyle=col('c2');c.lineWidth=2.5;c.stroke();tx(c,'p = '+fx(p,1)+' · 10⁵ Pa',455,yb+45,col('ink'),'center',17);
+    arr(c,435,(y0+yb)/2,435,y0+3,col('ink'),1.8);arr(c,435,(y0+yb)/2,435,yb-4,col('ink'),1.8);tx(c,'z = '+z.v+' m',426,(y0+yb)/2+5,col('ink'),'right',15);tx(c,'Längsschnitt, vereinfacht',14,25,col('mute'),'left',13,false);if(shift>40)tx(c,'Gestein',x1+shift*.35,yb-14,col('ink'),'center',14);
+    o.innerHTML=`Wassertiefe vorne: <b>${z.v} m</b> → Druck an der tiefsten Stelle: <b>${fx(p,1)} · 10⁵ Pa</b>`+(s.v&&z.v==105?`<br>Mit ${s.v} % weniger Seevolumen bleibt er gleich. Verändert ihn die Wassertiefe?`:'');}
+  draw();return draw;};
+VIZ.w4c=h=>{const [cv,c]=mk(h,'Der Speicher wird mit konstanter Leistung geleert. Was passiert mit der Dauer, wenn die Leistung doppelt so gross ist?',400),u=ui(h,()=>draw());
+  const P=u.slider('Leistung P',.8,2,.05,1.6,v=>v.toFixed(2)+' GW'),t=u.slider('Zeit t',0,13,.1,2,v=>v.toFixed(1)+' d');u.btn('▶ Speicher leeren',()=>u.run(t,0,13,5000));u.btn('KKW Beznau (1.05 GW)',()=>P.set(1.05));const o=u.out();
+  function draw(){clr(c,400);const T=240/P.v/24,E=Math.max(0,240-P.v*24*t.v),p=plot(c,{l:0,t:0,w:470,h:400},{x0:-1.9,x1:14.6,y0:-32,y1:275});p.begin(1,40,2,1);p.seg(0,240,T,0,col('mute'),1.6,[5,5]);const z=Math.min(t.v,T);p.seg(0,240,z,240-P.v*24*z,col('c3'),4);if(t.v>T)p.seg(T,0,t.v,0,col('c2'),4);p.pt(t.v,E,E>0?col('c3'):col('c2'));p.end();
+    tx(c,'E in GWh',p.X(0)+8,17,col('ink'),'left',14);tx(c,'t in Tagen',462,345,col('ink'),'right',14);
+    box(c,500,60,70,280,col('paper'),1,col('ink'));box(c,502,60+280*(1-E/240),66,280*E/240-1,col('c3'),.6);tx(c,'Speicher',535,45,col('ink'),'center',14);tx(c,fx(E,0)+' GWh',535,364,col('ink'),'center',14);
+    o.innerHTML=`Bei ${fx(P.v)} GW fehlen pro Tag ${fx(P.v,2)} GW · 24 h = <b>${fx(P.v*24,1)} GWh</b>. Rest nach ${fx(t.v,1)} d: <b>${fx(E,0)} GWh</b>`+(E==0?' <span class="hit">leer</span>':'');}
+  draw();return draw;};
+VIZ.w4d=h=>{const [cv,c]=mk(h,'Drücken Sie die Boje selbst ins Wasser. Bei welchem verdrängten Volumen sind die Pfeile gleich lang, so dass sie schwimmt?',400),u=ui(h,()=>draw());
+  const m=u.slider('Masse m',10,50,1,25,v=>v+' kg'),V=u.slider('verdrängt V',0,60,.5,10,v=>v.toFixed(1)+' l');u.btn('▶ loslassen',()=>u.run(V,V.v,m.v,1800));const o=u.out();
+  function draw(){clr(c,400);const r=.25,k=330,Vt=4/3*Math.PI*r**3*1000;let a=0,b=2*r;for(let i=0;i<40;i++){const d=(a+b)/2;Math.PI*d*d*(3*r-d)/3*1000<V.v?a=d:b=d;}const d=a,yw=200,cx=260,cy=yw+d*k-r*k,R=r*k;
+    dot(c,cx,cy,R,col('paper'));c.globalAlpha=.35;dot(c,cx,cy,R,col('c4'));c.globalAlpha=1;box(c,0,yw,600,200,col('c3'),.28);ln(c,0,yw,600,yw,col('c3'),2.5);c.beginPath();c.arc(cx,cy,R,0,7);c.strokeStyle=col('ink');c.lineWidth=2;c.stroke();
+    ln(c,cx,cy-R,cx,cy-R-26,col('ink'),3);dot(c,cx,cy-R-28,5,col('c2'));const f=.28,FG=m.v*10,FA=V.v*10;arr(c,cx-22,cy,cx-22,cy+FG*f,col('c2'),5);arr(c,cx+22,cy,cx+22,cy-FA*f,col('c1'),5);tx(c,'F_G',cx-34,cy+FG*f*.6+8,col('c2'),'right',18);tx(c,'F_A',cx+36,cy-Math.max(FA*f*.6,6)+4,col('c1'),'left',18);
+    const x=500;box(c,x-40,230,80,140,col('paper'),1,col('ink'));box(c,x-39,370-138*V.v/60,78,138*V.v/60,col('c3'),.6);tx(c,'verdrängtes Wasser',x,216,col('ink'),'center',13);tx(c,fx(V.v,1)+' l',x,390,col('ink'),'center',14);
+    tx(c,'Annahme für die Zeichnung: Kugelradius 25 cm',14,390,col('ink'),'left',13,false);const q=FA-FG;
+    o.innerHTML=`F<sub>G</sub> = <b>${fx(FG,0)} N</b> &nbsp; F<sub>A</sub> = 1.0 kg/l · ${fx(V.v,1)} l · 10 m/s² = <b>${fx(FA,0)} N</b> → `+(Math.abs(q)<3?'<span class="hit">schwimmt ruhig</span>':q<0?'sinkt tiefer ein':'wird nach oben gedrückt');}
+  draw();return draw;};
+VIZ.w4e=h=>{const [cv,c]=mk(h,'Die Pfeile zeigen den Druck auf die Mauer. In welcher Tiefe ist der Druckpfeil genau so lang wie der Mittelwert über die ganze Höhe?'),u=ui(h,()=>draw());let on=false;
+  const z=u.slider('Kraft bis zur Tiefe',0,105,1,35,v=>v+' m');u.btn('▶ von oben nach unten summieren',()=>u.run(z,0,105,5000));const b=u.btn('mittlerer Druck',()=>{on=!on;b.setAttribute('aria-pressed',on);draw();});b.setAttribute('aria-pressed',false);const o=u.out();
+  function draw(){clr(c);const y0=62,k=3.2,yb=y0+105*k,xm=430,s=26,P=d=>.8+.1*d,q=z.v;box(c,0,y0,xm,105*k,col('c3'),.16);ln(c,0,y0,xm,y0,col('c3'),2);
+    c.beginPath();c.moveTo(xm,y0);c.lineTo(xm-P(0)*s,y0);c.lineTo(xm-P(q)*s,y0+q*k);c.lineTo(xm,y0+q*k);c.closePath();c.fillStyle=col('c2');c.globalAlpha=.3;c.fill();c.globalAlpha=1;
+    for(let d=0;d<104;d+=7.5){c.globalAlpha=d<=q+.01?1:.45;arr(c,xm-P(d)*s,y0+d*k,xm-1,y0+d*k,col('c2'),2);c.globalAlpha=1;}ln(c,xm-P(0)*s,y0,xm-P(105)*s,yb,col('c2'),2.5);mauer(c,xm,y0,yb,50);ln(c,0,yb,600,yb,col('ink'),3);
+    const pm=.8+.05*q;if(on&&q>0){c.strokeStyle=col('c1');c.lineWidth=3;c.setLineDash([8,5]);c.strokeRect(xm-pm*s,y0,pm*s,q*k);c.setLineDash([]);}
+    ln(c,xm-320,y0+q*k,xm+70,y0+q*k,col('c4'),2,[6,4]);tx(c,'z = '+q+' m',xm+76,Math.min(yb-8,y0+q*k+5),col('c4'),'left',15);tx(c,'Druck oben: 0.8 · 10⁵ Pa',xm-30,y0-14,col('ink'),'right',14,false);tx(c,'unten: 11.3 · 10⁵ Pa',xm-P(105)*s,yb+26,col('ink'),'left',14,false);
+    const F=pm*1e5*212*q;o.innerHTML=`mittlerer Druck bis hierher: <b>${fx(pm)} · 10⁵ Pa</b> &nbsp; Fläche: <b>${(212*q).toLocaleString('de-CH')} m²</b><br>Kraft auf dieses Stück: <b>${fx(F/1e10,2)} · 10¹⁰ N</b>`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 5 ---- */
+const cW=4182,cE=2200,Lf=3.338e5;
+VIZ.q5a=h=>{const [cv,c]=mk(h,'Beide Gefässe haben immer dieselbe Temperatur. Welche Grösse ist trotzdem verschieden, wenn man beide von 20 °C aus erwärmt?',400),u=ui(h,()=>draw());let on=false,ph=0;
+  const T=u.slider('Temperatur',20,90,1,40,v=>v+' °C');const b=u.btn('▶ Teilchen bewegen',()=>{on=!on;b.setAttribute('aria-pressed',on);if(on)lauf();});b.setAttribute('aria-pressed',false);u.btn('auf 80 °C erwärmen',()=>u.run(T,T.v,80,3000));const o=u.out();
+  const rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x);};
+  function lauf(){if(!on||!cv.isConnected||!cv.offsetParent){on=false;b.setAttribute('aria-pressed',false);return;}ph+=.03+.0016*(T.v-20);draw();requestAnimationFrame(lauf);}
+  function gef(x,y,w,H,n,off,name,m){box(c,x,y,w,H,col('c3'),.14);c.strokeStyle=col('ink');c.lineWidth=2.5;c.beginPath();c.moveTo(x,y-16);c.lineTo(x,y+H);c.lineTo(x+w,y+H);c.lineTo(x+w,y-16);c.stroke();c.save();c.beginPath();c.rect(x+1,y-14,w-2,H+13);c.clip();
+    const k=Math.sqrt((T.v+273)/293),am=6+ (k-1)*70;for(let i=0;i<n;i++){const nx=Math.ceil(Math.sqrt(n*w/H)),ny=Math.ceil(n/nx),px=x+(i%nx+.5)*w/nx,py=y+(Math.floor(i/nx)+.5)*H/ny,A=Math.min(am,w/nx/2-2,14),a=rnd(i+off)*6.28,v=1+rnd(i+off+99);
+      const X=px+A*Math.sin(ph*v+a)*.7,Y=py+A*Math.cos(ph*v*1.17+a*2)*.7,L=4+(k-1)*110,q=ph*.2+a*3;ln(c,X,Y,X+L*Math.cos(q),Y+L*Math.sin(q),col('c2'),1.8);dot(c,X,Y,4.5,col('c3'));}c.restore();
+    tx(c,name,x+w/2,y+H+24,col('ink'),'center',15);tx(c,m,x+w/2,y+H+44,col('mute'),'center',14,false);}
+  function draw(){clr(c,400);gef(50,220,90,95,12,0,'Tasse','0.25 kg');gef(235,75,335,240,112,40,'Eimer','10 kg');tx(c,fx(T.v,0)+' °C',95,195,col('c2'),'center',17);tx(c,fx(T.v,0)+' °C',402,50,col('c2'),'center',17);tx(c,'rote Striche: Tempo der Teilchen (überzeichnet)',300,388,col('mute'),'center',13,false);
+    const d=T.v-20,Q=m=>m*cW*d/1000;o.innerHTML=`Temperatur: beide <b>${T.v} °C</b>, gleiche mittlere Teilchenbewegung.<br>Nötige Wärme ab 20 °C: Tasse <b>${fx(Q(.25),0)} kJ</b>, Eimer <b>${fx(Q(10),0)} kJ</b>`;}
+  draw();return draw;};
+VIZ.q5b=h=>{const [cv,c]=mk(h,'Die Steigung der Geraden ist m·c. Wie ändert sie sich mit der Wassermenge?',400),u=ui(h,()=>draw());
+  const d=u.slider('Abkühlung ΔT',0,5,.1,3,v=>v.toFixed(1)+' K'),m=u.slider('Masse m',5,40,1,12,v=>v+' kg');u.btn('▶ abkühlen',()=>u.run(d,0,5,3500));u.btn('m = 24 kg',()=>m.set(24));const o=u.out();
+  function draw(){clr(c,400);const p=plot(c,{l:0,t:0,w:600,h:400},{x0:-.75,x1:5.7,y0:-90,y1:920}),k=m.v*cW/1000;p.begin(1,100,1,1);p.fn(x=>k*x,col('c2'),3,0,5.5);p.seg(d.v,0,d.v,k*d.v,col('mute'),1.4,[4,4]);p.seg(0,k*d.v,d.v,k*d.v,col('mute'),1.4,[4,4]);p.pt(d.v,k*d.v,col('c2'));p.end();
+    tx(c,'Q in kJ',p.X(0)+8,16,col('ink'),'left',14);tx(c,'ΔT in K',592,p.Y(0)-10,col('ink'),'right',14);o.innerHTML=`Q = ${m.v} kg · 4182 J/(kg K) · ${fx(d.v,1)} K = <b>${fx(k*d.v,0)} kJ</b>`;}
+  draw();return draw;};
+VIZ.q5c=h=>{const [cv,c]=mk(h,'Stellen Sie die Kühlleistung so ein, dass die Gerade nach 5 min genau bei 37 °C ankommt.'),u=ui(h,()=>draw());
+  const P=u.slider('Kühlleistung P',.4,3,.01,1,v=>v.toFixed(2)+' kW'),t=u.slider('Zeit t',0,8,.1,2,v=>v.toFixed(1)+' min');u.btn('▶ kühlen',()=>u.run(t,0,8,5000));const o=u.out();
+  function draw(){clr(c);const p=plot(c,{l:0,t:0,w:600,h:440},{x0:-.95,x1:9.6,y0:33.2,y1:43.2}),s=P.v*1000*60/(24*cW),T=x=>42-s*x,xe=8.2/s;p.begin(1,1,1,1e9);for(let q=34;q<=43;q++)tx(c,q,p.X(0)-7,p.Y(q)+5,col('mute'),'right',13,false);
+    p.seg(0,37,8.6,37,col('c1'),2,[8,5]);p.txt('37 °C',.12,36.62,col('c1'),'left',15,true);p.seg(5,33.8,5,43,col('mute'),1.5,[4,4]);p.fn(T,col('mute'),1.4,0,Math.min(8,xe),[5,5]);const ze=Math.min(t.v,xe);if(t.v)p.seg(0,42,ze,T(ze),col('c3'),4);if(t.v<=xe)p.pt(t.v,T(t.v),col('c3'));p.end();
+    tx(c,'ϑ in °C',p.X(0)+8,17,col('ink'),'left',14);tx(c,'t in min',594,412,col('ink'),'right',14);
+    const z=5/s;o.innerHTML=`Nach ${fx(t.v,1)} min: <b>${fx(T(t.v),1)} °C</b>. &nbsp; 37 °C werden nach <b>${fx(z,1)} min</b> erreicht`+(Math.abs(z-5)<.06?' <span class="hit">✓</span>':z>5?', das ist zu langsam.':', das ist schneller als nötig.');}
+  draw();return draw;};
+VIZ.q5d=h=>{const [cv,c]=mk(h,'Breite = Masse, Höhe = Temperaturänderung. Rot: abgegebene, blau: aufgenommene Wärme bis 37 °C. Wann sind beide Flächen gleich gross?'),u=ui(h,()=>draw());
+  const m=u.slider('kaltes Wasser m<sub>2</sub>',0,10,.1,1.5,v=>v.toFixed(1)+' kg');u.btn('▶ dazugiessen',()=>u.run(m,0,10,5000));const o=u.out();
+  function draw(){clr(c);const x0=60,k=15,Y=T=>400-(T-10)*11,TM=37;[10,15,20,25,30,35,40,45].forEach(T=>{ln(c,x0,Y(T),585,Y(T),col('line'),1);tx(c,T,x0-8,Y(T)+5,col('mute'),'right',13,false);});ln(c,x0,Y(45)-14,x0,400,col('ink'),1.8);tx(c,'ϑ in °C',x0+8,16,col('ink'),'left',14);
+    const xa=x0+24*k;box(c,x0,Y(42),24*k,Y(TM)-Y(42),col('c2'),.45,col('c2'));if(m.v)box(c,xa,Y(TM),m.v*k,Y(12)-Y(TM),col('c3'),.45,col('c3'));ln(c,x0,Y(TM),585,Y(TM),col('c1'),2.2,[8,5]);tx(c,'Ziel 37 °C',x0+8,Y(TM)+20,col('c1'),'left',14);
+    const Tm=(24*42+m.v*12)/(24+m.v);ln(c,x0,Y(Tm),xa+m.v*k,Y(Tm),col('c4'),3);tx(c,'Mischung '+fx(Tm,1)+' °C',x0+8,Y(42)-9,col('c4'),'left',14);
+    tx(c,'24 kg, anfangs 42 °C',x0+12*k,424,col('c2'),'center',14);if(m.v>=1)tx(c,'m_2',xa+m.v*k/2,424,col('c3'),'center',15);
+    const a=24*5,b=m.v*25;o.innerHTML=`Rot 24 kg · 5 K = <b>120 kg·K</b>, blau ${fx(m.v,1)} kg · 25 K = <b>${fx(b,0)} kg·K</b> `+(Math.abs(a-b)<.6?'<span class="hit">→ gleich gross</span>':b<a?'→ noch zu warm':'→ zu kalt')+`<br>Mischtemperatur: <b>${fx(Tm,1)} °C</b>`;}
+  draw();return draw;};
+VIZ.q5e=h=>{const [cv,c]=mk(h,'Oben die Wärme, die das Bad bis 37 °C abgeben muss, unten die Wärme, die das Eis dabei aufnimmt. Welche der drei Etappen braucht am meisten?',400),u=ui(h,()=>draw());
+  const m=u.slider('Masse Eis m<sub>E</sub>',0,1.5,.01,.4,v=>v.toFixed(2)+' kg');u.btn('▶ Eis dazugeben',()=>u.run(m,0,1.5,5000));u.btn('0.5 kg',()=>m.set(.5));const o=u.out();
+  function draw(){clr(c,400);const x0=30,k=.7,Q=24*cW*5/1000,q=[m.v*cE*2/1000,m.v*Lf/1000,m.v*cW*37/1000],s=q[0]+q[1]+q[2],T=(24*cW*42-m.v*(2*cE+Lf))/(cW*(24+m.v));
+    tx(c,'Bad gibt ab (42 °C → 37 °C)',x0,42,col('ink'),'left',15);box(c,x0,55,Q*k,50,col('c2'),.55,col('c2'));tx(c,fx(Q,0)+' kJ',x0+Q*k/2,86,col('ink'),'center',16);
+    tx(c,'Eis nimmt auf (−2.0 °C → 37 °C)',x0,160,col('ink'),'left',15);let x=x0;['c5','c3','c1'].forEach((g,i)=>{if(q[i]>0)box(c,x,173,Math.max(q[i]*k,1.5),50,col(g),.6,col(g));x+=q[i]*k;});ln(c,x0+Q*k,45,x0+Q*k,240,col('mute'),1.8,[6,5]);
+    [['c5','Eis auf 0 °C erwärmen',q[0]],['c3','Eis bei 0 °C schmelzen',q[1]],['c1','Schmelzwasser auf 37 °C erwärmen',q[2]]].forEach((r,i)=>{const y=278+i*34;box(c,x0,y-14,18,18,col(r[0]),.7,col(r[0]));tx(c,r[1],x0+30,y,col('ink'),'left',15,false);tx(c,fx(r[2],0)+' kJ',420,y,col('ink'),'right',15);});
+    tx(c,'zusammen '+fx(s,0)+' kJ',420,380,col('ink'),'right',15);
+    o.innerHTML=(Math.abs(s-Q)<4?'<span class="hit">Bilanz geht auf.</span>':s<Q?`Es fehlen noch <b>${fx(Q-s,0)} kJ</b>, das Bad bleibt wärmer als 37 °C.`:`<b>${fx(s-Q,0)} kJ</b> zu viel, das Bad wird kälter als 37 °C.`)+`<br>Endtemperatur mit ${fx(m.v)} kg Eis: <b>${fx(T,1)} °C</b>`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 6 ---- */
+function wid(c,x,y,s,v,k=col('ink'),w=100,H=44){c.fillStyle=col('paper');c.fillRect(x-w/2,y-H/2,w,H);c.strokeStyle=k;c.lineWidth=2.6;c.setLineDash([]);c.strokeRect(x-w/2,y-H/2,w,H);tx(c,s,x,y+6,k,'center',18);if(v)tx(c,v,x,y-H/2-8,k,'center',14);}
+/* st: 0 Original, 1 R3||R4 ersetzt, 2 ein Ersatzwiderstand; dy verschiebt, v: Werte */
+function kreisS(c,dy,st=0,v=[],U=''){const I=col('ink'),y1=50+dy,y2=230+dy,y3=180+dy,y4=285+dy,L=70,R=535;c.lineJoin='round';const w=pts=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=I;c.lineWidth=2.4;c.setLineDash([]);c.stroke();};
+  w([[313,y1],[L,y1],[L,y2],[st?R:310,y2]]);w([[337,y1],[R,y1],[R,st?y2:y4]]);if(!st){w([[R,y3],[310,y3],[310,y4],[R,y4]]);dot(c,310,y2,6,I);dot(c,R,y3,6,I);}
+  ln(c,314,y1-26,314,y1+26,I,2.6);box(c,328,y1-16,10,32,I);tx(c,'U_{Bat}',326,y1+48,I,'center',17);if(U)tx(c,U,326,y1+68,I,'center',14);tx(c,'+',298,y1-14,I,'center',17);tx(c,'−',354,y1-12,I,'center',17);
+  arr(c,470,y1+16,410,y1+16,I,2.6);
+  if(st<2){wid(c,185,y1,'R_1',v[0]);wid(c,190,y2,'R_2',v[1]);}if(st==0){wid(c,425,y3,'R_3',v[2]);wid(c,425,y4,'R_4',v[3]);}if(st==1)wid(c,425,y2,'R_{34}',v[4],col('c1'));if(st==2)wid(c,300,y2,'R',v[5],col('c1'),130);}
+VIZ.schalt=h=>{const cv=canvas(h,600,350),c=cv.getContext('2d');function draw(){clr(c,350);kreisS(c,8);}draw();return draw;};
+const par=(a,b)=>a*b/(a+b),Rges=1+2+12/7;
+VIZ.r6a=h=>{const [cv,c]=mk(h,'Fassen Sie die Schaltung schrittweise zusammen. Kann R<sub>34</sub> je grösser werden als der kleinere der beiden Widerstände?',360),u=ui(h,()=>draw());let st=0;
+  const a=u.slider('R<sub>3</sub>',.5,12,.5,6,v=>v.toFixed(1)+' Ω'),b=u.slider('R<sub>4</sub>',.5,12,.5,6,v=>v.toFixed(1)+' Ω');const bs=['Original','R₃ und R₄ ersetzen','alles ersetzen'].map((s,i)=>u.btn(s,()=>{st=i;draw();}));u.btn('Werte der Aufgabe',()=>{a.set(3);b.set(4);});const o=u.out();
+  function draw(){bs.forEach((q,i)=>q.setAttribute('aria-pressed',i==st));clr(c,360);const p=par(a.v,b.v);kreisS(c,14,st,['1.0 Ω','2.0 Ω',fx(a.v,1)+' Ω',fx(b.v,1)+' Ω',fx(p)+' Ω',fx(3+p)+' Ω'],'9.0 V');
+    o.innerHTML=st==0?`R<sub>3</sub> und R<sub>4</sub> liegen zwischen denselben zwei Knoten, sind also <b>parallel</b>.`:st==1?`R<sub>34</sub> = ${fx(a.v,1)} Ω · ${fx(b.v,1)} Ω / (${fx(a.v,1)} Ω + ${fx(b.v,1)} Ω) = <b>${fx(p)} Ω</b>`:`R = 1.0 Ω + 2.0 Ω + ${fx(p)} Ω = <b>${fx(3+p)} Ω</b>`;}
+  draw();return draw;};
+VIZ.r6b=h=>{const [cv,c]=mk(h,'Jeder Punkt steht für 10¹⁵ Elektronen, die R<sub>1</sub> passiert haben. Wovon hängt die Anzahl ab?',400),u=ui(h,()=>draw());
+  const R=u.slider('Ersatzwiderstand R',3,12,.01,10,v=>v.toFixed(2)+' Ω'),t=u.slider('Zeit t',0,8,.1,3,v=>v.toFixed(1)+' ms');u.btn('▶ Strom fliessen lassen',()=>u.run(t,0,8,5000));u.btn('R aus a)',()=>R.set(4.71));const o=u.out();
+  function draw(){clr(c,400);const I=9/R.v,Q=I*t.v,N=Q/1.6*10; /* in 1e15 */
+    ln(c,20,60,580,60,col('ink'),3);const ph=(t.v*I*22)%28;for(let x=20+28-ph;x<580;x+=28)if(Math.abs(x-300)>62)dot(c,600-x,60,5,col('c3'));wid(c,300,60,'R_1','');arr(c,220,28,150,28,col('c2'),2.6);tx(c,'I (technisch)',142,33,col('c2'),'right',14);arr(c,380,28,450,28,col('c3'),2.6);tx(c,'Elektronen',458,33,col('c3'),'left',14);
+    const n=Math.round(N);for(let i=0;i<n;i++)dot(c,42+(i%20)*27.2,125+Math.floor(i/20)*28,5.5,col('c3'));tx(c,'durchgeflossen: rund '+n+' · 10¹⁵ Elektronen',300,388,col('ink'),'center',15);
+    o.innerHTML=`I = 9.0 V / ${fx(R.v)} Ω = <b>${fx(I)} A</b> &nbsp; Q = I · t = <b>${fx(Q)} mC</b><br>N = Q / e = <b>${fx(N/10,1)} · 10¹⁶</b>`;}
+  draw();return draw;};
+VIZ.r6c=h=>{const [cv,c]=mk(h,'Jeder Widerstand setzt einen Teil der Leistung um. Was passiert mit der gesamten Leistung, wenn man die Spannung halbiert?',400),u=ui(h,()=>draw());
+  const U=u.slider('Spannung U',0,12,.5,6,v=>v.toFixed(1)+' V');u.btn('▶ Spannung erhöhen',()=>u.run(U,0,12,4000));u.btn('4.5 V',()=>U.set(4.5));u.btn('9.0 V',()=>U.set(9));const o=u.out();
+  function draw(){clr(c,400);const I=U.v/Rges,U3=I*12/7,P=[I*I,2*I*I,U3*U3/3,U3*U3/4],T=U.v*I,k=8.6,x0=115,ks=['c4','c2','c3','c5'];let x=x0;
+    for(let q=0;q<=30;q+=5){ln(c,x0+q*k*1.8,30,x0+q*k*1.8,335,col('line'),1);tx(c,q,x0+q*k*1.8,355,col('mute'),'center',13,false);}tx(c,'P in W',590,380,col('ink'),'right',14);
+    P.forEach((p,i)=>{const y=42+i*46,X=x0+p*k*1.8;tx(c,'R_'+(i+1),x0-14,y+22,col(ks[i]),'right',17);box(c,x0,y,p*k*1.8,30,col(ks[i]),.7);tx(c,fx(p,1)+' W',X+8,y+21,col('ink'),'left',15);});
+    P.forEach((p,i)=>{box(c,x,265,p*k*1.8,40,col(ks[i]),.7);x+=p*k*1.8;});tx(c,'zusammen',x0-14,290,col('ink'),'right',16);ln(c,x0,22,x0,335,col('ink'),1.8);tx(c,fx(T,1)+' W',Math.max(x,x0+58),257,col('ink'),'right',16);
+    o.innerHTML=`I = ${fx(U.v,1)} V / 4.71 Ω = <b>${fx(I)} A</b> &nbsp; P = U · I = <b>${fx(T,1)} W</b>`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 7 ---- */
+VIZ.n7a=h=>{const [cv,c]=mk(h,'400 Kerne, jeder zerfällt zufällig. Wie viele Prozent verschwinden in den ersten 6 h, wie viele vom Rest in den nächsten 6 h?'),u=ui(h,()=>draw());let z=[];const neu=()=>{z=Array.from({length:400},()=>-Math.log2(1-Math.random())*6);};neu();
+  const t=u.slider('Zeit t',0,36,.5,3,v=>v.toFixed(1)+' h');u.btn('▶ Zeit laufen lassen',()=>u.run(t,0,36,7000));u.btn('+ 6 h',()=>t.set(Math.min(36,t.v+6)));u.btn('neue Probe',()=>{neu();draw();});const o=u.out();
+  function draw(){clr(c);let n=0;z.forEach((q,i)=>{const da=q>t.v;if(da)n++;const x=20+(i%20)*11.6,y=60+Math.floor(i/20)*17;if(da)dot(c,x,y,4.6,col('c2'));else{c.beginPath();c.arc(x,y,4,0,7);c.strokeStyle=col('mute');c.lineWidth=1.2;c.stroke();}});
+    tx(c,'rot: noch Tc-99m',14,34,col('c2'),'left',14);tx(c,'leer: zerfallen',240,34,col('mute'),'right',14,false);
+    const p=plot(c,{l:262,t:0,w:338,h:440},{x0:-5.6,x1:39,y0:-9,y1:112});p.begin(6,12.5,1,1e9);p.fn(x=>100*Math.pow(.5,x/6),col('c3'),2.8,0,38);p.seg(t.v,0,t.v,100*Math.pow(.5,t.v/6),col('mute'),1.4,[4,4]);p.pt(t.v,100*Math.pow(.5,t.v/6),col('c3'));p.pt(t.v,n/4,col('c2'));p.end();[25,50,75,100].forEach(q=>tx(c,q+' %',p.X(0)-5,p.Y(q)+5,col('mute'),'right',12,false));tx(c,'vorhanden',p.X(0)+8,17,col('ink'),'left',14);tx(c,'t in h',594,p.Y(0)-22,col('ink'),'right',14);
+    const w=100*Math.pow(.5,t.v/6);o.innerHTML=`${fx(t.v/6)} Halbwertszeiten. &nbsp; Gesetz: <b>${fx(w,w<20?2:1)} %</b> &nbsp; Probe: ${n}/400 = <b>${fx(n/4,1)} %</b>`;}
+  draw();return draw;};
+const EL={51:'Sb',52:'Te',53:'I',54:'Xe',55:'Cs',56:'Ba'};
+VIZ.n7b=h=>{const [cv,c]=mk(h,'Suchen Sie den Tochterkern: Stellen Sie A und Z so ein, dass beide Bilanzen links und rechts denselben Wert haben.',380),u=ui(h,()=>draw());
+  const A=u.slider('Massenzahl A',129,133,1,130,v=>v),Z=u.slider('Ordnungszahl Z',51,56,1,52,v=>v+' ('+EL[v]+')');const o=u.out();
+  function nuk(x,y,a,z,s,k){tx(c,a,x-4,y-12,k,'right',18);tx(c,z,x-4,y+16,k,'right',18);tx(c,s,x,y+8,k,'left',34);}
+  function draw(){clr(c,380);const I=col('ink'),y=80;nuk(75,y,131,53,'I',col('c2'));arr(c,135,y-3,205,y-3,I,3);nuk(270,y,A.v,Z.v,EL[Z.v],col('c3'));tx(c,'+',350,y+8,I,'center',26);nuk(412,y,0,'−1','e',col('c4'));tx(c,'+',470,y+8,I,'center',26);tx(c,'ν',505,y+8,col('c5'),'left',32);ln(c,506,y-19,522,y-19,col('c5'),2.4);tx(c,'e',523,y+14,col('c5'),'left',16);
+    const wa=(yy,t,l,r,k)=>{const d=Math.max(-1,Math.min(1,(l-r)/3)),cx=370,w=130,a=d*.2,p=[cx-w*Math.cos(a),yy+w*Math.sin(a)],q=[cx+w*Math.cos(a),yy-w*Math.sin(a)];c.beginPath();c.moveTo(cx,yy);c.lineTo(cx-14,yy+42);c.lineTo(cx+14,yy+42);c.closePath();c.fillStyle=col('mute');c.fill();ln(c,...p,...q,I,4);
+      [[p,l],[q,r]].forEach(([s,v])=>{box(c,s[0]-27,s[1]-38,54,30,col('paper'),1,k);tx(c,v,s[0],s[1]-17,k,'center',17);});tx(c,t,20,yy+6,I,'left',15);tx(c,l==r?'=':l>r?'>':'<',cx,yy-12,l==r?col('ok'):col('c2'),'center',22);};
+    wa(195,'Massenzahl (oben)',131,A.v,col('c1'));wa(305,'Ladung (unten)',53,Z.v-1,col('c4'));tx(c,'links: I-131',240,365,col('mute'),'center',13,false);tx(c,'rechts: Summe der Produkte',500,365,col('mute'),'center',13,false);
+    const ok=A.v==131&&Z.v==54;o.innerHTML=`Oben: 131 ${A.v==131?'=':'≠'} ${A.v} + 0 &nbsp; Unten: 53 ${Z.v==54?'=':'≠'} ${Z.v} + (−1) = ${Z.v-1} `+(ok?'<span class="hit">→ Beide Bilanzen stimmen.</span>':'');}
+  draw();return draw;};
+VIZ.n7c=h=>{const [cv,c]=mk(h,'Beobachten Sie das markierte Neutron. Was ist nachher im Kern anders, und was ist neu entstanden?'),u=ui(h,()=>draw());
+  const t=u.slider('Ablauf',0,100,1,0,v=>v+' %');u.btn('▶ zerfallen lassen',()=>u.run(t,0,100,5000));u.btn('zurück',()=>t.set(0));const o=u.out();
+  const N=[];for(let i=0;i<131;i++){const r=8.9*Math.sqrt(i+.5),a=i*2.39996;N.push([r*Math.cos(a),r*Math.sin(a),0]);}/* 53 Protonen gleichmässig verteilen */let z=0;for(let i=1;i<131&&z<53;i++)if(Math.floor(i*53/130)>Math.floor((i-1)*53/130)){N[i][2]=1;z++;}
+  const S=N.findIndex((q,i)=>i>14&&!q[2]);
+  function draw(){clr(c);const k=t.v,cx=190,cy=215;N.forEach((q,i)=>{if(i==S)return;dot(c,cx+q[0]*1.35,cy+q[1]*1.35,10.5,q[2]?col('c2'):col('mute'),col('paper'));});
+    const x=cx+N[S][0]*1.35,y=cy+N[S][1]*1.35,um=k>=30;if(um){const d=(k-30)/70;const e=[x+d*330,y-d*110],v=[x+d*360,y+d*130];ln(c,x,y,...e,col('c4'),1.5,[4,4]);ln(c,x,y,...v,col('c5'),1.5,[4,4]);dot(c,...e,7,col('c4'),col('ink'));dot(c,...v,5,col('c5'),col('ink'));
+      if(d>.45){tx(c,'e⁻',e[0]+4,e[1]-16,col('c4'),'center',19);tx(c,'ν',v[0]+2,v[1]+28,col('c5'),'center',19);ln(c,v[0]-4,v[1]+13,v[0]+8,v[1]+13,col('c5'),2);}}
+    const R=13+(k>15&&k<45?5*Math.sin((k-15)/30*Math.PI):0);dot(c,x,y,R,um?col('c2'):col('mute'),col('ink'));c.beginPath();c.arc(x,y,R+4,0,7);c.strokeStyle=col('c4');c.lineWidth=3;c.stroke();
+    dot(c,26,24,9,col('c2'));tx(c,'Proton',42,29,col('ink'),'left',14,false);dot(c,120,24,9,col('mute'));tx(c,'Neutron',136,29,col('ink'),'left',14,false);tx(c,um?'Xenon-131':'Iod-131',cx,400,col('ink'),'center',19);tx(c,um?'54 Protonen, 77 Neutronen':'53 Protonen, 78 Neutronen',cx,424,col('ink'),'center',15,false);
+    if(k>85)tx(c,'Beta-Teilchen',592,y-160,col('c4'),'right',14);
+    o.innerHTML=um?'Ladung: 0 = 1 + (−1) + 0. Das Proton <b>bleibt im Kern</b>, Elektron und Antineutrino <b>fliegen weg</b>.':'Das markierte Teilchen ist noch ein Neutron. Im Kern gibt es kein Elektron.';}
+  draw();return draw;};
+
+/* <<<<<< ENDE der prüfungsspezifischen Visualisierungen. Ab hier Engine: NICHT ändern. */
+/* ---------- Folien aufbauen ---------- */
+const slides=$$('.slide');let cur=0;
+slides.forEach(sl=>{if(!sl.classList.contains('sub'))return;const d=sl.dataset;
+  const alt=$('.alt',sl),tips=$$('.tip',sl),steps=$$('.steps li',sl),res=$('.res',sl),note=$('.note',sl),orig=$('.orig',sl),ol=$('.steps',sl);
+  const sh=el('div','sh',`<span class="tag">${d.tag}</span><span class="pts">${d.p}</span><h2>${d.h}</h2>`),cols=el('div','cols'),L=el('div','L'),R=el('div','R empty'),bb=el('div','bb');
+  tips.forEach((t,i)=>{const b=el('button','t','Tipp '+(i+1));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=t.classList.toggle('on');b.setAttribute('aria-pressed',on);};bb.append(b);});
+  const vb=el('button','v','Visualisierung');vb.type='button';vb.setAttribute('aria-pressed','false');bb.append(vb);
+  const nb=el('button','go','Nächster Schritt');nb.type='button';nb.onclick=()=>step(1);bb.append(nb);
+  const ab=el('button','','Alle Schritte');ab.type='button';ab.onclick=()=>{while(sl._n<sl._max)step(1);};bb.append(ab);
+  const wb=el('button','w','Begründungen');wb.type='button';wb.setAttribute('aria-pressed','false');wb.onclick=()=>{const on=wb.getAttribute('aria-pressed')!='true';wb.setAttribute('aria-pressed',on);$$('.why',sl).forEach(w=>w.classList.toggle('on',on));$$('.wb',sl).forEach(x=>x.setAttribute('aria-pressed',on));};bb.append(wb);
+  steps.forEach(li=>{const w=$('.why',li);if(!w)return;const b=el('button','wb','Warum?');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=w.classList.toggle('on');b.setAttribute('aria-pressed',on);};li.prepend(b);});
+  function showViz(on){vb.setAttribute('aria-pressed',on);R.innerHTML='';R.classList.toggle('empty',!on);
+    R.style.gap='';
+    if(on){sl._draw=VIZ[d.viz](R);}
+    else if(d.fig){R.classList.remove('empty');sl._draw=VIZ[d.fig](R);cap(R,d.figcap||'Abbildung aus der Aufgabe, nachgezeichnet.');const b=el('button','vopen','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(b);}
+    else{sl._draw=null;const b=el('button','','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(el('div','','Hier erscheint auf Wunsch eine bewegliche Darstellung.'),b);R.style.gap='14px';}}
+  vb.onclick=()=>showViz(vb.getAttribute('aria-pressed')!='true');
+  if(alt){const zb=el('button','','2. Weg');zb.type='button';zb.setAttribute('aria-pressed','false');zb.onclick=()=>{const on=alt.classList.toggle('on');zb.setAttribute('aria-pressed',on);if(on)alt.scrollIntoView({block:'nearest'});};bb.append(zb);}
+  L.append(orig,bb,...tips,ol,res);if(alt)L.append(alt);if(note)L.append(note);cols.append(L,R);sl.append(sh,cols);showViz(false);
+  sl._n=0;sl._max=steps.length+1;sl._set=n=>{if(n>0&&sl._n==0){tips.forEach(t=>t.classList.remove('on'));$$('.bb .t',sl).forEach(b=>b.setAttribute('aria-pressed','false'));}sl._n=n;steps.forEach((li,i)=>li.classList.toggle('on',i<n));const all=n>=sl._max;res.classList.toggle('on',all);if(note)note.classList.toggle('on',all);nb.disabled=all;nb.style.opacity=all?.4:1;
+    const last=n>0?(all?(note||res):steps[n-1]):null;if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest'});};
+  sl._tip=()=>{const b=$$('.bb .t',sl).find(x=>x.getAttribute('aria-pressed')!='true')||$('.bb .t',sl);if(b)b.click();};sl._viz=()=>vb.click();sl._why=()=>wb.click();
+});
+$$('[data-auto]').forEach(r=>{const c=$('.vcap',r);r._draw=VIZ[r.dataset.auto](r);if(c)r.append(c);});
+
+/* ---------- Navigation ---------- */
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+function go(i,end){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;const s=slides[cur];s.classList.add('on');
+  if(s._set&&end===false)s._set(0);
+  $('#prog i').style.width=(100*cur/(slides.length-1))+'%';$('#cnt').textContent=(cur+1)+' / '+slides.length;$('#where').textContent=s.dataset.tag||s.dataset.t||'';
+  $('#idx').classList.remove('on');try{history.replaceState(null,'','#'+s.id);}catch(e){location.hash=s.id;}}
+function step(d){const s=slides[cur];if(d>0){if(s._set&&s._n<s._max)s._set(s._n+1);else if(cur<slides.length-1)go(cur+1);}
+  else{if(s._set&&s._n>0)s._set(s._n-1);else if(cur>0)go(cur-1);}}
+$('#bNext').onclick=()=>step(1);$('#bPrev').onclick=()=>step(-1);
+$('#bFs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+const idx=$('#idx');(function(){let box;slides.forEach((s,i)=>{if(s.dataset.g||!box){idx.append(el('h3','',s.dataset.g||'Einstieg'));box=el('div','il');idx.append(box);}
+  const b=el('button','',s.dataset.t+(s.dataset.h?' · '+s.dataset.h:''));b.type='button';b.onclick=()=>go(i);b.dataset.i=i;box.append(b);});})();
+$('#bIdx').onclick=()=>{const on=idx.classList.toggle('on');$$('button',idx).forEach(b=>b.classList.toggle('cur',+b.dataset.i==cur));if(on){const c=$('.cur',idx);if(c)c.focus();}};
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const s=slides[cur],k=e.key;
+  if(k=='ArrowRight'||k==' '||k=='PageDown'){e.preventDefault();step(1);}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();step(-1);}
+  else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);else if(k=='Escape')idx.classList.remove('on');
+  else if(/^i$/i.test(k))$('#bIdx').click();else if(/^f$/i.test(k))$('#bFs').click();
+  else if(/^t$/i.test(k)&&s._tip)s._tip();else if(/^v$/i.test(k)&&s._viz)s._viz();else if(/^b$/i.test(k)&&s._why)s._why();});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id==location.hash);go(i<0?0:i);}
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id==location.hash);if(i>=0&&i!=cur)go(i);});
+function redrawAll(){slides.forEach(s=>{if(s._draw)s._draw();});$$('[data-auto]').forEach(r=>r._draw&&r._draw());}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+fromHash();
+</script>
+</body>
+</html>

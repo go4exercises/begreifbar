@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matura Physik Sommer 2025</title>
+<meta name="claude:search" content="Animierte Präsentation zur Schweizerischen Maturitätsprüfung Physik, Grundlagenfach, Sommer 2025. Jede Aufgabe steht im Originalwortlaut; Tipps, bewegliche Visualisierungen und ein schrittweiser Lösungsweg mit Begründungen lassen sich einblenden. Foliensatz im Querformat mit Zurück, Weiter, Index und Vollbild.">
+<link rel="stylesheet" href="../schriften.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<style>
+/* Layout: feste Bühne 1600×900, auf das Fenster skaliert; links Aufgabe/Tipps/Lösung, rechts Visualisierung */
+:root{
+  --bg:#eef1f8; --paper:#ffffff; --ink:#16233b; --mute:#5a6780; --line:#d5dbe8; --acc:#1d5fd1; --accbg:#e6eefc;
+  --tip:#a65a05; --tipbg:#fff3d9; --why:#6b3fa0; --whybg:#f3ecfb; --ok:#17794a; --okbg:#e3f5eb;
+  --c1:#17794a; --c2:#c8322b; --c3:#1d5fd1; --c4:#d9860b; --c5:#6b3fa0;
+  --fd:"Bitter",Georgia,serif; --fb:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);font-size:21px;line-height:1.38;display:flex;flex-direction:column}
+#top{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute)}
+#top b{font-family:var(--fd);color:var(--ink);font-size:18px}
+#top .sp{flex:1}
+#deck{flex:1;position:relative;min-height:0}
+#bar{height:58px;flex:none;display:flex;align-items:center;gap:10px;padding:0 30px;border-top:1px solid var(--line);font-size:17px}
+#bar button,.bb button,.vb{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 15px}
+#bar button:hover,.bb button:hover,.vb:hover{border-color:var(--acc)}
+#bar .prim{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+#prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 12px}
+#prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#cnt{color:var(--mute);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+.slide{position:absolute;inset:0;padding:22px 30px 14px;display:none;flex-direction:column;gap:14px}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;gap:14px;flex:none}
+.sh h2{font-family:var(--fd);font-size:31px;margin:0;text-wrap:balance}
+.tag{background:var(--acc);color:var(--paper);border-radius:7px;padding:2px 11px;font-weight:700;font-size:18px;white-space:nowrap}
+.pts{color:var(--mute);font-size:18px;white-space:nowrap}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 632px;gap:24px}
+.L{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding-right:6px}
+.orig{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:9px 18px;font-size:20px}
+.orig::before{content:"Originaltext";display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.orig p{margin:.25em 0}
+.orig .ctx{color:var(--mute);font-size:18px}
+.orig .ctx::before{content:"Kontext: ";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.orig .sub{padding-left:1.6em;text-indent:-1.6em}
+.orig .sub2{padding-left:3.6em;text-indent:-2em}
+.bb{display:flex;flex-wrap:wrap;gap:7px;font-size:16.5px}
+.bb button{padding:6px 12px}
+.bb button[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc)}
+.bb .t[aria-pressed="true"]{background:var(--tipbg);border-color:var(--tip)}
+.bb .go{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+.tip,.note{display:none;background:var(--tipbg);border-radius:9px;padding:8px 15px;font-size:19px;animation:pop .3s ease}
+.tip.on,.note.on{display:block}
+.tip b:first-child{color:var(--tip)}
+.note{background:transparent;border:1.5px dashed var(--line);color:var(--mute);font-size:17px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.steps li{display:none;counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 50px;position:relative;font-size:19px}
+.steps li.on{display:block;animation:pop .35s ease}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:27px;height:27px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700;font-size:16px;display:grid;place-items:center}
+.steps li>b{display:block;font-size:16px;color:var(--mute);font-weight:400}
+.wb{float:right;margin:0 0 2px 10px;border:1.5px solid var(--why);color:var(--why);background:transparent;border-radius:14px;font-size:14px;padding:1px 11px}
+.wb[aria-pressed="true"]{background:var(--whybg)}
+.why{display:none;clear:both;margin:6px 0 1px;background:var(--whybg);border-radius:8px;padding:6px 12px;font-size:17px}
+.why.on{display:block;animation:pop .3s ease}
+.why::before{content:"Begründung: ";color:var(--why);font-weight:700}
+.alt{display:none;background:var(--accbg);border-radius:9px;padding:8px 15px;font-size:18px;animation:pop .3s ease}
+.alt.on{display:block}
+.alt b:first-child{color:var(--acc)}
+.res{display:none;background:var(--okbg);border:1.5px solid var(--ok);border-radius:10px;padding:8px 16px;font-size:20px}
+.res.on{display:block;animation:pop .4s ease}
+.res::before{content:"Ergebnis ";color:var(--ok);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.R{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.R.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;color:var(--mute);text-align:center}
+.R.empty button{border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:9px 20px;font-weight:700}
+.R .vopen{align-self:flex-start;border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:8px 18px;font-weight:700;font-size:17px}
+.vcv{display:block;border-radius:8px;touch-action:none}
+.vcap{font-size:15px;color:var(--mute);margin:0}
+.vctl{display:flex;flex-direction:column;gap:5px;font-size:16px}
+.sl{display:grid;grid-template-columns:150px 1fr 118px;align-items:center;gap:10px}
+.sl input{width:100%;accent-color:var(--acc)}
+.sl output{font-variant-numeric:tabular-nums;text-align:right}
+.vrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.vb{font-size:15px;padding:4px 12px}
+.vout{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:6px 11px;font-size:16px;min-height:34px}
+.vout b{color:var(--acc)}
+.vout .hit{color:var(--ok);font-weight:700}
+
+.full .orig{font-size:20px;max-width:1260px}
+.full .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.title{justify-content:center;gap:20px;padding-left:110px}
+.title h1{font-family:var(--fd);font-size:68px;line-height:1.08;margin:0;max-width:1200px;text-wrap:balance}
+.title .k{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:19px}
+.title dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:0;font-size:20px;max-width:1150px}
+.title dt{color:var(--mute)} .title dd{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:10px;font-size:17px}
+.keys span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 13px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid6 a{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:inherit;display:block}
+.grid6 a:hover{border-color:var(--acc)}
+.grid6 b{font-family:var(--fd);display:block}
+.grid6 span{color:var(--mute);font-size:17px}
+table.rt{border-collapse:collapse;font-size:16.5px;width:100%;align-self:start}
+table.rt .katex{font-size:1em}
+table.rt td,table.rt th{border-bottom:1px solid var(--line);padding:2px 10px;text-align:left;vertical-align:top}
+table.rt th{color:var(--mute);font-weight:400;font-size:15px}
+.two,.full .body.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+#idx{position:absolute;inset:46px 0 58px;background:var(--bg);z-index:5;padding:22px 30px;overflow-y:auto;display:none}
+#idx.on{display:block}
+#idx h3{font-family:var(--fd);margin:14px 0 6px;font-size:20px}
+#idx .il{display:flex;flex-wrap:wrap;gap:8px}
+#idx button{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 14px;font-size:17px;text-align:left}
+#idx button.cur{border-color:var(--acc);background:var(--accbg)}
+.katex{font-size:1.06em}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="top"><b>Physik begreifbar</b><span>Präsentationen · Maturitätsprüfung Physik Sommer 2025</span><span class="sp"></span><span id="where"></span></div>
+<div id="deck">
+<section class="slide title" id="start" data-t="Titel">
+  <div class="k">Schweizerische Maturitätsprüfung · Session Sommer 2025</div>
+  <h1>Physik, Grundlagenfach: alle sieben Aufgaben Schritt für Schritt</h1>
+  <dl>
+    <dt>Prüfungsort</dt><dd>Zug und Bern</dd>
+    <dt>Dauer</dt><dd>80 Minuten</dd>
+    <dt>Hilfsmittel</dt><dd>Formelsammlung, Periodensystem und Taschenrechner gemäss Vorgaben SMK</dd>
+    <dt>Punkte</dt><dd>Maximal 65 Punkte. Zur Erreichung der Note 6 ist nicht die volle Punktzahl erforderlich.</dd>
+    <dt>Lösungen</dt><dd>Resultate mit dem Lösungsschlüssel abgeglichen. 8 Versehen des Schlüssels (Teilaufgaben 3 c2, 5 a, 5 c, 5 f, 6 c, 6 g, 7 c, 7 d) sind auf den Folien vermerkt.</dd>
+    <dt>Prüfungsautoren</dt><dd>René Weiss, Christoph Meier (Schweizerische Maturitätskommission SMK)</dd>
+  </dl>
+  <div class="keys"><span>→ oder Leertaste: nächster Schritt</span><span>←: zurück</span><span>T: Tipp</span><span>V: Visualisierung</span><span>B: Begründungen</span><span>I: Index</span><span>F: Vollbild</span></div>
+</section>
+
+<section class="slide full" id="anweisungen" data-t="Anweisungen und Übersicht">
+  <div class="sh"><h2>Hinweise und Übersicht</h2></div>
+  <div class="body">
+    <div class="orig" style="font-size:17.5px;max-width:none">
+      <p>Antworten, Lösungen und Resultate sind direkt auf die Aufgabenblätter zu schreiben. <u>Bitte unterstreichen Sie jeweils Ihr Resultat</u>. Sollten Sie mehr Platz als vorgesehen benötigen, ist dafür hinten eine leere Zusatzseite beigefügt. Machen Sie auf dem Aufgabenblatt unbedingt einen entsprechenden verbalen Hinweis. Eigene Zusatzblätter dürfen nicht verwendet werden.</p>
+      <p>Eine <b>formale</b> Lösung muss nur gegeben werden, wo dies ausdrücklich verlangt ist. Der Lösungsweg muss ersichtlich sein, ein Resultat ohne Herleitung ergibt keine Punkte. Das Resultat darf dann nur noch gegebene Grössen enthalten.</p>
+      <p>Bei den <b>numerischen</b> Lösungen <u>muss</u> der Rechenweg ebenfalls ersichtlich sein, auch wenn zur Berechnung ein Rechner verwendet wird – ein Resultat ohne Herleitung ergibt keine Punkte. Resultate müssen eine sinnvolle physikalische Einheit enthalten und eine sinnvolle Genauigkeit aufweisen (d. h. die richtige Anzahl signifikanter Stellen). Für die Fallbeschleunigung g dürfen Sie 10 m/s<sup>2</sup> verwenden.</p>
+      <p><b>Verbale</b> Antworten sollen in klaren Sätzen in korrektem Deutsch gegeben werden.</p>
+      <p>Bemühen Sie sich in Ihrem eigenen Interesse um eine klare Darstellung und leserliche Schrift – Unleserliches und Unverständliches ergibt keine Punkte.</p>
+      <p>Die Serie umfasst 7 Aufgaben, das Punktemaximum beträgt 65 Punkte. Zur Erreichung der Note 6 ist nicht die volle Punktzahl erforderlich.</p>
+    </div>
+    <div class="grid6" style="grid-template-columns:repeat(4,1fr)">
+      <a href="#a1"><b>Aufgabe 1 · 11 P</b><span>Senkrechter Wurf</span></a>
+      <a href="#a2"><b>Aufgabe 2 · 11 P</b><span>Kreisbewegung, Energie</span></a>
+      <a href="#a3"><b>Aufgabe 3 · 10 P</b><span>Hydrostatik</span></a>
+      <a href="#a4"><b>Aufgabe 4 · 9 P</b><span>Wärmelehre</span></a>
+      <a href="#a5"><b>Aufgabe 5 · 9 P</b><span>Elektrische Schaltung</span></a>
+      <a href="#a6"><b>Aufgabe 6 · 10 P</b><span>Elektrostatik</span></a>
+      <a href="#a7"><b>Aufgabe 7 · 5 P</b><span>Wellen</span></a>
+    </div>
+    <p class="vcap">Alle Rechnungen verwenden \(g=10\,\mathrm{m/s^2}\), wie es die Hinweise erlauben. Die Aufgaben haben im Original keinen Titel; die Kurztitel stammen von uns. Jede Teilaufgabe: Originaltext, Tipps, bewegliche Visualisierung, dann der Lösungsweg mit einblendbaren Begründungen.</p>
+  </div>
+</section>
+
+<!-- ===================== AUFGABE 1 ===================== -->
+<section class="slide full" id="a1" data-t="Aufgabe 1: ganze Aufgabe" data-g="Aufgabe 1 · Senkrechter Wurf">
+  <div class="sh"><span class="tag">Aufgabe 1</span><span class="pts">11 Punkte</span><h2>Senkrechter Wurf</h2></div>
+  <div class="body two">
+    <div class="orig" style="font-size:18px">
+      <p>Chris steht auf einer Fussgängerbrücke, die über ein Tobel führt (<i>Figur 1</i>).<br>Er lehnt sich über das Geländer und wirft einen Ball mit 12 m/s senkrecht nach oben. Danach möchte er ihn wieder auffangen, verfehlt ihn aber, und der Ball fällt ins Tobel.<br>Im Folgenden darf der Luftwiderstand unberücksichtigt bleiben.</p>
+      <p>a) In welcher Höhe h über der Abwurfstelle befindet sich der Ball 0.80 s nach dem Abwurf?</p>
+      <p class="sub2">a1) formal <i>(1 P.)</i></p><p class="sub2">a2) numerisch <i>(1 P.)</i></p>
+      <p>b) Wie gross ist seine Geschwindigkeit zu diesem Zeitpunkt?</p>
+      <p class="sub2">b1) formal <i>(1 P.)</i></p><p class="sub2">b2) numerisch <i>(1 P.)</i></p>
+      <p class="sub">c) In welcher Höhe befindet sich der Ball 3.0 s nach dem Abwurf (nur numerisch)? Kommentieren Sie das Resultat. <i>(1 P.)</i></p>
+      <p class="sub">d) Wie gross ist seine Geschwindigkeit zu diesem Zeitpunkt (nur numerisch)? Kommentieren Sie das Resultat. <i>(1 P.)</i></p>
+      <p class="sub">e) Welche maximale Höhe erreicht der Ball und wann erreicht er sie (nur numerisch)? <i>(1 P.)</i></p>
+      <p class="sub">f) Skizzieren Sie in <i>Figur 2</i> so genau wie möglich das t-v-Diagramm für die ersten 3.0 s der Bewegung des Balls (wählen Sie passende Einheiten für die vertikale Achse). <i>(2 P.)</i></p>
+      <p class="sub">g) Skizzieren Sie in <i>Figur 3</i> so genau wie möglich das t-h-Diagramm für die ersten 3.0 s der Bewegung des Balls (wählen Sie passende Einheiten für die vertikale Achse). <i>(2 P.)</i></p>
+    </div>
+    <div class="R" data-auto="figA1"><p class="vcap">Figuren 1 bis 3, nachgezeichnet.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a1-a1" data-t="1 a1" data-tag="Aufgabe 1 a1" data-p="1 P" data-h="Höhe nach 0.80 s, formal" data-viz="w_a1">
+  <div class="orig"><p class="ctx">Chris wirft einen Ball mit 12 m/s senkrecht nach oben. Im Folgenden darf der Luftwiderstand unberücksichtigt bleiben.</p>
+    <p>a) In welcher Höhe h über der Abwurfstelle befindet sich der Ball 0.80 s nach dem Abwurf?</p><p>a1) formal <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Beschleunigung wirkt auf den Ball, und in welche Richtung zeigt sie im Vergleich zur Abwurfgeschwindigkeit?</div>
+  <div class="tip"><b>Tipp 2:</b> Gleichmässig beschleunigte Bewegung mit Anfangsgeschwindigkeit: \(s=v_0t+\tfrac12at^2\).</div>
+  <ol class="steps">
+    <li><b>Bezugssystem</b>Nullpunkt an der Abwurfstelle, positive Richtung nach oben, \(t=0\) beim Abwurf.
+      <p class="why">Mit dieser Wahl ist \(h\) direkt die Höhe über der Abwurfstelle, und \(v_0\) ist positiv.</p></li>
+    <li><b>Beschleunigung</b>\(a=-g\)
+      <p class="why">Ohne Luftwiderstand wirkt nur die Gewichtskraft. Sie zeigt nach unten, also gegen die positive Richtung.</p></li>
+    <li><b>In die Weg-Zeit-Formel einsetzen</b>\(h=v_0\,t+\tfrac12\,a\,t^2=v_0\,t-\tfrac12\,g\,t^2\)
+      <p class="why">Anschaulich: Ohne Gravitation stiege der Ball um \(v_0t\). Der freie Fall zieht davon \(\tfrac12gt^2\) ab.</p></li>
+  </ol>
+  <div class="res">\(h=v_0\,t-\dfrac{g}{2}\,t^2\)</div>
+  <div class="note">Der Schlüssel schreibt \(h=\tfrac12gt^2+v_0t\) und setzt für \(g\) den negativen Wert \(-10\,\mathrm{m/s^2}\) ein. Das ist gleichwertig, das Minuszeichen steckt dort in \(g\).</div>
+</section>
+
+<section class="slide sub" id="a1-a2" data-t="1 a2" data-tag="Aufgabe 1 a2" data-p="1 P" data-h="Höhe nach 0.80 s, numerisch" data-viz="w_a2">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand.</p>
+    <p>a) In welcher Höhe h über der Abwurfstelle befindet sich der Ball 0.80 s nach dem Abwurf?</p><p>a2) numerisch <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Setzen Sie in die Formel aus a1) ein. Nur die Zeit wird quadriert.</div>
+  <ol class="steps">
+    <li><b>Formel aus a1)</b>\(h=v_0\,t-\dfrac{g}{2}\,t^2\)</li>
+    <li><b>Werte mit Einheiten einsetzen</b>\(h=12\,\mathrm{\tfrac{m}{s}}\cdot 0.80\,\mathrm{s}-\dfrac{10\,\mathrm{m/s^2}}{2}\cdot(0.80\,\mathrm{s})^2\)</li>
+    <li><b>Ausrechnen</b>\(h=9.6\,\mathrm{m}-3.2\,\mathrm{m}=6.4\,\mathrm{m}\)
+      <p class="why">Beide Summanden sind Längen, die Einheiten passen. Die Angaben haben zwei signifikante Stellen, das Resultat ebenso.</p></li>
+  </ol>
+  <div class="res">\(h=6.4\,\mathrm{m}\) über der Abwurfstelle</div>
+  <div class="note">Mit \(g=9.81\,\mathrm{m/s^2}\) erhält man \(h\approx 6.5\,\mathrm{m}\). Die Hinweise erlauben \(10\,\mathrm{m/s^2}\).</div>
+</section>
+
+<section class="slide sub" id="a1-b1" data-t="1 b1" data-tag="Aufgabe 1 b1" data-p="1 P" data-h="Geschwindigkeit nach 0.80 s, formal" data-viz="w_b1">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand, \(t=0.80\,\mathrm{s}\).</p>
+    <p>b) Wie gross ist seine Geschwindigkeit zu diesem Zeitpunkt?</p><p>b1) formal <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Fallbeschleunigung \(g\) sagt, um wie viel sich die Geschwindigkeit in jeder Sekunde ändert.</div>
+  <ol class="steps">
+    <li><b>Definition der Beschleunigung</b>\(a=\dfrac{\Delta v}{\Delta t}=\dfrac{v-v_0}{t}\)</li>
+    <li><b>Nach v auflösen</b>\(v=v_0+a\,t\)</li>
+    <li><b>a = −g einsetzen</b>\(v=v_0-g\,t\)
+      <p class="why">Positive Richtung nach oben wie in a). Der Ball verliert jede Sekunde \(10\,\mathrm{m/s}\), deshalb das Minuszeichen.</p></li>
+  </ol>
+  <div class="res">\(v=v_0-g\,t\)</div>
+  <div class="note">Der Schlüssel schreibt \(v=gt+v_0\) mit \(g=-10\,\mathrm{m/s^2}\). Das ist gleichwertig.</div>
+</section>
+
+<section class="slide sub" id="a1-b2" data-t="1 b2" data-tag="Aufgabe 1 b2" data-p="1 P" data-h="Geschwindigkeit nach 0.80 s, numerisch" data-viz="w_b2">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand, \(t=0.80\,\mathrm{s}\).</p>
+    <p>b) Wie gross ist seine Geschwindigkeit zu diesem Zeitpunkt?</p><p>b2) numerisch <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> In die Formel aus b1) einsetzen. Was bedeutet das Vorzeichen des Resultats?</div>
+  <ol class="steps">
+    <li><b>Formel aus b1)</b>\(v=v_0-g\,t\)</li>
+    <li><b>Werte mit Einheiten einsetzen</b>\(v=12\,\mathrm{\tfrac{m}{s}}-10\,\mathrm{\tfrac{m}{s^2}}\cdot 0.80\,\mathrm{s}=12\,\mathrm{\tfrac{m}{s}}-8.0\,\mathrm{\tfrac{m}{s}}\)</li>
+    <li><b>Ausrechnen und deuten</b>\(v=4.0\,\mathrm{m/s}\), positiv: Der Ball steigt noch.
+      <p class="why">Positiv heisst nach oben, denn so wurde die Richtung gewählt.</p></li>
+  </ol>
+  <div class="res">\(v=4.0\,\mathrm{m/s}\) nach oben</div>
+  <div class="note">Mit \(g=9.81\,\mathrm{m/s^2}\): \(v\approx 4.2\,\mathrm{m/s}\).</div>
+</section>
+
+<section class="slide sub" id="a1-c" data-t="1 c" data-tag="Aufgabe 1 c" data-p="1 P" data-h="Höhe nach 3.0 s" data-viz="w_c">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand.</p>
+    <p>c) In welcher Höhe befindet sich der Ball 3.0 s nach dem Abwurf (nur numerisch)? Kommentieren Sie das Resultat. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Dieselbe Formel wie in a) gilt für die ganze Bewegung, aufwärts und abwärts.</div>
+  <div class="tip"><b>Tipp 2:</b> Beachten Sie das Vorzeichen: Wo ist \(h=0\)?</div>
+  <ol class="steps">
+    <li><b>Einsetzen</b>\(h=v_0\,t-\dfrac g2\,t^2=12\,\mathrm{\tfrac{m}{s}}\cdot 3.0\,\mathrm{s}-\dfrac{10\,\mathrm{m/s^2}}{2}\cdot(3.0\,\mathrm{s})^2\)
+      <p class="why">Die Beschleunigung ist die ganze Zeit \(-g\), auch im Umkehrpunkt. Man muss die Bewegung deshalb nicht in Steigen und Fallen aufteilen.</p></li>
+    <li><b>Ausrechnen</b>\(h=36\,\mathrm{m}-45\,\mathrm{m}=-9.0\,\mathrm{m}\)</li>
+    <li><b>Kommentar</b>Das Minuszeichen heisst: Der Ball ist unterhalb der Abwurfstelle, 9.0 m tiefer, also bereits im Tobel.
+      <p class="why">Der Nullpunkt liegt an der Abwurfstelle, positiv ist oben. Nach \(2\cdot 1.2\,\mathrm{s}=2.4\,\mathrm{s}\) ist der Ball an Chris vorbeigeflogen.</p></li>
+  </ol>
+  <div class="res">\(h=-9.0\,\mathrm{m}\): Der Ball ist 9.0 m unter der Abwurfstelle.</div>
+  <div class="note">Vorausgesetzt ist, dass das Tobel tiefer als 9 m ist. Mit \(g=9.81\,\mathrm{m/s^2}\): \(h\approx-8.1\,\mathrm{m}\).</div>
+</section>
+
+<section class="slide sub" id="a1-d" data-t="1 d" data-tag="Aufgabe 1 d" data-p="1 P" data-h="Geschwindigkeit nach 3.0 s" data-viz="w_d">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand, \(t=3.0\,\mathrm{s}\).</p>
+    <p>d) Wie gross ist seine Geschwindigkeit zu diesem Zeitpunkt (nur numerisch)? Kommentieren Sie das Resultat. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Formel aus b1) mit \(t=3.0\,\mathrm{s}\). Das Vorzeichen gibt die Richtung an.</div>
+  <ol class="steps">
+    <li><b>Einsetzen</b>\(v=v_0-g\,t=12\,\mathrm{\tfrac{m}{s}}-10\,\mathrm{\tfrac{m}{s^2}}\cdot 3.0\,\mathrm{s}\)</li>
+    <li><b>Ausrechnen</b>\(v=12\,\mathrm{\tfrac{m}{s}}-30\,\mathrm{\tfrac{m}{s}}=-18\,\mathrm{\tfrac{m}{s}}\)</li>
+    <li><b>Kommentar</b>Das Minuszeichen heisst: Der Ball bewegt sich nach unten, mit dem Betrag 18 m/s.
+      <p class="why">Der Betrag ist grösser als beim Abwurf (12 m/s), weil der Ball schon tiefer ist als die Abwurfstelle. Auf der Höhe von Chris wäre er genau 12 m/s.</p></li>
+  </ol>
+  <div class="res">\(v=-18\,\mathrm{m/s}\): 18 m/s nach unten</div>
+  <div class="alt"><b>Kontrolle mit der Energie:</b> \(v^2=v_0^2-2gh=144\,\mathrm{\tfrac{m^2}{s^2}}+2\cdot 10\cdot 9.0\,\mathrm{\tfrac{m^2}{s^2}}=324\,\mathrm{\tfrac{m^2}{s^2}}\), also \(|v|=18\,\mathrm{m/s}\). Die Richtung liefert dieser Weg nicht.</div>
+</section>
+
+<section class="slide sub" id="a1-e" data-t="1 e" data-tag="Aufgabe 1 e" data-p="1 P" data-h="Maximale Höhe" data-viz="w_e">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand.</p>
+    <p>e) Welche maximale Höhe erreicht der Ball und wann erreicht er sie (nur numerisch)? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Geschwindigkeit hat der Ball im höchsten Punkt?</div>
+  <div class="tip"><b>Tipp 2:</b> Zuerst die Zeit aus \(v=0\) bestimmen, dann in die Formel für \(h\) einsetzen.</div>
+  <ol class="steps">
+    <li><b>Bedingung im höchsten Punkt</b>\(v=v_0-g\,t=0\)
+      <p class="why">Vorher steigt der Ball (\(v&gt;0\)), nachher fällt er (\(v&lt;0\)). Im Umkehrpunkt ist die Geschwindigkeit für einen Augenblick null, die Beschleunigung aber nicht.</p></li>
+    <li><b>Zeit</b>\(t=\dfrac{v_0}{g}=\dfrac{12\,\mathrm{m/s}}{10\,\mathrm{m/s^2}}=1.2\,\mathrm{s}\)</li>
+    <li><b>Höhe</b>\(h_{max}=v_0\,t-\dfrac g2\,t^2=12\,\mathrm{\tfrac{m}{s}}\cdot 1.2\,\mathrm{s}-5\,\mathrm{\tfrac{m}{s^2}}\cdot(1.2\,\mathrm{s})^2=14.4\,\mathrm{m}-7.2\,\mathrm{m}=7.2\,\mathrm{m}\)</li>
+  </ol>
+  <div class="res">\(h_{max}=7.2\,\mathrm{m}\), erreicht nach \(t=1.2\,\mathrm{s}\)</div>
+  <div class="alt"><b>Zweiter Weg mit der Energieerhaltung:</b> \(\tfrac12mv_0^2=mgh_{max}\), also \(h_{max}=\dfrac{v_0^2}{2g}=\dfrac{(12\,\mathrm{m/s})^2}{2\cdot 10\,\mathrm{m/s^2}}=7.2\,\mathrm{m}\). Die Zeit muss man trotzdem mit \(v=0\) bestimmen.</div>
+</section>
+
+<section class="slide sub" id="a1-f" data-fig="fig2" data-t="1 f" data-tag="Aufgabe 1 f" data-p="2 P" data-h="Das t-v-Diagramm" data-viz="w_f" data-figcap="Figur 2 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand.</p>
+    <p>f) Skizzieren Sie in <i>Figur 2</i> so genau wie möglich das t-v-Diagramm für die ersten 3.0 s der Bewegung des Balls (wählen Sie passende Einheiten für die vertikale Achse). <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> \(v=v_0-g\,t\) ist eine lineare Funktion von \(t\). Wie sieht ihr Graph aus?</div>
+  <div class="tip"><b>Tipp 2:</b> Sie kennen aus b), d) und e) schon vier Punkte des Graphen.</div>
+  <ol class="steps">
+    <li><b>Form</b>\(v(t)=12\,\mathrm{\tfrac{m}{s}}-10\,\mathrm{\tfrac{m}{s^2}}\cdot t\): eine Gerade mit negativer Steigung
+      <p class="why">Die Steigung im t-v-Diagramm ist die Beschleunigung. Sie ist konstant \(-10\,\mathrm{m/s^2}\), deshalb gibt es im Umkehrpunkt keinen Knick.</p></li>
+    <li><b>Vertikale Achse</b>von etwa \(-20\) bis \(+15\,\mathrm{m/s}\), zum Beispiel in Schritten von \(5\,\mathrm{m/s}\)</li>
+    <li><b>Punkte</b>\((0\,\mathrm{s};\,12\,\mathrm{m/s}),\;(0.8\,\mathrm{s};\,4\,\mathrm{m/s}),\;(1.2\,\mathrm{s};\,0),\;(3.0\,\mathrm{s};\,-18\,\mathrm{m/s})\)</li>
+    <li><b>Zeichnen</b>Gerade durch diese Punkte. Sie schneidet die t-Achse bei 1.2 s, im höchsten Punkt der Bahn.
+      <p class="why">Zwei Punkte würden für eine Gerade genügen. Die weiteren dienen als Kontrolle.</p></li>
+  </ol>
+  <div class="res">Gerade von \(+12\,\mathrm{m/s}\) bei \(t=0\) durch \(v=0\) bei \(1.2\,\mathrm{s}\) bis \(-18\,\mathrm{m/s}\) bei \(3.0\,\mathrm{s}\)</div>
+</section>
+
+<section class="slide sub" id="a1-g" data-fig="fig3" data-t="1 g" data-tag="Aufgabe 1 g" data-p="2 P" data-h="Das t-h-Diagramm" data-viz="w_g" data-figcap="Figur 3 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">\(v_0=12\,\mathrm{m/s}\) senkrecht nach oben, ohne Luftwiderstand.</p>
+    <p>g) Skizzieren Sie in <i>Figur 3</i> so genau wie möglich das t-h-Diagramm für die ersten 3.0 s der Bewegung des Balls (wählen Sie passende Einheiten für die vertikale Achse). <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> In \(h=v_0t-\tfrac g2t^2\) kommt \(t^2\) vor. Welche Kurve ergibt das, und wo liegt ihr Scheitel?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Kurve ist symmetrisch zu \(t=1.2\,\mathrm{s}\). Wann ist der Ball wieder auf Abwurfhöhe?</div>
+  <ol class="steps">
+    <li><b>Form</b>\(h(t)=12\,\mathrm{\tfrac{m}{s}}\cdot t-5\,\mathrm{\tfrac{m}{s^2}}\cdot t^2\): nach unten geöffnete Parabel, Scheitel bei \((1.2\,\mathrm{s};\,7.2\,\mathrm{m})\)
+      <p class="why">Der Scheitel ist der höchste Punkt aus e). Dort ist die Tangente waagrecht, denn die Steigung im t-h-Diagramm ist die Geschwindigkeit.</p></li>
+    <li><b>Zurück auf Abwurfhöhe</b>\(h=t\,(12\,\mathrm{\tfrac{m}{s}}-5\,\mathrm{\tfrac{m}{s^2}}\,t)=0\;\Rightarrow\;t=0\) oder \(t=2.4\,\mathrm{s}\)</li>
+    <li><b>Weitere Punkte</b>\((0.8\,\mathrm{s};\,6.4\,\mathrm{m}),\;(1.6\,\mathrm{s};\,6.4\,\mathrm{m}),\;(3.0\,\mathrm{s};\,-9.0\,\mathrm{m})\)
+      <p class="why">0.8 s und 1.6 s liegen symmetrisch zu 1.2 s, deshalb gehört zu beiden dieselbe Höhe.</p></li>
+    <li><b>Zeichnen</b>Vertikale Achse von etwa \(-10\) bis \(+10\,\mathrm{m}\), Punkte durch einen glatten Bogen verbinden.</li>
+  </ol>
+  <div class="res">Parabel: Start \((0;\,0)\), Scheitel \((1.2\,\mathrm{s};\,7.2\,\mathrm{m})\), Nulldurchgang \(2.4\,\mathrm{s}\), Ende \((3.0\,\mathrm{s};\,-9.0\,\mathrm{m})\)</div>
+  <div class="note">Stolperstein: Das Diagramm zeigt nicht die Flugbahn. Der Ball bewegt sich auf einer senkrechten Geraden, waagrecht ist die Zeit aufgetragen.</div>
+</section>
+
+<!-- ===================== AUFGABE 2 ===================== -->
+<section class="slide full" id="a2" data-t="Aufgabe 2: ganze Aufgabe" data-g="Aufgabe 2 · Kreisbewegung, Energie">
+  <div class="sh"><span class="tag">Aufgabe 2</span><span class="pts">11 Punkte</span><h2>Kreisbewegung, Energie</h2></div>
+  <div class="body two">
+    <div class="orig" style="font-size:17.5px">
+      <p>Kevin hält einen Turnschuh (Masse 0.40 kg) am Schuhbändel fest und schwingt ihn in einem vertikalen Kreis mit 0.80 m Radius herum (<i>Figur 4</i>).</p>
+      <p>a) Wir betrachten die Situation im tiefsten Punkt <strong>A</strong> der Kreisbahn (<i>Figur 5</i>). Der Turnschuh bewegt sich dort mit 6.5 m/s.</p>
+      <p class="sub2">a1) Wie gross ist die Gewichtskraft <b>F<sub>G</sub></b> des Turnschuhs (nur numerisch)? Zeichnen Sie <b>F<sub>G</sub></b> in <i>Figur 5</i> gut sichtbar ein (beachten Sie den Angriffspunkt), beschriftet mit <b>F<sub>G</sub></b>. <i>(1 P.)</i></p>
+      <p class="sub2">a2) Der Turnschuh bewegt sich auf einem Kreis. Begründen Sie, <u>weshalb</u> eine Zentripetalkraft wirken <u>muss</u>. <i>(1 P.)</i></p>
+      <p class="sub2">a3) Berechnen Sie numerisch die Grösse der Zentripetalkraft. <i>(1 P.)</i></p>
+      <p class="sub2">a4) Zeichnen Sie die Kraft von Kevin auf den Turnschuh gut sichtbar in <i>Figur 5</i> ein (beachten Sie den Angriffspunkt), beschriftet mit <b>F<sub>K</sub></b>. <i>(1 P.)</i></p>
+      <p class="sub2">a5) Erklären Sie <u>verbal</u>, wie in <i>Figur 5</i> die Zentripetalkraft entsteht. <i>(1 P.)</i></p>
+      <p class="sub2">a6) Berechnen Sie die Kraft <b>F<sub>K</sub></b> von Kevin auf den Turnschuh (nur numerisch) und begründen Sie Ihre Rechnung. <i>(1 P.)</i></p>
+      <p class="sub">b) <i>Figur 6</i> zeigt die Situation im Punkt <strong>B</strong> (vergl. <i>Figur 4</i>). Der Turnschuh bewegt sich mit 6.0 m/s. Wie gross ist die Kraft, die Kevin auf den Turnschuh ausüben muss (nur numerisch, aber mit Begründung)? <i>(2 P.)</i></p>
+      <p>c) Berechnen Sie numerisch die mechanische Energie des Turnschuhs</p>
+      <p class="sub2">c1) im Punkt <strong>A</strong> <i>(0.5 P.)</i></p><p class="sub2">c2) im Punkt <strong>B</strong> <i>(1 P.)</i></p>
+      <p class="sub2">c3) Vergleichen Sie die Resultate von c1) und c2) unter dem Aspekt der Energieerhaltung. Erklären Sie den überraschenden Befund. <i>(1.5 P.)</i></p>
+    </div>
+    <div class="R" data-auto="figA2"><p class="vcap">Figuren 4 bis 6, nachgezeichnet.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a2-a1" data-fig="fig5" data-t="2 a1" data-tag="Aufgabe 2 a1" data-p="1 P" data-h="Gewichtskraft des Turnschuhs" data-viz="k_a1" data-figcap="Figur 5 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Turnschuh, Masse 0.40 kg, Kreis mit 0.80 m Radius. Tiefster Punkt <strong>A</strong> (<i>Figur 5</i>), 6.5 m/s.</p>
+    <p>a1) Wie gross ist die Gewichtskraft <b>F<sub>G</sub></b> des Turnschuhs (nur numerisch)? Zeichnen Sie <b>F<sub>G</sub></b> in <i>Figur 5</i> gut sichtbar ein (beachten Sie den Angriffspunkt), beschriftet mit <b>F<sub>G</sub></b>. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Gewichtskraft hängt nur von Masse und Fallbeschleunigung ab, nicht von der Bewegung.</div>
+  <div class="tip"><b>Tipp 2:</b> Der Angriffspunkt der Gewichtskraft ist der Schwerpunkt.</div>
+  <ol class="steps">
+    <li><b>Formel und Werte</b>\(F_G=m\,g=0.40\,\mathrm{kg}\cdot 10\,\mathrm{\tfrac{m}{s^2}}=4.0\,\mathrm{N}\)
+      <p class="why">\(1\,\mathrm{kg\cdot m/s^2}=1\,\mathrm{N}\). Mit \(g=9.81\,\mathrm{m/s^2}\) wären es 3.9 N.</p></li>
+    <li><b>Zeichnen</b>Pfeil vom Schwerpunkt (Mitte des Turnschuhs) senkrecht nach unten, beschriftet mit \(F_G\)
+      <p class="why">Man darf sich die ganze Masse im Schwerpunkt vereinigt denken. Die Gewichtskraft zeigt immer zum Erdmittelpunkt, auch wenn der Schuh sich bewegt.</p></li>
+  </ol>
+  <div class="res">\(F_G=4.0\,\mathrm{N}\), im Schwerpunkt angreifend, senkrecht nach unten</div>
+</section>
+
+<section class="slide sub" id="a2-a2" data-t="2 a2" data-tag="Aufgabe 2 a2" data-p="1 P" data-h="Weshalb eine Zentripetalkraft?" data-viz="k_a2">
+  <div class="orig"><p class="ctx">Kevin schwingt den Turnschuh in einem vertikalen Kreis herum.</p>
+    <p>a2) Der Turnschuh bewegt sich auf einem Kreis. Begründen Sie, <u>weshalb</u> eine Zentripetalkraft wirken <u>muss</u>. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie würde sich der Turnschuh bewegen, wenn keine Kraft auf ihn wirkte (Trägheitsgesetz)?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Geschwindigkeit ist ein Vektor. Was ändert sich auf der Kreisbahn sicher, auch wenn der Betrag gleich bleibt?</div>
+  <ol class="steps">
+    <li><b>Trägheitsgesetz</b>Ohne resultierende Kraft würde sich der Turnschuh geradlinig und gleichförmig weiterbewegen, also tangential zum Kreis davonfliegen.</li>
+    <li><b>Kreisbahn</b>Auf dem Kreis ändert sich laufend die Richtung der Geschwindigkeit. Das ist eine Beschleunigung zum Kreismittelpunkt hin.
+      <p class="why">Beschleunigung ist jede Änderung des Geschwindigkeitsvektors, nicht nur ein Schneller- oder Langsamerwerden.</p></li>
+    <li><b>Kraftgesetz</b>Nach \(\vec F_{res}=m\,\vec a\) braucht es dafür eine Kraft, die zum Mittelpunkt zeigt: die Zentripetalkraft.</li>
+  </ol>
+  <div class="res">Die Geschwindigkeit ändert dauernd ihre Richtung, der Turnschuh ist also beschleunigt. Dazu ist eine Kraft zum Kreismittelpunkt nötig. Ohne sie flöge er geradeaus weiter.</div>
+</section>
+
+<section class="slide sub" id="a2-a3" data-t="2 a3" data-tag="Aufgabe 2 a3" data-p="1 P" data-h="Betrag der Zentripetalkraft" data-viz="k_a3">
+  <div class="orig"><p class="ctx">Masse 0.40 kg, Radius 0.80 m, Geschwindigkeit im tiefsten Punkt <strong>A</strong>: 6.5 m/s.</p>
+    <p>a3) Berechnen Sie numerisch die Grösse der Zentripetalkraft. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Zentripetalbeschleunigung: \(a_Z=\dfrac{v^2}{r}\).</div>
+  <ol class="steps">
+    <li><b>Formel</b>\(F_Z=m\,a_Z=\dfrac{m\,v^2}{r}\)
+      <p class="why">Kraftgesetz \(F=ma\) mit der Zentripetalbeschleunigung \(v^2/r\).</p></li>
+    <li><b>Werte einsetzen</b>\(F_Z=\dfrac{0.40\,\mathrm{kg}\cdot(6.5\,\mathrm{m/s})^2}{0.80\,\mathrm{m}}=\dfrac{0.40\cdot 42.25}{0.80}\,\mathrm{N}\approx 21.1\,\mathrm{N}\)
+      <p class="why">Einheiten: \(\mathrm{kg\cdot\tfrac{m^2}{s^2}\cdot\tfrac1m=kg\cdot\tfrac{m}{s^2}=N}\).</p></li>
+    <li><b>Runden</b>\(F_Z\approx 21\,\mathrm{N}\)
+      <p class="why">Alle Angaben haben zwei signifikante Stellen. Zum Weiterrechnen in a6) behält man den ungerundeten Wert.</p></li>
+  </ol>
+  <div class="res">\(F_Z\approx 21\,\mathrm{N}\)</div>
+</section>
+
+<section class="slide sub" id="a2-a4" data-fig="fig5" data-t="2 a4" data-tag="Aufgabe 2 a4" data-p="1 P" data-h="Kraft von Kevin einzeichnen" data-viz="k_a4" data-figcap="Figur 5 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Tiefster Punkt <strong>A</strong> der Kreisbahn (<i>Figur 5</i>).</p>
+    <p>a4) Zeichnen Sie die Kraft von Kevin auf den Turnschuh gut sichtbar in <i>Figur 5</i> ein (beachten Sie den Angriffspunkt), beschriftet mit <b>F<sub>K</sub></b>. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wo berührt das Schuhbändel den Turnschuh? Nur dort kann Kevins Kraft angreifen.</div>
+  <div class="tip"><b>Tipp 2:</b> Ein Faden kann nur ziehen, und zwar in seiner eigenen Richtung. Muss <b>F<sub>K</sub></b> länger oder kürzer sein als <b>F<sub>G</sub></b>?</div>
+  <ol class="steps">
+    <li><b>Angriffspunkt</b>Befestigungspunkt des Schuhbändels am Turnschuh
+      <p class="why">Kevin überträgt seine Kraft durch das Bändel. Sie wirkt dort, wo das Bändel am Schuh zieht, nicht im Schwerpunkt und nicht bei Kevins Hand.</p></li>
+    <li><b>Richtung</b>entlang des Bändels senkrecht nach oben, zum Kreismittelpunkt</li>
+    <li><b>Länge</b>deutlich länger als der Pfeil \(F_G\)
+      <p class="why">Die Resultierende muss nach oben zeigen, sonst gäbe es keine Kreisbahn. Aus a6) folgt später: \(F_K\) ist rund sechsmal so gross wie \(F_G\).</p></li>
+  </ol>
+  <div class="res">\(F_K\) greift am Befestigungspunkt des Bändels an, zeigt senkrecht nach oben und ist viel länger als \(F_G\).</div>
+</section>
+
+<section class="slide sub" id="a2-a5" data-fig="fig5" data-t="2 a5" data-tag="Aufgabe 2 a5" data-p="1 P" data-h="Wie die Zentripetalkraft entsteht" data-viz="k_a5" data-figcap="Figur 5 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Tiefster Punkt <strong>A</strong> der Kreisbahn (<i>Figur 5</i>).</p>
+    <p>a5) Erklären Sie <u>verbal</u>, wie in <i>Figur 5</i> die Zentripetalkraft entsteht. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Auf den Turnschuh wirken nur zwei Kräfte. Welche?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Zentripetalkraft ist keine dritte Kraft, sondern das Resultat der Kräfte, die schon da sind.</div>
+  <ol class="steps">
+    <li><b>Wirkende Kräfte</b>Auf den Turnschuh wirken die Kraft \(F_K\) von Kevin nach oben und die Gewichtskraft \(F_G\) nach unten.</li>
+    <li><b>Resultierende</b>\(F_K\) ist grösser als \(F_G\). Die Resultierende der beiden zeigt deshalb nach oben, zum Kreismittelpunkt.</li>
+    <li><b>Deutung</b>Diese Resultierende ist die Zentripetalkraft.
+      <p class="why">«Zentripetalkraft» bezeichnet eine Aufgabe, nicht eine neue Kraft. Wer sie zusätzlich zu \(F_K\) und \(F_G\) einzeichnet, zählt sie doppelt.</p></li>
+  </ol>
+  <div class="res">Die Zentripetalkraft ist die Resultierende aus der Kraft von Kevin (nach oben) und der kleineren Gewichtskraft (nach unten).</div>
+</section>
+
+<section class="slide sub" id="a2-a6" data-t="2 a6" data-tag="Aufgabe 2 a6" data-p="1 P" data-h="Kraft von Kevin im tiefsten Punkt" data-viz="k_a6">
+  <div class="orig"><p class="ctx">Tiefster Punkt <strong>A</strong>: \(F_G=4.0\,\mathrm{N}\) aus a1), \(F_Z\approx 21.1\,\mathrm{N}\) aus a3).</p>
+    <p>a6) Berechnen Sie die Kraft <b>F<sub>K</sub></b> von Kevin auf den Turnschuh (nur numerisch) und begründen Sie Ihre Rechnung. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Schreiben Sie auf, was in a5) steht: Zentripetalkraft gleich Resultierende.</div>
+  <ol class="steps">
+    <li><b>Begründung</b>Die Resultierende aus \(F_K\) (nach oben) und \(F_G\) (nach unten) ist die Zentripetalkraft: \({F_Z=F_K-F_G}\)</li>
+    <li><b>Nach F<sub>K</sub> auflösen</b>\(F_K=F_Z+F_G\)
+      <p class="why">Kevin muss im tiefsten Punkt zwei Dinge leisten: den Schuh tragen und ihn auf die Kreisbahn zwingen.</p></li>
+    <li><b>Werte einsetzen</b>\(F_K=21.1\,\mathrm{N}+4.0\,\mathrm{N}\approx 25\,\mathrm{N}\)</li>
+  </ol>
+  <div class="res">\(F_K=F_Z+F_G\approx 25\,\mathrm{N}\)</div>
+  <div class="note">Stolperstein: Im tiefsten Punkt wird die Gewichtskraft addiert, im höchsten Punkt würde sie subtrahiert.</div>
+</section>
+
+<section class="slide sub" id="a2-b" data-fig="fig6" data-t="2 b" data-tag="Aufgabe 2 b" data-p="2 P" data-h="Kraft von Kevin im Punkt B" data-viz="k_b" data-figcap="Figur 6 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Turnschuh, Masse 0.40 kg, Kreis mit 0.80 m Radius. <strong>B</strong> liegt auf der Höhe des Kreismittelpunkts.</p>
+    <p>b) <i>Figur 6</i> zeigt die Situation im Punkt <strong>B</strong> (vergl. <i>Figur 4</i>). Der Turnschuh bewegt sich mit 6.0 m/s. Wie gross ist die Kraft, die Kevin auf den Turnschuh ausüben muss (nur numerisch, aber mit Begründung)? <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> In welche Richtung zeigt in <strong>B</strong> die Zentripetalkraft, in welche die Gewichtskraft?</div>
+  <div class="tip"><b>Tipp 2:</b> Hat die Gewichtskraft in <strong>B</strong> eine Komponente zum Kreismittelpunkt hin?</div>
+  <ol class="steps">
+    <li><b>Richtungen</b>Die Zentripetalkraft zeigt in <strong>B</strong> waagrecht zum Kreismittelpunkt, die Gewichtskraft senkrecht nach unten.
+      <p class="why">Das Bändel ist in <strong>B</strong> waagrecht. Es kann nur in seiner Richtung ziehen, also waagrecht.</p></li>
+    <li><b>Folgerung</b>\(F_G\) steht senkrecht auf \(F_Z\) und trägt nichts zu ihr bei. Kevins Kraft allein ist die Zentripetalkraft: \(F_K=F_Z=\dfrac{m\,v^2}{r}\)
+      <p class="why">Die Gewichtskraft wirkt tangential. Sie verändert den Betrag der Geschwindigkeit, der Schuh wird beim Steigen langsamer.</p></li>
+    <li><b>Werte einsetzen</b>\(F_K=\dfrac{0.40\,\mathrm{kg}\cdot(6.0\,\mathrm{m/s})^2}{0.80\,\mathrm{m}}=18\,\mathrm{N}\)</li>
+  </ol>
+  <div class="res">\(F_K=F_Z=18\,\mathrm{N}\), waagrecht zum Kreismittelpunkt</div>
+  <div class="note">Kevin muss in <strong>B</strong> die Gewichtskraft nicht ausgleichen. \(\sqrt{18^2+4^2}\,\mathrm{N}\approx 18.4\,\mathrm{N}\) wäre die Resultierende aller Kräfte, nicht die Kraft von Kevin.</div>
+</section>
+
+<section class="slide sub" id="a2-c1" data-t="2 c1" data-tag="Aufgabe 2 c1" data-p="0.5 P" data-h="Mechanische Energie im Punkt A" data-viz="k_c1">
+  <div class="orig"><p class="ctx">Masse 0.40 kg, Geschwindigkeit in <strong>A</strong>: 6.5 m/s.</p>
+    <p>c) Berechnen Sie numerisch die mechanische Energie des Turnschuhs</p><p>c1) im Punkt <strong>A</strong> <i>(0.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Mechanische Energie ist kinetische plus potentielle Energie. Wo legen Sie die Höhe null fest?</div>
+  <ol class="steps">
+    <li><b>Höhe null festlegen</b>\(h=0\) im tiefsten Punkt <strong>A</strong>, also \(E_{pot,A}=0\)
+      <p class="why">Der Nullpunkt der potentiellen Energie ist frei wählbar. Er muss nur in c1), c2) und c3) derselbe sein.</p></li>
+    <li><b>Kinetische Energie</b>\(E_A=\tfrac12\,m\,v_A^2=\tfrac12\cdot 0.40\,\mathrm{kg}\cdot(6.5\,\mathrm{m/s})^2=8.45\,\mathrm{J}\)
+      <p class="why">\(1\,\mathrm{kg\cdot m^2/s^2}=1\,\mathrm{J}\).</p></li>
+  </ol>
+  <div class="res">\(E_A\approx 8.5\,\mathrm{J}\) (mit \(h=0\) in <strong>A</strong>)</div>
+</section>
+
+<section class="slide sub" id="a2-c2" data-t="2 c2" data-tag="Aufgabe 2 c2" data-p="1 P" data-h="Mechanische Energie im Punkt B" data-viz="k_c2">
+  <div class="orig"><p class="ctx">Masse 0.40 kg, Radius 0.80 m, Geschwindigkeit in <strong>B</strong>: 6.0 m/s. Höhe null im Punkt <strong>A</strong>.</p>
+    <p>c) Berechnen Sie numerisch die mechanische Energie des Turnschuhs</p><p>c2) im Punkt <strong>B</strong> <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie viel höher als <strong>A</strong> liegt <strong>B</strong>? Vergleichen Sie mit dem Kreismittelpunkt.</div>
+  <ol class="steps">
+    <li><b>Höhe von B</b>\(h_B=r=0.80\,\mathrm{m}\)
+      <p class="why"><strong>B</strong> liegt auf der Höhe des Mittelpunkts, <strong>A</strong> einen Radius darunter. Stolperstein: nicht den Durchmesser nehmen.</p></li>
+    <li><b>Formel</b>\(E_B=\tfrac12\,m\,v_B^2+m\,g\,r\)</li>
+    <li><b>Werte einsetzen</b>\(E_B=\tfrac12\cdot 0.40\,\mathrm{kg}\cdot(6.0\,\mathrm{\tfrac{m}{s}})^2+0.40\,\mathrm{kg}\cdot 10\,\mathrm{\tfrac{m}{s^2}}\cdot 0.80\,\mathrm{m}\)</li>
+    <li><b>Ausrechnen</b>\(E_B=7.2\,\mathrm{J}+3.2\,\mathrm{J}=10.4\,\mathrm{J}\approx 10\,\mathrm{J}\)</li>
+  </ol>
+  <div class="res">\(E_B=10.4\,\mathrm{J}\approx 10\,\mathrm{J}\)</div>
+</section>
+
+<section class="slide sub" id="a2-c3" data-t="2 c3" data-tag="Aufgabe 2 c3" data-p="1.5 P" data-h="Vergleich und Energieerhaltung" data-viz="k_c3">
+  <div class="orig"><p class="ctx">\(E_A=8.45\,\mathrm{J}\) aus c1), \(E_B=10.4\,\mathrm{J}\) aus c2).</p>
+    <p>c3) Vergleichen Sie die Resultate von c1) und c2) unter dem Aspekt der Energieerhaltung. Erklären Sie den überraschenden Befund. <i>(1.5 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Unter welcher Bedingung bleibt die mechanische Energie erhalten?</div>
+  <div class="tip"><b>Tipp 2:</b> Was macht Kevins Hand, während er den Schuh herumschwingt? Hält er sie ganz still?</div>
+  <ol class="steps">
+    <li><b>Vergleich</b>\(E_B-E_A=10.4\,\mathrm{J}-8.45\,\mathrm{J}\approx 2.0\,\mathrm{J}\): In <strong>B</strong> ist die mechanische Energie grösser als in <strong>A</strong>.</li>
+    <li><b>Warum das überrascht</b>In einem abgeschlossenen System ohne Reibung bliebe die mechanische Energie konstant. Der Schuh wäre dann in <strong>B</strong> nur etwa 5.1 m/s schnell.
+      <p class="why">\(v_B=\sqrt{v_A^2-2gr}=\sqrt{42.25-16}\,\mathrm{\tfrac ms}\approx 5.1\,\mathrm{\tfrac ms}\). Mit Luftwiderstand wäre es noch weniger.</p></li>
+    <li><b>Erklärung</b>Das System ist nicht abgeschlossen: Kevin führt dem Schuh Energie zu, indem er mit der Hand Arbeit verrichtet, rund 2 J von <strong>A</strong> bis <strong>B</strong>.
+      <p class="why">Bei ruhender Hand stünde die Bändelkraft immer senkrecht auf der Bahn und würde keine Arbeit verrichten. Kevin bewegt die Hand aber mit und zieht so auch ein wenig in Bewegungsrichtung.</p></li>
+  </ol>
+  <div class="res">Die mechanische Energie nimmt um rund 2 J zu. Das widerspricht der Energieerhaltung nicht: Kevin verrichtet Arbeit am Turnschuh, das System ist nicht abgeschlossen.</div>
+</section>
+
+<!-- ===================== AUFGABE 3 ===================== -->
+<section class="slide full" id="a3" data-t="Aufgabe 3: ganze Aufgabe" data-g="Aufgabe 3 · Hydrostatik">
+  <div class="sh"><span class="tag">Aufgabe 3</span><span class="pts">10 Punkte</span><h2>Hydrostatik</h2></div>
+  <div class="body two">
+    <div class="orig" style="font-size:18.5px">
+      <p>a) Bei einer Party am Swimmingpool lässt ein Gast sein Glas im Wasser schwimmen (<i>Figur 7</i>). Das Glas hat eine Bodenfläche von 35 cm<sup>2</sup> und taucht 8.0 cm tief ins Wasser ein. Im Glas befinden sich 1.3·10<sup>2</sup> cm<sup>3</sup> eines Getränks (ρ = 0.90 g/cm<sup>3</sup>).<br>Wie gross ist die Masse des Glases?</p>
+      <p class="sub2">a1) formal <i>(2 P.)</i></p><p class="sub2">a2) numerisch <i>(2 P.)</i></p>
+      <p>b) Man stellt ein Glasrohr auf eine Glasplatte (<i>Figur 8</i>) und giesst vorsichtig etwas Wasser ein - dieses läuft nicht aus!</p>
+      <p>Hat der untere Rand des Glasrohres diese Form [gerade abgeschnitten], kann man das Glasrohr bis oben mit Wasser füllen.</p>
+      <p>Hat er aber diese Form [unten abgeschrägt], läuft bei einer gewissen Höhe das Wasser aus.<br>Erklären Sie dieses Experiment. <i>(3 P.)</i></p>
+      <p>c) In einem Glas befindet sich ein Metallkolben (Masse 5.0·10<sup>2</sup> g). Er besteht aus einer Platte mit 60 cm<sup>2</sup> Fläche und einem vertikalen Rohr (<i>Figur 9</i>).<br>Der Kolben hebt sich, wenn man Wasser in das Rohr giesst.</p>
+      <p class="sub2">c1) Wieso hebt sich der Kolben (verbale Antwort)? <i>(1 P.)</i></p>
+      <p class="sub2">c2) Wie hoch (x = ?) steht das Wasser im Rohr (nur numerisch, aber mit Begründung)? <i>(2 P.)</i></p>
+    </div>
+    <div class="R" data-auto="figA3"><p class="vcap">Figuren 7 bis 9, nachgezeichnet. In eckigen Klammern: Randformen, im Original gezeichnet.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a3-a1" data-fig="fig7" data-t="3 a1" data-tag="Aufgabe 3 a1" data-p="2 P" data-h="Schwimmendes Glas, formal" data-viz="h_a1" data-figcap="Figur 7 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig" style="font-size:18.5px"><p>a) Bei einer Party am Swimmingpool lässt ein Gast sein Glas im Wasser schwimmen (<i>Figur 7</i>). Das Glas hat eine Bodenfläche von 35 cm<sup>2</sup> und taucht 8.0 cm tief ins Wasser ein. Im Glas befinden sich 1.3·10<sup>2</sup> cm<sup>3</sup> eines Getränks (ρ = 0.90 g/cm<sup>3</sup>). Wie gross ist die Masse des Glases?</p><p>a1) formal <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Das Glas schwimmt in Ruhe. Was gilt dann für die Kräfte?</div>
+  <div class="tip"><b>Tipp 2:</b> Auftriebskraft gleich Gewichtskraft des verdrängten Wassers. Nach unten zieht nicht nur das Glas, sondern auch das Getränk.</div>
+  <ol class="steps">
+    <li><b>Kräftegleichgewicht</b>\(F_A=F_{G,Glas}+F_{G,Getr\ddot ank}\)
+      <p class="why">Ein ruhender Körper hat die Resultierende null. Glas und Getränk bilden zusammen den schwimmenden Körper.</p></li>
+    <li><b>Kräfte ausschreiben</b>\(\rho_W\,A\,d\,g=m\,g+\rho_G\,V\,g\)
+      <p class="why">Verdrängtes Wasservolumen: Bodenfläche \(A\) mal Eintauchtiefe \(d\). Archimedes: \(F_A=\rho_W\,V_{verdr}\,g\). \(V\) und \(\rho_G\) gehören zum Getränk, \(\rho_W\) zum Wasser.</p></li>
+    <li><b>Durch g dividieren und auflösen</b>\(m=\rho_W\,A\,d-\rho_G\,V\)
+      <p class="why">\(g\) kürzt sich weg. Das Glas schwämme auf dem Mond genau gleich tief.</p></li>
+  </ol>
+  <div class="res">\(m=\rho_W\,A\,d-\rho_G\,V\)</div>
+  <div class="note">Vereinfachung: Das Glas ist ein Zylinder oder Quader, seine Aussenfläche unten ist die Bodenfläche \(A\).</div>
+</section>
+
+<section class="slide sub" id="a3-a2" data-fig="fig7" data-t="3 a2" data-tag="Aufgabe 3 a2" data-p="2 P" data-h="Schwimmendes Glas, numerisch" data-viz="h_a2" data-figcap="Figur 7 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Bodenfläche 35 cm<sup>2</sup>, Eintauchtiefe 8.0 cm, 1.3·10<sup>2</sup> cm<sup>3</sup> Getränk (ρ = 0.90 g/cm<sup>3</sup>).</p>
+    <p>Wie gross ist die Masse des Glases?</p><p>a2) numerisch <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Rechnen Sie durchgehend in cm und g. Die Dichte von Wasser ist \(1.0\,\mathrm{g/cm^3}\).</div>
+  <ol class="steps">
+    <li><b>Masse des verdrängten Wassers</b>\(\rho_W\,A\,d=1.0\,\mathrm{\tfrac{g}{cm^3}}\cdot 35\,\mathrm{cm^2}\cdot 8.0\,\mathrm{cm}=280\,\mathrm{g}\)
+      <p class="why">So viel wiegen Glas und Getränk zusammen.</p></li>
+    <li><b>Masse des Getränks</b>\(\rho_G\,V=0.90\,\mathrm{\tfrac{g}{cm^3}}\cdot 1.3\cdot 10^2\,\mathrm{cm^3}=117\,\mathrm{g}\)</li>
+    <li><b>Masse des Glases</b>\(m=280\,\mathrm{g}-117\,\mathrm{g}=163\,\mathrm{g}\approx 1.6\cdot 10^2\,\mathrm{g}\)
+      <p class="why">Alle Angaben haben zwei signifikante Stellen, deshalb wird am Schluss auf zwei Stellen gerundet.</p></li>
+  </ol>
+  <div class="res">\(m=163\,\mathrm{g}\approx 1.6\cdot 10^2\,\mathrm{g}=0.16\,\mathrm{kg}\)</div>
+</section>
+
+<section class="slide sub" id="a3-b" data-fig="fig8" data-t="3 b" data-tag="Aufgabe 3 b" data-p="3 P" data-h="Glasrohr auf der Glasplatte" data-viz="h_b" data-figcap="Figur 8 und die beiden Formen des unteren Randes, nachgezeichnet. Links vom Rand ist innen (Wasser).">
+  <div class="orig" style="font-size:17.8px"><p>b) Man stellt ein Glasrohr auf eine Glasplatte (<i>Figur 8</i>) und giesst vorsichtig etwas Wasser ein - dieses läuft nicht aus!</p>
+    <p>Hat der untere Rand des Glasrohres diese Form [gerade abgeschnitten], kann man das Glasrohr bis oben mit Wasser füllen. Hat er aber diese Form [unten abgeschrägt], läuft bei einer gewissen Höhe das Wasser aus. Erklären Sie dieses Experiment. <i>(3 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Druck im Wasser wirkt immer senkrecht auf die Begrenzungsfläche. In welche Richtung drückt das Wasser auf das Rohr?</div>
+  <div class="tip"><b>Tipp 2:</b> Wie wächst der Druck am Boden, wenn man Wasser nachfüllt?</div>
+  <ol class="steps">
+    <li><b>Druck</b>Der Druck wächst mit der Wasserhöhe, \(p=\rho\,g\,h\), und wirkt senkrecht auf jede Fläche.</li>
+    <li><b>Gerader Rand</b>Das Wasser drückt nur waagrecht auf die Wand. Das Gewicht des Rohrs presst den Rand auf die Platte: Es bleibt dicht, bis oben.
+      <p class="why">Die Flächen liegen satt aufeinander, zwischen Rand und Platte gelangt praktisch kein Wasser. Deshalb gibt es keine Kraft nach oben.</p></li>
+    <li><b>Abgeschrägter Rand</b>Unter der Schräge drückt das Wasser auch nach oben. Wird diese Kraft mit steigender Höhe grösser als das Gewicht, hebt sich das Rohr und das Wasser läuft aus.
+      <p class="why">Bedingung: \(\rho\,g\,h\cdot A_\perp=F_{G,Rohr}\), wobei \(A_\perp\) die von oben gesehene Fläche der Schräge ist (genähert, wenn die Schräge niedrig ist gegen \(h\)).</p></li>
+  </ol>
+  <div class="res">Nur an der Schräge drückt das Wasser auch nach oben. Diese Kraft wächst mit der Wasserhöhe und hebt das Rohr schliesslich an.</div>
+  <div class="note">Bei einem überall gleich dicken Glasrohr reicht diese Kraft nie aus: Glas ist rund 2.5-mal so dicht wie Wasser, und die Schräge ist höchstens so breit wie die Wand. Das Rohr muss oben dünnwandiger sein als am unteren Rand.</div>
+</section>
+
+<section class="slide sub" id="a3-c1" data-fig="fig9" data-t="3 c1" data-tag="Aufgabe 3 c1" data-p="1 P" data-h="Warum sich der Kolben hebt" data-viz="h_c1" data-figcap="Figur 9 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p>c) In einem Glas befindet sich ein Metallkolben (Masse 5.0·10<sup>2</sup> g). Er besteht aus einer Platte mit 60 cm<sup>2</sup> Fläche und einem vertikalen Rohr (<i>Figur 9</i>).<br>Der Kolben hebt sich, wenn man Wasser in das Rohr giesst.</p>
+    <p>c1) Wieso hebt sich der Kolben (verbale Antwort)? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Das Wasser unter der Platte ist mit dem Wasser im Rohr verbunden. Welcher Druck herrscht dort?</div>
+  <ol class="steps">
+    <li><b>Druck unter der Platte</b>Die Wassersäule im Rohr erzeugt im Wasser unter der Platte einen Überdruck.
+      <p class="why">Der Schweredruck hängt nur von der Höhe der Wassersäule ab, nicht von ihrem Querschnitt. Er wirkt in alle Richtungen, also auch nach oben auf die Platte.</p></li>
+    <li><b>Kraft nach oben</b>Dieser Druck drückt von unten auf die ganze Plattenfläche. Wird die Kraft so gross wie die Gewichtskraft des Kolbens, hebt er sich.
+      <p class="why">Von oben und im Rohr wirkt überall derselbe Luftdruck. Seine Wirkung hebt sich auf, es zählt nur der Überdruck des Wassers.</p></li>
+  </ol>
+  <div class="res">Die Wassersäule im Rohr erzeugt unter der Platte einen Überdruck. Die Druckkraft auf die Platte überwindet die Gewichtskraft des Kolbens.</div>
+</section>
+
+<section class="slide sub" id="a3-c2" data-fig="fig9" data-t="3 c2" data-tag="Aufgabe 3 c2" data-p="2 P" data-h="Wasserhöhe im Rohr" data-viz="h_c2" data-figcap="Figur 9 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Metallkolben: Masse 5.0·10<sup>2</sup> g, Platte mit 60 cm<sup>2</sup> Fläche und vertikales Rohr (<i>Figur 9</i>).</p>
+    <p>c2) Wie hoch (x = ?) steht das Wasser im Rohr (nur numerisch, aber mit Begründung)? <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Der gehobene Kolben ruht. Druckkraft von unten und Gewichtskraft sind gleich gross.</div>
+  <div class="tip"><b>Tipp 2:</b> Druck unter der Platte: \(p=\rho_W\,g\,x\), Kraft: \(F=p\,A\).</div>
+  <ol class="steps">
+    <li><b>Begründung: Gleichgewicht</b>\(p\cdot A=F_G\;\Rightarrow\;\rho_W\,g\,x\cdot A=m\,g\)
+      <p class="why">Der Kolben schwebt auf dem Wasser und ruht: Die Kräfte heben sich auf. \(x\) wird von der Unterseite der Platte an gemessen, denn dort wirkt der Druck. Reibung am Glas ist vernachlässigt.</p></li>
+    <li><b>Nach x auflösen</b>\(x=\dfrac{m}{\rho_W\,A}\)</li>
+    <li><b>Werte einsetzen</b>\(x=\dfrac{5.0\cdot 10^2\,\mathrm{g}}{1.0\,\mathrm{g/cm^3}\cdot 60\,\mathrm{cm^2}}\approx 8.3\,\mathrm{cm}\)</li>
+  </ol>
+  <div class="res">\(x\approx 8.3\,\mathrm{cm}\)</div>
+  <div class="alt"><b>Zweiter Weg über den Druck:</b> \(p=\dfrac{F_G}{A}=\dfrac{5.0\,\mathrm{N}}{60\cdot 10^{-4}\,\mathrm{m^2}}\approx 833\,\mathrm{Pa}\), dann \(x=\dfrac{p}{\rho_W\,g}\approx 0.083\,\mathrm{m}\)</div>
+  <div class="note">Giesst man mehr Wasser ein, bleibt \(x\) gleich: Der Kolben steigt höher. Versehen im Schlüssel: Dort liest man 0.83 cm (erste Ziffer überschrieben). Seine Rechnung ergibt aber 0.083 m, also 8.3 cm.</div>
+</section>
+
+<!-- ===================== AUFGABE 4 ===================== -->
+<section class="slide full" id="a4" data-t="Aufgabe 4: ganze Aufgabe" data-g="Aufgabe 4 · Wärmelehre">
+  <div class="sh"><span class="tag">Aufgabe 4</span><span class="pts">9 Punkte</span><h2>Wärmelehre</h2></div>
+  <div class="body two">
+    <div class="orig" style="font-size:19px">
+      <p>Um Getränke wie Weisswein etwas abzukühlen (ohne sie mit Eiswürfeln zu verwässern) gibt es <b>Weinkühler</b>. Ein solcher (<i>Figur10</i>) besteht aus einem Edelstahl-Stab mit einem Kunststoffgriff und wird im Tiefkühlfach bei -18 °C gelagert.</p>
+      <p class="sub">a) Beim Herausnehmen fühlt sich der Griff weniger kalt an als der Stab. Erklären Sie dieses Phänomen. Welche Art des Wärmetransports spielt dabei die entscheidende Rolle? Begründen Sie Ihre Antwort. <i>(2 P.)</i></p>
+      <p>b) Der Edelstahlteil des Weinkühlers hat die Masse 0.60 kg.</p>
+      <p class="sub2">b1) Wie gross ist sein Volumen (nur numerisch)? [ρ = 7.9·10<sup>3</sup> kg/m<sup>3</sup>] <i>(1 P.)</i></p>
+      <p class="sub2">b2) Wie und um wieviel ändert sich sein Volumen, wenn er von 20 °C auf -18 °C abgekühlt wird (nur numerisch)? [α = 16·10<sup>-6</sup> 1/K] <i>(1 P.)</i></p>
+      <p>c) Der Edelstahl-Stab (Temperatur -18 °C) wird ohne den Kunststoffgriff in einen grossen Behälter mit Wasser von 0 °C gelegt. [c<sub>Stahl</sub> = 0.51 kJ/kgK]</p>
+      <p class="sub2">c1) Beschreiben Sie detailliert (nur verbal), was in der Folge geschieht und fertigen Sie eine Skizze an, die den Endzustand darstellt. <i>(2 P.)</i></p>
+      <p class="sub2">c2) Berechnen Sie den Endzustand formal. <i>(2P.)</i></p>
+      <p class="sub2">c3) Berechnen Sie den Endzustand numerisch. <i>(1 P.)</i></p>
+    </div>
+    <div class="R" data-auto="figA4"><p class="vcap">Figur 10, nachgezeichnet.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a4-a" data-t="4 a" data-tag="Aufgabe 4 a" data-p="2 P" data-h="Griff und Stab fühlen sich verschieden an" data-viz="t_a">
+  <div class="orig"><p class="ctx">Ein Weinkühler besteht aus einem Edelstahl-Stab mit einem Kunststoffgriff und wird im Tiefkühlfach bei -18 °C gelagert.</p>
+    <p>a) Beim Herausnehmen fühlt sich der Griff weniger kalt an als der Stab. Erklären Sie dieses Phänomen. Welche Art des Wärmetransports spielt dabei die entscheidende Rolle? Begründen Sie Ihre Antwort. <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Temperaturen haben Griff und Stab, wenn sie aus dem Tiefkühlfach kommen?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Haut misst keine Temperatur des Gegenstands. Sie spürt, wie rasch sie selbst abkühlt.</div>
+  <ol class="steps">
+    <li><b>Gleiche Temperatur</b>Griff und Stab lagen lange im Tiefkühlfach. Beide sind gleich kalt, nämlich −18 °C.</li>
+    <li><b>Wärmestrom aus der Hand</b>Bei der Berührung fliesst Wärme von der warmen Hand in den kalten Körper. Die Haut kühlt umso schneller ab, je mehr Wärme pro Zeit abfliesst.</li>
+    <li><b>Art des Wärmetransports</b>Entscheidend ist die Wärmeleitung.
+      <p class="why">Hand und Körper berühren sich direkt, der Transport geschieht im festen Material. Konvektion braucht ein strömendes Medium, und die Wärmestrahlung ist bei diesen Temperaturen viel schwächer.</p></li>
+    <li><b>Materialunterschied</b>Edelstahl leitet viel besser. Er führt die Wärme rasch ins Innere, die Haut kühlt stark ab. Beim Kunststoff wird die Oberfläche rasch wärmer.
+      <p class="why">Typische Wärmeleitfähigkeiten: Edelstahl rund \(15\,\mathrm{W/(m\cdot K)}\), Kunststoff rund \(0.2\,\mathrm{W/(m\cdot K)}\).</p></li>
+  </ol>
+  <div class="res">Beide sind gleich kalt, aber der Stahl entzieht der Hand durch Wärmeleitung viel mehr Wärme pro Zeit. Deshalb fühlt er sich kälter an.</div>
+</section>
+
+<section class="slide sub" id="a4-b1" data-t="4 b1" data-tag="Aufgabe 4 b1" data-p="1 P" data-h="Volumen des Stabs" data-viz="t_b1">
+  <div class="orig"><p class="ctx">b) Der Edelstahlteil des Weinkühlers hat die Masse 0.60 kg.</p>
+    <p>b1) Wie gross ist sein Volumen (nur numerisch)? [ρ = 7.9·10<sup>3</sup> kg/m<sup>3</sup>] <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Dichte ist Masse pro Volumen: \(\rho=\dfrac mV\).</div>
+  <ol class="steps">
+    <li><b>Formel umstellen</b>\(\rho=\dfrac{m}{V}\;\Rightarrow\;V=\dfrac{m}{\rho}\)</li>
+    <li><b>Werte einsetzen</b>\(V=\dfrac{0.60\,\mathrm{kg}}{7.9\cdot 10^3\,\mathrm{kg/m^3}}\approx 7.6\cdot 10^{-5}\,\mathrm{m^3}\)</li>
+    <li><b>Anschauliche Einheit</b>\(V\approx 7.6\cdot 10^{-5}\cdot 10^6\,\mathrm{cm^3}=76\,\mathrm{cm^3}\)
+      <p class="why">\(1\,\mathrm{m^3}=(100\,\mathrm{cm})^3=10^6\,\mathrm{cm^3}\). Stolperstein: Der Faktor ist nicht 100.</p></li>
+  </ol>
+  <div class="res">\(V\approx 7.6\cdot 10^{-5}\,\mathrm{m^3}=76\,\mathrm{cm^3}\)</div>
+</section>
+
+<section class="slide sub" id="a4-b2" data-t="4 b2" data-tag="Aufgabe 4 b2" data-p="1 P" data-h="Volumenänderung beim Abkühlen" data-viz="t_b2">
+  <div class="orig"><p class="ctx">Edelstahlteil: Masse 0.60 kg, \(V\approx 7.59\cdot 10^{-5}\,\mathrm{m^3}\) aus b1).</p>
+    <p>b2) Wie und um wieviel ändert sich sein Volumen, wenn er von 20 °C auf -18 °C abgekühlt wird (nur numerisch)? [α = 16·10<sup>-6</sup> 1/K] <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> \(\alpha\) ist der <i>Längen</i>ausdehnungskoeffizient. Ein Körper dehnt sich aber in drei Richtungen aus.</div>
+  <div class="tip"><b>Tipp 2:</b> \(\Delta V=\gamma\,V_0\,\Delta T\) mit \(\gamma\approx 3\alpha\).</div>
+  <ol class="steps">
+    <li><b>Temperaturänderung</b>\(\Delta T=-18\,\mathrm{^\circ C}-20\,\mathrm{^\circ C}=-38\,\mathrm{K}\)
+      <p class="why">Endwert minus Anfangswert. Temperaturdifferenzen sind in °C und K gleich gross.</p></li>
+    <li><b>Formel</b>\(\Delta V=3\alpha\,V_0\,\Delta T\)
+      <p class="why">Jede der drei Kanten ändert sich um den Bruchteil \(\alpha\Delta T\). Für kleine Änderungen addieren sich die drei Beiträge.</p></li>
+    <li><b>Werte einsetzen</b>\(\Delta V=3\cdot 16\cdot 10^{-6}\,\mathrm{\tfrac1K}\cdot 7.59\cdot 10^{-5}\,\mathrm{m^3}\cdot(-38\,\mathrm{K})\approx-1.4\cdot 10^{-7}\,\mathrm{m^3}\)</li>
+  </ol>
+  <div class="res">Das Volumen nimmt um \(1.4\cdot 10^{-7}\,\mathrm{m^3}=0.14\,\mathrm{cm^3}\) ab (rund 0.2 %).</div>
+  <div class="note">Ohne den Faktor 3 erhielte man \(0.046\,\mathrm{cm^3}\). Das wäre falsch, weil \(\alpha\) nur für eine Länge gilt.</div>
+</section>
+
+<section class="slide sub" id="a4-c1" data-t="4 c1" data-tag="Aufgabe 4 c1" data-p="2 P" data-h="Was im Wasser geschieht" data-viz="t_c1">
+  <div class="orig"><p>c) Der Edelstahl-Stab (Temperatur -18 °C) wird ohne den Kunststoffgriff in einen grossen Behälter mit Wasser von 0 °C gelegt. [c<sub>Stahl</sub> = 0.51 kJ/kgK]</p>
+    <p>c1) Beschreiben Sie detailliert (nur verbal), was in der Folge geschieht und fertigen Sie eine Skizze an, die den Endzustand darstellt. <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> In welche Richtung fliesst die Wärme? Was geschieht mit Wasser von 0 °C, wenn man ihm Wärme entzieht?</div>
+  <div class="tip"><b>Tipp 2:</b> Wann hört der Vorgang auf?</div>
+  <ol class="steps">
+    <li><b>Wärmefluss</b>Der Stab ist kälter als das Wasser. Wärme fliesst vom Wasser in den Stab, er erwärmt sich.</li>
+    <li><b>Wasser gefriert</b>Das Wasser hat bereits 0 °C. Verliert es Wärme, wird es nicht kälter, sondern gefriert: Um den Stab bildet sich eine Eisschicht.
+      <p class="why">Beim Erstarren gibt Wasser die Schmelzwärme ab, seine Temperatur bleibt dabei 0 °C. Diese Wärme erwärmt den Stab.</p></li>
+    <li><b>Endzustand</b>Hat der Stab 0 °C erreicht, fliesst keine Wärme mehr. Das Eis wächst nicht weiter und schmilzt auch nicht.
+      <p class="why">Stab, Eis und Wasser haben alle 0 °C, das thermische Gleichgewicht ist erreicht. «Grosser Behälter» heisst: Es bleibt flüssiges Wasser übrig.</p></li>
+    <li><b>Skizze</b>Stab im Wasser, rundum von einer Eisschicht eingehüllt, alles bei 0 °C (siehe Visualisierung).</li>
+  </ol>
+  <div class="res">Der Stab erwärmt sich auf 0 °C. Dabei gefriert Wasser an seiner Oberfläche. Am Ende steckt er in einem Eismantel; Stab, Eis und Wasser haben 0 °C.</div>
+</section>
+
+<section class="slide sub" id="a4-c2" data-t="4 c2" data-tag="Aufgabe 4 c2" data-p="2 P" data-h="Endzustand, formal" data-viz="t_c2">
+  <div class="orig"><p class="ctx">Edelstahl-Stab, 0.60 kg, -18 °C, in einem grossen Behälter mit Wasser von 0 °C. [c<sub>Stahl</sub> = 0.51 kJ/kgK]</p>
+    <p>c2) Berechnen Sie den Endzustand formal. <i>(2P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Endtemperatur kennen Sie schon. Welche Grösse des Endzustands ist noch unbekannt?</div>
+  <div class="tip"><b>Tipp 2:</b> Energieerhaltung: Der Stab nimmt genau so viel Wärme auf, wie das gefrierende Wasser abgibt.</div>
+  <ol class="steps">
+    <li><b>Gesuchte Grösse</b>Die Endtemperatur ist 0 °C. Gesucht ist die Masse \(m_E\) des gebildeten Eises.</li>
+    <li><b>Wärmebilanz</b>\(Q_{auf}=Q_{ab}\)
+      <p class="why">Der Austausch mit der Umgebung des Behälters wird vernachlässigt.</p></li>
+    <li><b>Terme einsetzen</b>\(c_{St}\,m_{St}\,\Delta T=m_E\,L_f\qquad\text{mit }\;\Delta T=0\,\mathrm{^\circ C}-\vartheta_{St}\)
+      <p class="why">Links Erwärmung des Stahls, rechts Erstarren ohne Temperaturänderung. \(L_f\) ist die spezifische Schmelzwärme von Eis; beim Erstarren wird sie frei.</p></li>
+    <li><b>Nach der Eismasse auflösen</b>\(m_E=\dfrac{c_{St}\,m_{St}\,\Delta T}{L_f}\)</li>
+  </ol>
+  <div class="res">\(m_E=\dfrac{c_{St}\,m_{St}\,\Delta T}{L_f}\), Endtemperatur 0 °C</div>
+</section>
+
+<section class="slide sub" id="a4-c3" data-t="4 c3" data-tag="Aufgabe 4 c3" data-p="1 P" data-h="Endzustand, numerisch" data-viz="t_c3">
+  <div class="orig"><p class="ctx">Edelstahl-Stab, 0.60 kg, -18 °C, in einem grossen Behälter mit Wasser von 0 °C. [c<sub>Stahl</sub> = 0.51 kJ/kgK]</p>
+    <p>c3) Berechnen Sie den Endzustand numerisch. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Aus der Formelsammlung: \(L_f=3.338\cdot 10^5\,\mathrm{J/kg}=333.8\,\mathrm{kJ/kg}\). Rechnen Sie Zähler und Nenner in kJ.</div>
+  <ol class="steps">
+    <li><b>Aufgenommene Wärme</b>\(Q=c_{St}\,m_{St}\,\Delta T=0.51\,\mathrm{\tfrac{kJ}{kg\cdot K}}\cdot 0.60\,\mathrm{kg}\cdot 18\,\mathrm{K}=5.508\,\mathrm{kJ}\)</li>
+    <li><b>Masse des Eises</b>\(m_E=\dfrac{Q}{L_f}=\dfrac{5.508\,\mathrm{kJ}}{333.8\,\mathrm{kJ/kg}}\approx 0.0165\,\mathrm{kg}\)
+      <p class="why">\(L_f=3.338\cdot 10^5\,\mathrm{J/kg}\) ist die spezifische Schmelzwärme von Eis aus der Formelsammlung.</p></li>
+    <li><b>Endzustand</b>rund 17 g Eis um den Stab, alles bei 0 °C</li>
+  </ol>
+  <div class="res">\(m_E\approx 0.017\,\mathrm{kg}=17\,\mathrm{g}\) Eis, Endtemperatur 0 °C</div>
+  <div class="note">Der Wert 16.5 g liegt genau an der Rundungsgrenze. Mit \(L_f=334\,\mathrm{kJ/kg}\) erhält man 16.49 g, also gerundet 16 g. Beide Angaben sind in Ordnung.</div>
+</section>
+
+<!-- ===================== AUFGABE 5 ===================== -->
+<section class="slide full" id="a5" data-t="Aufgabe 5: ganze Aufgabe" data-g="Aufgabe 5 · Elektrische Schaltung">
+  <div class="sh"><span class="tag">Aufgabe 5</span><span class="pts">9 Punkte</span><h2>Elektrische Schaltung</h2></div>
+  <div class="body two">
+    <div class="orig" style="font-size:17.4px">
+      <p>Im Winter ist beim Sitzen im Freien ein <b>heizbares Sitzkissen</b> sehr angenehm. Eine aufladbare Batterie sorgt dabei für die nötige Energie.<br>Ein solches Heizkissen enthält zwei elektrische Widerstände von 24 Ω, bzw. 12 Ω. <i>Figur 11</i> zeigt die verwendete Schaltung, die an eine 15-V-Batterie angeschlossen wird. Es werden zwei Schalter S<sub>1</sub> und S<sub>2</sub> verwendet, die jeweils ‘oben’ oder ‘unten’ sein können.</p>
+      <p>Es genügt, wenn Sie die nachfolgenden Rechnungen <u>nur numerisch</u> ausführen.</p>
+      <p class="sub">a) Wie gross ist die in <i>Figur 11</i> produzierte Leistung? Begründen Sie Ihre Rechnung. <i>(2 P.)</i></p>
+      <p class="sub">b) Nun wird Schalter S<sub>2</sub> nach unten gestellt. Wie gross ist die jetzt produzierte Leistung? <i>(1 P.)</i></p>
+      <p class="sub">c) Wie gross ist die Leistung in der Situation ‘S<sub>1</sub> unten’ und ‘S<sub>2</sub> oben’? <i>(1 P.)</i></p>
+      <p class="sub">d) Betrachten Sie die vierte mögliche Stellung der Schalter. Zu welchem Ergebnis kommen Sie (mit Begründung)? <i>(1 P.)</i></p>
+      <p class="sub">e) Die angeschlossene 15-V-Batterie hat die Energie 54 kJ gespeichert. Wie lange kann damit das Sitzkissen mit der in <i>Figur 11</i> gezeigten Schaltung (Aufgabe a)) betrieben werden? Geben Sie das Resultat in Stunden an.<br>Hinweis: Falls Sie Aufgabe a) nicht gelöst haben, verwenden Sie stattdessen den Wert 8.0 W. <i>(1 P.)</i></p>
+      <p class="sub">f) Ein Käufer ist mit der Leistung des Sitzkissens nicht zufrieden und überlegt sich, die beiden Widerstände von 24 Ω, bzw. 12 Ω anders zu verdrahten, um so eine höhere Leistung zu erzeugen. Skizzieren Sie eine Schaltung mit der 15-V-Batterie und den beiden Widerständen (mit den korrekten Schaltzeichen), sodass die maximal mögliche Leistung erzeugt wird. Begründen Sie Ihre Lösung. Wie gross ist die dann die Leistung? <i>(3 P.)</i></p>
+    </div>
+    <div class="R" data-auto="fig11"><p class="vcap">Figur 11, nachgezeichnet. Beide Schalter stehen ‘oben’; gestrichelt ihr Weg nach ‘unten’.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a5-a" data-fig="fig11" data-t="5 a" data-tag="Aufgabe 5 a" data-p="2 P" data-h="Leistung in Figur 11" data-viz="e_a" data-figcap="Figur 11 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Zwei Widerstände von 24 Ω, bzw. 12 Ω, 15-V-Batterie, Schalter S<sub>1</sub> und S<sub>2</sub> beide ‘oben’ (<i>Figur 11</i>).</p>
+    <p>a) Wie gross ist die in <i>Figur 11</i> produzierte Leistung? Begründen Sie Ihre Rechnung. <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Verfolgen Sie den Weg des Stroms vom linken zum rechten Anschluss. Durch welchen Widerstand gibt es einen geschlossenen Weg?</div>
+  <div class="tip"><b>Tipp 2:</b> \(P=U\,I\) und \(I=\dfrac UR\).</div>
+  <ol class="steps">
+    <li><b>Begründung: Weg des Stroms</b>Von S<sub>1</sub> (oben) führt nur der Weg durch den Widerstand 24 Ω zu S<sub>2</sub> (oben). Durch den Widerstand 12 Ω fliesst kein Strom.
+      <p class="why">Das rechte Ende des 12-Ω-Widerstands ist nur mit den beiden unteren Kontakten verbunden. Diese sind offen, der Weg ist dort unterbrochen.</p></li>
+    <li><b>Formel</b>\(P=U\,I=U\cdot\dfrac UR=\dfrac{U^2}{R}\)
+      <p class="why">Am 24-Ω-Widerstand liegt die ganze Batteriespannung.</p></li>
+    <li><b>Werte einsetzen</b>\(P=\dfrac{(15\,\mathrm{V})^2}{24\,\Omega}=9.375\,\mathrm{W}\approx 9.4\,\mathrm{W}\)</li>
+  </ol>
+  <div class="res">\(P\approx 9.4\,\mathrm{W}\), nur der Widerstand 24 Ω heizt</div>
+  <div class="note">Versehen im Schlüssel: Die verlangte Begründung fehlt, dort steht nur die Rechnung.</div>
+</section>
+
+<section class="slide sub" id="a5-b" data-fig="fig11" data-t="5 b" data-tag="Aufgabe 5 b" data-p="1 P" data-h="S<sub>2</sub> nach unten" data-viz="e_b" data-figcap="Figur 11 aus der Aufgabe, nachgezeichnet (Stellung von a).">
+  <div class="orig"><p class="ctx">Widerstände 24 Ω und 12 Ω, 15-V-Batterie. Ausgangslage: S<sub>1</sub> und S<sub>2</sub> ‘oben’ (<i>Figur 11</i>).</p>
+    <p>b) Nun wird Schalter S<sub>2</sub> nach unten gestellt. Wie gross ist die jetzt produzierte Leistung? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welcher Widerstand liegt jetzt zwischen S<sub>1</sub> (oben) und S<sub>2</sub> (unten)?</div>
+  <ol class="steps">
+    <li><b>Weg des Stroms</b>S<sub>1</sub> oben, S<sub>2</sub> unten: Der Strom fliesst nur durch den Widerstand 12 Ω.
+      <p class="why">Das rechte Ende des 24-Ω-Widerstands führt zum oberen Kontakt von S<sub>2</sub>. Dieser ist jetzt offen.</p></li>
+    <li><b>Leistung</b>\(P=\dfrac{U^2}{R}=\dfrac{(15\,\mathrm{V})^2}{12\,\Omega}=18.75\,\mathrm{W}\approx 19\,\mathrm{W}\)
+      <p class="why">Halber Widerstand bei gleicher Spannung: doppelter Strom, doppelte Leistung.</p></li>
+  </ol>
+  <div class="res">\(P\approx 19\,\mathrm{W}\)</div>
+</section>
+
+<section class="slide sub" id="a5-c" data-fig="fig11" data-t="5 c" data-tag="Aufgabe 5 c" data-p="1 P" data-h="S<sub>1</sub> unten, S<sub>2</sub> oben" data-viz="e_c" data-figcap="Figur 11 aus der Aufgabe, nachgezeichnet (Stellung von a).">
+  <div class="orig"><p class="ctx">Widerstände 24 Ω und 12 Ω, 15-V-Batterie (<i>Figur 11</i>).</p>
+    <p>c) Wie gross ist die Leistung in der Situation ‘S<sub>1</sub> unten’ und ‘S<sub>2</sub> oben’? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Strom kommt jetzt von unten rechts zum 12-Ω-Widerstand. Wohin kann er danach weiter?</div>
+  <ol class="steps">
+    <li><b>Weg des Stroms</b>S<sub>1</sub> unten, untere Leitung, 12 Ω (von rechts nach links), 24 Ω, S<sub>2</sub> oben: Die Widerstände sind in Serie geschaltet.
+      <p class="why">Es gibt keine Verzweigung, durch beide fliesst derselbe Strom.</p></li>
+    <li><b>Gesamtwiderstand</b>\(R=R_1+R_2=24\,\Omega+12\,\Omega=36\,\Omega\)</li>
+    <li><b>Leistung</b>\(P=\dfrac{U^2}{R}=\dfrac{(15\,\mathrm{V})^2}{36\,\Omega}=6.25\,\mathrm{W}\approx 6.3\,\mathrm{W}\)</li>
+  </ol>
+  <div class="res">\(P=6.25\,\mathrm{W}\approx 6.3\,\mathrm{W}\)</div>
+  <div class="note">Stolperstein: Die 15 V liegen an beiden Widerständen zusammen, nicht an jedem einzeln (hier 10 V und 5 V). Versehen im Schlüssel: Dort steht \(P=0\). Das rechte Ende des 12-Ω-Widerstands ist aber mit der unteren Leitung verbunden, der Stromkreis ist über beide Widerstände geschlossen.</div>
+</section>
+
+<section class="slide sub" id="a5-d" data-fig="fig11" data-t="5 d" data-tag="Aufgabe 5 d" data-p="1 P" data-h="Die vierte Stellung" data-viz="e_d" data-figcap="Figur 11 aus der Aufgabe, nachgezeichnet (Stellung von a).">
+  <div class="orig"><p class="ctx">Widerstände 24 Ω und 12 Ω, 15-V-Batterie (<i>Figur 11</i>).</p>
+    <p>d) Betrachten Sie die vierte mögliche Stellung der Schalter. Zu welchem Ergebnis kommen Sie (mit Begründung)? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Kombination fehlt noch? Zeichnen Sie den Weg des Stroms ein.</div>
+  <ol class="steps">
+    <li><b>Stellung</b>S<sub>1</sub> unten und S<sub>2</sub> unten</li>
+    <li><b>Weg des Stroms</b>Die untere Leitung verbindet S<sub>1</sub> direkt mit S<sub>2</sub>. Der Strom fliesst an beiden Widerständen vorbei.
+      <p class="why">Die Widerstände hängen nur noch als Sackgasse an der unteren Leitung. Ihr anderes Ende führt zu den offenen oberen Kontakten, durch sie fliesst kein Strom.</p></li>
+    <li><b>Folge</b>Der Widerstand ist praktisch null, es entsteht ein Kurzschluss: \(I=\dfrac{U}{R}\) wird sehr gross.
+      <p class="why">Begrenzt wird der Strom nur durch den Innenwiderstand der Batterie und die Kabel. Diese werden heiss, das Kissen heizt nicht wie gewünscht. Batterie und Leitungen können Schaden nehmen.</p></li>
+  </ol>
+  <div class="res">S<sub>1</sub> und S<sub>2</sub> unten: Kurzschluss. Der sehr grosse Strom ist gefährlich, diese Stellung darf nicht vorkommen.</div>
+</section>
+
+<section class="slide sub" id="a5-e" data-t="5 e" data-tag="Aufgabe 5 e" data-p="1 P" data-h="Betriebsdauer" data-viz="e_e">
+  <div class="orig"><p class="ctx">\(P=9.375\,\mathrm{W}\) aus a).</p>
+    <p>e) Die angeschlossene 15-V-Batterie hat die Energie 54 kJ gespeichert. Wie lange kann damit das Sitzkissen mit der in <i>Figur 11</i> gezeigten Schaltung (Aufgabe a)) betrieben werden? Geben Sie das Resultat in Stunden an.<br>Hinweis: Falls Sie Aufgabe a) nicht gelöst haben, verwenden Sie stattdessen den Wert 8.0 W. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Leistung ist Energie pro Zeit: \(1\,\mathrm{W}=1\,\mathrm{J/s}\).</div>
+  <ol class="steps">
+    <li><b>Formel umstellen</b>\(P=\dfrac Et\;\Rightarrow\;t=\dfrac EP\)</li>
+    <li><b>Werte einsetzen</b>\(t=\dfrac{54\cdot 10^3\,\mathrm{J}}{9.375\,\mathrm{W}}=5760\,\mathrm{s}\)
+      <p class="why">Kilojoule zuerst in Joule umrechnen, dann kommt die Zeit in Sekunden heraus.</p></li>
+    <li><b>In Stunden</b>\(t=\dfrac{5760\,\mathrm{s}}{3600\,\mathrm{s/h}}=1.6\,\mathrm{h}\)</li>
+  </ol>
+  <div class="res">\(t\approx 5.8\cdot 10^3\,\mathrm{s}=1.6\,\mathrm{h}\)</div>
+  <div class="note">Mit dem Ersatzwert 8.0 W: \(t=\dfrac{54\,000\,\mathrm{J}}{8.0\,\mathrm{W}}=6750\,\mathrm{s}\approx 1.9\,\mathrm{h}\).</div>
+</section>
+
+<section class="slide sub" id="a5-f" data-t="5 f" data-tag="Aufgabe 5 f" data-p="3 P" data-h="Schaltung mit maximaler Leistung" data-viz="e_f">
+  <div class="orig" style="font-size:18.5px"><p>f) Ein Käufer ist mit der Leistung des Sitzkissens nicht zufrieden und überlegt sich, die beiden Widerstände von 24 Ω, bzw. 12 Ω anders zu verdrahten, um so eine höhere Leistung zu erzeugen. Skizzieren Sie eine Schaltung mit der 15-V-Batterie und den beiden Widerständen (mit den korrekten Schaltzeichen), sodass die maximal mögliche Leistung erzeugt wird. Begründen Sie Ihre Lösung. Wie gross ist die dann die Leistung? <i>(3 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> \(P=\dfrac{U^2}{R}\) bei fester Spannung: Muss der Gesamtwiderstand gross oder klein sein?</div>
+  <div class="tip"><b>Tipp 2:</b> Bei welcher Schaltung liegt an jedem Widerstand die volle Batteriespannung?</div>
+  <ol class="steps">
+    <li><b>Skizze</b>Parallelschaltung: Beide Widerstände (Rechtecke) liegen direkt an beiden Polen der Batterie (langer Strich +, kurzer Strich −). Siehe Visualisierung.</li>
+    <li><b>Begründung</b>An jedem Widerstand liegen die vollen 15 V, mehr ist nicht möglich. Jeder gibt so seine grösstmögliche Leistung ab, und beide heizen gleichzeitig.
+      <p class="why">Gleichwertig: Der Ersatzwiderstand ist bei der Parallelschaltung am kleinsten, kleiner als jeder einzelne Widerstand. Wegen \(P=U^2/R\) ist die Leistung am grössten.</p></li>
+    <li><b>Ersatzwiderstand und Leistung</b>\(\dfrac1R=\dfrac{1}{24\,\Omega}+\dfrac{1}{12\,\Omega}=\dfrac{3}{24\,\Omega}\Rightarrow R=8.0\,\Omega,\quad P=\dfrac{U^2}{R}=\dfrac{(15\,\mathrm{V})^2}{8.0\,\Omega}=28.125\,\mathrm{W}\)</li>
+  </ol>
+  <div class="res">Parallelschaltung, \(P_{max}\approx 28\,\mathrm{W}\)</div>
+  <div class="alt"><b>Zweiter Weg:</b> Leistungen aus a) und b) addieren, \(P=9.375\,\mathrm{W}+18.75\,\mathrm{W}\approx 28\,\mathrm{W}\)</div>
+  <div class="note">Versehen im Schlüssel: In seiner Skizze fehlt das verlangte Schaltzeichen der Batterie.</div>
+</section>
+
+<!-- ===================== AUFGABE 6 ===================== -->
+<section class="slide full" id="a6" data-t="Aufgabe 6: ganze Aufgabe" data-g="Aufgabe 6 · Elektrostatik">
+  <div class="sh"><span class="tag">Aufgabe 6</span><span class="pts">10 Punkte</span><h2>Elektrostatik</h2></div>
+  <div class="body two">
+    <div class="orig" style="font-size:16.3px">
+      <p>Eine geladene Kunststoffkugel (Masse 2.2 g) trägt die (negative) Ladung q = -3.0·10<sup>-7</sup> C und hängt an einem Faden (<i>Figur 12</i>).<br>20 cm tiefer liegt eine andere Kunststoffkugel (Masse 4.0 g) auf einer Unterlage. Sie trägt die Ladung Q = 4.0·10<sup>-7</sup> C.</p>
+      <p class="sub">a) Berechnen Sie die Gewichtskraft der oberen Kugel und zeichnen Sie sie in <i>Figur 12</i> ein, beschriftet mit F<sub>G1</sub> (beachten Sie den Angriffspunkt). <i>(1 P.)</i></p>
+      <p class="sub">b) Berechnen Sie die Grösse der Kraft F<sub>1</sub>, welche die untere Kugel auf die obere ausübt und zeichnen Sie diese Kraft in <i>Figur 12</i> ein, beschriftet mit F<sub>1</sub> (beachten Sie den Angriffspunkt). <i>(2 P.)</i></p>
+      <p class="sub">c) Wie gross ist die Kraft, die der Faden auf die obere Kugel ausübt (nur numerisch, mit Begründung)? <i>(1 P.)</i></p>
+      <p class="sub">d) Berechnen Sie die Gewichtskraft der unteren Kugel und zeichnen Sie sie in <i>Figur 12</i> ein, beschriftet mit F<sub>G2</sub> (beachten Sie den Angriffspunkt). <i>(1 P.)</i></p>
+      <p class="sub">e) Wie gross ist die Kraft F<sub>2</sub>, welche die obere Kugel auf die untere ausübt (nur numerisch, aber mit Begründung)? Zeichnen Sie diese Kraft in <i>Figur 12</i> ein, beschriftet mit F<sub>2</sub> (beachten Sie den Angriffspunkt). <i>(1 P.)</i></p>
+      <p>f) Nun senken wir die obere Kugel ganz langsam ab. Irgendwann ändert sich die Anordnung schlagartig.</p>
+      <p class="sub2">f1) Beschreiben Sie, was geschieht. <i>(1 P.)</i></p>
+      <p class="sub2">f2) Bei welchem Abstand geschieht dies (nur formal)? <i>(1 P.)</i></p>
+      <p class="sub2">f3) Skizzieren Sie, wie die Anordnung am Ende aussieht. <i>(1 P.)</i></p>
+      <p class="sub">g) Ersetzt man in der einleitend beschriebenen Ausgangslage (<i>Figur 12</i>) die beiden Kunststoffkugeln durch Kugeln, bei denen die Oberfläche leitend ist, verlaufen die Berechnungen und der Versuch bis und mit Aufgabe f2) genau gleich – erst bei f3) ergibt sich eine Änderung. Beschreiben und begründen Sie, was nach Aufgabe f2) geschieht. <i>(1 P.)</i></p>
+    </div>
+    <div class="R" data-auto="fig12"><p class="vcap">Figur 12, nachgezeichnet.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a6-a" data-fig="fig12" data-t="6 a" data-tag="Aufgabe 6 a" data-p="1 P" data-h="Gewichtskraft der oberen Kugel" data-viz="q_a" data-figcap="Figur 12 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Eine geladene Kunststoffkugel (Masse 2.2 g) trägt die (negative) Ladung q = -3.0·10<sup>-7</sup> C und hängt an einem Faden (<i>Figur 12</i>).</p>
+    <p>a) Berechnen Sie die Gewichtskraft der oberen Kugel und zeichnen Sie sie in <i>Figur 12</i> ein, beschriftet mit F<sub>G1</sub> (beachten Sie den Angriffspunkt). <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Gramm zuerst in Kilogramm umrechnen, sonst kommt nicht Newton heraus.</div>
+  <ol class="steps">
+    <li><b>Formel und Werte</b>\(F_{G1}=m_1\,g=2.2\cdot 10^{-3}\,\mathrm{kg}\cdot 10\,\mathrm{\tfrac{m}{s^2}}=2.2\cdot 10^{-2}\,\mathrm{N}\)
+      <p class="why">\(2.2\,\mathrm{g}=2.2\cdot 10^{-3}\,\mathrm{kg}\). Die Ladung hat auf die Gewichtskraft keinen Einfluss.</p></li>
+    <li><b>Zeichnen</b>Pfeil vom Mittelpunkt der oberen Kugel senkrecht nach unten, beschriftet mit \(F_{G1}\)
+      <p class="why">Die Gewichtskraft greift im Schwerpunkt an. Bei einer homogenen Kugel ist das der Mittelpunkt.</p></li>
+  </ol>
+  <div class="res">\(F_{G1}=2.2\cdot 10^{-2}\,\mathrm{N}=22\,\mathrm{mN}\), vom Kugelmittelpunkt nach unten</div>
+</section>
+
+<section class="slide sub" id="a6-b" data-fig="fig12" data-t="6 b" data-tag="Aufgabe 6 b" data-p="2 P" data-h="Elektrische Kraft auf die obere Kugel" data-viz="q_b" data-figcap="Figur 12 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">q = -3.0·10<sup>-7</sup> C (oben), Q = 4.0·10<sup>-7</sup> C (unten), Abstand 20 cm.</p>
+    <p>b) Berechnen Sie die Grösse der Kraft F<sub>1</sub>, welche die untere Kugel auf die obere ausübt und zeichnen Sie diese Kraft in <i>Figur 12</i> ein, beschriftet mit F<sub>1</sub> (beachten Sie den Angriffspunkt). <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Coulomb-Gesetz: \(F=k\,\dfrac{|q\,Q|}{r^2}\) mit \(k\approx 9.0\cdot 10^9\,\mathrm{Nm^2/C^2}\).</div>
+  <div class="tip"><b>Tipp 2:</b> Die Richtung folgt aus den Vorzeichen: Ungleichnamige Ladungen ziehen sich an.</div>
+  <ol class="steps">
+    <li><b>Coulomb-Gesetz</b>\(F_1=k\cdot\dfrac{|q|\cdot Q}{r^2}\qquad\left(k=\dfrac{1}{4\pi\varepsilon_0}\approx 9.0\cdot 10^9\,\mathrm{\tfrac{Nm^2}{C^2}}\right)\)
+      <p class="why">Für den Betrag der Kraft setzt man die Beträge der Ladungen ein. Das Vorzeichen braucht man nur für die Richtung.</p></li>
+    <li><b>Werte einsetzen</b>\(F_1=9.0\cdot 10^9\,\mathrm{\tfrac{Nm^2}{C^2}}\cdot\dfrac{3.0\cdot 10^{-7}\,\mathrm{C}\cdot 4.0\cdot 10^{-7}\,\mathrm{C}}{(0.20\,\mathrm{m})^2}\approx 2.7\cdot 10^{-2}\,\mathrm{N}\)
+      <p class="why">Stolpersteine: 20 cm in 0.20 m umrechnen und den Abstand quadrieren.</p></li>
+    <li><b>Zeichnen</b>Pfeil vom Mittelpunkt der oberen Kugel senkrecht nach unten, etwas länger als \(F_{G1}\)
+      <p class="why">Ladungen mit verschiedenen Vorzeichen ziehen sich an. Eine gleichmässig geladene Kugel wirkt, als wäre die Ladung im Mittelpunkt vereinigt. Deshalb zählt der Abstand der Mittelpunkte.</p></li>
+  </ol>
+  <div class="res">\(F_1\approx 2.7\cdot 10^{-2}\,\mathrm{N}=27\,\mathrm{mN}\), vom Mittelpunkt der oberen Kugel nach unten (Anziehung)</div>
+</section>
+
+<section class="slide sub" id="a6-c" data-t="6 c" data-tag="Aufgabe 6 c" data-p="1 P" data-h="Kraft des Fadens" data-viz="q_c">
+  <div class="orig"><p class="ctx">Obere Kugel: \(F_{G1}=2.2\cdot 10^{-2}\,\mathrm{N}\) aus a), \(F_1\approx 2.7\cdot 10^{-2}\,\mathrm{N}\) aus b).</p>
+    <p>c) Wie gross ist die Kraft, die der Faden auf die obere Kugel ausübt (nur numerisch, mit Begründung)? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die obere Kugel ruht. Welche Kräfte ziehen sie nach unten, welche hält sie?</div>
+  <ol class="steps">
+    <li><b>Begründung: Gleichgewicht</b>Die Kugel ruht, also ist die Resultierende null: Die Fadenkraft nach oben hält \(F_{G1}\) und \(F_1\) nach unten das Gleichgewicht.</li>
+    <li><b>Addieren</b>\(F_F=F_{G1}+F_1=2.2\cdot 10^{-2}\,\mathrm{N}+2.7\cdot 10^{-2}\,\mathrm{N}=4.9\cdot 10^{-2}\,\mathrm{N}\)
+      <p class="why">Beide Kräfte zeigen in dieselbe Richtung, die Beträge werden addiert. Der Faden hält mehr als das Doppelte des Kugelgewichts.</p></li>
+  </ol>
+  <div class="res">\(F_F=F_{G1}+F_1\approx 4.9\cdot 10^{-2}\,\mathrm{N}=49\,\mathrm{mN}\) nach oben</div>
+  <div class="note">Versehen im Schlüssel: Dort steht 59 mN. Die Summe seiner eigenen Werte ist aber \(22\,\mathrm{mN}+27\,\mathrm{mN}=49\,\mathrm{mN}\).</div>
+</section>
+
+<section class="slide sub" id="a6-d" data-fig="fig12" data-t="6 d" data-tag="Aufgabe 6 d" data-p="1 P" data-h="Gewichtskraft der unteren Kugel" data-viz="q_d" data-figcap="Figur 12 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">20 cm tiefer liegt eine andere Kunststoffkugel (Masse 4.0 g) auf einer Unterlage (<i>Figur 12</i>).</p>
+    <p>d) Berechnen Sie die Gewichtskraft der unteren Kugel und zeichnen Sie sie in <i>Figur 12</i> ein, beschriftet mit F<sub>G2</sub> (beachten Sie den Angriffspunkt). <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Gleich vorgehen wie in a). Wie lang muss der Pfeil im Vergleich zu F<sub>G1</sub> sein?</div>
+  <ol class="steps">
+    <li><b>Formel und Werte</b>\(F_{G2}=m_2\,g=4.0\cdot 10^{-3}\,\mathrm{kg}\cdot 10\,\mathrm{\tfrac{m}{s^2}}=4.0\cdot 10^{-2}\,\mathrm{N}\)</li>
+    <li><b>Zeichnen</b>Pfeil vom Mittelpunkt der unteren Kugel senkrecht nach unten, knapp doppelt so lang wie \(F_{G1}\)
+      <p class="why">Der Pfeil beginnt im Schwerpunkt, nicht an der Auflagestelle. Dort greift die Kraft der Unterlage an, sie zeigt nach oben.</p></li>
+  </ol>
+  <div class="res">\(F_{G2}=4.0\cdot 10^{-2}\,\mathrm{N}=40\,\mathrm{mN}\), vom Kugelmittelpunkt nach unten</div>
+</section>
+
+<section class="slide sub" id="a6-e" data-fig="fig12" data-t="6 e" data-tag="Aufgabe 6 e" data-p="1 P" data-h="Kraft auf die untere Kugel" data-viz="q_e" data-figcap="Figur 12 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">\(F_1\approx 2.7\cdot 10^{-2}\,\mathrm{N}\) aus b).</p>
+    <p>e) Wie gross ist die Kraft F<sub>2</sub>, welche die obere Kugel auf die untere ausübt (nur numerisch, aber mit Begründung)? Zeichnen Sie diese Kraft in <i>Figur 12</i> ein, beschriftet mit F<sub>2</sub> (beachten Sie den Angriffspunkt). <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Hier braucht es keine neue Rechnung. Welches Newtonsche Gesetz verknüpft F<sub>1</sub> und F<sub>2</sub>?</div>
+  <ol class="steps">
+    <li><b>Begründung: Wechselwirkungsgesetz</b>Actio gleich Reactio: Übt die untere Kugel auf die obere \(F_1\) aus, so übt die obere auf die untere eine gleich grosse, entgegengesetzte Kraft aus.
+      <p class="why">Auch das Coulomb-Gesetz ist symmetrisch: Es enthält das Produkt \(|q|\cdot Q\). Dass \(Q\) grösser ist als \(|q|\), spielt keine Rolle.</p></li>
+    <li><b>Betrag</b>\(F_2=F_1\approx 2.7\cdot 10^{-2}\,\mathrm{N}\)</li>
+    <li><b>Zeichnen</b>Pfeil vom Mittelpunkt der unteren Kugel senkrecht nach oben, gleich lang wie \(F_1\)</li>
+  </ol>
+  <div class="res">\(F_2=F_1\approx 2.7\cdot 10^{-2}\,\mathrm{N}=27\,\mathrm{mN}\), vom Mittelpunkt der unteren Kugel nach oben</div>
+  <div class="note">Die Kugel bleibt liegen, denn \(F_2=27\,\mathrm{mN}\) ist kleiner als \(F_{G2}=40\,\mathrm{mN}\). Die Unterlage trägt die restlichen 13 mN.</div>
+</section>
+
+<section class="slide sub" id="a6-f1" data-t="6 f1" data-tag="Aufgabe 6 f1" data-p="1 P" data-h="Obere Kugel absenken" data-viz="q_f1">
+  <div class="orig"><p>f) Nun senken wir die obere Kugel ganz langsam ab. Irgendwann ändert sich die Anordnung schlagartig.</p>
+    <p>f1) Beschreiben Sie, was geschieht. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie verändert sich die Anziehungskraft, wenn der Abstand kleiner wird?</div>
+  <div class="tip"><b>Tipp 2:</b> Welche Kraft hält die untere Kugel auf der Unterlage? Wann genügt sie nicht mehr?</div>
+  <ol class="steps">
+    <li><b>Kraft wächst</b>Beim Absenken wird der Abstand kleiner, die Anziehungskraft \(F_2\) auf die untere Kugel wächst.
+      <p class="why">\(F\sim\dfrac{1}{r^2}\): Halber Abstand bedeutet vierfache Kraft.</p></li>
+    <li><b>Abheben</b>Sobald \(F_2\) grösser ist als die Gewichtskraft \(F_{G2}\), hebt die untere Kugel von der Unterlage ab.</li>
+    <li><b>Schlagartig</b>Sie springt immer schneller zur oberen Kugel hinauf und bleibt an ihr haften.
+      <p class="why">Beim Steigen wird der Abstand kleiner und die Kraft noch grösser, der Vorgang verstärkt sich selbst. Eine Gleichgewichtslage dazwischen ist nicht stabil.</p></li>
+  </ol>
+  <div class="res">Übertrifft die Anziehung das Gewicht der unteren Kugel, hebt diese ab, springt nach oben und bleibt an der oberen Kugel haften.</div>
+</section>
+
+<section class="slide sub" id="a6-f2" data-t="6 f2" data-tag="Aufgabe 6 f2" data-p="1 P" data-h="Abstand beim Abheben" data-viz="q_f2">
+  <div class="orig"><p class="ctx">f) Nun senken wir die obere Kugel ganz langsam ab. Irgendwann ändert sich die Anordnung schlagartig.</p>
+    <p>f2) Bei welchem Abstand geschieht dies (nur formal)? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Im Augenblick des Abhebens drückt die Kugel nicht mehr auf die Unterlage. Welche zwei Kräfte sind dann gleich gross?</div>
+  <ol class="steps">
+    <li><b>Bedingung</b>\(F_2=F_{G2}\)
+      <p class="why">Vorher trägt die Unterlage die Differenz \(F_{G2}-F_2\). Beim Abheben ist diese Stützkraft gerade null.</p></li>
+    <li><b>Kräfte einsetzen</b>\(k\cdot\dfrac{|q|\cdot Q}{r^2}=m_2\,g\)</li>
+    <li><b>Nach r auflösen</b>\(r^2=\dfrac{k\,|q|\,Q}{m_2\,g}\;\Rightarrow\;r=\sqrt{\dfrac{k\,|q|\,Q}{m_2\,g}}\)
+      <p class="why">Nur die positive Wurzel ist ein Abstand. Die Masse der oberen Kugel kommt nicht vor.</p></li>
+  </ol>
+  <div class="res">\(r=\sqrt{\dfrac{k\,|q|\,Q}{m_2\,g}}\)</div>
+  <div class="note">Der Schlüssel schreibt \(qQ\) ohne Betrag; gemeint ist \(|q|\), sonst wäre der Radikand negativ. Zahlenwert (nicht verlangt): \(r\approx 0.16\,\mathrm{m}\), kleiner als die 20 cm am Anfang.</div>
+</section>
+
+<section class="slide sub" id="a6-f3" data-t="6 f3" data-tag="Aufgabe 6 f3" data-p="1 P" data-h="Anordnung am Ende" data-viz="q_f3">
+  <div class="orig"><p class="ctx">Zwei Kunststoffkugeln (Isolatoren) mit den Ladungen q = -3.0·10<sup>-7</sup> C und Q = 4.0·10<sup>-7</sup> C.</p>
+    <p>f3) Skizzieren Sie, wie die Anordnung am Ende aussieht. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Kunststoff ist ein Isolator. Was geschieht mit den Ladungen, wenn sich die Kugeln berühren?</div>
+  <ol class="steps">
+    <li><b>Ladungen bleiben</b>Auf Kunststoff können die Ladungen nicht wandern. Jede Kugel behält ihre Ladung, die Anziehung bleibt bestehen.</li>
+    <li><b>Skizze</b>Beide Kugeln hängen übereinander am Faden: oben \(q\), direkt darunter und in Berührung \(Q\). Die Unterlage ist leer.
+      <p class="why">Bei Berührung ist der Abstand der Mittelpunkte sehr klein, die Anziehung also viel grösser als das Gewicht der unteren Kugel. Der Faden trägt jetzt beide Gewichte.</p></li>
+  </ol>
+  <div class="res">Die untere Kugel klebt unten an der oberen, beide hängen am Faden über der leeren Unterlage.</div>
+</section>
+
+<section class="slide sub" id="a6-g" data-t="6 g" data-tag="Aufgabe 6 g" data-p="1 P" data-h="Kugeln mit leitender Oberfläche" data-viz="q_g">
+  <div class="orig" style="font-size:18.5px"><p>g) Ersetzt man in der einleitend beschriebenen Ausgangslage (<i>Figur 12</i>) die beiden Kunststoffkugeln durch Kugeln, bei denen die Oberfläche leitend ist, verlaufen die Berechnungen und der Versuch bis und mit Aufgabe f2) genau gleich – erst bei f3) ergibt sich eine Änderung. Beschreiben und begründen Sie, was nach Aufgabe f2) geschieht. <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Was passiert mit den Ladungen +4.0·10<sup>−7</sup> C und −3.0·10<sup>−7</sup> C, wenn sich zwei leitende Kugeln berühren?</div>
+  <div class="tip"><b>Tipp 2:</b> Welches Vorzeichen bleibt übrig? Wie wirken die Kugeln danach aufeinander?</div>
+  <ol class="steps">
+    <li><b>Ladungsausgleich</b>Die untere Kugel springt hinauf und berührt die obere. Über die leitenden Oberflächen gleichen sich die Ladungen aus, übrig bleibt \(q+Q=+1.0\cdot 10^{-7}\,\mathrm{C}\).
+      <p class="why">Die negative Ladung wird vollständig kompensiert, weil \(Q\) den grösseren Betrag hat. Ladung geht dabei nicht verloren.</p></li>
+    <li><b>Verteilung</b>Dieser Überschuss verteilt sich auf beide Kugeln. Beide sind jetzt positiv geladen.
+      <p class="why">Bei gleich grossen Kugeln erhält jede die Hälfte, also \(+0.5\cdot 10^{-7}\,\mathrm{C}\).</p></li>
+    <li><b>Abstossung</b>Gleichnamige Ladungen stossen sich ab. Nichts hält die untere Kugel mehr oben, sie fällt auf die Unterlage zurück und bleibt dort liegen.
+      <p class="why">Die obere Kugel hängt weiter am Faden. Die Abstossung beschleunigt die untere zusätzlich zur Gewichtskraft nach unten.</p></li>
+  </ol>
+  <div class="res">Bei der Berührung gleichen sich die Ladungen aus. Beide Kugeln sind danach positiv geladen und stossen sich ab: Die untere Kugel fällt zurück auf die Unterlage.</div>
+  <div class="note">Versehen im Schlüssel: Dort stehen 10 µC und je 5 µC. Richtig sind \(1.0\cdot 10^{-7}\,\mathrm{C}\) = 0.10 µC und je 0.05 µC.</div>
+</section>
+
+<!-- ===================== AUFGABE 7 ===================== -->
+<section class="slide full" id="a7" data-t="Aufgabe 7: ganze Aufgabe" data-g="Aufgabe 7 · Wellen">
+  <div class="sh"><span class="tag">Aufgabe 7</span><span class="pts">5 Punkte</span><h2>Wellen</h2></div>
+  <div class="body two">
+    <div class="orig">
+      <p>Längs des abgebildeten <b>Seiles</b> können sich Wellen mit 2.4 m/s ausbreiten (<i>Figur 13</i>).</p>
+      <p>Um eine nach rechts laufende <b>Welle</b> zu erzeugen, bewegen wir das linke Ende des Seils auf und ab. <i>Figur 14</i> zeigt das t-y-Diagramm für diese Bewegung.</p>
+      <p class="sub">a) Wie gross ist die Schwingungsdauer? <i>(1 P.)</i></p>
+      <p class="sub">b) Wie gross ist die Wellenlänge der entstehenden Welle? <i>(1 P.)</i></p>
+      <p class="sub">c) Die Welle erreicht nach 2.0 s den Punkt <strong>A</strong> in Figur <i>13</i>. Skizzieren Sie in <i>Figur 15</i> das t-y-Diagramm für die Bewegung des Seiles im Punkt <b>A.</b> <i>(1 P.)</i></p>
+      <p class="sub">d) Skizzieren Sie in <i>Figur 16</i> die Welle, wenn sie den Punkt <strong>A</strong> erreicht hat. Beschreiben Sie Ihre Überlegungen. <i>(2 P.)</i></p>
+    </div>
+    <div class="R" data-auto="figA7"><p class="vcap">Figuren 13 bis 16, nachgezeichnet.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a7-a" data-fig="fig1314" data-t="7 a" data-tag="Aufgabe 7 a" data-p="1 P" data-h="Schwingungsdauer ablesen" data-viz="s_a" data-figcap="Figuren 13 und 14 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">Längs des Seiles können sich Wellen mit 2.4 m/s ausbreiten. <i>Figur 14</i> zeigt das t-y-Diagramm für die Bewegung des linken Seilendes.</p>
+    <p>a) Wie gross ist die Schwingungsdauer? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Schwingungsdauer ist die Zeit für eine ganze Schwingung: einmal hinunter, einmal hinauf und zurück zur Mitte.</div>
+  <ol class="steps">
+    <li><b>Aus Figur 14 ablesen</b>Beginn der Schwingung bei \(t=0\) (Nulldurchgang abwärts). Der nächste Nulldurchgang <i>abwärts</i> liegt bei \(t=0.8\,\mathrm{s}\).
+      <p class="why">Nach einer Schwingungsdauer wiederholt sich der Zustand vollständig: gleiche Auslenkung und gleiche Bewegungsrichtung. Bei 0.4 s stimmt nur die Auslenkung.</p></li>
+    <li><b>Schwingungsdauer</b>\(T=0.8\,\mathrm{s}-0\,\mathrm{s}=0.8\,\mathrm{s}\)</li>
+  </ol>
+  <div class="res">\(T=0.8\,\mathrm{s}\)</div>
+</section>
+
+<section class="slide sub" id="a7-b" data-t="7 b" data-tag="Aufgabe 7 b" data-p="1 P" data-h="Wellenlänge" data-viz="s_b">
+  <div class="orig"><p class="ctx">Wellen auf dem Seil breiten sich mit 2.4 m/s aus. \(T=0.8\,\mathrm{s}\) aus a).</p>
+    <p>b) Wie gross ist die Wellenlänge der entstehenden Welle? <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie weit kommt die Welle, während das Seilende genau eine Schwingung ausführt?</div>
+  <ol class="steps">
+    <li><b>Formel</b>\(c=\lambda\,f=\dfrac{\lambda}{T}\;\Rightarrow\;\lambda=c\,T\)
+      <p class="why">In der Zeit \(T\) läuft die Welle genau eine Wellenlänge weit. Das ist \(s=v\,t\) für die Welle.</p></li>
+    <li><b>Werte einsetzen</b>\(\lambda=2.4\,\mathrm{\tfrac ms}\cdot 0.8\,\mathrm{s}=1.92\,\mathrm{m}\approx 1.9\,\mathrm{m}\)</li>
+  </ol>
+  <div class="res">\(\lambda=1.92\,\mathrm{m}\approx 1.9\,\mathrm{m}\)</div>
+</section>
+
+<section class="slide sub" id="a7-c" data-fig="fig15" data-t="7 c" data-tag="Aufgabe 7 c" data-p="1 P" data-h="Bewegung des Seils im Punkt A" data-viz="s_c" data-figcap="Figur 15 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">\(T=0.8\,\mathrm{s}\). Das linke Seilende bewegt sich zuerst nach unten (<i>Figur 14</i>).</p>
+    <p>c) Die Welle erreicht nach 2.0 s den Punkt <strong>A</strong> in Figur <i>13</i>. Skizzieren Sie in <i>Figur 15</i> das t-y-Diagramm für die Bewegung des Seiles im Punkt <b>A.</b> <i>(1 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Was macht der Punkt <strong>A</strong>, bevor die Welle ankommt?</div>
+  <div class="tip"><b>Tipp 2:</b> Jeder Punkt des Seils macht dieselbe Bewegung wie das linke Ende, nur später.</div>
+  <ol class="steps">
+    <li><b>Bis 2.0 s</b>Das Seil in <strong>A</strong> ist in Ruhe: \(y=0\).
+      <p class="why">Die Welle braucht 2.0 s bis <strong>A</strong>. Vorher weiss dieser Seilpunkt noch nichts von der Störung.</p></li>
+    <li><b>Ab 2.0 s</b><strong>A</strong> wiederholt die Bewegung aus Figur 14, um 2.0 s verspätet: zuerst nach unten, dann nach oben.
+      <p class="why">Die Welle transportiert die Bewegung unverändert weiter. Dämpfung wird vernachlässigt, die Amplitude bleibt gleich.</p></li>
+    <li><b>Nulldurchgänge</b>alle 0.4 s ab 2.0 s; Tiefpunkte bei 2.2, 3.0 und 3.8 s, Hochpunkte bei 2.6, 3.4 und 4.2 s
+      <p class="why">Zu jeder Zeit aus Figur 14 werden 2.0 s addiert. Die Schwingungsdauer bleibt 0.8 s.</p></li>
+  </ol>
+  <div class="res">\(y=0\) bis 2.0 s, dann die Kurve aus Figur 14 um 2.0 s nach rechts verschoben, beginnend mit einer Auslenkung nach unten</div>
+  <div class="note">Versehen im Schlüssel: Seine Kurve beginnt bei 2.0 s nach oben. Das Seilende bewegt sich in Figur 14 aber zuerst nach unten, also auch <strong>A</strong>. Figur 14 endet bei 1.6 s; hört die Bewegung dort auf, ruht <strong>A</strong> ab 3.6 s wieder.</div>
+</section>
+
+<section class="slide sub" id="a7-d" data-fig="fig16" data-t="7 d" data-tag="Aufgabe 7 d" data-p="2 P" data-h="Momentbild der Welle" data-viz="s_d" data-figcap="Figur 16 aus der Aufgabe, nachgezeichnet.">
+  <div class="orig"><p class="ctx">\(c=2.4\,\mathrm{m/s}\), \(T=0.8\,\mathrm{s}\), \(\lambda=1.92\,\mathrm{m}\). Die Welle erreicht <strong>A</strong> nach 2.0 s.</p>
+    <p>d) Skizzieren Sie in <i>Figur 16</i> die Welle, wenn sie den Punkt <strong>A</strong> erreicht hat. Beschreiben Sie Ihre Überlegungen. <i>(2 P.)</i></p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie weit ist die Wellenfront nach 2.0 s gekommen? Wo liegt also <strong>A</strong>?</div>
+  <div class="tip"><b>Tipp 2:</b> Welche Bewegung hat das Seilende zuerst gemacht? Dieser Teil der Welle ist am weitesten vorne.</div>
+  <ol class="steps">
+    <li><b>Lage von A</b>\(x_A=c\,t=2.4\,\mathrm{\tfrac ms}\cdot 2.0\,\mathrm{s}=4.8\,\mathrm{m}\). Rechts davon ist das Seil noch in Ruhe.</li>
+    <li><b>Anzahl Wellenlängen</b>\(\dfrac{x_A}{\lambda}=\dfrac{4.8\,\mathrm{m}}{1.92\,\mathrm{m}}=2.5\), Nulldurchgänge alle \(\tfrac\lambda2=0.96\,\mathrm{m}\)</li>
+    <li><b>Von vorne beginnen</b>Direkt hinter <strong>A</strong> liegt ein Wellental, von 4.8 m zurück bis 3.84 m. Dann folgen abwechselnd Berg und Tal.
+      <p class="why">Das Seilende hat sich zuerst nach unten bewegt. Dieser älteste Teil ist am weitesten gelaufen. Stolperstein: Das Momentbild ist gegenüber Figur 14 gespiegelt, denn links steht das Neueste.</p></li>
+    <li><b>Reihenfolge von links</b>0 bis 0.96 m Tal, bis 1.92 m Berg, bis 2.88 m Tal, bis 3.84 m Berg, bis 4.80 m Tal</li>
+  </ol>
+  <div class="res">Wellenfront bei \(x_A=4.8\,\mathrm{m}\), dahinter 2.5 Wellenlängen: Tal, Berg, Tal, Berg, Tal; rechts von <strong>A</strong> ruht das Seil</div>
+  <div class="note">Versehen im Schlüssel: Berg statt Tal hinter <strong>A</strong> (Folgefehler aus c), die Beschreibung fehlt. Endet die Bewegung wie in Figur 14 nach 1.6 s, ruht das Seil von 0 bis 0.96 m bereits wieder.</div>
+</section>
+
+<section class="slide full" id="resultate" data-t="Alle Resultate" data-g="Schluss">
+  <div class="sh"><h2>Alle Resultate auf einen Blick</h2><span class="pts">gerechnet mit g = 10 m/s²</span></div>
+  <div class="body two" style="gap:22px">
+    <table class="rt" style="font-size:14.7px">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>1 a1</td><td>\(h=v_0t-\frac g2t^2\)</td><td>1</td></tr>
+      <tr><td>1 a2</td><td>\(h=6.4\,\mathrm{m}\)</td><td>1</td></tr>
+      <tr><td>1 b1</td><td>\(v=v_0-g\,t\)</td><td>1</td></tr>
+      <tr><td>1 b2</td><td>\(v=4.0\,\mathrm{m/s}\) nach oben</td><td>1</td></tr>
+      <tr><td>1 c</td><td>\(h=-9.0\,\mathrm{m}\), unterhalb der Abwurfstelle</td><td>1</td></tr>
+      <tr><td>1 d</td><td>\(v=-18\,\mathrm{m/s}\), nach unten</td><td>1</td></tr>
+      <tr><td>1 e</td><td>\(h_{max}=7.2\,\mathrm{m}\) nach \(1.2\,\mathrm{s}\)</td><td>1</td></tr>
+      <tr><td>1 f</td><td>fallende Gerade von \(12\) bis \(-18\,\mathrm{m/s}\)</td><td>2</td></tr>
+      <tr><td>1 g</td><td>Parabel, Scheitel \((1.2\,\mathrm{s};\,7.2\,\mathrm{m})\), Ende \((3.0\,\mathrm{s};\,-9.0\,\mathrm{m})\)</td><td>2</td></tr>
+      <tr><td>2 a1</td><td>\(F_G=4.0\,\mathrm{N}\), im Schwerpunkt, nach unten</td><td>1</td></tr>
+      <tr><td>2 a2</td><td>Richtungsänderung ist Beschleunigung, braucht Kraft</td><td>1</td></tr>
+      <tr><td>2 a3</td><td>\(F_Z\approx 21\,\mathrm{N}\)</td><td>1</td></tr>
+      <tr><td>2 a4</td><td>\(F_K\) am Bändel, nach oben, viel länger als \(F_G\)</td><td>1</td></tr>
+      <tr><td>2 a5</td><td>Resultierende aus \(F_K\) und \(F_G\)</td><td>1</td></tr>
+      <tr><td>2 a6</td><td>\(F_K=F_Z+F_G\approx 25\,\mathrm{N}\)</td><td>1</td></tr>
+      <tr><td>2 b</td><td>\(F_K=F_Z=18\,\mathrm{N}\)</td><td>2</td></tr>
+      <tr><td>2 c1</td><td>\(E_A\approx 8.5\,\mathrm{J}\)</td><td>0.5</td></tr>
+      <tr><td>2 c2</td><td>\(E_B=10.4\,\mathrm{J}\approx 10\,\mathrm{J}\)</td><td>1</td></tr>
+      <tr><td>2 c3</td><td>Zunahme um rund 2 J, Kevin verrichtet Arbeit</td><td>1.5</td></tr>
+      <tr><td>3 a1</td><td>\(m=\rho_WAd-\rho_GV\)</td><td>2</td></tr>
+      <tr><td>3 a2</td><td>\(m=163\,\mathrm{g}\approx 1.6\cdot 10^2\,\mathrm{g}\)</td><td>2</td></tr>
+      <tr><td>3 b</td><td>Druckkraft nach oben nur an der Schräge</td><td>3</td></tr>
+      <tr><td>3 c1</td><td>Druck der Wassersäule hebt die Platte</td><td>1</td></tr>
+      <tr><td>3 c2</td><td>\(x\approx 8.3\,\mathrm{cm}\)</td><td>2</td></tr>
+    </table>
+    <table class="rt" style="font-size:14.7px">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>4 a</td><td>Wärmeleitung: Stahl leitet viel besser als Kunststoff</td><td>2</td></tr>
+      <tr><td>4 b1</td><td>\(V\approx 7.6\cdot 10^{-5}\,\mathrm{m^3}=76\,\mathrm{cm^3}\)</td><td>1</td></tr>
+      <tr><td>4 b2</td><td>Abnahme um \(1.4\cdot 10^{-7}\,\mathrm{m^3}=0.14\,\mathrm{cm^3}\)</td><td>1</td></tr>
+      <tr><td>4 c1</td><td>Eismantel um den Stab, alles bei 0 °C</td><td>2</td></tr>
+      <tr><td>4 c2</td><td>\(m_E=c_{St}\,m_{St}\,\Delta T/L_f\)</td><td>2</td></tr>
+      <tr><td>4 c3</td><td>\(m_E\approx 17\,\mathrm{g}\) Eis, 0 °C</td><td>1</td></tr>
+      <tr><td>5 a</td><td>\(P\approx 9.4\,\mathrm{W}\)</td><td>2</td></tr>
+      <tr><td>5 b</td><td>\(P\approx 19\,\mathrm{W}\)</td><td>1</td></tr>
+      <tr><td>5 c</td><td>\(P\approx 6.3\,\mathrm{W}\) (Serieschaltung)</td><td>1</td></tr>
+      <tr><td>5 d</td><td>Kurzschluss</td><td>1</td></tr>
+      <tr><td>5 e</td><td>\(t=1.6\,\mathrm{h}\) (mit 8.0 W: \(1.9\,\mathrm{h}\))</td><td>1</td></tr>
+      <tr><td>5 f</td><td>Parallelschaltung, \(P\approx 28\,\mathrm{W}\)</td><td>3</td></tr>
+      <tr><td>6 a</td><td>\(F_{G1}=2.2\cdot 10^{-2}\,\mathrm{N}\), nach unten</td><td>1</td></tr>
+      <tr><td>6 b</td><td>\(F_1\approx 2.7\cdot 10^{-2}\,\mathrm{N}\), nach unten</td><td>2</td></tr>
+      <tr><td>6 c</td><td>\(F_F\approx 4.9\cdot 10^{-2}\,\mathrm{N}\)</td><td>1</td></tr>
+      <tr><td>6 d</td><td>\(F_{G2}=4.0\cdot 10^{-2}\,\mathrm{N}\), nach unten</td><td>1</td></tr>
+      <tr><td>6 e</td><td>\(F_2=F_1\approx 2.7\cdot 10^{-2}\,\mathrm{N}\), nach oben</td><td>1</td></tr>
+      <tr><td>6 f1</td><td>untere Kugel springt an die obere</td><td>1</td></tr>
+      <tr><td>6 f2</td><td>\(r=\sqrt{k\,|q|\,Q/(m_2\,g)}\)</td><td>1</td></tr>
+      <tr><td>6 f3</td><td>beide Kugeln hängen aneinander am Faden</td><td>1</td></tr>
+      <tr><td>6 g</td><td>Ladungsausgleich, Abstossung, untere Kugel fällt</td><td>1</td></tr>
+      <tr><td>7 a, b</td><td>\(T=0.8\,\mathrm{s}\), \(\;\lambda=1.92\,\mathrm{m}\approx 1.9\,\mathrm{m}\)</td><td>1 + 1</td></tr>
+      <tr><td>7 c, d</td><td><strong>A</strong> schwingt ab 2.0 s, zuerst nach unten; Front bei \(4.8\,\mathrm{m}\), dahinter ein Tal</td><td>1 + 2</td></tr>
+      <tr><td><b>Total</b></td><td></td><td><b>65</b></td></tr>
+    </table>
+  </div>
+</section>
+</div><!-- /deck -->
+<div id="idx" aria-label="Index"></div>
+<div id="bar">
+  <button type="button" id="bPrev">‹ Zurück</button>
+  <button type="button" id="bNext" class="prim">Weiter ›</button>
+  <div id="prog"><i></i></div>
+  <span id="cnt"></span>
+  <button type="button" id="bIdx">Index</button>
+  <button type="button" id="bFs">Vollbild</button>
+</div>
+</div><!-- /stage -->
+
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>
+"use strict";
+/* ---------- kleine Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const fx=(v,d=2)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('-','−');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let uid=0; const redraws=[];
+function canvas(host,w=600,h=440){const c=el('canvas','vcv');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').scale(2,2);host.append(c);return c;}
+function cap(host,t){host.append(el('p','vcap',t));}
+function ui(host,draw){const box=el('div','vctl');host.append(box);let row;
+  const api={box,
+    slider(label,min,max,step,val,f=v=>v){const id='ctl'+(++uid),r=el('label','sl');r.htmlFor=id;
+      r.innerHTML=`<span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output for="${id}"></output>`;
+      box.append(r);const inp=r.children[1],o=r.children[2];o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');
+      inp.addEventListener('input',()=>{o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();});
+      return {get v(){return +inp.value},set(v){inp.value=v;o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();},min,max};},
+    btn(label,fn){if(!row){row=el('div','vrow');box.append(row);}const b=el('button','vb',label);b.type='button';b.onclick=fn;row.append(b);return b;},
+    out(){const o=el('div','vout');box.append(o);return o;},
+    run(s,from,to,ms=2600){if(still){s.set(to);return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);s.set(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else s.set(to);})(t0);}
+  };return api;}
+/* Koordinatensystem auf einem Canvas-Ausschnitt r, Weltfenster b */
+function plot(ctx,r,b){const sx=r.w/(b.x1-b.x0),sy=r.h/(b.y1-b.y0);
+  const X=x=>r.l+(x-b.x0)*sx,Y=y=>r.t+r.h-(y-b.y0)*sy;
+  const dec=g=>Math.max(0,Math.min(3,Math.ceil(-Math.log10(g)-1e-9)));
+  const P={X,Y,sx,sy,
+    begin(gx=1,gy=1,nx=1,ny=1){ctx.save();ctx.beginPath();ctx.rect(r.l,r.t,r.w,r.h);ctx.clip();
+      ctx.fillStyle=col('paper');ctx.fillRect(r.l,r.t,r.w,r.h);ctx.setLineDash([]);
+      ctx.lineWidth=1;ctx.strokeStyle=col('line');ctx.beginPath();
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++){ctx.moveTo(X(i*gx),r.t);ctx.lineTo(X(i*gx),r.t+r.h);}
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++){ctx.moveTo(r.l,Y(i*gy));ctx.lineTo(r.l+r.w,Y(i*gy));}
+      ctx.stroke();ctx.strokeStyle=col('ink');ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(r.l,Y(0));ctx.lineTo(r.l+r.w,Y(0));ctx.moveTo(X(0),r.t);ctx.lineTo(X(0),r.t+r.h);ctx.stroke();
+      ctx.fillStyle=col('mute');ctx.font='13px sans-serif';ctx.textAlign='center';
+      const y0=Math.min(Math.max(Y(0)+15,r.t+12),r.t+r.h-4),x0=Math.min(Math.max(X(0)-6,r.l+22),r.l+r.w-4);
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++)if(i&&i%nx==0)ctx.fillText((i*gx).toFixed(dec(gx)).replace('-','−'),X(i*gx),y0);
+      ctx.textAlign='right';
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++)if(i&&i%ny==0)ctx.fillText((i*gy).toFixed(dec(gy)).replace('-','−'),x0,Y(i*gy)+4);},
+    end(){ctx.restore();},
+    path(pts,c,lw=2.5,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    fn(f,c,lw=2.5,a=b.x0,z=b.x1,dash){const pts=[];for(let i=0;i<=320;i++){const x=a+(z-a)*i/320,y=f(x);if(isFinite(y))pts.push([x,Math.max(b.y0-50/sy,Math.min(b.y1+50/sy,y))]);}P.path(pts,c,lw,dash);},
+    seg(x1,y1,x2,y2,c,lw=2,dash){P.path([[x1,y1],[x2,y2]],c,lw,dash);},
+    line(x,y,m,c,lw=2,dash){P.seg(b.x0,y+m*(b.x0-x),b.x1,y+m*(b.x1-x),c,lw,dash);},
+    area(f,g,a,z,fill){ctx.beginPath();for(let i=0;i<=160;i++){const x=a+(z-a)*i/160;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)));}
+      for(let i=160;i>=0;i--){const x=a+(z-a)*i/160;ctx.lineTo(X(x),Y(g(x)));}ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;},
+    circ(cx,cy,rad,c,lw=2.5,dash,a0=0,a1=2*Math.PI){ctx.beginPath();ctx.ellipse(X(cx),Y(cy),rad*sx,rad*sy,0,-a1,-a0);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    pt(x,y,c,lab,dx=9,dy=-9){ctx.beginPath();ctx.arc(X(x),Y(y),5.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();if(lab)P.txt(lab,X(x)+dx,Y(y)+dy,c,dx<0?'right':'left',15,true,true);},
+    txt(s,x,y,c,al='left',px=14,bold,scr){ctx.font=(bold?'bold ':'')+px+'px sans-serif';ctx.textAlign=al;const xx=scr?x:X(x),yy=scr?y:Y(y);
+      ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,xx,yy);ctx.fillStyle=c;ctx.fillText(s,xx,yy);}
+  };return P;}
+
+/* ---------- Visualisierungen ---------- */
+const VIZ={};
+/* >>>>>> AB HIER: Visualisierungen dieser Prüfung (für jede Prüfung neu schreiben; bonbon/urne/V/vek/plot dürfen als Muster übernommen werden) */
+/* ---- gemeinsame Zeichenhelfer ---- */
+const PI=Math.PI,WC=600,HC=440;
+const clrC=(c,w=WC,h=HC)=>{c.setLineDash([]);c.globalAlpha=1;c.fillStyle=col('paper');c.fillRect(0,0,w,h);};
+const lnC=(c,pts,cl,lw=2,dash)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=cl;c.lineWidth=lw;c.setLineDash(dash||[]);c.stroke();c.setLineDash([]);};
+const arC=(c,x1,y1,x2,y2,cl,lw=4,dash)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const w=Math.atan2(y2-y1,x2-x1),k=Math.min(6+lw*2.6,L*.8);
+  lnC(c,[[x1,y1],[x2-k*.7*Math.cos(w),y2-k*.7*Math.sin(w)]],cl,lw,dash);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-k*Math.cos(w-.42),y2-k*Math.sin(w-.42));c.lineTo(x2-k*Math.cos(w+.42),y2-k*Math.sin(w+.42));c.closePath();c.fillStyle=cl;c.fill();};
+/* Text mit tiefgestellten Zeichen: F_{G1} */
+const txC=(c,s,x,y,cl=col('ink'),al='left',px=15,b=true)=>{const parts=String(s).split(/_\{([^}]*)\}/),f=i=>(b?'bold ':'')+(i%2?px*.72:px)+'px sans-serif';let w=0;parts.forEach((p,i)=>{c.font=f(i);w+=c.measureText(p).width;});
+  let xx=al=='center'?x-w/2:al=='right'?x-w:x;c.textAlign='left';c.lineJoin='round';parts.forEach((p,i)=>{c.font=f(i);const yy=y+(i%2?px*.28:0);c.lineWidth=4;c.strokeStyle=col('paper');c.strokeText(p,xx,yy);c.fillStyle=cl;c.fillText(p,xx,yy);xx+=c.measureText(p).width;});};
+const reC=(c,x,y,w,h,cl,a=1)=>{c.globalAlpha=a;c.fillStyle=cl;c.fillRect(x,y,w,h);c.globalAlpha=1;};
+const ciC=(c,x,y,r,cl,a=1)=>{c.globalAlpha=a;c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=cl;c.fill();c.globalAlpha=1;};
+function fig(name,w,h,fn){VIZ[name]=host=>{const cv=canvas(host,w,h),c=cv.getContext('2d');cv.style.margin='0 auto';function draw(){clrC(c,w,h);fn(c);}draw();return draw;};}
+const at=(c,x,y,fn,k=1)=>{c.save();c.translate(x,y);c.scale(k,k);fn(c);c.restore();};
+
+/* ================= Aufgabe 1 ================= */
+function tobel(c,x0,yB,w,d){const g=col('mute');c.globalAlpha=.45;c.fillStyle=g;c.beginPath();c.moveTo(x0,yB);c.lineTo(x0+w*.17,yB);c.lineTo(x0+w*.28,yB+d);c.lineTo(x0+w*.72,yB+d);c.lineTo(x0+w*.83,yB);c.lineTo(x0+w,yB);c.lineTo(x0+w,yB+d+12);c.lineTo(x0,yB+d+12);c.closePath();c.fill();c.globalAlpha=1;reC(c,x0+w*.1,yB-3,w*.8,6,col('ink'));}
+const achsen=(c,x,y,w,h,yl,xl,ticks,zero=.5)=>{const k=col('ink'),y0=y+h*zero;arC(c,x-18,y0,x+w,y0,k,1.5);arC(c,x,y+h,x,y,k,1.5);ticks.forEach(([p,t])=>{lnC(c,[[x+p,y0-5],[x+p,y0+5]],k,1.5);txC(c,t,x+p,y0+20,k,'center',13,false);});txC(c,'0',x-8,y0+18,k,'right',13,false);txC(c,yl,x-10,y+14,k,'right',14,false);txC(c,xl,x+w,y0+36,k,'right',14,false);};
+const fF1=c=>{tobel(c,150,70,300,110);arC(c,300,72,300,20,col('ink'),2,[6,5]);arC(c,306,30,306,160,col('ink'),2,[6,5]);txC(c,'Figur 1',60,130,col('ink'),'left',14,false);};
+const fF2=c=>{achsen(c,120,14,380,150,'v [m/s]','t [s]',[[100,'1'],[200,'2'],[300,'3']]);};
+const fF3=c=>{achsen(c,120,14,380,190,'h [m]','t [s]',[[100,'1'],[200,'2'],[300,'3']]);};
+fig('fig2',600,190,c=>fF2(c));fig('fig3',600,230,c=>fF3(c));
+fig('figA1',600,640,c=>{fF1(c);at(c,0,215,fF2);txC(c,'Figur 2',30,370,col('ink'),'left',14,false);at(c,0,410,fF3);txC(c,'Figur 3',30,610,col('ink'),'left',14,false);});
+const hW=(t,v=12)=>v*t-5*t*t,vW=(t,v=12)=>v-10*t;
+function wurf(h,m){cap(h,{a1:'Die Höhe ist die Fläche unter der v-Kurve. Welches Rechteck gäbe es ohne Gravitation, welches Dreieck zieht sie davon ab?',
+  a2:'Lassen Sie den Ball steigen. Wird er in der zweiten Hälfte der 0.80 s gleich viel höher steigen wie in der ersten?',
+  b1:'Der grüne Pfeil ist die Abwurfgeschwindigkeit, der orange das, was die Gravitation davon wegnimmt. Wann sind beide gleich lang?',
+  b2:'Beobachten Sie den roten Geschwindigkeitspfeil am Ball. Um wie viel wird er in 0.1 s kürzer?',
+  c:'Verfolgen Sie Ball und Graph gleichzeitig. Wann kommt der Ball wieder bei Chris vorbei, und wo ist er nach 3.0 s?',
+  d:'Vergleichen Sie den Pfeil beim Abwurf mit dem Pfeil auf derselben Höhe beim Herunterfallen. Was fällt auf?'}[m]);
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const mx=m=='a1'||m[0]=='b'?1.4:3;
+  const s=u.slider('Zeit t',0,mx,0.05,{a1:.4,a2:.3,b1:.3,b2:.2,c:1.2,d:1.2}[m],v=>v.toFixed(2)+' s');const o=u.out();u.btn('▶ werfen',()=>u.run(s,0,mx,mx*1400));
+  if(m[0]!='c'&&m!='d')u.btn('t = 0.80 s',()=>s.set(.8));if(m=='d')u.btn('t = 2.40 s',()=>s.set(2.4));if(m=='c'||m=='d')u.btn('t = 3.00 s',()=>s.set(3));
+  const Y=y=>190-19*y;
+  function draw(){clrC(c);const t=s.v,y=hW(t),v=vW(t);tobel(c,6,Y(0),188,215);
+    for(let k=0;k<=t+1e-9;k+=.2)if(k<t-.04)ciC(c,100,Y(hW(k)),4,col('c3'),.45);
+    lnC(c,[[60,Y(0)],[140,Y(0)]],col('paper'),1,[4,4]);ciC(c,100,Y(y),8,col('c3'));
+    const sv=m=='b2'?4:2.4;if(m=='b2'||m=='d'||m=='c'){arC(c,118,Y(y),118,Y(y)-sv*v,col('c2'),4);if(Math.abs(v)>1.4)txC(c,'v',128,Y(y)-sv*v/2+5,col('c2'));}
+    if(m=='b1'){arC(c,64,Y(0)-8,64,Y(0)-8-48*1.6,col('c1'),4);arC(c,76,Y(0)-8-76.8,76,Y(0)-8-76.8+t*64,col('c4'),4);txC(c,'v_{0}',56,Y(0)-50,col('c1'),'right');txC(c,'g·t',40,Y(0)-96,col('c4'),'left',14);arC(c,118,Y(y),118,Y(y)-6.4*v,col('c2'),4);if(Math.abs(v)>1.4)txC(c,'v',128,Y(y)-3.2*v+5,col('c2'));}
+    if(m=='a1'||m=='a2'||m=='c'){lnC(c,[[52,Y(0)-4],[52,Y(y)]],col('c1'),3);if(Math.abs(y)>1.2)txC(c,'h',44,Y(y/2)+5,col('c1'),'right');}
+    const isH=m=='a2'||m=='c',R={l:225,t:8,w:367,h:424};
+    const p=plot(c,R,{x0:-.13*mx,x1:mx*1.1,y0:isH?-11.4:mx<2?-5:-21.5,y1:isH?9.6:16.4});p.begin(mx<2?.25:.5,isH?1:mx<2?1:2.5,mx<2?2:2,2);
+    p.txt(isH?'h in m':'v in m/s',p.X(0)+8,24,col('mute'),'left',13,false,true);p.txt('t in s',588,p.Y(0)-8,col('mute'),'right',13,false,true);
+    if(m=='a1'){p.area(x=>12,x=>vW(x),0,t,col('c4'));p.area(x=>Math.max(0,vW(x)),x=>0,0,t,col('c1'));if(t>1.2)p.area(x=>0,x=>vW(x),1.2,t,col('c2'));p.fn(x=>vW(x),col('c3'),3,0,mx);p.seg(0,12,t,12,col('c1'),2,[5,4]);p.seg(t,Math.min(0,v),t,12,col('mute'),1.5,[4,4]);if(t>.5)p.txt('½·g·t²',t-.04,10.9,col('c4'),'right',14,true);if(t>.3)p.txt('h',t*.4,4,col('c1'),'center',18,true);
+      o.innerHTML=`Rechteck v₀·t = <b>${fx(12*t)} m</b>, Dreieck ½·g·t² = <b>${fx(5*t*t)} m</b><br>Höhe h = <b>${fx(y)} m</b>`;}
+    else if(isH){p.fn(x=>hW(x),col('line'),3,0,3);p.fn(x=>hW(x),col('c1'),3.5,0,t);p.seg(t,0,t,y,col('c1'),1.5,[4,4]);p.pt(t,y,col('c3'));
+      o.innerHTML=`t = <b>${fx(t)} s</b> &nbsp; h = 12·t − 5·t² = <b>${fx(y)} m</b> `+(y>.005?'(über der Abwurfstelle)':y<-.005?'<span class="hit">(unter der Abwurfstelle)</span>':'(auf Abwurfhöhe)');}
+    else{p.fn(x=>vW(x),col('c3'),3,0,mx);if(m=='b1'){p.seg(0,12,mx*1.1,12,col('c1'),2,[6,4]);p.seg(t,12,t,v,col('c4'),4);p.seg(t,0,t,v,col('c2'),4);if(t>.15)p.txt('g·t',t+.03,(12+v)/2,col('c4'),'left',14,true);p.txt('v₀',1.42,12.4,col('c1'),'right',14,true);}else p.seg(t,0,t,v,col('c2'),4);p.pt(t,v,col('c2'));
+      o.innerHTML=(m=='b1'?`v₀ = <b>12 m/s</b>, g·t = <b>${fx(10*t,1)} m/s</b>, `:`h = <b>${fx(y,1)} m</b>, `)+`v = <b>${fx(v,1)} m/s</b> `+(v>.05?'(aufwärts)':v<-.05?'(abwärts)':'(Umkehrpunkt)');}
+    const n=Math.round(t);if(mx>2&&n&&Math.abs(t-n)<.15&&(isH?y:v)<0)p.txt(n.toFixed(1),p.X(n),p.Y(0)+15,col('mute'),'center',13,false,true);
+    p.end();}
+  draw();return draw;}
+['a1','a2','b1','b2','c','d'].forEach(m=>VIZ['w_'+m]=h=>wurf(h,m));
+VIZ.w_e=h=>{cap(h,'Verändern Sie die Abwurfgeschwindigkeit. Wird bei doppeltem v₀ auch die Höhe doppelt so gross? Und die Steigzeit?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const a=u.slider('Abwurf v₀',4,16,.5,6,v=>v.toFixed(1)+' m/s'),s=u.slider('Zeit t',0,1,.01,.3,v=>'');const o=u.out();u.btn('▶ steigen lassen',()=>u.run(s,0,1,2200));u.btn('v₀ = 12 m/s',()=>a.set(12));
+  function draw(){const v0=a.v,T=v0/10,t=s.v*T,H=v0*v0/20;const p=plot(c,FULLP,{x0:-.25,x1:3.45,y0:-1.8,y1:14.4});p.begin(.2,1,5,2);p.txt('h in m',8+p.X(0),18,col('mute'),'left',13,false,true);p.txt('t in s',590,p.Y(0)-8,col('mute'),'right',13,false,true);
+    p.fn(x=>hW(x,v0),col('line'),3,0,2*T);p.fn(x=>hW(x,v0),col('c3'),3.5,0,t);const vv=v0-10*t;arC(c,p.X(t),p.Y(hW(t,v0)),p.X(t),p.Y(hW(t,v0)+vv*.16),col('c2'),4);if(vv>3)p.txt('v',t+.05,hW(t,v0)+vv*.1,col('c2'),'left',15,true);p.pt(t,hW(t,v0),col('c3'));
+    if(s.v>.995){p.seg(T,0,T,H,col('c4'),1.5,[5,4]);p.seg(0,H,T,H,col('c4'),1.5,[5,4]);p.txt('Umkehrpunkt: v = 0',T+.08,H+.35,col('c4'),'left',14,true);}p.end();
+    o.innerHTML=`t = <b>${fx(t)} s</b> &nbsp; h = <b>${fx(hW(t,v0))} m</b> &nbsp; v = <b>${fx(vv,1)} m/s</b>`+(s.v>.995?' <span class="hit">höchster Punkt</span>':'');}
+  draw();return draw;};
+const FULLP={l:0,t:0,w:600,h:440};
+function skizze(h,m){const tv=m=='f';cap(h,tv?'Die Skizze entsteht in zwei Schritten. Welche Bedeutung hat der Schnittpunkt mit der t-Achse für die Bewegung?':'Die Skizze entsteht in zwei Schritten. Wo ist die Kurve waagrecht, und was heisst das für die Geschwindigkeit?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Skizze',0,2,.01,0,v=>v<1?'Punkte':'Kurve');const o=u.out();u.btn('▶ skizzieren',()=>u.run(s,0,2,6000));
+  const f=tv?vW:hW,P=tv?[[0,12],[.8,4],[1.2,0],[3,-18]]:[[0,0],[.8,6.4],[1.2,7.2],[1.6,6.4],[2.4,0],[3,-9]];
+  function draw(){const p=plot(c,FULLP,tv?{x0:-.4,x1:3.5,y0:-22,y1:16.5}:{x0:-.4,x1:3.5,y0:-11.4,y1:9.6});p.begin(.2,tv?5:2,5,1);p.txt(tv?'v [m/s]':'h [m]',p.X(0)+9,20,col('ink'),'left',15,true,true);p.txt('t [s]',592,p.Y(0)-10,col('ink'),'right',15,true,true);const k=s.v;
+    if(k>1)p.fn(f,col('c3'),3.5,0,3*(k-1));P.slice(0,Math.ceil(Math.min(1,k)*P.length-1e-9)).forEach(q=>p.pt(q[0],q[1],col('c4')));
+    if(k>=1.99&&!tv)p.txt('Scheitel (1.2 s; 7.2 m)',1.2,7.75,col('c4'),'center',14,true);if(k>=1.99&&tv)p.txt('höchster Punkt der Bahn',1.3,1.2,col('c4'),'left',14,true);p.end();
+    o.innerHTML=k==0?'Leeres Koordinatensystem mit gewählter Einteilung.':k<=1?'Berechnete Punkte eintragen.':k<1.99?(tv?'Gerade durch die Punkte ziehen.':'Glatter Bogen durch die Punkte.'):(tv?'Steigung überall <b>−10 m/s²</b>, auch bei t = 1.2 s.':'Nach unten geöffnete Parabel, symmetrisch zu <b>t = 1.2 s</b>.');}
+  draw();return draw;}
+VIZ.w_f=h=>skizze(h,'f');VIZ.w_g=h=>skizze(h,'g');
+
+/* ================= Aufgabe 2 ================= */
+function schuh(c,x,y,ang=0,k=1){c.save();c.translate(x,y);c.rotate(ang);c.scale(k,k);c.beginPath();c.moveTo(-50,13);c.bezierCurveTo(-68,4,-58,-13,-14,-14);c.bezierCurveTo(26,-14,56,-2,62,10);c.lineTo(60,14);c.closePath();c.fillStyle=col('mute');c.fill();c.restore();}
+function kevin(c){const k=col('ink');ciC(c,170,75,17,k);lnC(c,[[172,100],[190,155]],k,6);lnC(c,[[190,155],[160,245]],k,6);lnC(c,[[190,155],[206,245]],k,6);lnC(c,[[172,100],[218,165]],k,6);lnC(c,[[174,102],[106,80]],k,6);}
+const fF4=c=>{const m=col('ink');c.save();c.beginPath();c.ellipse(106,108,45,92,0,0,7);c.strokeStyle=m;c.lineWidth=1.3;c.setLineDash([3,3]);c.stroke();c.restore();kevin(c);lnC(c,[[106,80],[86,40]],m,1.5,[4,3]);schuh(c,80,28,-1.0,.42);arC(c,106,108,106,198,m,1.3);arC(c,106,198,106,108,m,1.3);txC(c,'0.80 m',101,130,m,'right',11,false);txC(c,'A',106,224,m,'center',17);txC(c,'B',48,114,m,'right',17);arC(c,147,146,140,162,m,1.5);};
+const f5sc=(c,sy)=>{reC(c,275,14,50,66,col('line'));lnC(c,[[300,80],[300,sy-14]],col('ink'),1.8,[5,4]);c.beginPath();c.arc(300,sy-330,330,PI*.38,PI*.5-.19);c.strokeStyle=col('ink');c.lineWidth=1.5;c.setLineDash([2,4]);c.stroke();c.beginPath();c.arc(300,sy-330,330,PI*.5+.17,PI*.62);c.stroke();c.setLineDash([]);const w=PI*.62,x=300+330*Math.cos(w),y=sy-330+330*Math.sin(w);arC(c,x+8,y+3.3,x-12,y-6,col('ink'),1.5);schuh(c,300,sy);txC(c,'Kevins Ärmel',345,44,col('ink'),'left',14,false);arC(c,342,40,328,44,col('ink'),1.2);};
+const f6sc=c=>{schuh(c,130,200,PI/2,1);reC(c,450,180,110,40,col('line'));lnC(c,[[144,200],[450,200]],col('ink'),1.8,[5,4]);c.strokeStyle=col('ink');c.lineWidth=1.5;c.setLineDash([2,4]);c.beginPath();c.arc(460,200,330,PI*.88,PI*.94);c.stroke();c.beginPath();c.arc(460,200,330,PI*1.055,PI*1.11);c.stroke();c.setLineDash([]);const w=PI*1.115;arC(c,460+330*Math.cos(w-.03),200+330*Math.sin(w-.03),460+330*Math.cos(w+.02),200+330*Math.sin(w+.02),col('ink'),1.5);txC(c,'Kevins Ärmel',505,140,col('ink'),'center',14,false);arC(c,505,146,505,177,col('ink'),1.2);};
+fig('fig5',600,400,c=>f5sc(c,340));fig('fig6',600,360,f6sc);
+fig('figA2',600,630,c=>{at(c,40,0,fF4,1.02);txC(c,'Figur 4',60,265,col('ink'),'left',14,false);at(c,240,20,c=>f5sc(c,300),.62);txC(c,'Figur 5',300,265,col('ink'),'left',14,false);at(c,60,310,f6sc,.85);txC(c,'Figur 6',470,600,col('ink'),'left',14,false);});
+const FA_=.4*6.5*6.5/.8;
+VIZ.k_a1=h=>{cap(h,'Verändern Sie die Masse. Was geschieht mit der Länge des Pfeils, was bleibt immer gleich?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Masse m',.1,1,.05,.8,v=>v.toFixed(2)+' kg');const o=u.out();u.btn('▶ Masse ändern',()=>u.run(s,.1,1,3500));u.btn('m = 0.40 kg',()=>s.set(.4));
+  function draw(){clrC(c);f5sc(c,300);ciC(c,300,300,5,col('c2'));arC(c,300,300,300,300+12*s.v*10,col('c2'),5);txC(c,'F_{G}',316,300+Math.max(40,120*s.v-6),col('c2'),'left',20);txC(c,'Schwerpunkt',230,345,col('c2'),'right',14,false);arC(c,234,340,292,304,col('c2'),1.2);o.innerHTML=`F_G = m·g = ${fx(s.v)} kg · 10 m/s² = <b>${fx(s.v*10,1)} N</b>`.replace('F_G','F<sub>G</sub>');}
+  draw();return draw;};
+VIZ.k_a2=h=>{cap(h,'Blau: Es wirkt eine Zentripetalkraft. Rot: Ab dem Punkt A wirkt keine Kraft mehr. Was ändert sich am blauen Geschwindigkeitspfeil? (Schwerkraft hier weggelassen)');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Zeit seit A',0,1,.01,.15,v=>Math.round(v*100)+' %');const o=u.out();u.btn('▶ laufen lassen',()=>u.run(s,0,1,3500));
+  function draw(){clrC(c);const cx=410,cy=215,R=150,w=s.v*2.2,x=cx-R*Math.sin(w),y=cy+R*Math.cos(w),V=70;c.beginPath();c.arc(cx,cy,R,0,7);c.strokeStyle=col('line');c.lineWidth=2;c.stroke();ciC(c,cx,cy,4,col('mute'));txC(c,'Mittelpunkt',cx+10,cy+4,col('mute'),'left',13,false);
+    lnC(c,[[cx,cy+R],[cx-R*2.3,cy+R]],col('c2'),1.5,[5,5]);c.beginPath();c.arc(cx,cy,R,PI/2,PI/2+w);c.strokeStyle=col('c3');c.lineWidth=3;c.stroke();
+    const xr=cx-R*w;lnC(c,[[cx,cy],[x,y]],col('mute'),1.5,[4,4]);if(w>.12){ciC(c,xr,cy+R,10,col('c2'));arC(c,xr,cy+R,xr-V,cy+R,col('c2'),3);txC(c,'v',Math.max(8,xr-V+6),cy+R+24,col('c2'));}
+    ciC(c,x,y,10,col('c3'));arC(c,x,y,x-V*Math.cos(w),y-V*Math.sin(w),col('c3'),4);arC(c,x,y,x+60*Math.sin(w),y-60*Math.cos(w),col('c1'),4);txC(c,'F_{Z}',x+50*Math.sin(w)+12*Math.cos(w)-8*Math.sin(w),y-50*Math.cos(w)+24*Math.sin(w)+4,col('c1'));txC(c,'v',x-(V+14)*Math.cos(w),y-(V+14)*Math.sin(w)+5,col('c3'),'center');txC(c,'A',cx+6,cy+R+28,col('ink'),'left',17);
+    o.innerHTML=`Richtung von v seit A gedreht um <b>${Math.round(w*180/PI)}°</b> (blau), <b>0°</b> (rot). Der Betrag ist bei beiden gleich.`;}
+  draw();return draw;};
+VIZ.k_a3=h=>{cap(h,'Verdoppeln Sie die Geschwindigkeit: Wird auch die Kraft doppelt so gross? Und was bewirkt ein grösserer Radius?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Geschwindigkeit v',0,9,.1,3,v=>v.toFixed(1)+' m/s'),r=u.slider('Radius r',.4,1.6,.05,.8,v=>v.toFixed(2)+' m');const o=u.out();u.btn('▶ schneller werden',()=>u.run(s,0,9,4000));u.btn('v = 6.5 m/s',()=>s.set(6.5));
+  function draw(){const p=plot(c,FULLP,{x0:-.9,x1:9.7,y0:-4,y1:47});p.begin(1,5,1,1);txC(c,'F_{Z} in N',p.X(0)+9,18,col('mute'),'left',14,false);p.txt('v in m/s',592,p.Y(0)-9,col('mute'),'right',14,false,true);const F=v=>.4*v*v/r.v;p.fn(v=>.4*v*v/.8,col('line'),3,0,10);p.fn(F,col('c3'),3,0,10);p.seg(s.v,0,s.v,Math.min(47,F(s.v)),col('c1'),4);p.pt(s.v,F(s.v),col('c1'));p.end();
+    o.innerHTML=`F<sub>Z</sub> = m·v²/r = 0.40 · ${fx(s.v,1)}² / ${fx(r.v)} N = <b>${fx(F(s.v),1)} N</b>`;}
+  draw();return draw;};
+function f5kraft(h,m){cap(h,{a4:'Ziehen Sie unterschiedlich stark. Ab welcher Kraft zeigt die Resultierende nach oben, wie es die Kreisbahn verlangt?',a5:'Der Pfeil der Gewichtskraft wird an die Spitze von Kevins Kraft gehängt. Was bleibt als Resultierende übrig?',a6:'Verändern Sie die Geschwindigkeit in A. Wie gross ist Kevins Kraft, wenn der Schuh nur ruhig hängt (v = 0)?'}[m]);
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=m=='a4'?u.slider('Kraft F<sub>K</sub>',0,30,.5,2,v=>v.toFixed(1)+' N'):m=='a5'?u.slider('Schritt',0,2,.01,0,v=>v<1?'Kräfte':v<1.99?'verschieben':'Resultierende'):u.slider('Geschwindigkeit v',0,7,.1,2.5,v=>v.toFixed(1)+' m/s');const o=u.out();
+  if(m=='a4')u.btn('▶ stärker ziehen',()=>u.run(s,0,30,4000));if(m=='a5')u.btn('▶ zusammensetzen',()=>u.run(s,0,2,4500));if(m=='a6'){u.btn('▶ schneller',()=>u.run(s,0,7,4000));u.btn('v = 6.5 m/s',()=>s.set(6.5));}
+  const k=8.6;
+  function draw(){clrC(c);c.save();c.translate(-120,0);f5sc(c,350);c.restore();const v=m=='a6'?s.v:6.5,FK=m=='a4'?s.v:4+.4*v*v/.8,FG=4,X=180;
+    arC(c,X,336,X,336-k*FK,col('c1'),5);ciC(c,X,336,5,col('c1'));if(FK>1.5)txC(c,'F_{K}',X-12,336-k*FK*.6,col('c1'),'right',20);arC(c,X+6,350,X+6,350+k*FG*1.0,col('c2'),5);ciC(c,X+6,350,4,col('c2'));txC(c,'F_{G}',X+18,394,col('c2'),'left',20);
+    const Bx=440,By=350;lnC(c,[[Bx-60,By],[Bx+110,By]],col('line'),2);
+    if(m=='a4'){const R=FK-FG;txC(c,'Resultierende',Bx+20,By+(R<0?64:24),col('c5'),'center',14);if(Math.abs(R)>.2)arC(c,Bx+20,By,Bx+20,By-k*R,col('c5'),6);o.innerHTML=`F<sub>K</sub> − F<sub>G</sub> = ${fx(FK,1)} N − 4.0 N = <b>${fx(R,1)} N</b> `+(R>.01?'<span class="hit">nach oben: Kreisbahn möglich</span>':R<-.01?'nach unten: Der Schuh würde den Kreis nach unten verlassen.':'null: Der Schuh würde geradeaus weiterfliegen.');}
+    if(m=='a5'){const q=Math.max(0,Math.min(1,s.v-0)),z=Math.min(1,s.v);arC(c,Bx-20,By,Bx-20,By-k*FK,col('c1'),5);txC(c,'F_{K}',Bx-30,By-k*FK*.55,col('c1'),'right',18);const gx=Bx+60-56*z,gy=By-k*FK*z;arC(c,gx,gy,gx,gy+k*FG,col('c2'),5);txC(c,'F_{G}',gx+10,gy+24,col('c2'),'left',18);
+      if(s.v>=1.99){arC(c,Bx+50,By,Bx+50,By-k*(FK-FG),col('c5'),6);txC(c,'F_{Z}',Bx+62,By-k*9,col('c5'),'left',20);}o.innerHTML=s.v<1?'Auf den Schuh wirken F<sub>K</sub> (oben) und F<sub>G</sub> (unten).':s.v<1.99?'F<sub>G</sub> hebt einen Teil von F<sub>K</sub> auf.':'Der Rest zeigt nach oben zum Mittelpunkt: Das ist die <b>Zentripetalkraft F<sub>Z</sub></b>.';}
+    if(m=='a6'){const Z=FK-FG;reC(c,Bx-30,By-k*FG,44,k*FG,col('c2'),.75);reC(c,Bx-30,By-k*FK,44,k*Z,col('c5'),.75);reC(c,Bx+50,By-k*FK,44,k*FK,col('c1'),.75);txC(c,'F_{G}',Bx-40,By-10,col('c2'),'right',16);if(Z>3)txC(c,'F_{Z}',Bx-40,By-k*(FG+Z/2)+5,col('c5'),'right',16);txC(c,'F_{K}',Bx+72,By+22,col('c1'),'center',16);txC(c,'F_{G} + F_{Z}',Bx-8,By+22,col('ink'),'center',14);
+      o.innerHTML=`F<sub>Z</sub> = <b>${fx(Z,1)} N</b>, F<sub>G</sub> = <b>4.0 N</b> → F<sub>K</sub> = <b>${fx(FK,1)} N</b>`+(v==0?' <span class="hit">ruhig hängend: nur das Gewicht</span>':'');}}
+  draw();return draw;}
+['a4','a5','a6'].forEach(m=>VIZ['k_'+m]=h=>f5kraft(h,m));
+VIZ.k_b=h=>{cap(h,'Verändern Sie die Geschwindigkeit in B. Hängt Kevins Kraft vom Gewicht des Schuhs ab? In welche Richtung wirkt die Gewichtskraft?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());let sh=false;const s=u.slider('Geschwindigkeit v',0,8,.1,3,v=>v.toFixed(1)+' m/s');const o=u.out();u.btn('▶ schneller',()=>u.run(s,0,8,4000));u.btn('v = 6.0 m/s',()=>s.set(6));const b=u.btn('Resultierende aller Kräfte',()=>{sh=!sh;b.setAttribute('aria-pressed',sh);draw();});
+  function draw(){clrC(c);f6sc(c);const F=.5*s.v*s.v,k=8.6;arC(c,130,200,130,200+k*4,col('c2'),5);ciC(c,130,200,4,col('c2'));txC(c,'F_{G}',112,246,col('c2'),'right',20);arC(c,144,200,144+k*F,200,col('c1'),6);ciC(c,144,200,5,col('c1'));if(F>3)txC(c,'F_{K}',144+k*F*.55,184,col('c1'),'center',20);
+    if(sh){lnC(c,[[130+k*F,200],[130+k*F,200+k*4],[130,200+k*4]],col('mute'),1.3,[4,4]);arC(c,130,200,130+k*F,200+k*4,col('c5'),3);txC(c,'Resultierende aller Kräfte',250,262,col('c5'),'left',14);}
+    lnC(c,[[60,340],[540,340]],col('line'),1);txC(c,'waagrecht: F_{K} hält den Schuh auf dem Kreis',60,370,col('c1'),'left',15);txC(c,'senkrecht: F_{G} bremst den steigenden Schuh',60,400,col('c2'),'left',15);
+    o.innerHTML=`F<sub>K</sub> = m·v²/r = <b>${fx(F,1)} N</b> waagrecht, F<sub>G</sub> = <b>4.0 N</b> senkrecht`+(sh?`, Resultierende <b>${fx(Math.hypot(F,4),1)} N</b>`:'');}
+  draw();return draw;};
+function energie(h,m){const c3=m=='c3',c1=m=='c1';cap(h,c1?'In A ist die Höhe null. Wie verändert sich die Energie, wenn Sie die Geschwindigkeit verdoppeln?':c3?'Bei welcher Geschwindigkeit in B bliebe die mechanische Energie gleich, wenn Kevin keine Arbeit verrichtete?':'Heben Sie den Schuh auf die Höhe von B. Wie viele Joule kommen durch die Höhe dazu?');
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider(c3?'Geschw. v<sub>B</sub>':'Geschwindigkeit v',c3?3:0,c3?7:8,.1,c1?3:c3?4.2:3.5,v=>v.toFixed(1)+' m/s');const q=m=='c2'?u.slider('Höhe über A',0,1.6,.05,.2,v=>v.toFixed(2)+' m'):null;const o=u.out();
+  if(c1){u.btn('▶ schneller',()=>u.run(s,0,8,3500));u.btn('v = 6.5 m/s',()=>s.set(6.5));}else if(c3){u.btn('▶ durchlaufen',()=>u.run(s,3,7,4000));u.btn('v_B = 6.0 m/s'.replace('_B','<sub>B</sub>'),()=>s.set(6));}else{u.btn('▶ anheben',()=>u.run(q,0,1.6,3500));u.btn('Werte in B',()=>{s.set(6);q.set(.8);});}
+  function draw(){clrC(c);const cx=152,cy=215,R=100,hh=c3?.8:c1?0:q.v,w=Math.acos(1-hh/.8),x=cx-R*Math.sin(w),y=cy+R*Math.cos(w);c.beginPath();c.arc(cx,cy,R,0,7);c.strokeStyle=col('line');c.lineWidth=2;c.stroke();ciC(c,cx,cy,4,col('mute'));
+    lnC(c,[[30,cy+R],[268,cy+R]],col('mute'),1.2,[5,4]);txC(c,'h = 0',268,cy+R+20,col('mute'),'right',13,false);txC(c,'A',cx+4,cy+R+38,col('ink'),'center',17);if(!c1)txC(c,'B',cx-R-26,cy+6,col('ink'),'center',17);
+    if(hh>0)arC(c,cx+20,cy+R,cx+20,y,col('c4'),2);if(hh>.12)txC(c,fx(hh)+' m',cx+28,(cy+R+y)/2+5,col('c4'),'left',14);ciC(c,x,y,9,col('c3'));const a=s.v*7;arC(c,x,y,x-a*Math.cos(w),y-a*Math.sin(w),col('c2'),4);
+    const p=plot(c,{l:275,t:10,w:320,h:420},{x0:-.35,x1:c3?3.2:2,y0:-1.6,y1:c3?14.9:21});p.begin(1e9,2,1,1);p.txt('E in J',p.X(0)+8,26,col('mute'),'left',14,false,true);
+    const bar=(xx,ek,ep,t)=>{reC(c,p.X(xx-.35),p.Y(ek),.7*p.sx,ek*p.sy,col('c2'),.75);if(ep>0)reC(c,p.X(xx-.35),p.Y(ek+ep),.7*p.sx,ep*p.sy,col('c4'),.75);p.txt(t,xx,-1.2,col('ink'),'center',15,true);};
+    if(!c3){const ek=.2*s.v*s.v,ep=4*hh;bar(.95,ek,ep,'E');if(ek>1)p.txt('E kin',1.36,ek/2-.2,col('c2'),'left',14,true);if(ep>.7)p.txt('E pot',1.36,ek+ep/2-.2,col('c4'),'left',14,true);p.end();o.innerHTML=`½·m·v² = <b>${fx(ek,2)} J</b>`+(c1?'':`, m·g·h = <b>${fx(ep,2)} J</b>, zusammen <b>${fx(ek+ep,2)} J</b>`);}
+    else{const ek=.2*s.v*s.v,E=ek+3.2;bar(.55,8.45,0,'in A');bar(1.65,ek,3.2,'in B');p.seg(.1,8.45,2.9,8.45,col('mute'),1.5,[5,4]);const W=E-8.45;if(Math.abs(W)>.3){arC(c,p.X(2.35),p.Y(8.45),p.X(2.35),p.Y(E),col('c5'),5);p.txt('W',2.45,8.45+W/2-.2,col('c5'),'left',18,true);}p.end();
+      o.innerHTML=`E<sub>A</sub> = 8.45 J, E<sub>B</sub> = ${fx(ek,2)} J + 3.20 J = <b>${fx(E,2)} J</b><br>`+(Math.abs(W)<.06?'<span class="hit">praktisch gleich: Die mechanische Energie bleibt erhalten.</span>':W>0?`Kevin verrichtet die Arbeit <b>${fx(W,2)} J</b> am Schuh.`:`Dem Schuh würden <b>${fx(-W,2)} J</b> entzogen.`);}}
+  draw();return draw;}
+['c1','c2','c3'].forEach(m=>VIZ['k_'+m]=h=>energie(h,m));
+
+/* ================= Aufgabe 3 ================= */
+const wasser=(c,x,y,w,h,a=.3)=>reC(c,x,y,w,h,col('c3'),a);
+const fF7=c=>{wasser(c,150,70,300,200);const k=col('ink');c.fillStyle=col('paper');c.fillRect(250,40,90,110);reC(c,250,115,90,35,col('c4'),.55);reC(c,245,50,8,106,k);reC(c,337,50,8,106,k);reC(c,245,148,100,8,k);lnC(c,[[352,70],[362,70],[362,156],[352,156]],k,1.5);txC(c,'8.0 cm',470,118,k,'left',14,false);arC(c,465,113,366,113,k,1.3,[5,3]);txC(c,'35 cm²',295,295,k,'center',14,false);arC(c,295,278,295,160,k,1.3,[5,3]);};
+const rand=(c,x,y,schr)=>{const k=col('ink');c.fillStyle=k;c.globalAlpha=.8;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+10,y+8,x+20,y);c.quadraticCurveTo(x+30,y-6,x+40,y);c.lineTo(x+40,y+75);if(schr){c.lineTo(x+16,y+75);c.lineTo(x,y+62);}else c.lineTo(x,y+75);c.closePath();c.fill();c.globalAlpha=1;c.beginPath();c.ellipse(x+20,y+68,50,30,0,0,7);c.strokeStyle=k;c.lineWidth=1.3;c.setLineDash([4,3]);c.stroke();c.setLineDash([]);};
+const fF8=c=>{const k=col('ink');reC(c,60,120,480,16,col('mute'),.5);reC(c,220,40,10,80,k);reC(c,330,40,10,80,k);txC(c,'Wasser',420,40,k,'left',14,false);lnC(c,[[415,35],[280,14]],k,1.3,[5,3]);arC(c,280,14,280,60,k,1.3,[5,3]);txC(c,'Glasplatte',540,155,k,'right',14,false);
+  rand(c,130,185,false);txC(c,'gerader Rand:',150,300,k,'center',14,false);txC(c,'füllbar bis oben',150,320,k,'center',14,false);rand(c,420,185,true);txC(c,'abgeschrägter Rand:',440,300,k,'center',14,false);txC(c,'läuft bei gewisser Höhe aus',440,320,k,'center',14,false);};
+const fF9=c=>{const k=col('ink');wasser(c,170,150,260,40,.35);reC(c,276,70,48,80,col('c3'),.35);lnC(c,[[170,30],[170,190],[430,190],[430,30]],k,2);reC(c,171,132,98,20,k);reC(c,331,132,98,20,k);reC(c,268,20,8,132,k);reC(c,324,20,8,132,k);arC(c,300,150,300,72,k,1.4,[5,3]);arC(c,300,72,300,150,k,1.4,[5,3]);txC(c,'x',375,95,k,'left',15,false);arC(c,370,92,306,108,k,1.2,[5,3]);txC(c,'60 cm²',240,225,k,'center',14,false);arC(c,238,208,225,156,k,1.2,[5,3]);};
+fig('fig7',600,310,fF7);fig('fig8',600,335,fF8);fig('fig9',600,240,fF9);
+fig('figA3',600,628,c=>{at(c,80,0,fF7,.68);txC(c,'Figur 7',30,110,col('ink'),'left',14,false);at(c,80,212,fF8,.74);txC(c,'Figur 8',30,320,col('ink'),'left',14,false);at(c,80,460,fF9,.7);txC(c,'Figur 9',30,560,col('ink'),'left',14,false);});
+function schwimm(h,m){const a=m=='a1';cap(h,a?'Giessen Sie Getränk nach. Um wie viel sinkt das Glas tiefer, wenn rund 40 cm³ (36 g) dazukommen?':'Verändern Sie die Masse des Glases, bis es wie in Figur 7 genau 8.0 cm tief eintaucht.');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=a?u.slider('Getränk V',0,240,5,40,v=>v+' cm³'):u.slider('Glasmasse m',50,250,1,90,v=>v+' g');const o=u.out();u.btn(a?'▶ einschenken':'▶ schwerer werden',()=>u.run(s,a?0:50,a?240:250,4500));
+  function draw(){clrC(c);const V=a?s.v:130,mG=a?163:s.v,mD=.9*V,d=(mG+mD)/35,k=24,y0=140,x=110,w=130,yb=y0+k*d,H=11.9*k;reC(c,10,y0,340,295,col('c3'),.28);c.fillStyle=col('paper');c.fillRect(x,yb-H,w,H);reC(c,x,yb-8-k*V/35*.96,w,k*V/35*.96,col('c4'),.55);const ik=col('ink');reC(c,x-6,yb-H,6,H,ik);reC(c,x+w,yb-H,6,H,ik);reC(c,x-6,yb-7,w+12,7,ik);
+    lnC(c,[[x-20,y0],[x-34,y0],[x-34,yb],[x-20,yb]],ik,1.5);txC(c,fx(d,1)+' cm',x-40,(y0+yb)/2+5,ik,'right',15);if(V>20)txC(c,'Getränk',x+w/2,yb-14-k*V/35*.4,ik,'center',13,false);txC(c,'Wasser',330,425,col('c3'),'right',14);
+    const X=440,k2=56,fA=(mG+mD)/100,Y=390;lnC(c,[[385,Y],[590,Y]],col('line'),2);arC(c,X-15,Y,X-15,Y-k2*fA,col('c1'),6);txC(c,'F_{A}',X-26,Y-k2*fA*.55,col('c1'),'right',18);arC(c,X+50,Y-k2*fA,X+50,Y-k2*mD/100,col('c2'),6);arC(c,X+50,Y-k2*mD/100,X+50,Y,col('c4'),6);txC(c,'F_{G,Glas}',X+62,Y-k2*(mD+mG*.5)/100,col('c2'),'left',14);if(mD>18)txC(c,'F_{G,Getränk}',X+62,Y-k2*mD/200+5,col('c4'),'left',14);txC(c,'Auftrieb = Gewicht',487,Y+26,ik,'center',14);
+    o.innerHTML=`Glas <b>${mG} g</b> + Getränk <b>${fx(mD,0)} g</b> = verdrängtes Wasser <b>${fx(mG+mD,0)} g</b><br>Eintauchtiefe d = <b>${fx(d,2)} cm</b>`+(!a&&Math.abs(d-8)<.01?' <span class="hit">wie in Figur 7</span>':'');}
+  draw();return draw;}
+VIZ.h_a1=h=>schwimm(h,'a1');VIZ.h_a2=h=>schwimm(h,'a2');
+VIZ.h_b=h=>{cap(h,'Füllen Sie das Rohr mit beiden Randformen. Wohin zeigen die Druckpfeile? Modell: dünnwandiges Rohr, 0.60 N, Schräge von oben gesehen 6.0 cm² (Wand stark vergrössert gezeichnet).');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());let sc=false;const s=u.slider('Wasserhöhe h',0,15,.1,4,v=>v.toFixed(1)+' cm');const o=u.out();u.btn('▶ füllen',()=>u.run(s,0,15,5000));const b1=u.btn('gerader Rand',()=>{sc=false;draw();}),b2=u.btn('abgeschrägter Rand',()=>{sc=true;draw();});
+  function draw(){clrC(c);b1.setAttribute('aria-pressed',!sc);b2.setAttribute('aria-pressed',sc);const k=20,yb=380,hh=s.v,F=sc?.06*hh:0,up=sc&&F>.6+1e-9,L=up?14:0,x1=150,x2=350,w=38,ink=col('mute'),lev=up?9.6:hh;
+    reC(c,20,yb,440,16,col('mute'),.5);txC(c,'Glasplatte',24,yb+34,col('mute'),'left',14,false);
+    c.save();c.beginPath();c.rect(0,0,460,yb);c.clip();
+    const wall=(xi,dir)=>{const t=yb-15.5*k-L,b=yb-L;c.beginPath();c.moveTo(xi,t);c.lineTo(xi+dir*w,t);c.lineTo(xi+dir*w,b);if(sc){c.lineTo(xi+dir*22,b);c.lineTo(xi,b-18);}else c.lineTo(xi,b);c.closePath();c.fillStyle=ink;c.globalAlpha=.75;c.fill();c.globalAlpha=1;};
+    if(lev>0){c.beginPath();const y=yb-lev*k;c.rect(x1,y,x2-x1,lev*k);c.fillStyle=col('c3');c.globalAlpha=.32;c.fill();if(sc){const q=Math.min(lev*k,18+L);[[x1,-1],[x2,1]].forEach(([xi,d])=>{c.beginPath();c.moveTo(xi,yb-q);c.lineTo(xi+d*22*Math.min(1,q/(18+L)),yb-L);c.lineTo(xi+d*22,yb);c.lineTo(xi,yb);c.closePath();c.fill();});}if(up){c.fillRect(20,yb-12,x1-20,12);c.fillRect(x2,yb-12,90,12);}c.globalAlpha=1;}
+    wall(x1,-1);wall(x2,1);c.restore();
+    for(let z=1.5;z<=lev;z+=2){const l=5+3.2*(lev-z+1),y=yb-z*k-L*0;arC(c,x1+l,y,x1+1,y,col('c1'),2.2);arC(c,x2-l,y,x2-1,y,col('c1'),2.2);}
+    if(sc&&lev>1){const l=8+3*lev;[[x1-11,-1],[x2+11,1]].forEach(([x,d])=>{const n=[d*.63,-.77],y=yb-9-L;arC(c,x,y,x+n[0]*l,y+n[1]*l,col('c2'),3.5);});}
+    const X=530,Y=250,kk=150;lnC(c,[[480,Y],[590,Y]],col('line'),2);arC(c,X-20,Y,X-20,Y+kk*.6,col('c5'),6);if(F>.02)arC(c,X+20,Y,X+20,Y-kk*F,col('c2'),6);txC(c,'Gewicht des',X,Y+115,col('c5'),'center',14);txC(c,'Rohrs',X,Y+132,col('c5'),'center',14);txC(c,'Kraft nach oben',X,Y-kk*.9-22,col('c2'),'center',14);
+    if(up)txC(c,'Rohr hebt sich, Wasser läuft aus',250,30,col('c2'),'center',16);
+    o.innerHTML=`Druck am Boden: <b>${fx(hh,1)} hPa</b>, Kraft nach oben: <b>${fx(F,2)} N</b>, Gewicht: <b>0.60 N</b><br>`+(up?'<span class="hit">Die Kraft nach oben ist grösser als das Gewicht: undicht.</span>':sc?'Das Rohr bleibt noch dicht stehen.':'Nur waagrechte Kräfte auf das Rohr: dicht bei jeder Höhe.');}
+  draw();return draw;};
+function kolben(h,m){const a=m=='c1';cap(h,a?'Giessen Sie langsam Wasser ein. Was geschieht zuerst, und ab wann hebt sich der Kolben? (Modell: Rohrquerschnitt 5 cm²)':'Verändern Sie die Masse des Kolbens. Welche Masse gehört zu einer Wasserhöhe von 5 cm?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=a?u.slider('Wasser im Ganzen',0,250,1,15,v=>v+' cm³'):u.slider('Kolbenmasse m',100,900,10,800,v=>v+' g');const o=u.out();u.btn(a?'▶ eingiessen':'▶ schwerer werden',()=>u.run(s,a?0:100,a?250:900,5000));if(!a)u.btn('m = 500 g',()=>s.set(500));
+  function draw(){clrC(c);const k=18,m_=a?500:s.v,xg=m_/60;let x=xg,l=2;if(a){x=Math.min(xg,s.v/5);l=Math.max(0,s.v-5*xg)/65;}const yb=415,yp=yb-l*k,L=40,Rr=400,tx=195,tw=50,ink=col('ink');
+    if(l>0)wasser(c,L,yp,Rr-L,l*k,.35);if(x>0)wasser(c,tx,yp-x*k,tw,x*k,.35);lnC(c,[[L,60],[L,yb],[Rr,yb],[Rr,60]],ink,2.5);const pt=col('mute');reC(c,L+2,yp-16,tx-L-10,16,pt);reC(c,tx+tw+8,yp-16,Rr-tx-tw-10,16,pt);reC(c,tx-8,yp-17.5*k,8,17.5*k,pt);reC(c,tx+tw,yp-17.5*k,8,17.5*k,pt);
+    if(x>.8){arC(c,tx+tw/2,yp,tx+tw/2,yp-x*k,ink,1.6);arC(c,tx+tw/2,yp-x*k,tx+tw/2,yp,ink,1.6);txC(c,'x = '+fx(x,1)+' cm',tx+tw+18,Math.min(yp-x*k/2+5,yp-26),ink,'left',16);}
+    const F=x*60/100,G=m_/100,kk=22;for(const X of [75,115,155,285,325,365])if(l>0.3)arC(c,X,yp+Math.min(l*k-2,6+x*3),X,yp+1,col('c1'),2.2);
+    const X=510,Y=230;lnC(c,[[455,Y],[590,Y]],col('line'),2);if(F>.1)arC(c,X-25,Y,X-25,Y-kk*F*.85,col('c1'),6);arC(c,X+30,Y,X+30,Y+kk*G*.85,col('c2'),6);txC(c,'Druckkraft p·A',X,Y-kk*9*.85-10,col('c1'),'center',14);txC(c,'Gewicht m·g',X,Y+kk*9*.85+20,col('c2'),'center',14);
+    o.innerHTML=`p = ρ·g·x = <b>${fx(x,1)} hPa</b>, Druckkraft p·A = <b>${fx(F,2)} N</b>, Gewicht = <b>${fx(G,2)} N</b><br>`+(l>0?(a?`<span class="hit">Der Kolben schwebt ${fx(l,1)} cm über dem Boden.</span>`:'Gleichgewicht: beide Kräfte sind gleich gross.'):'Die Druckkraft genügt noch nicht, der Kolben steht am Boden.');}
+  draw();return draw;}
+VIZ.h_c1=h=>kolben(h,'c1');VIZ.h_c2=h=>kolben(h,'c2');
+
+/* ================= Aufgabe 4 ================= */
+const stab=(c,x,y,L,d,cl)=>{c.beginPath();c.roundRect(x,y-d/2,L,d,d*.35);c.fillStyle=cl;c.fill();};
+fig('figA4',600,150,c=>{stab(c,70,70,440,36,col('ink'));c.beginPath();c.roundRect(70,52,90,36,8);c.fillStyle=col('mute');c.fill();c.strokeStyle=col('ink');c.lineWidth=1;c.stroke();txC(c,'Kunststoffgriff',115,120,col('ink'),'center',14,false);txC(c,'Edelstahl-Stab',335,120,col('ink'),'center',14,false);});
+const erfC=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y;};
+VIZ.t_a=h=>{cap(h,'Temperaturverlauf links in der Haut, rechts im Körper. Wie kalt wird die Hautoberfläche bei Stahl, wie kalt bei Kunststoff? (Modell mit typischen Materialwerten)');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Zeit seit Berührung',.1,10,.1,.5,v=>v.toFixed(1)+' s');const o=u.out();u.btn('▶ anfassen',()=>u.run(s,.1,10,5000));
+  const M={st:[7770,3.7e-6],ku:[600,1.1e-7]},bH=1100,aH=1.2e-7,Tc=b=>(bH*33-18*b)/(bH+b);
+  function draw(){const t=s.v,p=plot(c,FULLP,{x0:-5.6,x1:16.5,y0:-26,y1:41});reC(c,0,0,1,1,col('paper'));p.begin(1,10,1e9,1e9);reC(c,0,0,p.X(0),440,col('c4'),.13);[-20,-10,0,10,20,30].forEach(y=>p.txt(fx(y,0),-5.35,y-(y?1:-1),col('mute'),'left',13));[5,10,15].forEach(x=>p.txt(x+' mm',x,-24.5,col('mute'),'center',13));p.txt('Haut',-2.8,36.5,col('c4'),'center',16,true);p.txt('Griff oder Stab',9,36.5,col('mute'),'center',16,true);p.txt('°C',-5.35,37,col('mute'),'left',13);
+    const f=([b,a])=>x=>{const T=Tc(b);return x<0?T+(33-T)*erfC(-x/1000/2/Math.sqrt(aH*t)):T+(-18-T)*erfC(x/1000/2/Math.sqrt(a*t));};
+    p.fn(f(M.ku),col('c1'),3);p.fn(f(M.st),col('c3'),3);p.pt(0,Tc(M.ku[0]),col('c1'));p.pt(0,Tc(M.st[0]),col('c3'));p.txt('Kunststoff',.5,17.5,col('c1'),'left',15,true);p.txt('Edelstahl',-.5,-14,col('c3'),'right',15,true);p.end();
+    const q=b=>bH*(33-Tc(b))/Math.sqrt(PI*t)/1000;o.innerHTML=`Kontaktstelle: Stahl <b>${fx(Tc(7770),0)} °C</b>, Kunststoff <b>${fx(Tc(600),0)} °C</b><br>Wärmestrom aus der Haut: Stahl <b>${fx(q(7770),1)}</b>, Kunststoff <b>${fx(q(600),1)} kW/m²</b>`;}
+  draw();return draw;};
+VIZ.t_b1=h=>{cap(h,'Beide Würfel haben dieselbe Masse. Weshalb ist der Stahlwürfel so viel kleiner als der Wasserwürfel?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Masse m',.1,1,.05,.3,v=>v.toFixed(2)+' kg');const o=u.out();u.btn('▶ Masse ändern',()=>u.run(s,.1,1,3500));u.btn('m = 0.60 kg',()=>s.set(.6));
+  function draw(){clrC(c);const V=s.v/7.9e3*1e6,Vw=s.v*1000,L=V/3.8;stab(c,30,60,L*16,35,col('mute'));txC(c,'Stab mit 2.2 cm Durchmesser: '+fx(L,0)+' cm lang',30,26,col('ink'),'left',14,false);const k=20,Y=400,cube=(x,a,cl,t,v)=>{a*=k;const d=a*.3;c.fillStyle=cl;c.globalAlpha=.55;c.fillRect(x,Y-a,a,a);c.globalAlpha=.4;c.beginPath();c.moveTo(x,Y-a);c.lineTo(x+d,Y-a-d);c.lineTo(x+a+d,Y-a-d);c.lineTo(x+a,Y-a);c.closePath();c.fill();c.globalAlpha=.75;c.beginPath();c.moveTo(x+a,Y-a);c.lineTo(x+a+d,Y-a-d);c.lineTo(x+a+d,Y-d);c.lineTo(x+a,Y);c.closePath();c.fill();c.globalAlpha=1;txC(c,t,x,Y+24,col('ink'),'left',15);txC(c,v,x+(t.length>5?86:64),Y+24,cl,'left',15);};
+    cube(50,Math.cbrt(V),col('mute'),'Stahl:',fx(V,0)+' cm³');cube(290,Math.cbrt(Vw),col('c3'),'Wasser:',fx(Vw,0)+' cm³');o.innerHTML=`V = m/ρ = ${fx(s.v)} kg / 7900 kg/m³ = <b>${fx(V*1e-1,2)}·10⁻⁵ m³</b> = <b>${fx(V,0)} cm³</b>`;}
+  draw();return draw;};
+VIZ.t_b2=h=>{cap(h,'Kühlen Sie den Stab ab. Die Verkürzung ist oben 100-fach übertrieben gezeichnet. Wie sähe sie im wahren Massstab aus?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Temperatur',-18,20,1,8,v=>v+' °C');const o=u.out();u.btn('▶ abkühlen',()=>u.run(s,20,-18,4500));
+  function draw(){clrC(c);const dT=s.v-20,k=1+100*16e-6*dT,dV=48e-6*75.95*dT;lnC(c,[[60,30],[540,30],[540,82],[60,82],[60,30]],col('mute'),1.3,[5,4]);const L=480*k,d=52*k;c.beginPath();c.roundRect(300-L/2,56-d/2,L,d,10);c.fillStyle=s.v<0?col('c3'):col('mute');c.globalAlpha=.7;c.fill();c.globalAlpha=1;txC(c,'gestrichelt: bei 20 °C',540,20,col('mute'),'right',13,false);
+    const p=plot(c,{l:0,t:105,w:600,h:335},{x0:-24.5,x1:27,y0:-.175,y1:.035});p.begin(2,.01,5,5);p.txt('ΔV in cm³',p.X(0)+9,124,col('mute'),'left',14,false,true);p.txt('°C',592,p.Y(0)-8,col('mute'),'right',14,false,true);p.seg(-24,48e-6*75.95*-44,20,0,col('line'),3);p.seg(20,0,s.v,dV,col('c2'),4);p.pt(20,0,col('mute'));p.pt(s.v,dV,col('c2'));p.end();
+    o.innerHTML=`ΔT = <b>${fx(dT,0)} K</b> → ΔV = 3·α·V·ΔT = <b>${fx(dV,3)} cm³</b> (${fx(dV/75.95*100,2)} %)`;}
+  draw();return draw;};
+function stahlbad(c,x,y,w,H,T,ice,lab){reC(c,x,y,w,H,col('c3'),.24);lnC(c,[[x,y-22],[x,y+H],[x+w,y+H],[x+w,y-22]],col('ink'),2.5);const cx=x+w/2,cy=y+H/2+5,L=w*.56,d=30;if(ice>.2){c.beginPath();c.roundRect(cx-L/2-ice,cy-d/2-ice,L+2*ice,d+2*ice,16);c.fillStyle=col('paper');c.fill();c.strokeStyle=col('c3');c.lineWidth=2.5;c.stroke();c.save();c.clip();c.strokeStyle=col('c3');c.globalAlpha=.45;c.lineWidth=1;c.beginPath();for(let i=-L;i<L*1.2;i+=12){c.moveTo(cx+i,cy+60);c.lineTo(cx+i+60,cy-60);}c.stroke();c.restore();}
+  c.beginPath();c.roundRect(cx-L/2,cy-d/2,L,d,9);c.fillStyle=col('mute');c.fill();const t='Stab '+fx(T,T>-1&&T<-.04?1:0)+' °C';c.font='bold 15px sans-serif';c.textAlign='center';c.fillStyle=col('paper');c.fillText(t,cx,cy+5);
+  if(T<-.3)for(const i of [-.36,-.12,.12,.36]){const l=14+1.8*-T;arC(c,cx+i*L,cy-d/2-ice-l-4,cx+i*L,cy-d/2-ice-2,col('c2'),3);arC(c,cx+i*L,cy+d/2+ice+l+4,cx+i*L,cy+d/2+ice+2,col('c2'),3);}
+  if(lab){txC(c,'Wasser 0 °C',x+14,y+24,col('c3'),'left',15);if(ice>9)txC(c,'Eis 0 °C',cx+L/2+ice+10,cy+5,col('c3'),'left',15);}}
+VIZ.t_c1=h=>{cap(h,'Verfolgen Sie den Vorgang bis zum Endzustand. Warum werden die roten Wärmepfeile immer kürzer? (Eisdicke übertrieben, in Wirklichkeit gut 1 mm)');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Zeit',0,1,.01,.05,v=>v>.995?'Endzustand':Math.round(v*100)+' %');const o=u.out();u.btn('▶ hineinlegen',()=>u.run(s,0,1,6000));
+  function draw(){clrC(c);const e=s.v>.995?0:Math.exp(-4*s.v),T=-18*e;stahlbad(c,40,70,520,330,T,34*(1-e),true);if(s.v>.995)txC(c,'Endzustand: alles bei 0 °C',300,50,col('ok'),'center',17);
+    o.innerHTML=s.v>.995?'<span class="hit">Kein Temperaturunterschied mehr, kein Wärmefluss. Das Eis bleibt bestehen.</span>':`Stab: <b>${fx(T,1)} °C</b>. Wärme fliesst vom Wasser in den Stab, Wasser gefriert.`;}
+  draw();return draw;};
+const LFk=333.8,QS=.51*.6*18;
+VIZ.t_c2=h=>{cap(h,'Lassen Sie Eis entstehen. Bei welcher Eismasse ist die abgegebene Wärme gleich der Wärme, die der Stab bis 0 °C braucht?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Eismasse m<sub>E</sub>',0,25,.5,5,v=>v.toFixed(1)+' g');const o=u.out();u.btn('▶ gefrieren',()=>u.run(s,0,25,5000));
+  function draw(){clrC(c);const Q=s.v/1000*LFk,T=-18+Q/(.51*.6),ok=Math.abs(Q-QS)<.09;stahlbad(c,14,90,330,250,Math.min(0,ok?0:T),Math.min(s.v,16.5)*1.7,false);
+    const p=plot(c,{l:360,t:10,w:236,h:420},{x0:-.62,x1:3.2,y0:-.8,y1:9.4});p.begin(1e9,1,1,1);p.txt('Q in kJ',p.X(0)+8,28,col('mute'),'left',14,false,true);reC(c,p.X(.35),p.Y(QS),p.sx*.9,QS*p.sy,col('c2'),.7);reC(c,p.X(1.75),p.Y(Q),p.sx*.9,Q*p.sy,col('c3'),.7);p.seg(0,QS,3.1,QS,col('c2'),1.5,[5,4]);p.txt('Stab',.8,-.6,col('c2'),'center',14,true);p.txt('Eis',2.2,-.6,col('c3'),'center',14,true);p.end();
+
+    o.innerHTML=`Eis gibt ab: m<sub>E</sub>·L<sub>f</sub> = <b>${fx(Q,2)} kJ</b>, Stab braucht: <b>${fx(QS,2)} kJ</b><br>`+(ok?'<span class="hit">Bilanz erfüllt: Endzustand</span>':T<0?`Der Stab ist erst bei ${fx(T,1)} °C, es gefriert weiter.`:'So viel Eis kann nicht entstehen: Der Stab wäre wärmer als das Wasser.');}
+  draw();return draw;};
+VIZ.t_c3=h=>{cap(h,'Wie viel Eis entsteht, wenn der Stab weniger kalt oder leichter ist? Suchen Sie den Zusammenhang.');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Anfangstemperatur',-30,0,1,-8,v=>v+' °C'),q=u.slider('Stahlmasse',.2,1,.05,.6,v=>v.toFixed(2)+' kg');const o=u.out();u.btn('▶ kälter',()=>u.run(s,0,-30,4500));u.btn('−18 °C, 0.60 kg',()=>{s.set(-18);q.set(.6);});
+  function draw(){const f=T=>-.51*q.v*T/LFk*1000,p=plot(c,FULLP,{x0:-33,x1:4,y0:-4,y1:49});p.begin(1,5,5,1);p.txt('Eis in g',p.X(0)-10,18,col('mute'),'right',14,false,true);p.txt('Anfangstemperatur in °C',12,p.Y(0)-10,col('mute'),'left',14,false,true);p.fn(f,col('c3'),3,-33,0);p.seg(s.v,0,s.v,f(s.v),col('c4'),4);p.pt(s.v,f(s.v),col('c4'));p.end();o.innerHTML=`Q = c·m·ΔT = <b>${fx(-.51*q.v*s.v,2)} kJ</b> → m<sub>E</sub> = Q/L<sub>f</sub> = <b>${fx(f(s.v),1)} g</b> Eis`;}
+  draw();return draw;};
+
+/* ================= Aufgabe 5 ================= */
+const widC=(c,x,y,on,t,below)=>{c.fillStyle=col('paper');c.fillRect(x,y-12,64,24);if(on)reC(c,x,y-12,64,24,col('c2'),.3+.5*Math.min(1,on));c.strokeStyle=col('ink');c.lineWidth=3;c.strokeRect(x,y-12,64,24);txC(c,t,x+32,y+(below?32:-20),col('ink'),'center',15);};
+const batC=(c,x,y)=>{c.fillStyle=col('paper');c.fillRect(x-7,y-6,14,12);lnC(c,[[x-7,y-20],[x-7,y+20]],col('ink'),2.5);lnC(c,[[x+7,y-10],[x+7,y+10]],col('ink'),5);txC(c,'+',x-20,y-10,col('ink'),'center',16);txC(c,'−',x+22,y-10,col('ink'),'center',16);txC(c,'15 V',x,y+42,col('ink'),'center',15);};
+function schaltung(c,s1,s2,bat){const k=col('ink'),w=2;lnC(c,[[30,170],[150,170]],k,w);lnC(c,[[185,125],[430,125]],k,w);lnC(c,[[225,125],[225,55],[430,55]],k,w);lnC(c,[[185,215],[395,215],[395,125]],k,w);lnC(c,[[465,90],[570,90]],k,w);
+  if(bat)lnC(c,[[30,170],[30,300],[570,300],[570,90]],k,w);
+  c.setLineDash([4,4]);c.strokeStyle=col('mute');c.lineWidth=1.5;c.beginPath();c.moveTo(188,130);c.quadraticCurveTo(206,170,188,210);c.stroke();c.beginPath();c.moveTo(427,60);c.quadraticCurveTo(410,90,427,120);c.stroke();c.setLineDash([]);
+  lnC(c,[[150,170],[185,s1?215:125]],k,7);lnC(c,[[465,90],[430,s2?125:55]],k,7);txC(c,'S_{1}',146,s1?150:135,k,'right',18);txC(c,'S_{2}',476,s2?70:66,k,'left',18);}
+fig('fig11',600,260,c=>{schaltung(c,0,0,false);widC(c,280,55,0,'24 Ω');widC(c,280,125,0,'12 Ω',true);});
+const WEG=(s1,s2)=>[[30,300],[30,170],[150,170],...(!s1?[[185,125],[225,125],...(!s2?[[225,55],[430,55]]:[[430,125]])]:[[185,215],[395,215],[395,125],...(!s2?[[225,125],[225,55],[430,55]]:[[430,125]])]),[465,90],[570,90],[570,300],[30,300]];
+const laufC=(c,P,ph,cl)=>{const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const T=L[L.length-1],n=Math.round(T/42);for(let j=0;j<n;j++){const s=((j+ph)%n)/n*T;let i=1;while(L[i]<s)i++;const k=(s-L[i-1])/(L[i]-L[i-1]||1);ciC(c,P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k,5,cl);}};
+function loopC(cv,fn){if(still)return;let t0=0;(function f(t){if(!cv.isConnected)return;if(cv.offsetParent){fn(Math.min(.05,(t-t0)/1000||0));}t0=t;requestAnimationFrame(f);})(0);}
+function kissen(h,m){cap(h,{a:'Legen Sie die Schalter um und verfolgen Sie den Strom. Durch welche Widerstände fliesst er? Was bewirkt eine höhere Batteriespannung?',b:'Legen Sie S₂ um. Welcher Widerstand heizt jetzt, und weshalb ist die Leistung grösser?',c:'Stellen Sie die Schalter wie in der Aufgabe ein. Durch wie viele Widerstände muss derselbe Strom fliessen?',d:'Stellen Sie die vierte Kombination ein. Was begrenzt den Strom dann noch? Verkleinern Sie den Innenwiderstand der Batterie.'}[m]);
+  const cv=canvas(h,600,360),c=cv.getContext('2d'),u=ui(h,()=>draw());let s1=m=='d'?1:0,s2=0,ph=0;const s=m=='a'?u.slider('Spannung U',5,20,1,9,v=>v+' V'):m=='d'?u.slider('Innenwiderstand',.05,2,.05,1,v=>v.toFixed(2)+' Ω'):null;const o=u.out();
+  const b1=u.btn('S₁ umlegen',()=>{s1=1-s1;draw();}),b2=u.btn('S₂ umlegen',()=>{s2=1-s2;draw();});if(m=='a')u.btn('U = 15 V',()=>s.set(15));
+  const R=()=>s1?(s2?0:36):(s2?12:24),U=()=>m=='a'?s.v:15,Ri=()=>m=='d'?s.v:0;
+  function draw(){clrC(c,600,360);const r=R(),ks=r==0,I=ks?(m=='d'?15/Ri():99):U()/(r+Ri());schaltung(c,s1,s2,true);const P=WEG(s1,s2);lnC(c,P,ks?col('c2'):col('c1'),5);lnC(c,[[150,170],[185,s1?215:125]],col('ink'),7);lnC(c,[[465,90],[430,s2?125:55]],col('ink'),7);
+    const p24=!s2&&r?I*I*24:0,p12=(r==12||r==36)?I*I*12:0;widC(c,280,55,p24/19,'24 Ω');widC(c,280,125,p12/19,'12 Ω',true);laufC(c,P,ph,ks?col('c2'):col('c4'));batC(c,300,300);if(m=='a'){c.fillStyle=col('paper');c.fillRect(270,326,60,24);txC(c,U()+' V',300,342,col('ink'),'center',15);}
+    if(p24)txC(c,fx(p24,1)+' W',354,43,col('c2'),'left',14);if(p12)txC(c,fx(p12,1)+' W',272,150,col('c2'),'right',14);if(ks)txC(c,'Kurzschluss!',300,250,col('c2'),'center',22);
+    o.innerHTML=`S₁ <b>${s1?'unten':'oben'}</b>, S₂ <b>${s2?'unten':'oben'}</b>: `+(ks?(m=='d'?`I = 15 V / ${fx(Ri())} Ω = <b>${fx(I,0)} A</b>, <b>${fx(I*15,0)} W</b> heizen die Batterie, nicht das Kissen.`:'<span class="hit">Kurzschluss, R praktisch null</span>'):`R = <b>${r} Ω</b>, I = <b>${fx(I,3)} A</b>, P = <b>${fx(I*I*r,2)} W</b> im Kissen`);}
+  loopC(cv,dt=>{ph+=dt*Math.min(5,1.2+1.6*(R()?U()/R():3));draw();});draw();return draw;}
+['a','b','c','d'].forEach(m=>VIZ['e_'+m]=h=>kissen(h,m));
+VIZ.e_e=h=>{cap(h,'Die Batterie entlädt sich gleichmässig. Lesen Sie ab, wann sie leer ist. Wie verschiebt sich dieser Zeitpunkt mit dem Ersatzwert 8.0 W?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Zeit t',0,2.1,.05,.4,v=>v.toFixed(2)+' h');const o=u.out();u.btn('▶ heizen',()=>u.run(s,0,2.1,5000));
+  function draw(){clrC(c);const e=t=>Math.max(0,54-33.75*t),E=e(s.v);const p=plot(c,{l:0,t:0,w:490,h:440},{x0:-.24,x1:2.25,y0:-5,y1:61});p.begin(.1,5,5,2);p.txt('E in kJ',p.X(0)+8,18,col('mute'),'left',14,false,true);p.txt('t in h',482,p.Y(0)-10,col('mute'),'right',14,false,true);p.seg(0,54,1.875,0,col('mute'),2,[6,5]);p.txt('8.0 W',.98,29,col('mute'),'left',14,true);p.seg(0,54,1.6,0,col('line'),3);if(s.v>0)p.seg(0,54,Math.min(1.6,s.v),E,col('c2'),3.5);p.txt('9.375 W',.7,24,col('c2'),'right',14,true);p.pt(s.v,E,col('c2'));p.end();
+    c.strokeStyle=col('ink');c.lineWidth=3;c.strokeRect(515,90,60,260);reC(c,533,78,24,12,col('ink'));reC(c,519,346-252*E/54,52,252*E/54,E>12?col('c1'):col('c2'),.75);txC(c,fx(E/54*100,0)+' %',545,380,col('ink'),'center',16);
+    o.innerHTML=`Nach ${fx(s.v)} h = ${fx(s.v*3600,0)} s: abgegeben <b>${fx(54-E,1)} kJ</b>, noch gespeichert <b>${fx(E,1)} kJ</b>`+(E<1e-9?' <span class="hit">leer</span>':'');}
+  draw();return draw;};
+VIZ.e_f=h=>{cap(h,'Vergleichen Sie die vier Möglichkeiten. Bei welcher Schaltung liegt an beiden Widerständen die volle Spannung?');const cv=canvas(h,600,470),c=cv.getContext('2d'),u=ui(h,()=>draw());let m=0,ph=0;const seen=new Set([0]);const o=u.out(),N=['nur 24 Ω','nur 12 Ω','in Serie','parallel'],P=[9.375,18.75,6.25,28.125],R=['24 Ω','12 Ω','36 Ω','8.0 Ω'];const bs=N.map((n,i)=>u.btn(n,()=>{m=i;seen.add(i);draw();}));
+  function draw(){clrC(c,600,470);bs.forEach((b,i)=>b.setAttribute('aria-pressed',i==m));const k=col('ink'),W=(p)=>lnC(c,p,k,2),Q=col('c4');const B=[[90,205],[90,45]],E=[[510,45],[510,205],[90,205]];
+    if(m<3){W([[90,205],[90,45],[510,45],[510,205],[90,205]]);laufC(c,[...B,[510,45],[510,205],[90,205]],ph*(P[m]/12),Q);if(m==2){widC(c,170,45,.33,'24 Ω',true);widC(c,360,45,.17,'12 Ω',true);}else widC(c,268,45,P[m]/19,N[m].slice(4),true);}
+    else{W([[90,205],[90,75],[180,75],[180,35],[420,35],[420,75],[510,75],[510,205],[90,205]]);W([[180,75],[180,115],[420,115],[420,75]]);const a=[[90,205],[90,75],[180,75],[180,35],[420,35],[420,75],[510,75],[510,205],[90,205]],b=[[180,75],[180,115],[420,115],[420,75]];laufC(c,a,ph*.8,Q);laufC(c,b,ph*1.5,Q);widC(c,268,35,.5,'24 Ω',true);widC(c,268,115,1,'12 Ω',true);}
+    batC(c,300,205);
+    const p=plot(c,{l:0,t:262,w:600,h:208},{x0:-.35,x1:4.3,y0:-6,y1:36});p.begin(1e9,5,1,2);p.txt('P in W',p.X(0)+8,280,col('mute'),'left',13,false,true);N.forEach((n,i)=>{const x=.65+i;if(seen.has(i)){reC(c,p.X(x-.3),p.Y(P[i]),.6*p.sx,P[i]*p.sy,i==m?col('c2'):col('c3'),i==m?.85:.5);p.txt(fx(P[i],1),x,P[i]+1.2,k,'center',14,true);}else p.txt('?',x,3,col('mute'),'center',20,true);p.txt(n,x,-4.8,k,'center',13,i==m);});p.end();
+    o.innerHTML=`${N[m]}: Gesamtwiderstand <b>${R[m]}</b>, P = (15 V)² / ${R[m]} = <b>${fx(P[m],1)} W</b>`+(m==3?' <span class="hit">Maximum</span>':'');}
+  loopC(cv,dt=>{ph+=dt*2.2;draw();});draw();return draw;};
+
+/* ================= Aufgabe 6 ================= */
+const ladung=(c,x,y,r,z,cl)=>{ciC(c,x,y,r,col('mute'),1);c.strokeStyle=cl;c.lineWidth=2.5;c.beginPath();c.arc(x,y,r,0,7);c.stroke();const n=Math.abs(z);c.font='bold 15px sans-serif';c.textAlign='center';c.fillStyle=col('paper');if(!n)return;const s=z<0?'−':'+';[[0],[-6,6],[-8,0,8],[-6,6,-6,6]][Math.max(0,n-1)].forEach((dx,i)=>c.fillText(s,x+dx,y+5+(n==4?(i<2?-6:7):0)));};
+const FQ=(r,q=3,Q=4)=>9e9*q*Q*1e-14/(r*r*1e-4)*1000; /* mN, r in cm */
+const fF12=c=>{const k=col('ink');lnC(c,[[300,0],[300,80]],k,2);ciC(c,300,105,28,col('mute'));ciC(c,300,300,28,col('mute'));reC(c,195,328,210,14,col('mute'),.45);txC(c,'q',255,110,k,'right',18,false);txC(c,'Q',255,305,k,'right',18,false);lnC(c,[[338,105],[356,105],[356,300],[338,300]],k,1.5);txC(c,'20 cm',372,207,k,'left',16,false);};
+fig('fig12',600,360,fF12);
+const tisch=(c,x,y,w=200)=>reC(c,x-w/2,y,w,12,col('mute'),.45);
+const arH=(c,x1,y1,x2,y2,cl,lw)=>{arC(c,x1,y1,x2,y2,col('paper'),lw+4);arC(c,x1,y1,x2,y2,cl,lw);ciC(c,x1,y1,4.5,cl);};
+function kugel(h,m){cap(h,{a:'Verändern Sie die Masse der oberen Kugel. Wo beginnt der Pfeil immer?',b:'Verkleinern Sie den Abstand. Was geschieht mit der Kraft, wenn der Abstand halb so gross wird?',c:'Bringen Sie die untere Kugel näher heran. Welche der beiden Kräfte nach unten ändert sich, und wie reagiert der Faden?',d:'Verändern Sie die Masse der unteren Kugel. Weshalb beginnt der Pfeil nicht an der Unterlage?',e:'Verändern Sie nur eine der beiden Ladungen. Gelingt es, die beiden Kräfte verschieden gross zu machen?'}[m]);
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());let s,q;
+  if(m=='a')s=u.slider('Masse oben',.5,5,.1,4,v=>v.toFixed(1)+' g');if(m=='d')s=u.slider('Masse unten',.5,5,.1,2,v=>v.toFixed(1)+' g');if(m=='b')s=u.slider('Abstand r',10,32,.5,28,v=>v.toFixed(1)+' cm');if(m=='c')s=u.slider('Abstand r',17,34,.5,32,v=>v.toFixed(1)+' cm');
+  if(m=='e'){s=u.slider('Ladung oben',-5,-1,.5,-1.5,v=>v.toFixed(1)+'·10⁻⁷ C');q=u.slider('Ladung unten',1,5,.5,5,v=>v.toFixed(1)+'·10⁻⁷ C');}
+  const o=u.out();if(m=='a'){u.btn('▶ Masse ändern',()=>u.run(s,.5,5,3500));u.btn('2.2 g',()=>s.set(2.2));}if(m=='d'){u.btn('▶ Masse ändern',()=>u.run(s,.5,5,3500));u.btn('4.0 g',()=>s.set(4));}if(m=='b'||m=='c'){u.btn('▶ annähern',()=>u.run(s,m=='b'?32:34,m=='b'?10:17,4000));u.btn('r = 20 cm',()=>s.set(20));}if(m=='e')u.btn('Werte der Aufgabe',()=>{s.set(-3);q.set(4);});
+  function draw(){clrC(c);const k=2;
+    if(m=='a'||m=='d'||m=='e'){const X=300,ee=m=='e',y1=ee?80:120,y2=ee?350:310,rk=ee?15:22;lnC(c,[[X,0],[X,y1-rk]],col('ink'),2);tisch(c,X,y2+rk);ladung(c,X,y1,rk,0,col('c3'));ladung(c,X,y2,rk,0,col('c2'));txC(c,'q (−)',X-36,y1+6,col('c3'),'right',18);txC(c,'Q (+)',X-36,y2+6,col('c2'),'right',18);
+      if(m=='a'||m=='d'){const F=s.v*10,y=m=='a'?y1:y2;arH(c,X,y,X,y+k*F,col('c1'),5);txC(c,m=='a'?'F_{G1}':'F_{G2}',X+ (30),y+Math.max(m=='d'?62:40,k*F+4),col('c1'),'left',20);if(m=='d'){arH(c,X,y1,X,y1+44,col('c4'),4);txC(c,'F_{G1}',X+30,y1+44,col('c4'),'left',16);}o.innerHTML=`F<sub>G</sub> = m·g = ${fx(s.v,1)}·10⁻³ kg · 10 m/s² = <b>${fx(F/10,2)}·10⁻² N</b> = <b>${fx(F,0)} mN</b>`;}
+      else{const F=FQ(20,-s.v,q.v),kk=2.2;arH(c,X,y1,X,y1+kk*F,col('c5'),5);arH(c,X,y2,X,y2-kk*F,col('c5'),5);txC(c,'F_{1}',X+30,y1+Math.max(26,kk*F),col('c5'),'left',20);txC(c,'F_{2}',X+30,y2-Math.max(12,kk*F-8),col('c5'),'left',20);txC(c,'20 cm',X+120,(y1+y2)/2+5,col('mute'),'left',14,false);lnC(c,[[X+100,y1],[X+110,y1],[X+110,y2],[X+100,y2]],col('mute'),1.3);
+        o.innerHTML=`F₁ = <b>${fx(F,1)} mN</b> nach unten, F₂ = <b>${fx(F,1)} mN</b> nach oben: immer gleich gross.`;}}
+    if(m=='b'){const X=110,px=9,y2=345,y1=y2-px*s.v,F=FQ(s.v);lnC(c,[[X,0],[X,y1-12]],col('ink'),2);tisch(c,X,y2+12,170);ladung(c,X,y1,12,0,col('c3'));ladung(c,X,y2,12,0,col('c2'));txC(c,'q (−)',X-24,y1+5,col('c3'),'right',15);txC(c,'Q (+)',X-24,y2+5,col('c2'),'right',15);arH(c,X,y1,X,y1+Math.min(px*s.v*.8,k*.85*F),col('c5'),5);txC(c,'F_{1}',X+26,y1+Math.min(px*s.v*.5,k*.6*F)+16,col('c5'),'left',18);
+      const p=plot(c,{l:240,t:8,w:352,h:424},{x0:-4,x1:34.3,y0:-9,y1:118});p.begin(5,10,1,2);p.txt('F₁ in mN',p.X(0)+8,28,col('mute'),'left',13,false,true);p.txt('r in cm',588,p.Y(0)-9,col('mute'),'right',13,false,true);p.fn(r=>FQ(r),col('c5'),3,9.6,35);p.pt(s.v,F,col('c5'));p.seg(s.v,0,s.v,F,col('c5'),1.5,[4,4]);p.end();o.innerHTML=`r = ${fx(s.v/100,3)} m → F₁ = k·|q|·Q/r² = <b>${fx(F/10,2)}·10⁻² N</b> = <b>${fx(F,1)} mN</b>`;}
+    if(m=='c'){const X=190,px=6.3,y1=165,y2=y1+px*s.v,F=FQ(s.v),S=F+22;lnC(c,[[X,0],[X,y1-15]],col('ink'),2);tisch(c,X,y2+15);ladung(c,X,y1,15,0,col('c3'));ladung(c,X,y2,15,4,col('c2'));arC(c,X,y1-15,X,y1-15-k*S,col('c4'),5);txC(c,'F_{F}',X-14,y1-19-k*S*.55,col('c4'),'right',20);arH(c,X-5,y1,X-5,y1+44,col('c1'),4);arH(c,X+5,y1,X+5,y1+k*F,col('c5'),4);txC(c,'F_{G1}',X-28,y1+44,col('c1'),'right',17);txC(c,'F_{1}',X+28,y1+Math.max(28,k*F),col('c5'),'left',17);
+      const B=440,Y=380,kk=4.4;lnC(c,[[B-50,Y],[B+130,Y]],col('line'),2);reC(c,B-30,Y-kk*22,50,kk*22,col('c1'),.7);reC(c,B-30,Y-kk*S,50,kk*F,col('c5'),.7);reC(c,B+55,Y-kk*S,50,kk*S,col('c4'),.7);txC(c,'F_{G1} + F_{1}',B-5,Y+24,col('ink'),'center',15);txC(c,'F_{F}',B+80,Y+24,col('ink'),'center',15);o.innerHTML=`F<sub>G1</sub> = <b>22 mN</b>, F₁ = <b>${fx(F,1)} mN</b> → Faden: F<sub>F</sub> = <b>${fx(S,1)} mN</b>`;}}
+  draw();return draw;}
+['a','b','c','d','e'].forEach(m=>VIZ['q_'+m]=h=>kugel(h,m));
+VIZ.q_f1=h=>{cap(h,'Senken Sie die obere Kugel langsam ab und beobachten Sie die Kraft der Unterlage. Was geschieht, wenn sie null erreicht?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());let j=0,on=false;const s=u.slider('Höhe der oberen K.',12,32,.1,28,v=>v.toFixed(1)+' cm');const o=u.out();u.btn('▶ absenken',()=>{on=false;j=0;u.run(s,32,13,6000);});u.btn('Neu beginnen',()=>{on=false;j=0;s.set(28);});
+  function jump(){if(!on)return;j=still?1:Math.min(1,j+.06);paint();if(j<1)requestAnimationFrame(jump);}
+  function draw(){if(!on&&s.v<16.43){on=true;j=0;jump();}paint();}
+  function paint(){clrC(c);const X=200,px=10,rk=16,yb=380,y1=yb-px*s.v,y2=on?yb+(y1+2*rk-yb)*j*j:yb;lnC(c,[[X,0],[X,y1-rk]],col('ink'),2);tisch(c,X,yb+rk,240);ladung(c,X,y1,rk,-3,col('c3'));ladung(c,X,y2,rk,4,col('c2'));const F=FQ(s.v),N=40-F;
+    if(!on){arC(c,X-26,yb,X-26,yb-1.8*F,col('c5'),5);txC(c,'F_{2}',X-38,yb-1.2*F,col('c5'),'right',18);lnC(c,[[X+60,y1],[X+70,y1],[X+70,yb],[X+60,yb]],col('mute'),1.3);txC(c,fx(s.v,1)+' cm',X+80,(y1+yb)/2+5,col('mute'),'left',15);}
+    const B=440,Y=360,kk=6;lnC(c,[[B-40,Y],[B+120,Y]],col('line'),2);if(!on){reC(c,B-20,Y-kk*F,50,kk*F,col('c5'),.75);reC(c,B-20,Y-kk*40,50,kk*N,col('c1'),.4);txC(c,'F_{2}',B+5,Y-kk*F/2+5,col('ink'),'center',16);if(N>5)txC(c,'Unterlage',B+38,Y-kk*(F+N/2)+5,col('c1'),'left',14);}else txC(c,'F_{2} > F_{G2}',B+35,Y-kk*40-40,col('c5'),'center',18);
+    lnC(c,[[B-40,Y-kk*40],[B+120,Y-kk*40]],col('c2'),2,[6,4]);txC(c,'F_{G2} = 40 mN',B+120,Y-kk*40-8,col('c2'),'right',14);
+    o.innerHTML=on?'<span class="hit">Die untere Kugel ist hinaufgesprungen und haftet an der oberen.</span>':`Anziehung F₂ = <b>${fx(F,1)} mN</b>, die Unterlage trägt noch <b>${fx(N,1)} mN</b>`;}
+  draw();return draw;};
+VIZ.q_f2=h=>{cap(h,'Wo schneidet die Anziehungskraft die Gewichtskraft? Verändern Sie die Masse der unteren Kugel: Wann muss man näher heran?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Masse unten m₂',1,8,.1,6.5,v=>v.toFixed(1)+' g'),r=u.slider('Abstand r',10,34,.1,28,v=>v.toFixed(1)+' cm');const o=u.out();u.btn('▶ annähern',()=>u.run(r,34,10,5000));u.btn('m₂ = 4.0 g',()=>s.set(4));
+  function draw(){const p=plot(c,FULLP,{x0:-3,x1:36,y0:-9,y1:112});p.begin(2,10,5,2);p.txt('F in mN',p.X(0)+8,18,col('mute'),'left',14,false,true);p.txt('r in cm',592,p.Y(0)-10,col('mute'),'right',14,false,true);const G=s.v*10,rr=Math.sqrt(9e9*12e-14/(s.v*1e-2))*100;
+    p.area(x=>FQ(x),x=>G,9.8,rr,col('c5'));p.fn(x=>FQ(x),col('c5'),3,9.6,36);p.seg(0,G,36,G,col('c2'),2.5,[7,4]);p.txt('Gewichtskraft m₂·g',35.5,G+2.5,col('c2'),'right',14,true);p.txt('Anziehung F₂',10.7,102,col('c5'),'left',14,true);p.seg(rr,0,rr,G,col('mute'),1.5,[4,4]);p.pt(rr,G,col('c4'));p.pt(r.v,Math.min(110,FQ(r.v)),col('c5'));p.end();const F=FQ(r.v);
+    o.innerHTML=`F₂ = <b>${fx(F,1)} mN</b>, m₂·g = <b>${fx(G,0)} mN</b>: `+(F<G?'Die Kugel bleibt liegen.':'<span class="hit">Die Kugel hebt ab.</span>')+`<br>Gleichgewicht bei r = <b>${fx(rr,1)} cm</b>`;}
+  draw();return draw;};
+VIZ.q_f3=h=>{cap(h,'Vergleichen Sie die Lage vor dem Sprung mit dem Endzustand. Welche Kraft muss der Faden am Ende halten?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());let kr=false;const s=u.slider('Ablauf',0,1,.01,0,v=>v<.01?'vorher':v>.99?'am Ende':'Sprung');const o=u.out();u.btn('▶ springen',()=>u.run(s,0,1,1500));const b=u.btn('Kräfte am Ende',()=>{kr=!kr;b.setAttribute('aria-pressed',kr);if(kr)s.set(1);else draw();});
+  function draw(){clrC(c);const X=300,y1=170,rk=26,y0=375,y2=y0+(y1+2*rk-y0)*s.v,e=s.v>.99;lnC(c,[[X,0],[X,y1-rk]],col('ink'),2.5);tisch(c,X,y0+rk,280);ladung(c,X,y1,rk,-3,col('c3'));ladung(c,X,y2,rk,4,col('c2'));txC(c,'q (negativ)',X-40,y1+6,col('c3'),'right',16);txC(c,'Q (positiv)',X-40,y2+6,col('c2'),'right',16);if(e)txC(c,'Unterlage leer',X+150,y0+rk+30,col('mute'),'right',14,false);
+    if(kr&&e){const k=2;arC(c,X+36,y1-rk,X+36,y1-rk-k*62,col('c4'),5);txC(c,'Faden: 62 mN',X+50,y1-rk-60,col('c4'),'left',16);arC(c,X+36,y1,X+36,y1+44,col('c1'),4);txC(c,'F_{G1} = 22 mN',X+50,y1+26,col('c1'),'left',16);arC(c,X+36,y2,X+36,y2+80,col('c1'),4);txC(c,'F_{G2} = 40 mN',X+50,y2+58,col('c1'),'left',16);}
+    o.innerHTML=e?(kr?'Der Faden trägt beide Gewichte: 22 mN + 40 mN = <b>62 mN</b>. Die Anziehung wirkt nur zwischen den Kugeln.':'<span class="hit">Beide Kugeln hängen in Berührung am Faden.</span>'):s.v<.01?'Kurz vor dem Abheben: Abstand rund 16 cm.':'Die untere Kugel ist unterwegs.';}
+  draw();return draw;};
+VIZ.q_g=h=>{cap(h,'Verfolgen Sie die Ladungen in Einheiten von 10⁻⁷ C. Weshalb fällt die untere Kugel wieder? (gleich grosse Kugeln angenommen, Pfeillängen nur qualitativ)');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Ablauf',0,4,.01,0,v=>v<.02?'vorher':['springt','Berührung','Ausgleich','fällt','am Ende'][Math.min(4,Math.floor(v+1e-9))]);const o=u.out();u.btn('▶ ablaufen lassen',()=>u.run(s,0,4,7000));
+  function draw(){clrC(c);const X=300,y1=150,rk=28,y0=360,yc=y1+2*rk,v=s.v,f=v<1?v*v:v<3?1:1-(v-3)*(v-3),y2=y0+(yc-y0)*f,aus=v>=2;lnC(c,[[X,0],[X,y1-rk]],col('ink'),2.5);tisch(c,X,y0+rk,280);ladung(c,X,y1,rk,aus?1:-3,aus?col('c2'):col('c3'));ladung(c,X,y2,rk,aus?1:4,col('c2'));txC(c,aus?'+0.5':'−3.0',X-44,y1+6,aus?col('c2'):col('c3'),'right',20);txC(c,aus?'+0.5':'+4.0',X-44,y2+6,col('c2'),'right',20);
+    const r2=((yc-y1)/(y2-y1))**2;if(aus){const l=Math.max(26,50*r2);arC(c,X+50,y1,X+50,y1-l,col('c5'),4);arC(c,X+50,y2,X+50,y2+l,col('c5'),4);txC(c,'Abstossung',X+64,y1-l/2+5,col('c5'),'left',15);}else{const l=Math.max(26,32*r2);arC(c,X+50,y1-10,X+50,y1-10+l,col('c5'),4);arC(c,X+50,y2+10,X+50,y2+10-l,col('c5'),4);if(v<.6)txC(c,'Anziehung',X+64,y1+26,col('c5'),'left',15);}
+    o.innerHTML=v<1?'Verschiedene Vorzeichen: Die Kugeln ziehen sich an.':v<2?'Leitende Berührung: Ladung kann fliessen. Zusammen: −3.0 + 4.0 = <b>+1.0</b>':v<3?'Der Überschuss +1.0 verteilt sich: <b>+0.5</b> auf jeder Kugel. Gleiche Vorzeichen!':v<4?'Gewicht und Abstossung treiben die untere Kugel nach unten.':'<span class="hit">Die untere Kugel liegt wieder auf der Unterlage und bleibt dort.</span>';}
+  draw();return draw;};
+
+/* ================= Aufgabe 7 ================= */
+const xL=(p,a,st,n,y,d=1)=>{for(let i=0;i<n;i++)p.txt((a+i*st).toFixed(d),a+i*st,y,col('mute'),'center',13);};
+const yS=(t,cont)=>t<0||(!cont&&t>1.6)?0:-Math.sin(2*PI*t/.8);
+const fF13=c=>{const k=col('ink');arC(c,60,60,560,60,k,1.5);arC(c,90,110,90,10,k,1.5);lnC(c,[[90,60],[520,60]],k,5);lnC(c,[[450,50],[450,70]],k,1.8);txC(c,'A',450,90,k,'center',17);txC(c,'x',552,84,k,'center',15,false);txC(c,'y',76,22,k,'right',15,false);txC(c,'0',80,80,k,'right',14,false);};
+const kurveF=(c,x0,y0,sx,sy,f,a,b,cl,lw=3,dash)=>{const P=[];for(let i=0;i<=300;i++){const t=a+(b-a)*i/300;P.push([x0+t*sx,y0-sy*f(t)]);}lnC(c,P,cl,lw,dash);};
+const fF14=c=>{achsen(c,90,10,470,130,'y','t [s]',[[100,'0.4'],[200,'0.8'],[300,'1.2'],[400,'1.6']]);kurveF(c,90,75,250,28,t=>yS(t),0,1.6,col('ink'));};
+const tk=(n,st,px,d)=>Array.from({length:n},(_,i)=>[px*(i+1),((i+1)*st).toFixed(1)]);
+const fF15=c=>achsen(c,45,10,540,120,'y','t [s]',tk(11,.4,46));const fF16=c=>achsen(c,45,10,540,120,'y','x [m]',tk(11,.5,46));
+fig('fig1314',600,300,c=>{fF13(c);txC(c,'Figur 13',20,120,col('ink'),'left',13,false);at(c,0,145,fF14);txC(c,'Figur 14',20,285,col('ink'),'left',13,false);});fig('fig15',600,150,fF15);fig('fig16',600,150,fF16);
+fig('figA7',600,640,c=>{fF13(c);txC(c,'Figur 13',20,125,col('ink'),'left',13,false);at(c,0,150,fF14);txC(c,'Figur 14',20,290,col('ink'),'left',13,false);at(c,0,325,fF15);txC(c,'Figur 15',20,465,col('ink'),'left',13,false);at(c,0,490,fF16);txC(c,'Figur 16',20,630,col('ink'),'left',13,false);});
+VIZ.s_a=h=>{cap(h,'Verschieben Sie den zweiten Punkt, bis Auslenkung und Bewegungsrichtung mit dem ersten übereinstimmen. Hängt das Resultat vom Startpunkt ab?');const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());const a=u.slider('erster Zeitpunkt',0,.7,.02,.1,v=>v.toFixed(2)+' s'),d=u.slider('Zeitspanne',.1,.9,.02,.3,v=>v.toFixed(2)+' s');const o=u.out();u.btn('▶ verschieben',()=>u.run(d,.1,.9,5000));
+  function draw(){const p=plot(c,FULLP,{x0:-.13,x1:1.78,y0:-2.1,y1:2.1});p.begin(.1,1,1e9,1e9);xL(p,.4,.4,4,-1.98);p.txt('y',p.X(0)+8,18,col('mute'),'left',14,false,true);p.txt('t in s',592,p.Y(0)-10,col('mute'),'right',14,false,true);p.fn(t=>yS(t),col('c3'),3.5,0,1.6);const t1=a.v,t2=Math.min(1.6,t1+d.v),v=t=>-Math.cos(2*PI*t/.8);[[t1,'c2'],[t2,'c4']].forEach(([t,k])=>{const y=yS(t);arC(c,p.X(t),p.Y(y),p.X(t),p.Y(y+.75*v(t)),col(k),4);p.pt(t,y,col(k));p.seg(t,y,t,1.7,col(k),1.2,[4,4]);});p.seg(t1,1.7,t2,1.7,col('c1'),3);p.txt('Δt = '+fx(t2-t1)+' s',(t1+t2)/2,1.82,col('c1'),'center',15,true);p.end();
+    const ok=Math.abs(t2-t1-.8)<.005;o.innerHTML=`Auslenkung: <b>${fx(yS(t1))}</b> und <b>${fx(yS(t2))}</b> (Amplitude 1)<br>`+(ok?'<span class="hit">Gleicher Zustand: Δt ist die Schwingungsdauer.</span>':Math.abs(yS(t1)-yS(t2))<.02?'Gleiche Auslenkung, aber Gegenrichtung.':'Verschiedene Zustände.');}
+  draw();return draw;};
+function seil(h,m){cap(h,{b:'Lassen Sie das Seilende genau eine Schwingung ausführen. Wie weit ist die Wellenfront dann gekommen?',c:'Oben das Seil, unten die Bewegung des Punktes A. In welche Richtung bewegt sich A zuerst, und warum?',d:'Welcher Teil der Welle ist zuerst entstanden? Lassen Sie die Front bis A laufen und lesen Sie die Reihenfolge von Berg und Tal ab.'}[m]);
+  const cv=canvas(h),c=cv.getContext('2d'),u=ui(h,()=>draw());let ct=true;const mx=m=='c'?4.4:m=='b'?1.6:2;const s=u.slider('Zeit t',0,mx,.02,m=='c'?1.2:m=='b'?.2:.9,v=>v.toFixed(2)+' s');const o=u.out();u.btn('▶ Welle starten',()=>u.run(s,0,mx,mx*2200));if(m=='b')u.btn('t = 0.80 s',()=>s.set(.8));let b;if(m!='b')b=u.btn('nur zwei Schwingungen wie in Figur 14',()=>{ct=!ct;b.setAttribute('aria-pressed',!ct);draw();});if(m=='d')u.btn('t = 2.00 s',()=>s.set(2));
+  function rope(p,t){const f=x=>yS(t-x/2.4,ct);p.fn(f,col('c3'),4,0,5.9);p.pt(0,yS(t,ct),col('c2'));const X=2.4*t;if(X<5.85&&X>0){p.seg(X,-1.45,X,1.45,col('c4'),1.5,[5,4]);}return X;}
+  function draw(){clrC(c);const t=s.v;
+    if(m=='d'){const p=plot(c,FULLP,{x0:-.33,x1:5.95,y0:-3,y1:3});p.begin(.5,1,1e9,1e9);xL(p,.5,.5,11,-2.85);p.txt('y',p.X(0)+8,18,col('ink'),'left',15,true,true);p.txt('x in m',592,p.Y(0)-12,col('mute'),'right',14,false,true);const X=rope(p,t);p.txt('Front '+fx(X)+' m',Math.min(4.9,Math.max(.75,X)),1.6,col('c4'),'center',15,true);p.seg(4.8,-.14,4.8,.14,col('ink'),3);p.txt('A',4.8,-1.9,col('ink'),'center',18,true);
+      if(t>1.99){[[4.32,'Tal',-1.35],[3.36,'Berg',1.15],[2.4,'Tal',-1.35],[1.44,'Berg',1.15],...(ct?[[.48,'Tal',-1.35]]:[])].forEach(q=>p.txt(q[1],q[0],q[2],col('c1'),'center',15,true));}p.end();o.innerHTML=`Front: x = c·t = 2.4 m/s · ${fx(t)} s = <b>${fx(X)} m</b>`+(t>1.99?' <span class="hit">Punkt A erreicht: x/λ = 2.5</span>':'');return;}
+    const p=plot(c,{l:0,t:0,w:600,h:205},{x0:-.33,x1:5.95,y0:-2,y1:2});p.begin(.5,1,1e9,1e9);xL(p,1,1,5,-1.88);p.txt('Seil',p.X(0)+8,16,col('ink'),'left',14,true,true);p.txt('x in m',596,198,col('mute'),'right',13,false,true);const X=rope(p,t);
+    if(m=='b'){p.txt('Front '+fx(X)+' m',Math.min(4.9,Math.max(.85,X)),1.55,col('c4'),'center',14,true);}else{p.seg(4.8,-.2,4.8,.2,col('ink'),3);p.pt(4.8,yS(t-2,ct),col('c1'));p.txt('A',4.8,1.45,col('ink'),'center',17,true);}p.end();
+    lnC(c,[[0,215],[600,215]],col('line'),2);const q=plot(c,{l:0,t:222,w:600,h:218},m=='b'?{x0:-.1,x1:1.78,y0:-2,y1:2}:{x0:-.25,x1:5,y0:-2,y1:2});q.begin(m=='b'?.1:.4,1,1e9,1e9);xL(q,.4,.4,m=='b'?4:11,-1.9);q.txt(m=='b'?'y des Seilendes':'y im Punkt A',q.X(0)+8,240,m=='b'?col('c2'):col('c1'),'left',14,true,true);q.txt('t in s',596,q.Y(0)-9,col('mute'),'right',13,false,true);
+    const g=m=='b'?yS:(z,k)=>yS(z-2,k);if(m=='b')q.fn(z=>g(z),col('line'),3,0,1.6);if(t>0)q.fn(z=>g(z,ct),m=='b'?col('c2'):col('c1'),3.5,0,t);q.pt(t,g(t,ct),m=='b'?col('c2'):col('c1'));q.end();
+    o.innerHTML=m=='b'?`Seilende: <b>${fx(t/.8)}</b> Schwingungen, Front: 2.4 m/s · ${fx(t)} s = <b>${fx(X)} m</b>`+(Math.abs(t-.8)<.005?' <span class="hit">eine Wellenlänge</span>':''):t<2?`Die Front ist bei <b>${fx(X)} m</b>. A ruht noch.`:t<=3.6||ct?`A schwingt seit <b>${fx(t-2)} s</b>, wie das Seilende 2.0 s früher.`:'Der Wellenzug aus zwei Schwingungen ist an A vorbeigelaufen.';}
+  draw();return draw;}
+['b','c','d'].forEach(m=>VIZ['s_'+m]=h=>seil(h,m));
+
+/* <<<<<< ENDE der prüfungsspezifischen Visualisierungen. Ab hier Engine: NICHT ändern. */
+/* ---------- Folien aufbauen ---------- */
+const slides=$$('.slide');let cur=0;
+slides.forEach(sl=>{if(!sl.classList.contains('sub'))return;const d=sl.dataset;
+  const alt=$('.alt',sl),tips=$$('.tip',sl),steps=$$('.steps li',sl),res=$('.res',sl),note=$('.note',sl),orig=$('.orig',sl),ol=$('.steps',sl);
+  const sh=el('div','sh',`<span class="tag">${d.tag}</span><span class="pts">${d.p}</span><h2>${d.h}</h2>`),cols=el('div','cols'),L=el('div','L'),R=el('div','R empty'),bb=el('div','bb');
+  tips.forEach((t,i)=>{const b=el('button','t','Tipp '+(i+1));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=t.classList.toggle('on');b.setAttribute('aria-pressed',on);};bb.append(b);});
+  const vb=el('button','v','Visualisierung');vb.type='button';vb.setAttribute('aria-pressed','false');bb.append(vb);
+  const nb=el('button','go','Nächster Schritt');nb.type='button';nb.onclick=()=>step(1);bb.append(nb);
+  const ab=el('button','','Alle Schritte');ab.type='button';ab.onclick=()=>{while(sl._n<sl._max)step(1);};bb.append(ab);
+  const wb=el('button','w','Begründungen');wb.type='button';wb.setAttribute('aria-pressed','false');wb.onclick=()=>{const on=wb.getAttribute('aria-pressed')!='true';wb.setAttribute('aria-pressed',on);$$('.why',sl).forEach(w=>w.classList.toggle('on',on));$$('.wb',sl).forEach(x=>x.setAttribute('aria-pressed',on));};bb.append(wb);
+  steps.forEach(li=>{const w=$('.why',li);if(!w)return;const b=el('button','wb','Warum?');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=w.classList.toggle('on');b.setAttribute('aria-pressed',on);};li.prepend(b);});
+  function showViz(on){vb.setAttribute('aria-pressed',on);R.innerHTML='';R.classList.toggle('empty',!on);
+    R.style.gap='';
+    if(on){sl._draw=VIZ[d.viz](R);}
+    else if(d.fig){R.classList.remove('empty');sl._draw=VIZ[d.fig](R);cap(R,d.figcap||'Abbildung aus der Aufgabe, nachgezeichnet.');const b=el('button','vopen','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(b);}
+    else{sl._draw=null;const b=el('button','','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(el('div','','Hier erscheint auf Wunsch eine bewegliche Darstellung.'),b);R.style.gap='14px';}}
+  vb.onclick=()=>showViz(vb.getAttribute('aria-pressed')!='true');
+  if(alt){const zb=el('button','','2. Weg');zb.type='button';zb.setAttribute('aria-pressed','false');zb.onclick=()=>{const on=alt.classList.toggle('on');zb.setAttribute('aria-pressed',on);if(on)alt.scrollIntoView({block:'nearest'});};bb.append(zb);}
+  L.append(orig,bb,...tips,ol,res);if(alt)L.append(alt);if(note)L.append(note);cols.append(L,R);sl.append(sh,cols);showViz(false);
+  sl._n=0;sl._max=steps.length+1;sl._set=n=>{if(n>0&&sl._n==0){tips.forEach(t=>t.classList.remove('on'));$$('.bb .t',sl).forEach(b=>b.setAttribute('aria-pressed','false'));}sl._n=n;steps.forEach((li,i)=>li.classList.toggle('on',i<n));const all=n>=sl._max;res.classList.toggle('on',all);if(note)note.classList.toggle('on',all);nb.disabled=all;nb.style.opacity=all?.4:1;
+    const last=n>0?(all?(note||res):steps[n-1]):null;if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest'});};
+  sl._tip=()=>{const b=$$('.bb .t',sl).find(x=>x.getAttribute('aria-pressed')!='true')||$('.bb .t',sl);if(b)b.click();};sl._viz=()=>vb.click();sl._why=()=>wb.click();
+});
+$$('[data-auto]').forEach(r=>{const c=$('.vcap',r);r._draw=VIZ[r.dataset.auto](r);if(c)r.append(c);});
+
+/* ---------- Navigation ---------- */
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+function go(i,end){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;const s=slides[cur];s.classList.add('on');
+  if(s._set&&end===false)s._set(0);
+  $('#prog i').style.width=(100*cur/(slides.length-1))+'%';$('#cnt').textContent=(cur+1)+' / '+slides.length;$('#where').textContent=s.dataset.tag||s.dataset.t||'';
+  $('#idx').classList.remove('on');try{history.replaceState(null,'','#'+s.id);}catch(e){location.hash=s.id;}}
+function step(d){const s=slides[cur];if(d>0){if(s._set&&s._n<s._max)s._set(s._n+1);else if(cur<slides.length-1)go(cur+1);}
+  else{if(s._set&&s._n>0)s._set(s._n-1);else if(cur>0)go(cur-1);}}
+$('#bNext').onclick=()=>step(1);$('#bPrev').onclick=()=>step(-1);
+$('#bFs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+const idx=$('#idx');(function(){let box;slides.forEach((s,i)=>{if(s.dataset.g||!box){idx.append(el('h3','',s.dataset.g||'Einstieg'));box=el('div','il');idx.append(box);}
+  const b=el('button','',s.dataset.t+(s.dataset.h?' · '+s.dataset.h:''));b.type='button';b.onclick=()=>go(i);b.dataset.i=i;box.append(b);});})();
+$('#bIdx').onclick=()=>{const on=idx.classList.toggle('on');$$('button',idx).forEach(b=>b.classList.toggle('cur',+b.dataset.i==cur));if(on){const c=$('.cur',idx);if(c)c.focus();}};
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const s=slides[cur],k=e.key;
+  if(k=='ArrowRight'||k==' '||k=='PageDown'){e.preventDefault();step(1);}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();step(-1);}
+  else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);else if(k=='Escape')idx.classList.remove('on');
+  else if(/^i$/i.test(k))$('#bIdx').click();else if(/^f$/i.test(k))$('#bFs').click();
+  else if(/^t$/i.test(k)&&s._tip)s._tip();else if(/^v$/i.test(k)&&s._viz)s._viz();else if(/^b$/i.test(k)&&s._why)s._why();});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id==location.hash);go(i<0?0:i);}
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id==location.hash);if(i>=0&&i!=cur)go(i);});
+function redrawAll(){slides.forEach(s=>{if(s._draw)s._draw();});$$('[data-auto]').forEach(r=>r._draw&&r._draw());}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+fromHash();
+</script>
+</body>
+</html>

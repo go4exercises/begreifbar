@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passerelle Mathematik Frühling 2024</title>
+<meta name="claude:search" content="Animierte Präsentation zur Schweizerischen Ergänzungsprüfung Passerelle, Mathematik, Frühling 2024. Jede Aufgabe steht im Originalwortlaut; Tipps, bewegliche Visualisierungen (auch in 3D) und ein schrittweiser Lösungsweg mit Begründungen lassen sich einblenden. Foliensatz im Querformat mit Zurück, Weiter, Index und Vollbild.">
+<link rel="stylesheet" href="../schriften.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<style>
+/* Layout: feste Bühne 1600×900, auf das Fenster skaliert; links Aufgabe/Tipps/Lösung, rechts Visualisierung */
+:root{
+  --bg:#eef1f8; --paper:#ffffff; --ink:#16233b; --mute:#5a6780; --line:#d5dbe8; --acc:#1d5fd1; --accbg:#e6eefc;
+  --tip:#a65a05; --tipbg:#fff3d9; --why:#6b3fa0; --whybg:#f3ecfb; --ok:#17794a; --okbg:#e3f5eb;
+  --c1:#17794a; --c2:#c8322b; --c3:#1d5fd1; --c4:#d9860b; --c5:#6b3fa0;
+  --fd:"Bitter",Georgia,serif; --fb:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);font-size:21px;line-height:1.38;display:flex;flex-direction:column}
+#top{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute)}
+#top b{font-family:var(--fd);color:var(--ink);font-size:18px}
+#top .sp{flex:1}
+#deck{flex:1;position:relative;min-height:0}
+#bar{height:58px;flex:none;display:flex;align-items:center;gap:10px;padding:0 30px;border-top:1px solid var(--line);font-size:17px}
+#bar button,.bb button,.vb{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 15px}
+#bar button:hover,.bb button:hover,.vb:hover{border-color:var(--acc)}
+#bar .prim{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+#prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 12px}
+#prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#cnt{color:var(--mute);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+.slide{position:absolute;inset:0;padding:22px 30px 14px;display:none;flex-direction:column;gap:14px}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;gap:14px;flex:none}
+.sh h2{font-family:var(--fd);font-size:31px;margin:0;text-wrap:balance}
+.tag{background:var(--acc);color:var(--paper);border-radius:7px;padding:2px 11px;font-weight:700;font-size:18px;white-space:nowrap}
+.pts{color:var(--mute);font-size:18px;white-space:nowrap}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 632px;gap:24px}
+.L{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding-right:6px}
+.orig{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:9px 18px;font-size:20px}
+.orig::before{content:"Originaltext";display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.orig p{margin:.25em 0}
+.orig .ctx{color:var(--mute);font-size:18px}
+.orig .ctx::before{content:"Kontext: ";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.orig .sub{padding-left:1.6em;text-indent:-1.6em}
+.orig .sub2{padding-left:3.6em;text-indent:-2em}
+.bb{display:flex;flex-wrap:wrap;gap:7px;font-size:16.5px}
+.bb button{padding:6px 12px}
+.bb button[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc)}
+.bb .t[aria-pressed="true"]{background:var(--tipbg);border-color:var(--tip)}
+.bb .go{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+.tip,.note{display:none;background:var(--tipbg);border-radius:9px;padding:8px 15px;font-size:19px;animation:pop .3s ease}
+.tip.on,.note.on{display:block}
+.tip b:first-child{color:var(--tip)}
+.note{background:transparent;border:1.5px dashed var(--line);color:var(--mute);font-size:17px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.steps li{display:none;counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 50px;position:relative;font-size:19px}
+.steps li.on{display:block;animation:pop .35s ease}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:27px;height:27px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700;font-size:16px;display:grid;place-items:center}
+.steps li>b{display:block;font-size:16px;color:var(--mute);font-weight:400}
+.wb{float:right;margin:0 0 2px 10px;border:1.5px solid var(--why);color:var(--why);background:transparent;border-radius:14px;font-size:14px;padding:1px 11px}
+.wb[aria-pressed="true"]{background:var(--whybg)}
+.why{display:none;clear:both;margin:6px 0 1px;background:var(--whybg);border-radius:8px;padding:6px 12px;font-size:17px}
+.why.on{display:block;animation:pop .3s ease}
+.why::before{content:"Begründung: ";color:var(--why);font-weight:700}
+.alt{display:none;background:var(--accbg);border-radius:9px;padding:8px 15px;font-size:18px;animation:pop .3s ease}
+.alt.on{display:block}
+.alt b:first-child{color:var(--acc)}
+.res{display:none;background:var(--okbg);border:1.5px solid var(--ok);border-radius:10px;padding:8px 16px;font-size:20px}
+.res.on{display:block;animation:pop .4s ease}
+.res::before{content:"Ergebnis ";color:var(--ok);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.R{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.R.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;color:var(--mute);text-align:center}
+.R.empty button{border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:9px 20px;font-weight:700}
+.R .vopen{align-self:flex-start;border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:8px 18px;font-weight:700;font-size:17px}
+.vcv{display:block;border-radius:8px;touch-action:none}
+.vcap{font-size:15px;color:var(--mute);margin:0}
+.vctl{display:flex;flex-direction:column;gap:5px;font-size:16px}
+.sl{display:grid;grid-template-columns:150px 1fr 118px;align-items:center;gap:10px}
+.sl input{width:100%;accent-color:var(--acc)}
+.sl output{font-variant-numeric:tabular-nums;text-align:right}
+.vrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.vb{font-size:15px;padding:4px 12px}
+.vout{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:6px 11px;font-size:16px;min-height:34px}
+.vout b{color:var(--acc)}
+.vout .hit{color:var(--ok);font-weight:700}
+
+.full .orig{font-size:20px;max-width:1260px}
+.full .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.title{justify-content:center;gap:20px;padding-left:110px}
+.title h1{font-family:var(--fd);font-size:68px;line-height:1.08;margin:0;max-width:1200px;text-wrap:balance}
+.title .k{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:19px}
+.title dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:0;font-size:20px;max-width:1150px}
+.title dt{color:var(--mute)} .title dd{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:10px;font-size:17px}
+.keys span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 13px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid6 a{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:inherit;display:block}
+.grid6 a:hover{border-color:var(--acc)}
+.grid6 b{font-family:var(--fd);display:block}
+.grid6 span{color:var(--mute);font-size:17px}
+table.rt{border-collapse:collapse;font-size:16.5px;width:100%;align-self:start}
+table.rt .katex{font-size:1em}
+table.rt td,table.rt th{border-bottom:1px solid var(--line);padding:2px 10px;text-align:left;vertical-align:top}
+table.rt th{color:var(--mute);font-weight:400;font-size:15px}
+.two,.full .body.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+#idx{position:absolute;inset:46px 0 58px;background:var(--bg);z-index:5;padding:22px 30px;overflow-y:auto;display:none}
+#idx.on{display:block}
+#idx h3{font-family:var(--fd);margin:14px 0 6px;font-size:20px}
+#idx .il{display:flex;flex-wrap:wrap;gap:8px}
+#idx button{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 14px;font-size:17px;text-align:left}
+#idx button.cur{border-color:var(--acc);background:var(--accbg)}
+.katex{font-size:1.06em}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="top"><b>Mathe begreifbar</b><span>Präsentationen · Ergänzungsprüfung Passerelle Mathematik Frühling 2024</span><span class="sp"></span><span id="where"></span></div>
+<div id="deck">
+<section class="slide title" id="start" data-t="Titel">
+  <div class="k">Schweizerische Ergänzungsprüfung Passerelle · Session Winter 2024 (Frühling 2024)</div>
+  <h1>Passerelle Mathematik Frühling 2024: alle vier Aufgaben Schritt für Schritt</h1>
+  <dl>
+    <dt>Prüfung</dt><dd>Ergänzungsprüfung Passerelle «Berufsmaturität/Fachmaturität – universitäre Hochschulen»</dd>
+    <dt>Dauer</dt><dd>3 Stunden</dd>
+    <dt>Hilfsmittel</dt><dd>1 Formelsammlung, 1 Taschenrechner (Casio FX-82Solar/Solar II, TI-30 ECO RS)</dd>
+    <dt>Punkte</dt><dd>Maximal 43 Punkte. Mit 40 bis 43 Punkten gibt es die Note 6.</dd>
+    <dt>Lösungen</dt><dd>Resultate mit dem Lösungsschlüssel abgeglichen. 4 Versehen des Schlüssels (Teilaufgaben 1&nbsp;(c), 2&nbsp;(b), 3&nbsp;(c)&nbsp;i und 3&nbsp;(c)&nbsp;iii) sind auf den Folien vermerkt.</dd>
+    <dt>Prüfungsautoren</dt><dd>Donat A. Graven, Martin Fischer, Sandra Eggli (Schweizerische Maturitätskommission SMK)</dd>
+  </dl>
+  <div class="keys"><span>→ oder Leertaste: nächster Schritt</span><span>←: zurück</span><span>T: Tipp</span><span>V: Visualisierung</span><span>B: Begründungen</span><span>I: Index</span><span>F: Vollbild</span></div>
+</section>
+
+<section class="slide full" id="anweisungen" data-t="Anweisungen und Übersicht">
+  <div class="sh"><h2>Hinweise des Deckblatts und Übersicht</h2></div>
+  <div class="body">
+    <div class="orig">
+      <p class="sub">1. Verwenden Sie für jede Aufgabe ein neues Blatt, und beschreiben Sie das Blatt nur auf einer Seite.</p>
+      <p class="sub">2. Beschriften und unterteilen Sie jedes Antwortblatt einzeln gemäss dem Schema auf Seite 4.</p>
+      <p class="sub">3. Geben Sie die Resultate nach Möglichkeit exakt an, d.&nbsp;h. lassen Sie Wurzeln, gekürzte Brüche, \(e\), \(\pi\) etc. stehen. Falls Sie Resultate als Dezimalbrüche angeben wollen, runden Sie diese sinnvoll, z.&nbsp;B. auf 3 wesentliche Ziffern.</p>
+      <p class="sub">4. Total sind 43 Punkte möglich; für die Note 6 werden 40 Punkte verlangt.</p>
+      <p class="sub">5. Auf saubere Darstellung und nachvollziehbare Herleitung wird Wert gelegt.</p>
+    </div>
+    <div class="grid6" style="grid-template-columns:repeat(2,1fr)">
+      <a href="#a1"><b>Aufgabe 1 · 12 P</b><span>Parabelschar, Fläche, Extrema</span></a>
+      <a href="#a2"><b>Aufgabe 2 · 9 P</b><span>Gerade und Kreis in der Ebene</span></a>
+      <a href="#a3"><b>Aufgabe 3 · 13 P</b><span>Wahrscheinlichkeit: Pfeile auf eine Zielscheibe</span></a>
+      <a href="#a4"><b>Aufgabe 4 · 9 P</b><span>Drei voneinander unabhängige Aufgaben</span></a>
+    </div>
+    <p class="vcap">So ist jede Teilaufgabe aufgebaut: Originaltext, dann nach Wunsch Tipps und eine bewegliche Visualisierung, dann der Lösungsweg Schritt für Schritt. Zu jedem Schritt lässt sich die Begründung einblenden. Der Hauptweg kommt mit dem zugelassenen einfachen Taschenrechner aus.</p>
+    <p class="vcap">Die Aufgaben 1 bis 3 haben im Original keinen Titel. Die Titel hier sind für die Präsentation gesetzt, ebenso die Kurztitel der Teilaufgaben.</p>
+  </div>
+</section>
+
+<!-- ===================== AUFGABE 1 ===================== -->
+<section class="slide full" id="a1" data-t="Aufgabe 1: ganze Aufgabe" data-g="Aufgabe 1 · Parabelschar">
+  <div class="sh"><span class="tag">Aufgabe 1</span><span class="pts">12 Punkte</span><h2>Parabelschar, Fläche, Extrema</h2></div>
+  <div class="body"><div class="orig">
+    <p>1. Für jedes \(b\in\mathbb{R}\) sei die Funktion \(x\to bx-x^2,\;\,x\in\mathbb{R},\) gegeben.</p>
+    <p class="sub2">(a) Sei zuerst \(b=4\). Diskutieren Sie die Funktion (Nullstellen, Extrema, Graph). [3&nbsp;P]</p>
+    <p class="sub2">(b) Bestimmen Sie in Abhängigkeit von \(b\) die Nullstellen der Funktion, und zeigen Sie, dass das Maximum der Funktion nie unterhalb der <span style="white-space:nowrap">\(x\)-Achse</span> liegt. [3&nbsp;P]</p>
+    <p class="sub2">(c) Wie gross muss \(b\) sein, damit die Fläche, die der Graph mit der <u>negativen</u> <span style="white-space:nowrap">\(x\)-Achse</span> einschliesst, den Wert 1.8 hat? [3&nbsp;P]</p>
+    <p class="sub2">(d) Begründen Sie: Die Funktion \(x\to(bx-x^2)e^x,\;\,x\in\mathbb{R},\) hat für jedes \(b\in\mathbb{R}\) genau 2 Extrema. [3&nbsp;P]</p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a1-a" data-t="1 (a)" data-tag="Aufgabe 1 (a)" data-p="3 P" data-h="Kurvendiskussion für b = 4" data-viz="f1a">
+  <div class="orig"><p class="ctx">Für jedes \(b\in\mathbb{R}\) sei die Funktion \(x\to bx-x^2,\;\,x\in\mathbb{R},\) gegeben.</p>
+    <p>(a) Sei zuerst \(b=4\). Diskutieren Sie die Funktion (Nullstellen, Extrema, Graph).</p></div>
+  <div class="tip"><b>Tipp 1:</b> In \(4x-x^2\) kommt \(x\) in beiden Summanden vor. Klammern Sie aus.</div>
+  <div class="tip"><b>Tipp 2:</b> In einem Extremum ist die Tangente waagrecht. Das Vorzeichen der zweiten Ableitung entscheidet über Maximum oder Minimum.</div>
+  <ol class="steps">
+    <li><b>Nullstellen</b>\(f(x)=4x-x^2=x\,(4-x)=0\;\Rightarrow\;x_1=0,\quad x_2=4\)
+      <p class="why">Ein Produkt ist genau dann null, wenn einer der Faktoren null ist.</p></li>
+    <li><b>Waagrechte Tangente</b>\(f'(x)=4-2x=0\;\Rightarrow\;x=2,\qquad f(2)=8-4=4\)
+      <p class="why">Extrema einer überall differenzierbaren Funktion können nur dort liegen, wo die Ableitung null ist.</p></li>
+    <li><b>Art des Extremums</b>\(f''(x)=-2&lt;0\;\Rightarrow\;\)Maximum \(H(2/4)\)
+      <p class="why">Die zweite Ableitung ist überall negativ, der Graph ist überall rechtsgekrümmt. Es gibt deshalb nur dieses eine Extremum, und es ist das globale Maximum. Ein Minimum gibt es nicht, für \(x\to\pm\infty\) geht \(f(x)\to-\infty\).</p></li>
+    <li><b>Graph</b>Nach unten geöffnete Normalparabel, Symmetrieachse \(x=2\), Punkte
+      \(\begin{array}{c|ccccccc}x&amp;-1&amp;0&amp;1&amp;2&amp;3&amp;4&amp;5\\\hline f(x)&amp;-5&amp;0&amp;3&amp;4&amp;3&amp;0&amp;-5\end{array}\)
+      <p class="why">Der Koeffizient von \(x^2\) ist \(-1\): Normalparabel, nach unten geöffnet. Der Scheitel liegt in der Mitte zwischen den Nullstellen. Die Skizze zeigt die Visualisierung.</p></li>
+  </ol>
+  <div class="res">Nullstellen \(0\) und \(4\); Maximum \(H(2/4)\), kein Minimum; Graph: nach unten geöffnete Normalparabel mit Scheitel \(H\).</div>
+  <div class="alt"><b>2. Weg, ohne Ableitung:</b> Quadratisch ergänzen: \(4x-x^2=-(x^2-4x+4)+4=4-(x-2)^2\). Das Quadrat ist nie negativ, also ist der Wert höchstens \(4\), und zwar genau für \(x=2\). Der Scheitel ist \((2/4)\).</div>
+</section>
+
+<section class="slide sub" id="a1-b" data-t="1 (b)" data-tag="Aufgabe 1 (b)" data-p="3 P" data-h="Nullstellen und Maximum für jedes b" data-viz="f1b">
+  <div class="orig"><p class="ctx">Für jedes \(b\in\mathbb{R}\) sei die Funktion \(x\to bx-x^2,\;\,x\in\mathbb{R},\) gegeben.</p>
+    <p>(b) Bestimmen Sie in Abhängigkeit von \(b\) die Nullstellen der Funktion, und zeigen Sie, dass das Maximum der Funktion nie unterhalb der <span style="white-space:nowrap">\(x\)-Achse</span> liegt.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Gehen Sie vor wie in (a). Der Parameter \(b\) wird wie eine Zahl behandelt.</div>
+  <div class="tip"><b>Tipp 2:</b> «Nie unterhalb der \(x\)-Achse» ist eine Aussage über die \(y\)-Koordinate des Maximums. Welches Vorzeichen kann sie haben?</div>
+  <ol class="steps">
+    <li><b>Nullstellen</b>\(f(x)=bx-x^2=x\,(b-x)=0\;\Rightarrow\;x_1=0,\quad x_2=b\)
+      <p class="why">Für \(b=0\) fallen die beiden Nullstellen zusammen: \(-x^2=0\) hat nur die (doppelte) Lösung \(x=0\).</p></li>
+    <li><b>Stelle des Maximums</b>\(f'(x)=b-2x=0\;\Rightarrow\;x=\dfrac b2,\qquad f''(x)=-2&lt;0\;\Rightarrow\;\)Maximum
+      <p class="why">Die zweite Ableitung hängt nicht von \(b\) ab. Für jedes \(b\) gibt es also genau ein Extremum, und es ist ein Maximum.</p></li>
+    <li><b>Höhe des Maximums</b>\(f\!\left(\dfrac b2\right)=b\cdot\dfrac b2-\left(\dfrac b2\right)^2=\dfrac{b^2}{2}-\dfrac{b^2}{4}=\dfrac{b^2}{4}\)</li>
+    <li><b>Vorzeichen beurteilen</b>\(\dfrac{b^2}{4}\ge 0\) für jedes \(b\in\mathbb{R}\), also liegt das Maximum nie unterhalb der \(x\)-Achse.
+      <p class="why">Ein Quadrat ist nie negativ, auch wenn \(b\) negativ ist. Genau auf der \(x\)-Achse liegt das Maximum nur für \(b=0\).</p></li>
+  </ol>
+  <div class="res">Nullstellen \(x_1=0\) und \(x_2=b\); Maximum \(H\!\left(\frac b2\,\big/\,\frac{b^2}{4}\right)\) mit \(\frac{b^2}{4}\ge 0\).</div>
+  <div class="alt"><b>2. Weg, ohne Rechnung:</b> Der Graph geht für jedes \(b\) durch den Punkt \((0/0)\). Der grösste Funktionswert ist deshalb mindestens so gross wie \(f(0)=0\).</div>
+</section>
+
+<section class="slide sub" id="a1-c" data-t="1 (c)" data-tag="Aufgabe 1 (c)" data-p="3 P" data-h="Fläche über der negativen x-Achse" data-viz="f1c">
+  <div class="orig" style="font-size:18.5px"><p class="ctx">Für jedes \(b\in\mathbb{R}\) sei die Funktion \(x\to bx-x^2,\;\,x\in\mathbb{R},\) gegeben.</p>
+    <p>(c) Wie gross muss \(b\) sein, damit die Fläche, die der Graph mit der <u>negativen</u> <span style="white-space:nowrap">\(x\)-Achse</span> einschliesst, den Wert 1.8 hat?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Nullstellen sind \(0\) und \(b\). Welches Vorzeichen muss \(b\) haben, damit die Fläche über der negativen \(x\)-Achse liegt?</div>
+  <div class="tip"><b>Tipp 2:</b> Integrieren Sie von der kleineren zur grösseren Nullstelle. Achten Sie auf die Vorzeichen beim Einsetzen.</div>
+  <ol class="steps">
+    <li><b>Lage klären</b>Es muss \(b&lt;0\) sein. Die Grenzen sind dann \(b\) (links) und \(0\) (rechts).
+      <p class="why">Für \(b&gt;0\) liegt die eingeschlossene Fläche über der positiven \(x\)-Achse, für \(b=0\) gibt es keine. Zwischen den Nullstellen liegt die nach unten geöffnete Parabel oberhalb der Achse, das Integral ist also positiv.</p></li>
+    <li><b>Integral ansetzen</b>\(A=\int_b^0(bx-x^2)\,dx=\left[\frac b2x^2-\frac{x^3}{3}\right]_b^0\)
+      <p class="why">\(b\) ist eine Konstante, integriert wird nach \(x\).</p></li>
+    <li><b>Grenzen einsetzen</b>\(A=0-\left(\frac{b^3}{2}-\frac{b^3}{3}\right)=-\frac{b^3}{6}\)
+      <p class="why">Wert an der oberen Grenze minus Wert an der unteren. Weil \(b\) negativ ist, ist \(b^3\) negativ und die Fläche \(-\frac{b^3}{6}\) positiv.</p></li>
+    <li><b>Gleichung lösen</b>\(-\frac{b^3}{6}=1.8\;\Rightarrow\;b^3=-10.8\;\Rightarrow\;b=-\sqrt[3]{10.8}\approx-2.21\)
+      <p class="why">Die dritte Potenz ist umkehrbar, deshalb gibt es genau eine reelle Lösung. Sie ist negativ, wie verlangt.</p></li>
+  </ol>
+  <div class="res">\(b=-\sqrt[3]{10.8}\approx-2.21\)</div>
+  <div class="alt"><b>2. Weg, mit der Formel für das Parabelsegment:</b> \(A=\frac23\cdot\text{Breite}\cdot\text{Höhe}=\frac23\cdot|b|\cdot\frac{b^2}{4}=\frac{|b|^3}{6}=1.8\), also \(|b|=\sqrt[3]{10.8}\). Mit \(b&lt;0\) folgt dasselbe Resultat.</div>
+  <div class="note">Im Lösungsschlüssel fehlt beim gerundeten Wert das Minuszeichen («\(\approx2{,}21\)»).</div>
+</section>
+
+<section class="slide sub" id="a1-d" data-t="1 (d)" data-tag="Aufgabe 1 (d)" data-p="3 P" data-h="Genau zwei Extrema für jedes b" data-viz="f1d">
+  <div class="orig"><p>(d) Begründen Sie: Die Funktion \(x\to(bx-x^2)e^x,\;\,x\in\mathbb{R},\) hat für jedes \(b\in\mathbb{R}\) genau 2 Extrema.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Leiten Sie mit der Produktregel ab und klammern Sie \(e^x\) aus. Welcher Faktor kann null werden?</div>
+  <div class="tip"><b>Tipp 2:</b> Wie viele Lösungen eine quadratische Gleichung hat, entscheidet die Diskriminante. Prüfen Sie ihr Vorzeichen für beliebiges \(b\).</div>
+  <ol class="steps">
+    <li><b>Ableiten von \(h(x)=(bx-x^2)\,e^x\)</b>\(h'(x)=(b-2x)\,e^x+(bx-x^2)\,e^x=\left(-x^2+(b-2)\,x+b\right)e^x\)
+      <p class="why">Produktregel \((uv)'=u'v+uv'\) mit \(u=bx-x^2\) und \(v=e^x\), \(v'=e^x\).</p></li>
+    <li><b>Nullstellen der Ableitung</b>\(e^x&gt;0\;\Rightarrow\;h'(x)=0\;\Leftrightarrow\;x^2+(2-b)\,x-b=0\)
+      <p class="why">Die Exponentialfunktion wird nie null. Beide Seiten wurden mit \(-1\) multipliziert.</p></li>
+    <li><b>Diskriminante</b>\(D=(2-b)^2+4b=4-4b+b^2+4b=b^2+4\;\ge\;4&gt;0\)
+      <p class="why">\(b^2\) ist nie negativ, also ist \(D\) für jedes \(b\) positiv. Die Gleichung hat immer zwei verschiedene Lösungen \(x_{1,2}=\dfrac{b-2\pm\sqrt{b^2+4}}{2}\).</p></li>
+    <li><b>Vorzeichenwechsel</b>\(h'\) hat zwei einfache Nullstellen \(x_1&lt;x_2\) und wechselt bei \(x_1\) von \(-\) zu \(+\) (Minimum), bei \(x_2\) von \(+\) zu \(-\) (Maximum).
+      <p class="why">Der Graph von \(-x^2+(b-2)x+b\) ist eine nach unten geöffnete Parabel: links von \(x_1\) und rechts von \(x_2\) negativ, dazwischen positiv. \(h'(x)=0\) allein genügt nicht, es könnte ein Sattelpunkt sein. Erst der Vorzeichenwechsel zeigt, dass beide Stellen Extrema sind. Weitere Nullstellen hat \(h'\) nicht, also sind es genau zwei.</p></li>
+  </ol>
+  <div class="res">\(h'\) hat für jedes \(b\) genau zwei Nullstellen \(x_{1,2}=\frac{b-2\pm\sqrt{b^2+4}}{2}\), je mit Vorzeichenwechsel: ein Minimum und ein Maximum, also genau 2 Extrema.</div>
+  <div class="alt"><b>2. Weg, ohne Diskriminante:</b> Setzt man \(x=-1\) in \(p(x)=-x^2+(b-2)x+b\) ein, so erhält man \(-1-b+2+b=1&gt;0\), unabhängig von \(b\). Die nach unten geöffnete Parabel \(p\) liegt also bei \(-1\) über der \(x\)-Achse und schneidet diese links und rechts davon je genau einmal. Dort wechselt \({h'(x)=p(x)\,e^x}\) das Vorzeichen: genau 2 Extrema.</div>
+</section>
+
+<!-- ===================== AUFGABE 2 ===================== -->
+<section class="slide full" id="a2" data-t="Aufgabe 2: ganze Aufgabe" data-g="Aufgabe 2 · Gerade und Kreis">
+  <div class="sh"><span class="tag">Aufgabe 2</span><span class="pts">9 Punkte</span><h2>Gerade und Kreis in der Ebene</h2></div>
+  <div class="body"><div class="orig">
+    <p>2. Gegeben seien in der Ebene die Gerade \(g\!:\;\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix}+\lambda\cdot\begin{pmatrix}1\\1\end{pmatrix},\;\,\lambda\in\mathbb{R},\) sowie der Kreis <span style="white-space:nowrap">\(k\!:\;x^2+y^2-12x+2y+12=0\).</span></p>
+    <p class="sub2">(a) Geben Sie von der Geraden \(g\) eine Koordinatengleichung an, und bestimmen Sie Mittelpunkt \(M\) und Radius \(r\) des <span style="white-space:nowrap">Kreises \(k\).</span> [3&nbsp;P]<br><span style="font-size:17px">[Zur Kontrolle: \(M(6/{-1}),\;r=5\)]</span></p>
+    <p class="sub2">(b) Der Kreis \(k\) schneidet die Gerade \(g\) in zwei Punkten. Berechnen Sie die Koordinaten dieser Schnittpunkte und den Inhalt des Flächenstücks, welches die Gerade aus dem Kreis herausschneidet. [4&nbsp;P]</p>
+    <p class="sub2">(c) Die Gerade \(g\) sei Tangente an einen Kreis \(j\) mit Mittelpunkt \((0/0)\). Wie lautet eine Gleichung von <span style="white-space:nowrap">\(j\)?</span> [2&nbsp;P]</p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a2-a" data-t="2 (a)" data-tag="Aufgabe 2 (a)" data-p="3 P" data-h="Koordinatengleichung, Mittelpunkt und Radius" data-viz="k2a">
+  <div class="orig"><p class="ctx">Gerade \(g\!:\;\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix}+\lambda\cdot\begin{pmatrix}1\\1\end{pmatrix},\;\,\lambda\in\mathbb{R}\); Kreis \(k\!:\;x^2+y^2-12x+2y+12=0\).</p>
+    <p>(a) Geben Sie von der Geraden \(g\) eine Koordinatengleichung an, und bestimmen Sie Mittelpunkt \(M\) und Radius \(r\) des Kreises \(k\). <span style="font-size:17px">[Zur Kontrolle: \(M(6/{-1}),\;r=5\)]</span></p></div>
+  <div class="tip"><b>Tipp 1:</b> Schreiben Sie die Gerade als zwei Gleichungen für \(x\) und \(y\) und eliminieren Sie \(\lambda\).</div>
+  <div class="tip"><b>Tipp 2:</b> Für den Kreis: \(x\)-Terme und \(y\)-Terme getrennt quadratisch ergänzen, bis die Form \({(x-x_M)^2+(y-y_M)^2=r^2}\) entsteht.</div>
+  <ol class="steps">
+    <li><b>Parameter eliminieren</b>\(x=3+\lambda,\;\;y=1+\lambda\;\Rightarrow\;x-y=2\)
+      <p class="why">Subtrahiert man die zweite Gleichung von der ersten, fällt \(\lambda\) weg.</p></li>
+    <li><b>Koordinatengleichung</b>\(g\!:\;x-y-2=0\quad\) (oder \(y=x-2\))
+      <p class="why">Kontrolle mit dem Stützpunkt \((3/1)\): \(3-1-2=0\).</p></li>
+    <li><b>Kreis: quadratisch ergänzen</b>\((x^2-12x+36)+(y^2+2y+1)=-12+36+1\)
+      <p class="why">Ergänzt wird das Quadrat des halben Koeffizienten: \(6^2=36\) und \(1^2=1\). Was links dazukommt, kommt auch rechts dazu.</p></li>
+    <li><b>Mittelpunktsform ablesen</b>\((x-6)^2+(y+1)^2=25\;\Rightarrow\;M(6/{-1}),\;\;r=\sqrt{25}=5\)
+      <p class="why">\(y+1=y-(-1)\), also ist \(y_M=-1\). Rechts steht \(r^2\), nicht \(r\).</p></li>
+  </ol>
+  <div class="res">\(g\!:\;x-y-2=0,\qquad M(6/{-1}),\quad r=5\)</div>
+</section>
+
+<section class="slide sub" id="a2-b1" data-t="2 (b) Teil 1" data-tag="Aufgabe 2 (b), Teil 1" data-p="4 P für (b)" data-h="Schnittpunkte von Gerade und Kreis" data-viz="k2b1">
+  <div class="orig"><p class="ctx">\(g\!:\;x-y-2=0\), Kreis \(k\!:\;x^2+y^2-12x+2y+12=0\) mit \(M(6/{-1})\) und \(r=5\).</p>
+    <p>(b) Der Kreis \(k\) schneidet die Gerade \(g\) in zwei Punkten. Berechnen Sie die Koordinaten dieser Schnittpunkte und den Inhalt des Flächenstücks, welches die Gerade aus dem Kreis herausschneidet.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Ein Schnittpunkt erfüllt beide Gleichungen. Lösen Sie die Geradengleichung nach \(y\) auf und setzen Sie in die Kreisgleichung ein.</div>
+  <ol class="steps">
+    <li><b>Einsetzen</b>\(y=x-2\;\Rightarrow\;(x-6)^2+(x-2+1)^2=25\)
+      <p class="why">Die Mittelpunktsform aus (a) ist bequemer als die ausmultiplizierte Kreisgleichung. Beide führen zum selben Resultat.</p></li>
+    <li><b>Ausmultiplizieren und ordnen</b>\(x^2-12x+36+x^2-2x+1=25\;\Rightarrow\;2x^2-14x+12=0\;\Rightarrow\;x^2-7x+6=0\)</li>
+    <li><b>Quadratische Gleichung lösen</b>\((x-1)(x-6)=0\;\Rightarrow\;x_1=1,\quad x_2=6\)
+      <p class="why">Gesucht sind zwei Zahlen mit Produkt 6 und Summe 7 (Satz von Vieta). Die Mitternachtsformel liefert \(\frac{7\pm\sqrt{49-24}}{2}=\frac{7\pm5}{2}\).</p></li>
+    <li><b>Zugehörige y-Werte</b>\(y_1=1-2=-1,\quad y_2=6-2=4\)
+      <p class="why">In die Geradengleichung einsetzen, nicht in die Kreisgleichung: Diese hätte für \(x=6\) auch \(y=-6\) geliefert, und \((6/{-6})\) liegt nicht auf \(g\).</p></li>
+  </ol>
+  <div class="res">\(S_1(1/{-1}),\qquad S_2(6/4)\)</div>
+  <div class="alt"><b>2. Weg, mit dem Parameter:</b> \(x=3+\lambda\) und \(y=1+\lambda\) einsetzen: \({(\lambda-3)^2+(\lambda+2)^2=25}\;\Rightarrow\;{\lambda^2-\lambda-6=0}\;\Rightarrow\;{\lambda_1=-2,\;\lambda_2=3}\). Das gibt \((3-2\,/\,1-2)=(1/{-1})\) und \((3+3\,/\,1+3)=(6/4)\).</div>
+</section>
+
+<section class="slide sub" id="a2-b2" data-t="2 (b) Teil 2" data-tag="Aufgabe 2 (b), Teil 2" data-p="4 P für (b)" data-h="Inhalt des Kreissegments" data-viz="k2b2">
+  <div class="orig"><p class="ctx">\(M(6/{-1})\), \(r=5\), Schnittpunkte \(S_1(1/{-1})\) und \(S_2(6/4)\).</p>
+    <p>(b) […] und den Inhalt des Flächenstücks, welches die Gerade aus dem Kreis herausschneidet.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Verbinden Sie \(M\) mit den beiden Schnittpunkten. Aus welchen einfachen Figuren setzt sich das Flächenstück zusammen?</div>
+  <div class="tip"><b>Tipp 2:</b> Sie brauchen den Winkel bei \(M\). Zeichnen Sie \(M\), \(S_1\) und \(S_2\) in ein Koordinatensystem ein.</div>
+  <ol class="steps">
+    <li><b>Winkel bei M</b>\(\overrightarrow{MS_1}=\begin{pmatrix}-5\\0\end{pmatrix},\;\;\overrightarrow{MS_2}=\begin{pmatrix}0\\5\end{pmatrix}\;\Rightarrow\;\varphi=90^\circ\)
+      <p class="why">Der eine Radius ist waagrecht, der andere senkrecht. Kontrolle mit dem Skalarprodukt: \((-5)\cdot0+0\cdot5=0\).</p></li>
+    <li><b>Kreissektor</b>\(A_{\text{Sektor}}=\frac{90^\circ}{360^\circ}\cdot\pi r^2=\frac{25\pi}{4}\)
+      <p class="why">Zu einem Winkel von \(90^\circ\) gehört ein Viertel der Kreisfläche.</p></li>
+    <li><b>Dreieck \(MS_2S_1\)</b>\(A_{\text{Dreieck}}=\frac12\cdot5\cdot5=\frac{25}{2}\)
+      <p class="why">Rechtwinkliges Dreieck, die beiden Katheten sind Radien.</p></li>
+    <li><b>Segment</b>\(A=\frac{25\pi}{4}-\frac{25}{2}=\frac{25}{4}(\pi-2)\approx7.13\)
+      <p class="why">Das Segment zwischen Sehne und Bogen ist der Sektor ohne das Dreieck.</p></li>
+  </ol>
+  <div class="res">\(A=\frac{25}{4}(\pi-2)\approx7.13\)</div>
+  <div class="alt"><b>2. Weg, mit der Segmentformel:</b> \(A=\frac{r^2}{2}\left(\frac{2\pi\varphi}{360^\circ}-\sin\varphi\right)=\frac{25}{2}\left(\frac{\pi}{2}-1\right)=\frac{25\pi}{4}-\frac{25}{2}\approx7.13\)</div>
+  <div class="note">Gemeint ist das kleinere der beiden Kreisstücke, das grössere misst rund 71.4. Im Endresultat des Lösungsschlüssels fehlt unter \(25\pi\) der Nenner 4.</div>
+</section>
+
+<section class="slide sub" id="a2-c" data-t="2 (c)" data-tag="Aufgabe 2 (c)" data-p="2 P" data-h="Kreis um den Ursprung mit Tangente g" data-viz="k2c">
+  <div class="orig"><p class="ctx">\(g\!:\;x-y-2=0\)</p>
+    <p>(c) Die Gerade \(g\) sei Tangente an einen Kreis \(j\) mit Mittelpunkt \((0/0)\). Wie lautet eine Gleichung von <span style="white-space:nowrap">\(j\)?</span></p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Mittelpunkt ist bekannt, es fehlt nur der Radius. Welcher Abstand entspricht bei einer Tangente dem Radius?</div>
+  <div class="tip"><b>Tipp 2:</b> Der Berührradius steht senkrecht auf \(g\). Schneiden Sie \(g\) mit der Senkrechten durch den Ursprung.</div>
+  <ol class="steps">
+    <li><b>Senkrechte durch den Ursprung</b>\(m_g=1\;\Rightarrow\;m_\perp=-1,\quad\) also \(n\!:\;y=-x\)
+      <p class="why">Der Berührradius steht senkrecht auf der Tangente. Bei senkrechten Geraden ist das Produkt der Steigungen \(-1\).</p></li>
+    <li><b>Berührpunkt</b>\(-x=x-2\;\Rightarrow\;x=1,\;y=-1,\quad\) also \(F(1/{-1})\)
+      <p class="why">Der Berührpunkt liegt auf \(g\) und auf \(n\).</p></li>
+    <li><b>Radius</b>\(r_j^2=1^2+(-1)^2=2,\quad r_j=\sqrt2\approx1.41\)
+      <p class="why">Der Radius ist der Abstand des Ursprungs von \(F\). In der Kreisgleichung braucht man nur \(r_j^2\).</p></li>
+  </ol>
+  <div class="res">\(j\!:\;x^2+y^2=2\)</div>
+  <div class="alt"><b>2. Weg, mit der Abstandsformel (Hesse):</b> Abstand des Punkts \((0/0)\) von \(x-y-2=0\): \({r_j=\dfrac{|0-0-2|}{\sqrt{1^2+(-1)^2}}=\dfrac{2}{\sqrt2}=\sqrt2}\), also \(x^2+y^2=2\).</div>
+</section>
+
+<!-- ===================== AUFGABE 3 ===================== -->
+<section class="slide full" id="a3" data-t="Aufgabe 3: ganze Aufgabe" data-g="Aufgabe 3 · Wahrscheinlichkeit">
+  <div class="sh"><span class="tag">Aufgabe 3</span><span class="pts">13 Punkte</span><h2>Pfeile auf eine Zielscheibe</h2></div>
+  <div class="body two" style="grid-template-columns:minmax(0,1fr) 632px">
+    <div class="orig" style="font-size:18.5px">
+      <p>3. Alfa und Beta schiessen Pfeile auf die Zielscheibe rechts, die aus drei konzentrischen Kreisen besteht. Ein abgeschossener Pfeil trifft entweder einen der Werte «1», «2», «5» oder verfehlt die Scheibe, was dem Wert «0» entspricht.<br>
+      Alfa trifft mit jedem Pfeil mit den Wahrscheinlichkeiten \(p_1=\frac{1}{10}\) die «5», \(p_2=\frac{3}{10}\) die «2», \(p_3=\frac{2}{10}\) die «1» und sonst <span style="white-space:nowrap">(\(p_4\))</span> daneben. Für Beta gelten die entsprechenden Wahrscheinlichkeiten <span style="white-space:nowrap">\(q_1=\frac19\),</span> <span style="white-space:nowrap">\(q_2=\,?\),</span> \(q_3=\frac29\) und <span style="white-space:nowrap">\(q_4=\frac12\).</span></p>
+      <p class="sub2">(a) Alfa und Beta schiessen je 1 Pfeil in Richtung Scheibe. Mit welcher Wahrscheinlichkeit<br>i) treffen beide den Wert «5»,<br>ii) wird die Scheibe getroffen,<br>iii) trifft Alfa eine ungerade Zahl oder Beta nicht die «5»? [4&nbsp;P]</p>
+      <p class="sub2">(b) Alfa schiesst nun zwei Pfeile, Beta nur einen ab. Die Scheibe werde genau einmal nicht getroffen. Mit welcher Wahrscheinlichkeit war es Betas Pfeil, der daneben ging? [3&nbsp;P]</p>
+      <p class="sub2">(c) Alfa schiesst drei Pfeile auf die Scheibe und zählt die erzielten Werte zusammen. Mit welcher Wahrscheinlichkeit ist die so erreichte Summe<br>i) genau 7,<br>ii) mindestens gleich 2,<br>iii) eine durch 6 teilbare Zahl? [6&nbsp;P]</p>
+    </div>
+    <div class="R" data-auto="zielfig"><p class="vcap">Abbildung zur Aufgabe, nachgezeichnet: Zielscheibe mit den Werten 5, 2 und 1. Ausserhalb der Scheibe zählt der Pfeil 0.</p></div>
+  </div>
+</section>
+
+<section class="slide sub" id="a3-a1" data-fig="zielfig" data-t="3 (a) i, ii" data-tag="Aufgabe 3 (a) i), ii)" data-p="4 P für (a)" data-h="Beide die «5»; Scheibe getroffen" data-viz="s3a1">
+  <div class="orig" style="font-size:19px"><p class="ctx">Alfa: \(p_1=\frac{1}{10}\) für «5», \(p_2=\frac{3}{10}\) für «2», \(p_3=\frac{2}{10}\) für «1», sonst (\(p_4\)) daneben. Beta: \(q_1=\frac19\), \(q_2=\,?\), \(q_3=\frac29\), \(q_4=\frac12\) (daneben).</p>
+    <p>(a) Alfa und Beta schiessen je 1 Pfeil in Richtung Scheibe. Mit welcher Wahrscheinlichkeit<br>i) treffen beide den Wert «5»,<br>ii) wird die Scheibe getroffen, […]</p></div>
+  <div class="tip"><b>Tipp 1:</b> Ergänzen Sie zuerst die fehlenden Wahrscheinlichkeiten. Bei jeder Person ist die Summe aller vier Wahrscheinlichkeiten 1.</div>
+  <div class="tip"><b>Tipp 2:</b> In ii) genügt es, wenn mindestens ein Pfeil trifft. Was ist das Gegenteil davon?</div>
+  <ol class="steps">
+    <li><b>Fehlende Wahrscheinlichkeiten</b>\(p_4=1-\frac{1+3+2}{10}=\frac25\qquad q_2=1-\frac19-\frac29-\frac12=\frac16\)
+      <p class="why">Jeder Pfeil liefert genau einen der Werte 5, 2, 1 oder 0. Für ii) wird \(p_4\) gebraucht, \(q_2\) kommt in keiner Teilaufgabe vor.</p></li>
+    <li><b>i) Beide treffen die «5»</b>\(P=p_1\cdot q_1=\dfrac1{10}\cdot\dfrac19=\dfrac1{90}\approx0.0111\)
+      <p class="why">Alfa und Beta schiessen unabhängig voneinander. Bei «sowohl als auch» werden die Wahrscheinlichkeiten multipliziert.</p></li>
+    <li><b>ii) Gegenereignis: beide daneben</b>\(P(\text{beide daneben})=p_4\cdot q_4=\dfrac25\cdot\dfrac12=\dfrac15\)</li>
+    <li><b>ii) Scheibe getroffen</b>\(P=1-\dfrac15=\dfrac45=0.8\)
+      <p class="why">«Die Scheibe wird getroffen» heisst: Mindestens einer der beiden Pfeile trifft. Nur wenn beide danebengehen, wird sie nicht getroffen.</p></li>
+  </ol>
+  <div class="res">i) \(\dfrac1{90}\approx0.0111\qquad\) ii) \(\dfrac45=0.8\)</div>
+</section>
+
+<section class="slide sub" id="a3-a2" data-fig="zielfig" data-t="3 (a) iii" data-tag="Aufgabe 3 (a) iii)" data-p="4 P für (a)" data-h="Alfa ungerade oder Beta nicht «5»" data-viz="s3a2">
+  <div class="orig" style="font-size:19px"><p class="ctx">Alfa: \(p_1=\frac{1}{10}\) («5»), \(p_2=\frac{3}{10}\) («2»), \(p_3=\frac{2}{10}\) («1»), \(p_4=\frac25\) (daneben). Beta: \(q_1=\frac19\) («5»).</p>
+    <p>(a) Alfa und Beta schiessen je 1 Pfeil in Richtung Scheibe. Mit welcher Wahrscheinlichkeit […]<br>iii) trifft Alfa eine ungerade Zahl oder Beta nicht die «5»?</p></div>
+  <div class="tip"><b>Tipp 1:</b> «Oder» heisst hier: das eine, das andere oder beides. Wann ist die Aussage falsch?</div>
+  <div class="tip"><b>Tipp 2:</b> Verneinen Sie beide Teilaussagen. Wird aus dem «oder» bei der Verneinung ein «oder» oder ein «und»?</div>
+  <ol class="steps">
+    <li><b>Gegenereignis formulieren</b>Alfa trifft «2» oder «0» <i>und</i> Beta trifft die «5».
+      <p class="why">Die Verneinung von «A oder B» ist «nicht A und nicht B». Ungerade sind 1 und 5, nicht ungerade also 2 und 0.</p></li>
+    <li><b>Teilwahrscheinlichkeiten</b>\(P(\text{Alfa nicht ungerade})=\dfrac3{10}+\dfrac4{10}=\dfrac7{10}\qquad P(\text{Beta «5»})=\dfrac19\)</li>
+    <li><b>Gegenereignis</b>\(\frac7{10}\cdot\frac19=\frac7{90}\)
+      <p class="why">Die beiden Schüsse sind unabhängig, deshalb wird multipliziert.</p></li>
+    <li><b>Gesuchte Wahrscheinlichkeit</b>\(P=1-\frac7{90}=\frac{83}{90}\approx0.922\)</li>
+  </ol>
+  <div class="res">iii) \(\dfrac{83}{90}\approx0.922\)</div>
+  <div class="alt"><b>2. Weg, mit dem Additionssatz:</b> \(A\): Alfa ungerade, \(B\): Beta nicht «5». \(P(A\cup B)=P(A)+P(B)-P(A\cap B)={\frac3{10}+\frac89-\frac3{10}\cdot\frac89}={\frac{27+80-24}{90}=\frac{83}{90}}\). Der gemeinsame Teil muss einmal abgezogen werden, sonst zählt er doppelt.</div>
+</section>
+
+<section class="slide sub" id="a3-b" data-fig="zielfig" data-t="3 (b)" data-tag="Aufgabe 3 (b)" data-p="3 P" data-h="Genau ein Fehlschuss: war es Beta?" data-viz="s3b">
+  <div class="orig"><p class="ctx">Daneben schiesst Alfa mit \(p_4=\frac25\), Beta mit \(q_4=\frac12\).</p>
+    <p>(b) Alfa schiesst nun zwei Pfeile, Beta nur einen ab. Die Scheibe werde genau einmal nicht getroffen. Mit welcher Wahrscheinlichkeit war es Betas Pfeil, der daneben ging?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Dass genau ein Pfeil danebenging, ist bereits bekannt. Gesucht ist eine bedingte Wahrscheinlichkeit.</div>
+  <div class="tip"><b>Tipp 2:</b> Zählen Sie die Fälle auf: Der Fehlschuss kann Alfas erster, Alfas zweiter oder Betas Pfeil sein.</div>
+  <ol class="steps">
+    <li><b>Fall «Beta daneben»</b>\(P(\text{nur Beta daneben})=\dfrac35\cdot\dfrac35\cdot\dfrac12=\dfrac9{50}\)
+      <p class="why">Alfa trifft beide Male die Scheibe, je mit \(1-\frac25=\frac35\). Beta schiesst mit \(\frac12\) daneben.</p></li>
+    <li><b>Fall «Alfa einmal daneben»</b>\(P(\text{nur ein Pfeil von Alfa daneben})=2\cdot\dfrac25\cdot\dfrac35\cdot\dfrac12=\dfrac{12}{50}\)
+      <p class="why">Faktor 2, weil der erste oder der zweite Pfeil von Alfa der Fehlschuss sein kann. Beta trifft mit \(1-\frac12=\frac12\).</p></li>
+    <li><b>Genau ein Fehlschuss</b>\(P(\text{genau einer daneben})=\dfrac9{50}+\dfrac{12}{50}=\dfrac{21}{50}\)
+      <p class="why">Die Fälle schliessen sich aus, deshalb werden sie addiert.</p></li>
+    <li><b>Bedingte Wahrscheinlichkeit</b>\(P(\text{Beta daneben}\mid\text{genau einer daneben})=\dfrac{9/50}{21/50}=\dfrac9{21}=\dfrac37\approx0.429\)
+      <p class="why">\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\): Es zählen nur noch die Runden mit genau einem Fehlschuss, und davon der Anteil mit Beta.</p></li>
+  </ol>
+  <div class="res">\(P=\dfrac37\approx0.429\)</div>
+</section>
+
+<section class="slide sub" id="a3-c1" data-fig="zielfig" data-t="3 (c) i" data-tag="Aufgabe 3 (c) i)" data-p="6 P für (c)" data-h="Drei Pfeile, Summe genau 7" data-viz="s3c1">
+  <div class="orig"><p class="ctx">Alfa: \(\frac1{10}\) für «5», \(\frac3{10}\) für «2», \(\frac2{10}\) für «1», \(\frac4{10}\) für «0».</p>
+    <p>(c) Alfa schiesst drei Pfeile auf die Scheibe und zählt die erzielten Werte zusammen. Mit welcher Wahrscheinlichkeit ist die so erreichte Summe<br>i) genau 7, […]</p></div>
+  <div class="tip"><b>Tipp 1:</b> Mit welchen drei Werten aus 0, 1, 2 und 5 erreicht man die Summe 7? Überlegen Sie zuerst, wie oft die «5» vorkommen muss.</div>
+  <div class="tip"><b>Tipp 2:</b> Zählen Sie bei jeder Kombination, in wie vielen Reihenfolgen sie auftreten kann.</div>
+  <ol class="steps">
+    <li><b>Kombinationen</b>\(5+2+0=7\quad\) und \(\quad5+1+1=7\)
+      <p class="why">Ohne «5» sind höchstens \(2+2+2=6\) möglich, mit zwei «5» schon mindestens 10. Also genau eine «5», und die anderen beiden Pfeile ergeben 2: als \(2+0\) oder \(1+1\).</p></li>
+    <li><b>Fall 5, 2, 0</b>\(6\cdot\frac1{10}\cdot\frac3{10}\cdot\frac4{10}=\frac{72}{1000}\)
+      <p class="why">Drei verschiedene Werte lassen sich in \(3!=6\) Reihenfolgen anordnen. Jede hat dieselbe Wahrscheinlichkeit.</p></li>
+    <li><b>Fall 5, 1, 1</b>\(3\cdot\frac1{10}\cdot\frac2{10}\cdot\frac2{10}=\frac{12}{1000}\)
+      <p class="why">Nur 3 Reihenfolgen: Die «5» kann mit dem ersten, zweiten oder dritten Pfeil fallen.</p></li>
+    <li><b>Addieren</b>\(P(S=7)=\dfrac{72+12}{1000}=\dfrac{84}{1000}=\dfrac{21}{250}=0.084\)
+      <p class="why">Die beiden Fälle schliessen sich aus.</p></li>
+  </ol>
+  <div class="res">i) \(P(S=7)=\dfrac{21}{250}=0.084\)</div>
+  <div class="note">Der Lösungsschlüssel zählt für 5, 2, 0 nur 2 statt 6 Reihenfolgen und erhält \(\frac{9}{250}=0.036\). Der Fehlschuss kann aber an jeder der drei Stellen stehen, also \(3\cdot2=6\).</div>
+</section>
+
+<section class="slide sub" id="a3-c2" data-fig="zielfig" data-t="3 (c) ii" data-tag="Aufgabe 3 (c) ii)" data-p="6 P für (c)" data-h="Drei Pfeile, Summe mindestens 2" data-viz="s3c2">
+  <div class="orig"><p class="ctx">Alfa: \(\frac1{10}\) für «5», \(\frac3{10}\) für «2», \(\frac2{10}\) für «1», \(\frac4{10}\) für «0».</p>
+    <p>(c) Alfa schiesst drei Pfeile auf die Scheibe und zählt die erzielten Werte zusammen. Mit welcher Wahrscheinlichkeit ist die so erreichte Summe […]<br>ii) mindestens gleich 2, […]</p></div>
+  <div class="tip"><b>Tipp 1:</b> «Mindestens 2» umfasst sehr viele Fälle. Welche Summen gehören <i>nicht</i> dazu?</div>
+  <ol class="steps">
+    <li><b>Gegenereignis</b>Die Summe ist 0 oder 1.
+      <p class="why">Die Summe ist eine ganze Zahl ab 0. Kleiner als 2 sind nur 0 und 1.</p></li>
+    <li><b>Summe 0</b>\(P(S=0)=\left(\dfrac4{10}\right)^3=\dfrac{64}{1000}\)
+      <p class="why">Alle drei Pfeile gehen daneben.</p></li>
+    <li><b>Summe 1</b>\(P(S=1)=3\cdot\dfrac2{10}\cdot\left(\dfrac4{10}\right)^2=\dfrac{96}{1000}\)
+      <p class="why">Ein Pfeil trifft die «1», die beiden anderen gehen daneben. Der Treffer kann mit jedem der drei Pfeile passieren.</p></li>
+    <li><b>Gesuchte Wahrscheinlichkeit</b>\(P(S\ge2)=1-\dfrac{64+96}{1000}=\dfrac{840}{1000}=\dfrac{21}{25}=0.84\)</li>
+  </ol>
+  <div class="res">ii) \(P(S\ge2)=\dfrac{21}{25}=0.84\)</div>
+</section>
+
+<section class="slide sub" id="a3-c3" data-fig="zielfig" data-t="3 (c) iii" data-tag="Aufgabe 3 (c) iii)" data-p="6 P für (c)" data-h="Drei Pfeile, Summe durch 6 teilbar" data-viz="s3c3">
+  <div class="orig"><p class="ctx">Alfa: \(\frac1{10}\) für «5», \(\frac3{10}\) für «2», \(\frac2{10}\) für «1», \(\frac4{10}\) für «0».</p>
+    <p>(c) Alfa schiesst drei Pfeile auf die Scheibe und zählt die erzielten Werte zusammen. Mit welcher Wahrscheinlichkeit ist die so erreichte Summe […]<br>iii) eine durch 6 teilbare Zahl?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Welche Vielfachen von 6 sind mit drei Pfeilen möglich? Beginnen Sie bei der kleinsten möglichen Summe.</div>
+  <div class="tip"><b>Tipp 2:</b> Durch 6 teilbar ist jede Zahl der Form \(6\cdot k\) mit ganzem \(k\). Welche Werte darf \(k\) hier annehmen?</div>
+  <ol class="steps">
+    <li><b>Mögliche Summen</b>\(S=0,\quad S=6,\quad S=12\)
+      <p class="why">Die grösste Summe ist \(5+5+5=15\), also kommt 18 nicht mehr vor. Die 0 ist ein Vielfaches von 6 und wird leicht vergessen.</p></li>
+    <li><b>Summe 6</b>\((5,1,0)\!:\;6\cdot0.1\cdot0.2\cdot0.4=0.048\qquad(2,2,2)\!:\;0.3^3=0.027\)
+      <p class="why">Mit einer «5» fehlt noch 1, also \(1+0\); das gibt \(3!=6\) Reihenfolgen. Ohne «5» geht es nur mit dreimal 2.</p></li>
+    <li><b>Summe 0 und Summe 12</b>\((0,0,0)\!:\;0.4^3=0.064\qquad(5,5,2)\!:\;3\cdot0.1^2\cdot0.3=0.009\)
+      <p class="why">Summe 0: Alle drei Pfeile gehen daneben. Summe 12: Mit nur einer «5» sind höchstens 9 möglich, mit drei sind es 15. Also zweimal 5 und einmal 2, in 3 Reihenfolgen.</p></li>
+    <li><b>Addieren</b>\(P=0.048+0.027+0.064+0.009=0.148=\frac{37}{250}\)</li>
+  </ol>
+  <div class="res">iii) \(P=\frac{37}{250}=0.148\)</div>
+  <div class="note">Der Lösungsschlüssel lässt die Summe 0 weg und erhält \(\frac{21}{250}=0.084\). Weil \(0=0\cdot6\) durch 6 teilbar ist, gehört der Fall «alle drei daneben» dazu.</div>
+</section>
+
+<!-- ===================== AUFGABE 4 ===================== -->
+<section class="slide full" id="a4" data-t="Aufgabe 4: ganze Aufgabe" data-g="Aufgabe 4 · Drei voneinander unabhängige Aufgaben">
+  <div class="sh"><span class="tag">Aufgabe 4</span><span class="pts">9 Punkte</span><h2>Drei voneinander unabhängige Aufgaben</h2></div>
+  <div class="body"><div class="orig">
+    <p>4. <i>Drei voneinander unabhängige Aufgaben</i></p>
+    <p class="sub2">4.1 Bestimmen Sie die Koordinaten des ersten Extremums mit positiver <span style="white-space:nowrap">\(x\)-Koordinate</span> der Funktion <span style="white-space:nowrap">\(g(x)=3\cdot\mathit{sin}\left(\dfrac x3\right)-\dfrac x2+0.073,\;\,x\in\mathbb{R}.\)</span> [3&nbsp;P]</p>
+    <p class="sub2">4.2 Gegeben ist die Funktion \(f(x)=(\ln(x))^2+\ln(x)-2.\)<br>Bestimmen Sie die maximale Definitionsmenge, die erste Ableitung und die Nullstellen von <span style="white-space:nowrap">\(f(x)\).</span> [3&nbsp;P]</p>
+    <p class="sub2">4.3 Die Ebene \(E\) enthalte den Punkt <span style="white-space:nowrap">\(P(-1/0/4)\)</span> sowie die Gerade \(g\), die durch <span style="white-space:nowrap">\(A(9/12/{-5})\)</span> und <span style="white-space:nowrap">\(B(40/85/{-15})\)</span> geht. Stellen Sie eine Koordinatengleichung der Ebene \(E\) auf. [3&nbsp;P]</p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a4-1" data-t="4.1" data-tag="Aufgabe 4.1" data-p="3 P" data-h="Erstes Extremum mit positiver x-Koordinate" data-viz="f41">
+  <div class="orig"><p>4.1 Bestimmen Sie die Koordinaten des ersten Extremums mit positiver <span style="white-space:nowrap">\(x\)-Koordinate</span> der Funktion <span style="white-space:nowrap">\(g(x)=3\cdot\mathit{sin}\left(\dfrac x3\right)-\dfrac x2+0.073,\;\,x\in\mathbb{R}.\)</span></p></div>
+  <div class="tip"><b>Tipp 1:</b> Setzen Sie die erste Ableitung null. Denken Sie an die Kettenregel beim Sinus.</div>
+  <div class="tip"><b>Tipp 2:</b> Rechnen Sie im Bogenmass (Taschenrechner auf RAD). Für welchen Winkel zwischen 0 und \(\frac\pi2\) ist der Cosinus gleich \(\frac12\)?</div>
+  <ol class="steps">
+    <li><b>Ableiten und null setzen</b>\(g'(x)=3\cdot\cos\left(\dfrac x3\right)\cdot\dfrac13-\dfrac12=\cos\left(\dfrac x3\right)-\dfrac12=0\)
+      <p class="why">Kettenregel: innere Ableitung \(\frac13\), sie kürzt sich mit dem Faktor 3. Die Konstante 0.073 fällt weg.</p></li>
+    <li><b>Kleinste positive Lösung</b>\(\cos\left(\dfrac x3\right)=\dfrac12\;\Rightarrow\;\dfrac x3=\dfrac\pi3\;\Rightarrow\;x=\pi\approx3.14\)
+      <p class="why">Alle Lösungen: \(\frac x3=\pm\frac\pi3+2\pi k\), also \(x=\pm\pi+6\pi k\). Die kleinste positive ist \(\pi\), die nächste erst \(5\pi\). Die Ableitung des Sinus stimmt nur im Bogenmass.</p></li>
+    <li><b>Art des Extremums</b>\(g''(x)=-\dfrac13\sin\left(\dfrac x3\right),\quad g''(\pi)=-\dfrac{\sqrt3}{6}\approx-0.289&lt;0\;\Rightarrow\;\)Maximum
+      <p class="why">Mit \(\sin\frac\pi3=\frac{\sqrt3}2\). Die zweite Ableitung ist nicht null, also liegt wirklich ein Extremum vor.</p></li>
+    <li><b>y-Koordinate</b>\(g(\pi)=3\cdot\dfrac{\sqrt3}2-\dfrac\pi2+0.073\approx2.5981-1.5708+0.073\approx1.10\)</li>
+  </ol>
+  <div class="res">Maximum \(H\left(\pi\,\Big/\,\dfrac{3\sqrt3}2-\dfrac\pi2+0.073\right)\approx(3.14\,/\,1.10)\)</div>
+</section>
+
+<section class="slide sub" id="a4-2" data-t="4.2" data-tag="Aufgabe 4.2" data-p="3 P" data-h="Definitionsmenge, Ableitung, Nullstellen" data-viz="f42">
+  <div class="orig"><p>4.2 Gegeben ist die Funktion \(f(x)=(\ln(x))^2+\ln(x)-2.\)<br>Bestimmen Sie die maximale Definitionsmenge, die erste Ableitung und die Nullstellen von <span style="white-space:nowrap">\(f(x)\).</span></p></div>
+  <div class="tip"><b>Tipp 1:</b> Für welche \(x\) ist \(\ln(x)\) definiert? Beim Ableiten von \((\ln(x))^2\) hilft die Kettenregel.</div>
+  <div class="tip"><b>Tipp 2:</b> Für die Nullstellen: Mit der Substitution \(u=\ln(x)\) entsteht eine quadratische Gleichung.</div>
+  <ol class="steps">
+    <li><b>Definitionsmenge</b>\(D=\{x\in\mathbb{R}\mid x&gt;0\}=\mathbb{R}^+\)
+      <p class="why">Der Logarithmus ist nur für positive Zahlen definiert. Quadrieren, Addieren und Subtrahieren schränken nicht weiter ein.</p></li>
+    <li><b>Erste Ableitung</b>\(f'(x)=2\ln(x)\cdot\dfrac1x+\dfrac1x=\dfrac{2\ln(x)+1}{x}\)
+      <p class="why">Kettenregel: Die äussere Funktion \(u^2\) hat die Ableitung \(2u\), die innere \(\ln(x)\) die Ableitung \(\frac1x\).</p></li>
+    <li><b>Substitution \(u=\ln(x)\)</b>\(u^2+u-2=0\;\Rightarrow\;(u-1)(u+2)=0\;\Rightarrow\;u_1=1,\quad u_2=-2\)
+      <p class="why">Zwei Zahlen mit Produkt \(-2\) und Summe \(-1\) (Satz von Vieta) oder Mitternachtsformel: \(\frac{-1\pm\sqrt{1+8}}{2}=\frac{-1\pm3}{2}\).</p></li>
+    <li><b>Rücksubstitution</b>\(\ln(x)=1\;\Rightarrow\;x_1=e\approx2.72\qquad\ln(x)=-2\;\Rightarrow\;x_2=e^{-2}\approx0.135\)
+      <p class="why">Die Umkehrung von \(\ln\) ist die Exponentialfunktion. Beide Werte sind positiv und liegen damit in \(D\). Ein negativer Logarithmus ist erlaubt, er gehört zu einem \(x\) zwischen 0 und 1.</p></li>
+  </ol>
+  <div class="res">\(D=\mathbb{R}^+,\qquad f'(x)=\dfrac{2\ln(x)+1}{x},\qquad x_1=e,\quad x_2=e^{-2}=\dfrac1{e^2}\)</div>
+</section>
+
+<section class="slide sub" id="a4-3" data-t="4.3" data-tag="Aufgabe 4.3" data-p="3 P" data-h="Ebene durch einen Punkt und eine Gerade" data-viz="v43">
+  <div class="orig" style="font-size:18.5px"><p>4.3 Die Ebene \(E\) enthalte den Punkt <span style="white-space:nowrap">\(P(-1/0/4)\)</span> sowie die Gerade \(g\), die durch <span style="white-space:nowrap">\(A(9/12/{-5})\)</span> und <span style="white-space:nowrap">\(B(40/85/{-15})\)</span> geht. Stellen Sie eine Koordinatengleichung der Ebene \(E\) auf.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Ebene enthält die drei Punkte \(P\), \(A\) und \(B\). Bilden Sie zwei Vektoren in der Ebene.</div>
+  <div class="tip"><b>Tipp 2:</b> Das Vektorprodukt der beiden Vektoren steht senkrecht auf der Ebene. Kürzen Sie es, bevor Sie weiterrechnen.</div>
+  <ol class="steps">
+    <li><b>Zwei Vektoren in E</b>\(\overrightarrow{PA}=\begin{pmatrix}10\\12\\-9\end{pmatrix},\qquad\overrightarrow{AB}=\begin{pmatrix}31\\73\\-10\end{pmatrix}\)
+      <p class="why">Endpunkt minus Anfangspunkt. Die Vektoren sind nicht kollinear, \(P\) liegt also nicht auf \(g\) und die Ebene ist eindeutig bestimmt.</p></li>
+    <li><b>Vektorprodukt</b>\(\overrightarrow{PA}\times\overrightarrow{AB}=\begin{pmatrix}12\cdot(-10)-(-9)\cdot73\\(-9)\cdot31-10\cdot(-10)\\10\cdot73-12\cdot31\end{pmatrix}=\begin{pmatrix}537\\-179\\358\end{pmatrix}=179\cdot\begin{pmatrix}3\\-1\\2\end{pmatrix}\)
+      <p class="why">Als Normalenvektor taugt jedes Vielfache. Weil \(537=3\cdot179\) und \(358=2\cdot179\) ist, lässt sich mit 179 kürzen.</p></li>
+    <li><b>Ansatz und P einsetzen</b>\(3x-y+2z+d=0\!:\quad3\cdot(-1)-0+2\cdot4+d=0\;\Rightarrow\;d=-5\)
+      <p class="why">Die Komponenten des Normalenvektors sind die Koeffizienten von \(x\), \(y\) und \(z\). \(P\) liegt in \(E\), damit ist \(d\) festgelegt.</p></li>
+    <li><b>Probe mit A und B</b>\(27-12-10-5=0\;\checkmark\qquad120-85-30-5=0\;\checkmark\)</li>
+  </ol>
+  <div class="res">\(E\!:\;3x-y+2z-5=0\)</div>
+  <div class="alt" style="font-size:17px;padding:5px 15px"><b>2. Weg, ohne Vektorprodukt:</b> Ansatz \({ax-y+cz=e}\). Einsetzen von \(P\), \(A\), \(B\): \({-a+4c=e}\), \({9a-12-5c=e}\), \({40a-85-15c=e}\). Subtrahieren: \({10a-9c=12}\), \({31a-10c=73}\). Also \({a=3}\), \({c=2}\), \({e=5}\).</div>
+</section>
+
+<section class="slide full" id="resultate" data-t="Alle Resultate" data-g="Schluss">
+  <div class="sh"><h2>Alle Resultate auf einen Blick</h2></div>
+  <div class="body two">
+    <table class="rt" style="font-size:20px">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>1 (a)</td><td>Nullstellen \(0\) und \(4\), Maximum \(H(2/4)\), Parabel nach unten geöffnet</td><td>3</td></tr>
+      <tr><td>1 (b)</td><td>Nullstellen \(0\) und \(b\), Maximum \(H\left(\frac b2\,/\,\frac{b^2}4\right)\), \(\frac{b^2}4\ge0\)</td><td>3</td></tr>
+      <tr><td>1 (c)</td><td>\(b=-\sqrt[3]{10.8}\approx-2.21\)</td><td>3</td></tr>
+      <tr><td>1 (d)</td><td>\(D=b^2+4&gt;0\): Ableitung mit genau zwei Nullstellen, je mit Vorzeichenwechsel</td><td>3</td></tr>
+      <tr><td>2 (a)</td><td>\(g\!:\,x-y-2=0\), \(M(6/{-1})\), \(r=5\)</td><td>3</td></tr>
+      <tr><td>2 (b)</td><td>\(S_1(1/{-1})\), \(S_2(6/4)\), \(A=\frac{25}4(\pi-2)\approx7.13\)</td><td>4</td></tr>
+      <tr><td>2 (c)</td><td>\(j\!:\,x^2+y^2=2\)</td><td>2</td></tr>
+    </table>
+    <table class="rt" style="font-size:20px">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>3 (a)</td><td>i) \(\frac1{90}\approx0.0111\)&emsp;ii) \(\frac45=0.8\)&emsp;iii) \(\frac{83}{90}\approx0.922\)</td><td>4</td></tr>
+      <tr><td>3 (b)</td><td>\(\frac37\approx0.429\)</td><td>3</td></tr>
+      <tr><td>3 (c)</td><td>i) \(\frac{21}{250}=0.084\)&emsp;ii) \(\frac{21}{25}=0.84\)&emsp;iii) \(\frac{37}{250}=0.148\)</td><td>6</td></tr>
+      <tr><td>4.1</td><td>Maximum \(H\left(\pi\,/\,\frac{3\sqrt3}2-\frac\pi2+0.073\right)\approx(3.14\,/\,1.10)\)</td><td>3</td></tr>
+      <tr><td>4.2</td><td>\(D=\mathbb{R}^+\), \(f'(x)=\frac{2\ln(x)+1}x\), Nullstellen \(e\) und \(e^{-2}\)</td><td>3</td></tr>
+      <tr><td>4.3</td><td>\(E\!:\,3x-y+2z-5=0\)</td><td>3</td></tr>
+      <tr><td><b>Total</b></td><td></td><td><b>43</b></td></tr>
+    </table>
+  </div>
+</section>
+</div><!-- /deck -->
+<div id="idx" aria-label="Index"></div>
+<div id="bar">
+  <button type="button" id="bPrev">‹ Zurück</button>
+  <button type="button" id="bNext" class="prim">Weiter ›</button>
+  <div id="prog"><i></i></div>
+  <span id="cnt"></span>
+  <button type="button" id="bIdx">Index</button>
+  <button type="button" id="bFs">Vollbild</button>
+</div>
+</div><!-- /stage -->
+
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>
+"use strict";
+/* ---------- kleine Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const fx=(v,d=2)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('-','−');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let uid=0; const redraws=[];
+function canvas(host,w=600,h=440){const c=el('canvas','vcv');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').scale(2,2);host.append(c);return c;}
+function cap(host,t){host.append(el('p','vcap',t));}
+function ui(host,draw){const box=el('div','vctl');host.append(box);let row;
+  const api={box,
+    slider(label,min,max,step,val,f=v=>v){const id='ctl'+(++uid),r=el('label','sl');r.htmlFor=id;
+      r.innerHTML=`<span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output for="${id}"></output>`;
+      box.append(r);const inp=r.children[1],o=r.children[2];o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');
+      inp.addEventListener('input',()=>{o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();});
+      return {get v(){return +inp.value},set(v){inp.value=v;o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();},min,max};},
+    btn(label,fn){if(!row){row=el('div','vrow');box.append(row);}const b=el('button','vb',label);b.type='button';b.onclick=fn;row.append(b);return b;},
+    out(){const o=el('div','vout');box.append(o);return o;},
+    run(s,from,to,ms=2600){if(still){s.set(to);return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);s.set(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else s.set(to);})(t0);}
+  };return api;}
+/* Koordinatensystem auf einem Canvas-Ausschnitt r, Weltfenster b */
+function plot(ctx,r,b){const sx=r.w/(b.x1-b.x0),sy=r.h/(b.y1-b.y0);
+  const X=x=>r.l+(x-b.x0)*sx,Y=y=>r.t+r.h-(y-b.y0)*sy;
+  const dec=g=>Math.max(0,Math.min(3,Math.ceil(-Math.log10(g)-1e-9)));
+  const P={X,Y,sx,sy,
+    begin(gx=1,gy=1,nx=1,ny=1){ctx.save();ctx.beginPath();ctx.rect(r.l,r.t,r.w,r.h);ctx.clip();
+      ctx.fillStyle=col('paper');ctx.fillRect(r.l,r.t,r.w,r.h);ctx.setLineDash([]);
+      ctx.lineWidth=1;ctx.strokeStyle=col('line');ctx.beginPath();
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++){ctx.moveTo(X(i*gx),r.t);ctx.lineTo(X(i*gx),r.t+r.h);}
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++){ctx.moveTo(r.l,Y(i*gy));ctx.lineTo(r.l+r.w,Y(i*gy));}
+      ctx.stroke();ctx.strokeStyle=col('ink');ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(r.l,Y(0));ctx.lineTo(r.l+r.w,Y(0));ctx.moveTo(X(0),r.t);ctx.lineTo(X(0),r.t+r.h);ctx.stroke();
+      ctx.fillStyle=col('mute');ctx.font='13px sans-serif';ctx.textAlign='center';
+      const y0=Math.min(Math.max(Y(0)+15,r.t+12),r.t+r.h-4),x0=Math.min(Math.max(X(0)-6,r.l+22),r.l+r.w-4);
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++)if(i&&i%nx==0)ctx.fillText((i*gx).toFixed(dec(gx)).replace('-','−'),X(i*gx),y0);
+      ctx.textAlign='right';
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++)if(i&&i%ny==0)ctx.fillText((i*gy).toFixed(dec(gy)).replace('-','−'),x0,Y(i*gy)+4);},
+    end(){ctx.restore();},
+    path(pts,c,lw=2.5,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    fn(f,c,lw=2.5,a=b.x0,z=b.x1,dash){const pts=[];for(let i=0;i<=320;i++){const x=a+(z-a)*i/320,y=f(x);if(isFinite(y))pts.push([x,Math.max(b.y0-50/sy,Math.min(b.y1+50/sy,y))]);}P.path(pts,c,lw,dash);},
+    seg(x1,y1,x2,y2,c,lw=2,dash){P.path([[x1,y1],[x2,y2]],c,lw,dash);},
+    line(x,y,m,c,lw=2,dash){P.seg(b.x0,y+m*(b.x0-x),b.x1,y+m*(b.x1-x),c,lw,dash);},
+    area(f,g,a,z,fill){ctx.beginPath();for(let i=0;i<=160;i++){const x=a+(z-a)*i/160;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)));}
+      for(let i=160;i>=0;i--){const x=a+(z-a)*i/160;ctx.lineTo(X(x),Y(g(x)));}ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;},
+    circ(cx,cy,rad,c,lw=2.5,dash,a0=0,a1=2*Math.PI){ctx.beginPath();ctx.ellipse(X(cx),Y(cy),rad*sx,rad*sy,0,-a1,-a0);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    pt(x,y,c,lab,dx=9,dy=-9){ctx.beginPath();ctx.arc(X(x),Y(y),5.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();if(lab)P.txt(lab,X(x)+dx,Y(y)+dy,c,dx<0?'right':'left',15,true,true);},
+    txt(s,x,y,c,al='left',px=14,bold,scr){ctx.font=(bold?'bold ':'')+px+'px sans-serif';ctx.textAlign=al;const xx=scr?x:X(x),yy=scr?y:Y(y);
+      ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,xx,yy);ctx.fillStyle=c;ctx.fillText(s,xx,yy);}
+  };return P;}
+
+/* ---------- Visualisierungen ---------- */
+const VIZ={};
+/* >>>>>> AB HIER: Visualisierungen dieser Prüfung (für jede Prüfung neu schreiben; bonbon/urne/V/vek/plot dürfen als Muster übernommen werden) */
+const FULL={l:0,t:0,w:600,h:440};
+/* Achsenzahlen einzeln setzen, damit keine auf einer Kurve liegt */
+const skala=(p,xs,ys)=>{xs.forEach(k=>p.txt(fx(k,0),p.X(k),p.Y(0)+16,col('mute'),'center',13,false,true));ys.forEach(k=>p.txt(fx(k,0),p.X(0)-6,p.Y(k)+4,col('mute'),'right',13,false,true));};
+/* ---- Aufgabe 1: Parabelschar ---- */
+VIZ.f1a=h=>{cap(h,'Der Punkt X zeichnet den Graphen, die orange Strecke zeigt die Tangente. Wo ist die Tangentensteigung null? Welche Werte hat sie links und rechts davon?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Stelle x',-1,5,0.05,-0.6,v=>'x = '+v.toFixed(2));const o=u.out();
+  u.btn('▶ Graph zeichnen',()=>u.run(s,-1,5,6000));u.btn('x = 1',()=>s.set(1));u.btn('x = 3',()=>s.set(3));
+  const f=x=>4*x-x*x;
+  function draw(){const p=plot(ctx,FULL,{x0:-1.7,x1:5.7,y0:-5.8,y1:5.3});p.begin(1,1,1e9,1e9);skala(p,[-1,1,2,3,5],[1,2,3,4,5,-2,-3,-4,-5]);const x=s.v,y=f(x),m=4-2*x,d=.9/Math.hypot(1,m*p.sy/p.sx);
+    p.fn(f,col('c3'),3,-1,x);p.seg(x-d,y-m*d,x+d,y+m*d,col('c4'),3.5);p.pt(x,y,col('c2'));p.end();
+    o.innerHTML=`f(x) = <b>${fx(y)}</b> &nbsp; Tangentensteigung 4 − 2x = <b>${fx(m)}</b>`+(Math.abs(y)<1e-9?' <span class="hit">Nullstelle</span>':Math.abs(m)<1e-9?' <span class="hit">waagrechte Tangente</span>':'');}
+  draw();return draw;};
+
+VIZ.f1b=h=>{cap(h,'Verändern Sie b. Durch welchen Punkt gehen alle Parabeln? Wie tief kann der Scheitel H höchstens sinken?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());let spur=false;const s=u.slider('Parameter b',-4,4,0.1,2.5,v=>'b = '+v.toFixed(1));const o=u.out();
+  u.btn('▶ b durchlaufen',()=>u.run(s,-4,4,7000));const sb=u.btn('Spur des Scheitels',()=>{spur=!spur;sb.setAttribute('aria-pressed',spur);draw();});
+  function draw(){const p=plot(ctx,FULL,{x0:-5.5,x1:5.5,y0:-3.4,y1:5});p.begin(1,1,1e9,2);skala(p,[-5,-3,-1,1,3,5],[]);const b=s.v;
+    if(spur)p.fn(x=>x*x,col('c4'),2,-2,2,[6,5]);
+    p.fn(x=>b*x-x*x,col('c3'),3);p.pt(0,0,col('c1'));p.pt(b,0,col('c1'));p.pt(b/2,b*b/4,col('c2'),'H',(b<0?-1:1)*(spur?-9:9),-10);p.end();
+    o.innerHTML=`Nullstellen: <b>0</b>`+(Math.abs(b)<1e-9?' (doppelt)':` und <b>${fx(b,1)}</b>`)+` &nbsp; H(${fx(b/2)} / <b>${fx(b*b/4,4).replace(/0+$/,'').replace(/\.$/,'')}</b>)`+(Math.abs(b)<1e-9?' <span class="hit">H liegt auf der x-Achse</span>':'');}
+  draw();return draw;};
+
+VIZ.f1c=h=>{cap(h,'Oben die eingeschlossene Fläche, unten ihr Inhalt A in Abhängigkeit von b. Bei welchem b erreicht A den verlangten Wert 1.8?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Parameter b',-2.8,0,0.01,-1.2,v=>'b = '+v.toFixed(2));const o=u.out();
+  u.btn('▶ b verkleinern',()=>u.run(s,0,-2.8,6000));u.btn('A = 1.8 einstellen',()=>s.set(-2.21));
+  const A=b=>-b*b*b/6;
+  function draw(){ctx.fillStyle=col('bg');ctx.fillRect(0,0,600,440);const b=s.v;
+    const p=plot(ctx,{l:0,t:0,w:600,h:226},{x0:-3.6,x1:1.2,y0:-0.75,y1:2.7});p.begin(1,1,1,1);p.area(x=>b*x-x*x,x=>0,b,0,col('c1'));p.fn(x=>b*x-x*x,col('c3'),3);p.pt(b,0,col('c2'));p.pt(0,0,col('c2'));if(b<-1.3)p.txt('A',b/2,b*b/4*.42,col('c1'),'center',18,true);p.end();
+    const q=plot(ctx,{l:0,t:236,w:600,h:204},{x0:-3.6,x1:1.2,y0:-.95,y1:5.4});q.begin(1,1,1,1e9);skala(q,[],[1,3,4]);q.seg(-3.6,1.8,1.2,1.8,col('c4'),2,[7,5]);q.txt('A = 1.8',.45,2.05,col('c4'),'left',14,true);q.fn(A,col('c1'),3,-3.6,0);q.seg(b,0,b,A(b),col('c2'),1.5,[4,4]);q.pt(b,A(b),col('c2'));q.end();
+    o.innerHTML=`linke Grenze b = <b>${fx(b)}</b> &nbsp; A = −b³/6 ≈ <b>${fx(A(b),3)}</b>`+(Math.abs(b+2.21)<.001?' <span class="hit">≈ 1.8</span>':A(b)<1.8?' &nbsp; zu klein':' &nbsp; zu gross');}
+  draw();return draw;};
+
+VIZ.f1d=h=>{cap(h,'Oben die Funktion h, unten der Klammerfaktor p(x) der Ableitung. Durch welchen Punkt geht der Graph von p für jedes b? Was folgt daraus für seine Nullstellen?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());let zoom=false;const s=u.slider('Parameter b',-3,2,0.05,1,v=>'b = '+v.toFixed(2));const o=u.out();
+  u.btn('▶ b durchlaufen',()=>u.run(s,-3,2,7000));const zb=u.btn('Höhe oben × 10',()=>{zoom=!zoom;zb.setAttribute('aria-pressed',zoom);draw();});
+  function draw(){ctx.fillStyle=col('bg');ctx.fillRect(0,0,600,440);const b=s.v,w=Math.sqrt(b*b+4),a=(b-2-w)/2,c=(b-2+w)/2,f=x=>(b*x-x*x)*Math.exp(x),k=zoom?10:1,pf=x=>-x*x+(b-2)*x+b;
+    const p=plot(ctx,{l:0,t:0,w:600,h:226},{x0:-6.5,x1:3.4,y0:-1.7/k,y1:4.5/k});p.begin(1,1/k,1e9,2);p.fn(f,col('c3'),3);p.seg(a,-2,a,5,col('mute'),1.2,[4,4]);p.seg(c,-2,c,5,col('mute'),1.2,[4,4]);p.pt(a,f(a),col('c2'));p.pt(c,f(c),col('c1'));p.txt('h',-6.1,2.9/k,col('c3'),'left',17,true);p.end();
+    const q=plot(ctx,{l:0,t:236,w:600,h:204},{x0:-6.5,x1:3.4,y0:-3.6,y1:4.7});q.begin(1,1,1,2);
+    q.area(pf,x=>0,a,c,col('c1'));q.area(pf,x=>0,-6.5,a,col('c2'));q.area(pf,x=>0,c,3.4,col('c2'));q.fn(pf,col('c5'),3);q.seg(a,-4,a,5,col('mute'),1.2,[4,4]);q.seg(c,-4,c,5,col('mute'),1.2,[4,4]);q.pt(-1,1,col('c4'));q.pt(a,0,col('c2'));q.pt(c,0,col('c1'));q.txt('p',-6.1,2.7,col('c5'),'left',17,true);q.end();
+    o.innerHTML=`p(x) = 0 für x₁ ≈ <b>${fx(a)}</b> und x₂ ≈ <b>${fx(c)}</b> &nbsp; Abstand √(b² + 4) ≈ <b>${fx(w)}</b><br>h(x₁) ≈ <b>${fx(f(a),3)}</b> &nbsp; h(x₂) ≈ <b>${fx(f(c),3)}</b> &nbsp; grün: h steigt, rot: h fällt`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 2: Gerade und Kreis ---- */
+const KW={x0:-3.4,x1:14.33,y0:-7.3,y1:5.7}, kt=(x,y)=>x*x+y*y-12*x+2*y+12;
+VIZ.k2a=h=>{cap(h,'Der Punkt X läuft auf g: Was bleibt bei seinen Koordinaten immer gleich? Bei welchem Abstand von M wird der Kreisterm für den Punkt Y null?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const l=u.slider('Parameter λ',-4,3.5,0.1,1,v=>'λ = '+v.toFixed(1)),d=u.slider('Abstand MY',1,7,0.1,3,v=>v.toFixed(1));const o=u.out();
+  u.btn('▶ X entlang g',()=>u.run(l,-4,3.5,5000));u.btn('▶ Y nach aussen',()=>u.run(d,1,7,5000));
+  function draw(){const p=plot(ctx,FULL,KW);p.begin(1,1,4,4);const x=3+l.v,y=1+l.v,w=-.5,a=6+d.v*Math.cos(w),b=-1+d.v*Math.sin(w),on=Math.abs(d.v-5)<1e-6;
+    p.circ(6,-1,5,on?col('ok'):col('c3'),3);p.line(3,1,1,col('c1'),2.5);p.txt('g',-2.5,-4.05,col('c1'),'right',17,true);p.seg(6,-1,a,b,col('c4'),2.5);p.pt(6,-1,col('c3'),'M',-10,20);p.pt(x,y,col('c2'),'X',-10,-10);p.pt(a,b,col('c4'),'Y',10,18);p.end();
+    o.innerHTML=`X(${fx(x,1)} / ${fx(y,1)}): &nbsp; x − y = <b>${fx(x-y,1)}</b><br>Y: &nbsp; x² + y² − 12x + 2y + 12 = <b>${fx(kt(a,b),2)}</b> `+(on?'<span class="hit">Y liegt auf k</span>':d.v<5?'(Y innerhalb)':'(Y ausserhalb)');}
+  draw();return draw;};
+
+VIZ.k2b1=h=>{cap(h,'Der Punkt X läuft auf g. Für welche Parameterwerte λ liegt er auch auf dem Kreis, für welche im Innern?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const l=u.slider('Parameter λ',-4,4,0.1,0.5,v=>'λ = '+v.toFixed(1));const o=u.out();u.btn('▶ entlang g',()=>u.run(l,-4,4,7000));
+  function draw(){const p=plot(ctx,FULL,KW);p.begin(1,1,4,4);const x=3+l.v,y=1+l.v,t=kt(x,y),on=Math.abs(t)<1e-6;
+    p.circ(6,-1,5,col('c3'),3);p.line(3,1,1,col('c1'),2.5);p.txt('g',-2.5,-4.05,col('c1'),'right',17,true);p.seg(6,-1,x,y,col('c4'),2,[6,4]);p.pt(6,-1,col('c3'),'M',10,20);p.pt(x,y,on?col('ok'):col('c2'),'X',-10,-10);p.end();
+    o.innerHTML=`X(${fx(x,1)} / ${fx(y,1)}) &nbsp; Abstand zu M ${on?'= <b>5':'≈ <b>'+fx(Math.hypot(x-6,y+1),2)}</b>, r = 5 &nbsp; `+(on?'<span class="hit">X liegt auf k</span>':t<0?'innerhalb':'ausserhalb');}
+  draw();return draw;};
+
+VIZ.k2b2=h=>{cap(h,'Die Gerade y = x + q wird parallel verschoben. Wie ändern sich Winkel, Dreieck (orange) und Segment (grün)? Für welches q ist es die Gerade g?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Verschiebung q',-6.5,-0.1,0.1,-5,v=>'q = '+v.toFixed(1));const o=u.out();u.btn('▶ verschieben',()=>u.run(s,-6.5,-0.1,6000));u.btn('Gerade g einstellen',()=>s.set(-2));
+  function draw(){const p=plot(ctx,FULL,KW);p.begin(1,1,4,4);const q=s.v,d=(q+7)/Math.SQRT2,ph=2*Math.acos(d/5),a0=.75*Math.PI-ph/2,a1=.75*Math.PI+ph/2,P=a=>[6+5*Math.cos(a),-1+5*Math.sin(a)],on=Math.abs(q+2)<1e-6;
+    const A=P(a0),B=P(a1);ctx.beginPath();for(let i=0;i<=60;i++){const t=P(a0+(a1-a0)*i/60);i?ctx.lineTo(p.X(t[0]),p.Y(t[1])):ctx.moveTo(p.X(t[0]),p.Y(t[1]));}ctx.closePath();ctx.globalAlpha=.45;ctx.fillStyle=col('c1');ctx.fill();
+    ctx.beginPath();ctx.moveTo(p.X(6),p.Y(-1));ctx.lineTo(p.X(A[0]),p.Y(A[1]));ctx.lineTo(p.X(B[0]),p.Y(B[1]));ctx.closePath();ctx.globalAlpha=.35;ctx.fillStyle=col('c4');ctx.fill();ctx.globalAlpha=1;
+    p.circ(6,-1,5,col('c3'),3);p.line(0,q,1,on?col('c1'):col('mute'),2.5);p.seg(6,-1,...A,col('c4'),2.5);p.seg(6,-1,...B,col('c4'),2.5);p.circ(6,-1,.8,col('c5'),2.5,null,a0,a1);
+    p.pt(...A,col('c2'),on?'S₂':'',-10,-9);p.pt(...B,col('c2'),on?'S₁':'',-10,-9);p.pt(6,-1,col('c3'),'M',10,20);p.end();
+    const se=12.5*ph,dr=12.5*Math.sin(ph);o.innerHTML=`Winkel bei M: <b>${fx(ph*180/Math.PI,1)}°</b>`+(on?' <span class="hit">Gerade g</span>':'')+`<br>Sektor ${fx(se,2)} − Dreieck ${fx(dr,2)} ≈ Segment <b>${fx(+se.toFixed(2)-+dr.toFixed(2),2)}</b>`;}
+  draw();return draw;};
+
+VIZ.k2c=h=>{cap(h,'Verändern Sie den Radius des Kreises j um den Ursprung. Wie viele gemeinsame Punkte haben j und g? Wann ist es genau einer?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());let lot=false;const s=u.slider('Radius von j',0.4,2.4,0.002,2.1,v=>v.toFixed(2));const o=u.out();
+  u.btn('▶ Radius verkleinern',()=>u.run(s,2.4,0.4,6000));const lb=u.btn('Senkrechte zu g zeigen',()=>{lot=!lot;lb.setAttribute('aria-pressed',lot);draw();});u.btn('Berührung einstellen',()=>s.set(1.414));
+  function draw(){const p=plot(ctx,FULL,{x0:-3.7,x1:3.8,y0:-3.1,y1:2.4});p.begin(.5,.5,1e9,1e9);skala(p,[-3,-1,1,3],[-3,-1,1]);const r=s.v,tan=Math.abs(r-Math.SQRT2)<.0025;
+    p.line(0,-2,1,col('c1'),2.5);p.txt('g',3.35,1.65,col('c1'),'left',17,true);if(lot)p.line(0,0,-1,col('mute'),2,[6,5]);p.circ(0,0,r,tan?col('ok'):col('c3'),3);
+    if(tan){p.seg(0,0,1,-1,col('c4'),3);p.pt(1,-1,col('ok'),'F',14,5);}else if(r>Math.SQRT2){const w=Math.sqrt(2*r*r-4)/2;p.pt(1-w,-1-w,col('c2'));p.pt(1+w,-1+w,col('c2'));}
+    p.pt(0,0,col('c3'));p.end();
+    o.innerHTML=`Radius von j ≈ <b>${fx(r,2)}</b> &nbsp; gemeinsame Punkte mit g: `+(tan?'<b>1</b> <span class="hit">g ist Tangente</span>':r>Math.SQRT2?'<b>2</b>':'<b>0</b>');}
+  draw();return draw;};
+
+/* ---- Aufgabe 3: Zielscheibe ---- */
+const PA={5:1,2:3,1:2,0:4};/* Zehntel, Alfa */
+function scheibe(ctx,cx,cy,R,zahl=true){const ring=(r,f)=>{ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle=f;ctx.fill();ctx.strokeStyle=col('acc');ctx.lineWidth=2;ctx.stroke();};
+  ring(R,col('accbg'));ring(R*.5,col('paper'));ring(R*.19,col('accbg'));if(!zahl)return;
+  ctx.fillStyle=col('ink');ctx.textAlign='center';ctx.font=Math.max(13,R*.09)+'px sans-serif';[['5',0,0],['2',.22,.27],['1',.47,.6],['0',.78,.92]].forEach(([t,x,y])=>ctx.fillText(t,cx+x*R,cy+y*R+5));}
+VIZ.zielfig=h=>{const cv=canvas(h),ctx=cv.getContext('2d');function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);scheibe(ctx,300,215,195);}draw();return draw;};
+const RAD={5:[.15,.17],2:[.33,.36],1:[.64,.86],0:[1.16,1.24]};
+const zieh=(w,sum)=>{let r=Math.random()*sum;for(const k of [5,2,1,0]){r-=w[k];if(r<0)return k;}return 0;};
+const PB={5:2,2:3,1:4,0:9};/* Achtzehntel, Beta */
+const tz=n=>n<1e4?String(n):String(n).replace(/\B(?=(\d{3})+$)/g,'’');
+/* Trefferfeld 10 × 18: jedes Kästchen hat Wahrscheinlichkeit 1/180 */
+function feld(h,mode){const zwei=mode==2;
+  cap(h,zwei?'Das Feld hat 10 · 18 = 180 gleich wahrscheinliche Kästchen. Blenden Sie beide Bedingungen ein. Welche Kästchen werden doppelt überdeckt, welche gar nicht?':'Das Feld hat 10 · 18 = 180 gleich wahrscheinliche Kästchen. Wie viele davon gehören zu i), wie viele zu ii)? Vergleichen Sie mit den zufälligen Schusspaaren.');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());let ev=0,A=false,B=false,N=0,hit=[0,0,0],pts=[];const o=u.out();
+  const colA=[5,2,2,2,1,1,0,0,0,0],rowB=[5,5,2,2,2,1,1,1,1,0,0,0,0,0,0,0,0,0];
+  const E=[(a,b)=>a==5&&b==5,(a,b)=>a+b>0,(a,b)=>a%2==1||b!=5];
+  const press=(b,v)=>b.setAttribute('aria-pressed',v);let b1,b2;
+  if(zwei){b1=u.btn('Alfa ungerade',()=>{A=!A;press(b1,A);draw();});b2=u.btn('Beta nicht «5»',()=>{B=!B;press(b2,B);draw();});}
+  else{b1=u.btn('Bedingung i)',()=>{ev=ev==1?0:1;press(b1,ev==1);press(b2,ev==2);draw();});b2=u.btn('Bedingung ii)',()=>{ev=ev==2?0:2;press(b1,ev==1);press(b2,ev==2);draw();});}
+  const schuss=n=>{for(let i=0;i<n;i++){const c=Math.floor(Math.random()*10),r=Math.floor(Math.random()*18);N++;E.forEach((e,j)=>{if(e(colA[c],rowB[r]))hit[j]++;});pts.push([c+.15+.7*Math.random(),r+.2+.6*Math.random()]);if(pts.length>300)pts.shift();}draw();};
+  let lauf=0;u.btn('▶ 100 Schusspaare',()=>{if(still){schuss(100);return;}const id=++lauf;let k=0;(function f(){if(id!=lauf||k>=50)return;k++;schuss(2);requestAnimationFrame(f);})();});u.btn('10’000',()=>schuss(10000));u.btn('Zurücksetzen',()=>{lauf++;N=0;hit=[0,0,0];pts=[];draw();});
+  const L=92,T=52,cw=49,ch=21;
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);
+    for(let c=0;c<10;c++)for(let r=0;r<18;r++){const a=colA[c],b=rowB[r],x=L+c*cw,y=T+r*ch;let f=[];
+      if(zwei){if(A&&a%2==1)f.push(col('c4'));if(B&&b!=5)f.push(col('c3'));}else if(ev&&E[ev-1](a,b))f.push(col('c1'));
+      f.forEach(z=>{ctx.globalAlpha=.42;ctx.fillStyle=z;ctx.fillRect(x,y,cw,ch);ctx.globalAlpha=1;});ctx.strokeStyle=col('line');ctx.lineWidth=1;ctx.strokeRect(x,y,cw,ch);}
+    ctx.strokeStyle=col('ink');ctx.lineWidth=1.8;ctx.beginPath();[0,1,4,6,10].forEach(c=>{ctx.moveTo(L+c*cw,T);ctx.lineTo(L+c*cw,T+18*ch);});[0,2,5,9,18].forEach(r=>{ctx.moveTo(L,T+r*ch);ctx.lineTo(L+10*cw,T+r*ch);});ctx.stroke();
+    ctx.fillStyle=col('ink');ctx.textAlign='center';ctx.font='bold 15px sans-serif';[[.5,'«5»'],[2.5,'«2»'],[5,'«1»'],[8,'«0»']].forEach(([c,t])=>ctx.fillText(t,L+c*cw,T-9));
+    ctx.textAlign='right';[[1,'«5»'],[3.5,'«2»'],[7,'«1»'],[13.5,'«0»']].forEach(([r,t])=>ctx.fillText(t,L-10,T+r*ch+5));
+    ctx.fillStyle=col('mute');ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('Alfa (10 Zehntel)',L+5*cw,17);ctx.save();ctx.translate(20,T+9*ch);ctx.rotate(-Math.PI/2);ctx.fillText('Beta (18 Achtzehntel)',0,0);ctx.restore();
+    ctx.fillStyle=col('c2');pts.forEach(([c,r])=>{ctx.beginPath();ctx.arc(L+c*cw,T+r*ch,2.6,0,7);ctx.fill();});
+    const rel=j=>N?fx(hit[j]/N,3):'–';
+    if(zwei){const n=(A?54:0)+(B?160:0)-(A&&B?48:0);o.innerHTML=`gefärbte Kästchen: <b>${n}</b> von 180`+(A&&B?' (davon 48 doppelt überdeckt)':'')+`<br>Schusspaare: <b>${tz(N)}</b> &nbsp; Bedingung iii) erfüllt, relative Häufigkeit: <b>${rel(2)}</b>`;}
+    else o.innerHTML=(ev?`Bedingung ${ev==1?'i':'ii'}): <b>${ev==1?2:144}</b> von 180 Kästchen`:'Noch keine Bedingung gewählt.')+`<br>Schusspaare: <b>${tz(N)}</b> &nbsp; relative Häufigkeit: i) <b>${rel(0)}</b> &nbsp; ii) <b>${rel(1)}</b>`;}
+  draw();return draw;}
+VIZ.s3a1=h=>feld(h,1);VIZ.s3a2=h=>feld(h,2);
+
+/* Pfeile auf der Scheibe: Winkelbereiche so gewählt, dass die Zahlen der Scheibe frei bleiben */
+const SEK=[[100,140],[190,230],[20,60]];
+function pfeile(ctx,cx,cy,R,sh,names){scheibe(ctx,cx,cy,R);sh.forEach((q,i)=>{const w=q.w*Math.PI/180,x=cx+q.r*R*Math.cos(w),y=cy-q.r*R*Math.sin(w),c=col(['c2','c1','c5'][i]);
+    ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();
+    ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillStyle=col('paper');ctx.fillText(names[i],x,y+4.5);});}
+const wurf=(v,i)=>({v,r:RAD[v][0]+(RAD[v][1]-RAD[v][0])*Math.random(),w:SEK[i][0]+(SEK[i][1]-SEK[i][0])*Math.random()});
+
+VIZ.s3b=h=>{cap(h,'Alfa schiesst A₁ und A₂, Beta schiesst B. Es zählen nur Runden mit genau einem Fehlschuss. In welchem Anteil davon war es Beta?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());let N=0,G=0,Bt=0,last=null,hist=[],show=false;const o=u.out();
+  function r1(){last=[wurf(zieh(PA,10),0),wurf(zieh(PA,10),1),wurf(zieh(PB,18),2)];N++;const z=last.map(q=>q.v==0);if(z.filter(x=>x).length==1){G++;if(z[2])Bt++;if(G<400||G%10==0)hist.push([G,Bt/G]);}}
+  u.btn('1 Runde',()=>{r1();draw();});u.btn('▶ 100 Runden',()=>{for(let i=0;i<100;i++)r1();draw();});u.btn('10’000 Runden',()=>{for(let i=0;i<10000;i++)r1();draw();});u.btn('Zurücksetzen',()=>{N=G=Bt=0;last=null;hist=[];draw();});const eb=u.btn('Exakten Wert zeigen',()=>{show=!show;eb.setAttribute('aria-pressed',show);draw();});
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);pfeile(ctx,135,112,84,last||[],['A₁','A₂','B']);
+    ctx.textAlign='left';ctx.font='bold 15px sans-serif';ctx.fillStyle=col('ink');ctx.fillText('Letzte Runde',290,38);ctx.font='15px sans-serif';
+    if(!last){ctx.fillStyle=col('mute');ctx.fillText('noch nicht geschossen',290,64);}else{const n=last.filter(q=>q.v==0).length;last.forEach((q,i)=>{ctx.fillStyle=q.v?col('ink'):col('c2');ctx.fillText(['Alfa 1','Alfa 2','Beta'][i]+':  '+(q.v?'trifft «'+q.v+'»':'daneben'),290,64+i*24);});
+      ctx.font='bold 15px sans-serif';ctx.fillStyle=n==1?col('ok'):col('mute');ctx.fillText(n==1?'✓ genau ein Fehlschuss: '+(last[2].v==0?'Beta':'Alfa'):n+' Fehlschüsse: zählt nicht',290,142);}
+    const xm=Math.max(50,G*1.05),e10=Math.pow(10,Math.floor(Math.log10(xm/5))),gx=[1,2,5,10].map(k=>k*e10).find(g=>xm/g<=8);
+    const xe=(Math.floor(xm/gx)+.6)*gx,p=plot(ctx,{l:20,t:234,w:564,h:200},{x0:-xe*.075,x1:xe,y0:-.12,y1:1.12});p.begin(gx,.2,1,1);if(show){p.seg(0,3/7,1e9,3/7,col('c2'),2,[7,5]);p.txt('exakt 3/7',p.X(xe)-8,p.Y(3/7)-8,col('c2'),'right',13,true,true);}if(hist.length)p.path(hist,col('c3'),2.2);p.end();
+    ctx.fillStyle=col('mute');ctx.font='12.5px sans-serif';ctx.textAlign='right';ctx.fillText('Anteil Beta unter den Runden mit genau einem Fehlschuss',584,226);
+    o.innerHTML=`Runden: <b>${tz(N)}</b> &nbsp; genau ein Fehlschuss: <b>${tz(G)}</b> (Alfa <b>${tz(G-Bt)}</b>, Beta <b>${tz(Bt)}</b>)<br>Anteil Beta unter diesen: <b>${G?fx(Bt/G,3):'–'}</b>`;}
+  draw();return draw;};
+
+VIZ.s3c1=h=>{cap(h,'Alle 64 Ergebnisse mit ihrer Summe. Wie oft kommt die gewählte Summe vor, und haben alle diese Kästchen dieselbe Wahrscheinlichkeit?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Summe s',0,15,1,3,v=>'s = '+v);const o=u.out();u.btn('▶ alle Summen',()=>u.run(s,0,15,9000));
+  const W=[0,1,2,5];
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);let grp={},tot=0,n=0;
+    W.forEach((a,k)=>{const L=52+(k%2)*290,T=(k>1?222:0)+42,cw=54,ch=38;ctx.textAlign='left';ctx.font='bold 14px sans-serif';ctx.fillStyle=col('ink');ctx.fillText('1. Pfeil: '+a,L,T-24);
+      ctx.font='13px sans-serif';ctx.fillStyle=col('mute');W.forEach((b,i)=>{ctx.textAlign='center';ctx.fillText(b,L+(i+.5)*cw,T-6);ctx.textAlign='right';ctx.fillText(b,L-7,T+(i+.5)*ch+5);});ctx.textAlign='right';ctx.fillText('3. Pfeil →',L+4*cw,T-24);ctx.save();ctx.translate(L-27,T+2*ch);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('← 2. Pfeil',0,0);ctx.restore();
+      W.forEach((b,i)=>W.forEach((c,j)=>{const x=L+j*cw,y=T+i*ch,on=a+b+c==s.v,w=PA[a]*PA[b]*PA[c];if(on){n++;tot+=w;grp[w]=(grp[w]||0)+1;}
+        ctx.fillStyle=on?col('c1'):col('paper');ctx.fillRect(x,y,cw,ch);ctx.strokeStyle=col('line');ctx.lineWidth=1;ctx.strokeRect(x,y,cw,ch);ctx.fillStyle=on?col('paper'):col('mute');ctx.font=(on?'bold 17px':'15px')+' sans-serif';ctx.textAlign='center';ctx.fillText(a+b+c,x+cw/2,y+ch/2+6);}));});
+    o.innerHTML=n?`Summe ${s.v}: <b>${n}</b> von 64 Kästchen &nbsp; Wahrscheinlichkeiten in Tausendsteln:<br>${Object.entries(grp).map(([w,k])=>k+' · '+w).join(' + ')} = <b>${tot}</b>`:`Summe ${s.v}: kommt nicht vor.`;}
+  draw();return draw;};
+
+const DS=(()=>{const d=Array(16).fill(0),W=[0,1,2,5];W.forEach(a=>W.forEach(b=>W.forEach(c=>d[a+b+c]+=PA[a]*PA[b]*PA[c])));return d;})();/* Tausendstel */
+function balken(ctx,r,ymax,val,on,lab){const p=plot(ctx,r,{x0:-1.15,x1:16.8,y0:-ymax*.16,y1:ymax*1.12});p.begin(1e6,ymax/5,1,1);
+  for(let k=0;k<=15;k++){const v=val(k),a=on(k);ctx.globalAlpha=a?1:.45;ctx.fillStyle=a?col('c1'):col('mute');ctx.fillRect(p.X(k+.64),p.Y(v),.72*p.sx,v*p.sy);ctx.globalAlpha=1;if(lab&&v>0)p.txt(lab(k),k+1,v+ymax*.018,col('ink'),'center',12);p.txt(''+k,p.X(k+1),p.Y(0)+20,a?col('c1'):col('mute'),'center',14,a,true);}p.end();return p;}
+VIZ.s3c2=h=>{cap(h,'Alfa schiesst drei Pfeile. Verschieben Sie die Grenze. Wie hängen die Anteile links (grau) und rechts (grün) zusammen, und welcher ist einfacher zu berechnen?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Summe mindestens',1,15,1,6,v=>v);let N=0,cnt=Array(16).fill(0),last=null;const o=u.out();
+  function r1(){last=[0,1,2].map(i=>wurf(zieh(PA,10),i));N++;cnt[last.reduce((a,q)=>a+q.v,0)]++;}
+  u.btn('1 Runde',()=>{r1();draw();});u.btn('▶ 100 Runden',()=>{for(let i=0;i<100;i++)r1();draw();});u.btn('10’000 Runden',()=>{for(let i=0;i<10000;i++)r1();draw();});u.btn('Zurücksetzen',()=>{N=0;cnt.fill(0);last=null;draw();});
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);pfeile(ctx,120,100,76,last||[],['1','2','3']);ctx.textAlign='left';ctx.font='bold 15px sans-serif';ctx.fillStyle=col('ink');ctx.fillText('Letzte Runde',290,60);ctx.font='16px sans-serif';ctx.fillStyle=last?col('ink'):col('mute');
+    const S=last?last.reduce((a,q)=>a+q.v,0):0;ctx.fillText(last?last.map(q=>q.v).join(' + ')+' = '+S:'noch nicht geschossen',290,88);if(last){ctx.font='bold 15px sans-serif';ctx.fillStyle=S>=s.v?col('ok'):col('mute');ctx.fillText(S>=s.v?'mindestens '+s.v:'kleiner als '+s.v,290,116);}
+    const hm=N?Math.max(...cnt)/N:0;balken(ctx,{l:0,t:212,w:600,h:228},hm<=.25?.25:hm<=.5?.5:1,k=>N?cnt[k]/N:0,k=>k>=s.v);ctx.fillStyle=col('mute');ctx.font='12.5px sans-serif';ctx.textAlign='right';ctx.fillText('relative Häufigkeit jeder Summe',590,204);
+    let g=0;for(let k=s.v;k<16;k++)g+=cnt[k];o.innerHTML=`Runden: <b>${tz(N)}</b><br>Anteil Summe &lt; ${s.v}: <b>${N?fx(1-+(g/N).toFixed(3),3):'–'}</b> &nbsp; Summe ≥ ${s.v}: <b>${N?fx(g/N,3):'–'}</b>`;}
+  draw();return draw;};
+VIZ.s3c3=h=>{cap(h,'Wahrscheinlichkeiten aller Summen in Tausendsteln. Wählen Sie einen Teiler. Warum ist der Balken bei 0 immer grün?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('teilbar durch',2,9,1,4,v=>v);const o=u.out();u.btn('▶ Teiler durchlaufen',()=>u.run(s,2,9,7000));
+  function draw(){const k=s.v,m=[];balken(ctx,FULL,200,j=>DS[j],j=>j%k==0,j=>DS[j]);for(let j=0;j<16;j+=k)if(DS[j])m.push(j);
+    o.innerHTML=`Durch ${k} teilbare Summen: <b>${m.join(', ')}</b><br>zusammen ${m.map(j=>DS[j]).join(' + ')} = <b>${m.reduce((a,j)=>a+DS[j],0)}</b> Tausendstel`;}
+  draw();return draw;};
+
+/* ---- Aufgabe 4 ---- */
+VIZ.f41=h=>{cap(h,'Oben g mit Tangente, unten die Ableitung g′. Bei welchem x wird die Tangente zum ersten Mal waagrecht, und wo zum zweiten Mal?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('Stelle x',0,17,0.01,1,v=>'x = '+v.toFixed(2));const o=u.out();u.btn('▶ durchlaufen',()=>u.run(s,0,17,8000));u.btn('x = 3.14',()=>s.set(3.14));
+  const g=x=>3*Math.sin(x/3)-x/2+.073,d=x=>Math.cos(x/3)-.5;
+  function draw(){ctx.fillStyle=col('bg');ctx.fillRect(0,0,600,440);const x=s.v,m=d(x);
+    const p=plot(ctx,{l:0,t:0,w:600,h:260},{x0:-1.6,x1:17.6,y0:-11.6,y1:3});p.begin(1,1,4,2);p.fn(g,col('c3'),3);const w=2;p.seg(x-w,g(x)-m*w,x+w,g(x)+m*w,col('c4'),3);p.pt(x,g(x),col('c2'));p.txt('g',8.3,-1.8,col('c3'),'left',17,true);p.end();
+    const q=plot(ctx,{l:0,t:270,w:600,h:170},{x0:-1.6,x1:17.6,y0:-1.75,y1:.85});q.begin(1,.5,1e9,2);q.fn(d,col('c5'),3);q.seg(x,0,x,m,col('c4'),3);q.pt(x,m,col('c2'));q.txt('g′',8.2,-1.05,col('c5'),'left',17,true);q.end();
+    o.innerHTML=`g(x) ≈ <b>${fx(g(x),3)}</b> &nbsp; Steigung cos(x/3) − ½ ≈ <b>${fx(m,3)}</b>`+(Math.abs(m)<.002?' <span class="hit">waagrechte Tangente</span>':m>0?' &nbsp; g steigt':' &nbsp; g fällt');}
+  draw();return draw;};
+
+VIZ.f42=h=>{cap(h,'Links die Parabel in u, rechts die Funktion f mit x = eᵘ. Beide Punkte liegen gleich hoch. Welches x gehört zu einem negativen u, und kann x je null werden?');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const s=u.slider('u = ln(x)',-3,1.5,0.05,0.3,v=>'u = '+v.toFixed(2));const o=u.out();u.btn('▶ u durchlaufen',()=>u.run(s,-3,1.5,7000));
+  const P=v=>v*v+v-2;
+  function draw(){ctx.fillStyle=col('bg');ctx.fillRect(0,0,600,440);const v=s.v,x=Math.exp(v),y=P(v),on=Math.abs(y)<1e-9;
+    const p=plot(ctx,{l:0,t:0,w:270,h:440},{x0:-3.7,x1:2.4,y0:-2.9,y1:4.6});p.begin(1,1,1e9,1e9);skala(p,[-3,-1,2],[-1,1,2,3,4]);p.fn(P,col('c5'),3);p.seg(v,y,v,0,col('c4'),2,[4,4]);p.seg(v,y,2.4,y,col('c4'),1.5,[4,4]);p.pt(v,y,on?col('ok'):col('c2'));p.txt('u² + u − 2',-3.5,-2.6,col('c5'),'left',15,true);p.end();
+    const q=plot(ctx,{l:282,t:0,w:318,h:440},{x0:-.7,x1:4.85,y0:-2.9,y1:4.6});q.begin(1,1,1,1);q.fn(z=>z>0?P(Math.log(z)):NaN,col('c3'),3,.0005,4.85);q.seg(0,y,x,y,col('c4'),1.5,[4,4]);q.seg(x,y,x,0,col('c4'),2,[4,4]);q.pt(x,y,on?col('ok'):col('c2'));q.txt('f(x)',3.7,2.1,col('c3'),'left',15,true);q.end();
+    o.innerHTML=`u = <b>${fx(v)}</b> &nbsp; x = eᵘ ≈ <b>${fx(x,3)}</b> &nbsp; f(x) = u² + u − 2 ${on?'= <b>0':'≈ <b>'+fx(y,3)}</b>`+(on?' <span class="hit">Nullstelle</span>':'');}
+  draw();return draw;};
+
+/* ---- 3D: Ebenenbüschel um g ---- */
+const V={add:(a,b)=>a.map((v,i)=>v+b[i]),sub:(a,b)=>a.map((v,i)=>v-b[i]),mul:(a,k)=>a.map(v=>v*k),dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(...a)};
+VIZ.v43=h=>{cap(h,'Jede dieser Ebenen enthält die Gerade g. Drehen Sie die Ebene um g, bis sie auch P enthält. Wie steht dann der Normalenvektor zu PA und zu AB? Mit der Maus ziehen dreht die Szene.');
+  const cv=canvas(h),ctx=cv.getContext('2d'),u=ui(h,()=>draw());const P=[-1,0,4],A=[9,12,-5],B=[40,85,-15],AB=V.sub(B,A),e1=V.mul(AB,1/V.len(AB)),AP=V.sub(P,A),n0=[3,-1,2],un=V.mul(n0,1/V.len(n0));
+  const w2=V.cross(un,e1);/* in E, senkrecht zu g */
+  const sg=V.dot(w2,AP)<0?-1:1,b2=V.mul(w2,sg);
+  const S0=62;const s=u.slider('Drehung um g',0,180,0.5,8,v=>v.toFixed(1)+'°');const o=u.out();
+  const az0=6,el0=.4,S=4.9,MI=V.add(A,V.mul(e1,32));/* Drehzentrum: Mitte der gezeichneten Ebene */let az=az0,elv=el0,auto=false,drag=false;
+  u.btn('▶ einmal drehen',()=>u.run(s,0,180,6000));u.btn('P treffen',()=>s.set(S0));
+  const ab=u.btn('Automatisch drehen',()=>{auto=!auto;ab.setAttribute('aria-pressed',auto);if(auto)spin();});u.btn('Ansicht zurücksetzen',()=>{az=az0;elv=el0;draw();});
+  function spin(){if(!auto||!cv.isConnected||!cv.offsetParent){auto=false;ab.setAttribute('aria-pressed',false);return;}az+=0.006;draw();requestAnimationFrame(spin);}
+  cv.style.cursor='grab';cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);});cv.addEventListener('pointerup',()=>drag=false);cv.addEventListener('pointermove',e=>{if(!drag)return;az+=e.movementX*0.008;elv=Math.max(-.8,Math.min(.8,elv+e.movementY*0.006));draw();});
+  const pr=p=>{const [x,y,z]=V.sub(p,MI),x1=x*Math.cos(az)-y*Math.sin(az),y1=x*Math.sin(az)+y*Math.cos(az);return [300+S*x1,225-S*(z*Math.cos(elv)+y1*Math.sin(elv))];};
+  const ln=(a,b,cl,lw=2,dash)=>{const p=pr(a),q=pr(b);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=cl;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);};
+  const arr=(a,b,cl,lw=3)=>{ln(a,b,cl,lw);const p=pr(a),q=pr(b);if(Math.hypot(q[0]-p[0],q[1]-p[1])<14)return;const w=Math.atan2(q[1]-p[1],q[0]-p[0]);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-12*Math.cos(w-.4),q[1]-12*Math.sin(w-.4));ctx.lineTo(q[0]-12*Math.cos(w+.4),q[1]-12*Math.sin(w+.4));ctx.closePath();ctx.fillStyle=cl;ctx.fill();};
+  const lab=(t,p,cl,dx=9,dy=-9,b=true,al)=>{const q=pr(p);ctx.font=(b?'bold ':'')+'15px sans-serif';ctx.textAlign=al||(dx<0?'right':'left');ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(t,q[0]+dx,q[1]+dy);ctx.fillStyle=cl;ctx.fillText(t,q[0]+dx,q[1]+dy);};
+  /* Beschriftung in Pfeilrichtung vor die Spitze setzen */
+  const labE=(t,a,b,cl,f=true)=>{const p=pr(a),q=pr(b),l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;lab(t,b,cl,13*(q[0]-p[0])/l-4+1e-6,13*(q[1]-p[1])/l+5,f,'left');};
+  const pt=(p,cl,t,dx,dy)=>{const q=pr(p);ctx.beginPath();ctx.arc(q[0],q[1],5.5,0,7);ctx.fillStyle=cl;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();if(t)lab(t,p,cl,dx,dy);};
+  function draw(){ctx.fillStyle=col('paper');ctx.fillRect(0,0,600,440);const m=col('mute'),li=col('line'),on=Math.abs(s.v-S0)<.01,w=(s.v-S0)*Math.PI/180;
+    for(let i=0;i<=40;i+=10)ln([i,0,-20],[i,80,-20],li,1);for(let j=0;j<=80;j+=10)ln([0,j,-20],[40,j,-20],li,1);
+    arr([0,0,0],[30,0,0],m,1.5);arr([0,0,0],[0,40,0],m,1.5);arr([0,0,0],[0,0,24],m,1.5);labE('x',[0,0,0],[30,0,0],m,false);labE('y',[0,0,0],[0,40,0],m,false);labE('z',[0,0,0],[0,0,24],m,false);
+    const d=V.add(V.mul(b2,Math.cos(w)),V.mul(un,Math.sin(w))),nn=V.add(V.mul(un,Math.cos(w)),V.mul(b2,-Math.sin(w))),Q=(a,b)=>V.add(V.add(A,V.mul(e1,a)),V.mul(d,b)),cE=on?col('ok'):col('c5');
+    ctx.beginPath();[[-22,-18],[86,-18],[86,18],[-22,18]].forEach((k,i)=>{const q=pr(Q(...k));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.globalAlpha=.22;ctx.fillStyle=cE;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=cE;ctx.lineWidth=1.5;ctx.stroke();
+    for(let k=-12;k<=12;k+=6)if(k)ln(Q(-22,k),Q(86,k),cE,.6);
+    ln(Q(-24,0),Q(89,0),col('c1'),3);labE('g',Q(-24,0),Q(89,0),col('c1'));const ab=Math.abs(V.dot(nn,AP));
+    const F=V.sub(P,V.mul(nn,V.dot(nn,AP)));if(!on&&ab>.3)ln(P,F,col('c4'),2.5,[5,4]);
+    const N0=Q(36,0);arr(N0,V.add(N0,V.mul(nn,20)),col('c4'),3);labE('n',N0,V.add(N0,V.mul(nn,20)),col('c4'));
+    if(on)arr(P,A,col('c2'),2.5);pt(A,col('c3'),'A',0,-12);pt(B,col('c3'),'B',10,18);pt(P,col('c2'),'P',-10,-8);
+    o.innerHTML=`Abstand von P zur Ebene ${on?'= <b>0':'≈ <b>'+fx(ab,2)}</b> `+(on?'<span class="hit">P liegt in der Ebene E</span><br>n steht senkrecht auf PA und auf AB: beide Skalarprodukte sind 0.':'<br>A und B liegen immer in der Ebene, P noch nicht.');}
+  draw();return draw;};
+
+/* <<<<<< ENDE der prüfungsspezifischen Visualisierungen. Ab hier Engine: NICHT ändern. */
+/* ---------- Folien aufbauen ---------- */
+const slides=$$('.slide');let cur=0;
+slides.forEach(sl=>{if(!sl.classList.contains('sub'))return;const d=sl.dataset;
+  const alt=$('.alt',sl),tips=$$('.tip',sl),steps=$$('.steps li',sl),res=$('.res',sl),note=$('.note',sl),orig=$('.orig',sl),ol=$('.steps',sl);
+  const sh=el('div','sh',`<span class="tag">${d.tag}</span><span class="pts">${d.p}</span><h2>${d.h}</h2>`),cols=el('div','cols'),L=el('div','L'),R=el('div','R empty'),bb=el('div','bb');
+  tips.forEach((t,i)=>{const b=el('button','t','Tipp '+(i+1));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=t.classList.toggle('on');b.setAttribute('aria-pressed',on);};bb.append(b);});
+  const vb=el('button','v','Visualisierung');vb.type='button';vb.setAttribute('aria-pressed','false');bb.append(vb);
+  const nb=el('button','go','Nächster Schritt');nb.type='button';nb.onclick=()=>step(1);bb.append(nb);
+  const ab=el('button','','Alle Schritte');ab.type='button';ab.onclick=()=>{while(sl._n<sl._max)step(1);};bb.append(ab);
+  const wb=el('button','w','Begründungen');wb.type='button';wb.setAttribute('aria-pressed','false');wb.onclick=()=>{const on=wb.getAttribute('aria-pressed')!='true';wb.setAttribute('aria-pressed',on);$$('.why',sl).forEach(w=>w.classList.toggle('on',on));$$('.wb',sl).forEach(x=>x.setAttribute('aria-pressed',on));};bb.append(wb);
+  steps.forEach(li=>{const w=$('.why',li);if(!w)return;const b=el('button','wb','Warum?');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=w.classList.toggle('on');b.setAttribute('aria-pressed',on);};li.prepend(b);});
+  function showViz(on){vb.setAttribute('aria-pressed',on);R.innerHTML='';R.classList.toggle('empty',!on);
+    R.style.gap='';
+    if(on){sl._draw=VIZ[d.viz](R);}
+    else if(d.fig){R.classList.remove('empty');sl._draw=VIZ[d.fig](R);cap(R,d.figcap||'Abbildung aus der Aufgabe, nachgezeichnet.');const b=el('button','vopen','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(b);}
+    else{sl._draw=null;const b=el('button','','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(el('div','','Hier erscheint auf Wunsch eine bewegliche Darstellung.'),b);R.style.gap='14px';}}
+  vb.onclick=()=>showViz(vb.getAttribute('aria-pressed')!='true');
+  if(alt){const zb=el('button','','2. Weg');zb.type='button';zb.setAttribute('aria-pressed','false');zb.onclick=()=>{const on=alt.classList.toggle('on');zb.setAttribute('aria-pressed',on);if(on)alt.scrollIntoView({block:'nearest'});};bb.append(zb);}
+  L.append(orig,bb,...tips,ol,res);if(alt)L.append(alt);if(note)L.append(note);cols.append(L,R);sl.append(sh,cols);showViz(false);
+  sl._n=0;sl._max=steps.length+1;sl._set=n=>{if(n>0&&sl._n==0){tips.forEach(t=>t.classList.remove('on'));$$('.bb .t',sl).forEach(b=>b.setAttribute('aria-pressed','false'));}sl._n=n;steps.forEach((li,i)=>li.classList.toggle('on',i<n));const all=n>=sl._max;res.classList.toggle('on',all);if(note)note.classList.toggle('on',all);nb.disabled=all;nb.style.opacity=all?.4:1;
+    const last=n>0?(all?(note||res):steps[n-1]):null;if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest'});};
+  sl._tip=()=>{const b=$$('.bb .t',sl).find(x=>x.getAttribute('aria-pressed')!='true')||$('.bb .t',sl);if(b)b.click();};sl._viz=()=>vb.click();sl._why=()=>wb.click();
+});
+$$('[data-auto]').forEach(r=>{const c=$('.vcap',r);r._draw=VIZ[r.dataset.auto](r);if(c)r.append(c);});
+
+/* ---------- Navigation ---------- */
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+function go(i,end){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;const s=slides[cur];s.classList.add('on');
+  if(s._set&&end===false)s._set(0);
+  $('#prog i').style.width=(100*cur/(slides.length-1))+'%';$('#cnt').textContent=(cur+1)+' / '+slides.length;$('#where').textContent=s.dataset.tag||s.dataset.t||'';
+  $('#idx').classList.remove('on');try{history.replaceState(null,'','#'+s.id);}catch(e){location.hash=s.id;}}
+function step(d){const s=slides[cur];if(d>0){if(s._set&&s._n<s._max)s._set(s._n+1);else if(cur<slides.length-1)go(cur+1);}
+  else{if(s._set&&s._n>0)s._set(s._n-1);else if(cur>0)go(cur-1);}}
+$('#bNext').onclick=()=>step(1);$('#bPrev').onclick=()=>step(-1);
+$('#bFs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+const idx=$('#idx');(function(){let box;slides.forEach((s,i)=>{if(s.dataset.g||!box){idx.append(el('h3','',s.dataset.g||'Einstieg'));box=el('div','il');idx.append(box);}
+  const b=el('button','',s.dataset.t+(s.dataset.h?' · '+s.dataset.h:''));b.type='button';b.onclick=()=>go(i);b.dataset.i=i;box.append(b);});})();
+$('#bIdx').onclick=()=>{const on=idx.classList.toggle('on');$$('button',idx).forEach(b=>b.classList.toggle('cur',+b.dataset.i==cur));if(on){const c=$('.cur',idx);if(c)c.focus();}};
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const s=slides[cur],k=e.key;
+  if(k=='ArrowRight'||k==' '||k=='PageDown'){e.preventDefault();step(1);}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();step(-1);}
+  else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);else if(k=='Escape')idx.classList.remove('on');
+  else if(/^i$/i.test(k))$('#bIdx').click();else if(/^f$/i.test(k))$('#bFs').click();
+  else if(/^t$/i.test(k)&&s._tip)s._tip();else if(/^v$/i.test(k)&&s._viz)s._viz();else if(/^b$/i.test(k)&&s._why)s._why();});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id==location.hash);go(i<0?0:i);}
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id==location.hash);if(i>=0&&i!=cur)go(i);});
+function redrawAll(){slides.forEach(s=>{if(s._draw)s._draw();});$$('[data-auto]').forEach(r=>r._draw&&r._draw());}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+fromHash();
+</script>
+</body>
+</html>
