@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainingsprüfung 2 · Matura Physik</title>
+<meta name="claude:search" content="Animierte Präsentation: Trainingsprüfung 2 Physik, Grundlagenfach mit eigenen Aufgaben von begreifbar.ch im Aufbau der Schweizerischen Maturitätsprüfung (Ponton: Druck und Auftrieb, Gummiball: Fall und Rückprall, Satellit und Luftkissenbahn, Wasserkocher: Wärmelehre, Wasserwellen am Steg, Heizwiderstände: Schaltungen, Elektrostatik im rechten Winkel). Zu jeder Teilaufgabe Tipps, bewegliche Visualisierungen und ein schrittweiser Lösungsweg mit Begründungen. Foliensatz im Querformat mit Zurück, Weiter, Index und Vollbild.">
+<link rel="stylesheet" href="../schriften.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<style>
+/* Layout: feste Bühne 1600×900, auf das Fenster skaliert; links Aufgabe/Tipps/Lösung, rechts Visualisierung */
+:root{
+  --bg:#eef1f8; --paper:#ffffff; --ink:#16233b; --mute:#5a6780; --line:#d5dbe8; --acc:#1d5fd1; --accbg:#e6eefc;
+  --tip:#a65a05; --tipbg:#fff3d9; --why:#6b3fa0; --whybg:#f3ecfb; --ok:#17794a; --okbg:#e3f5eb;
+  --c1:#17794a; --c2:#c8322b; --c3:#1d5fd1; --c4:#d9860b; --c5:#6b3fa0;
+  --fd:"Bitter",Georgia,serif; --fb:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0c1220; --paper:#172136; --ink:#e8edf7; --mute:#9aa7c0; --line:#2e3c59; --acc:#78adff; --accbg:#1b2c4d;
+  --tip:#f0b454; --tipbg:#35290f; --why:#c9a8f3; --whybg:#2a2040; --ok:#62d59c; --okbg:#12301f;
+  --c1:#62d59c; --c2:#ff8078; --c3:#78adff; --c4:#f0b454; --c5:#c9a8f3;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);font-size:21px;line-height:1.38;display:flex;flex-direction:column}
+#top{height:46px;flex:none;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute)}
+#top b{font-family:var(--fd);color:var(--ink);font-size:18px}
+#top .sp{flex:1}
+#deck{flex:1;position:relative;min-height:0}
+#bar{height:58px;flex:none;display:flex;align-items:center;gap:10px;padding:0 30px;border-top:1px solid var(--line);font-size:17px}
+#bar button,.bb button,.vb{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 15px}
+#bar button:hover,.bb button:hover,.vb:hover{border-color:var(--acc)}
+#bar .prim{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+#prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 12px}
+#prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#cnt{color:var(--mute);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+.slide{position:absolute;inset:0;padding:22px 30px 14px;display:none;flex-direction:column;gap:14px}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;gap:14px;flex:none}
+.sh h2{font-family:var(--fd);font-size:31px;margin:0;text-wrap:balance}
+.tag{background:var(--acc);color:var(--paper);border-radius:7px;padding:2px 11px;font-weight:700;font-size:18px;white-space:nowrap}
+.pts{color:var(--mute);font-size:18px;white-space:nowrap}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 632px;gap:24px}
+.L{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding-right:6px}
+.orig{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:9px 18px;font-size:20px}
+.orig::before{content:"Aufgabenstellung";display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.orig p{margin:.25em 0}
+.orig .ctx{color:var(--mute);font-size:18px}
+.orig .ctx::before{content:"Kontext: ";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.orig .sub{padding-left:1.6em;text-indent:-1.6em}
+.orig .sub2{padding-left:3.6em;text-indent:-2em}
+.bb{display:flex;flex-wrap:wrap;gap:7px;font-size:16.5px}
+.bb button{padding:6px 12px}
+.bb button[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc)}
+.bb .t[aria-pressed="true"]{background:var(--tipbg);border-color:var(--tip)}
+.bb .go{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+.tip,.note{display:none;background:var(--tipbg);border-radius:9px;padding:8px 15px;font-size:19px;animation:pop .3s ease}
+.tip.on,.note.on{display:block}
+.tip b:first-child{color:var(--tip)}
+.note{background:transparent;border:1.5px dashed var(--line);color:var(--mute);font-size:17px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;counter-reset:s}
+.steps li{display:none;counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 50px;position:relative;font-size:19px}
+.steps li.on{display:block;animation:pop .35s ease}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:27px;height:27px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700;font-size:16px;display:grid;place-items:center}
+.steps li>b{display:block;font-size:16px;color:var(--mute);font-weight:400}
+.wb{float:right;margin:0 0 2px 10px;border:1.5px solid var(--why);color:var(--why);background:transparent;border-radius:14px;font-size:14px;padding:1px 11px}
+.wb[aria-pressed="true"]{background:var(--whybg)}
+.why{display:none;clear:both;margin:6px 0 1px;background:var(--whybg);border-radius:8px;padding:6px 12px;font-size:17px}
+.why.on{display:block;animation:pop .3s ease}
+.why::before{content:"Begründung: ";color:var(--why);font-weight:700}
+.alt{display:none;background:var(--accbg);border-radius:9px;padding:8px 15px;font-size:18px;animation:pop .3s ease}
+.alt.on{display:block}
+.alt b:first-child{color:var(--acc)}
+.res{display:none;background:var(--okbg);border:1.5px solid var(--ok);border-radius:10px;padding:8px 16px;font-size:20px}
+.res.on{display:block;animation:pop .4s ease}
+.res::before{content:"Ergebnis ";color:var(--ok);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.R{min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.R.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;color:var(--mute);text-align:center}
+.R.empty button{border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:9px 20px;font-weight:700}
+.R .vopen{align-self:flex-start;border:1.5px solid var(--acc);color:var(--acc);background:var(--paper);border-radius:10px;padding:8px 18px;font-weight:700;font-size:17px}
+.vcv{display:block;border-radius:8px;touch-action:none}
+.vcap{font-size:15px;color:var(--mute);margin:0}
+.vctl{display:flex;flex-direction:column;gap:5px;font-size:16px}
+.sl{display:grid;grid-template-columns:150px 1fr 118px;align-items:center;gap:10px}
+.sl input{width:100%;accent-color:var(--acc)}
+.sl output{font-variant-numeric:tabular-nums;text-align:right}
+.vrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.vb{font-size:15px;padding:4px 12px}
+.vout{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:6px 11px;font-size:16px;min-height:34px}
+.vout b{color:var(--acc)}
+.vout .hit{color:var(--ok);font-weight:700}
+
+.full .orig{font-size:20px;max-width:1260px}
+.full .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.title{justify-content:center;gap:20px;padding-left:110px}
+.title h1{font-family:var(--fd);font-size:68px;line-height:1.08;margin:0;max-width:1200px;text-wrap:balance}
+.title .k{color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:19px}
+.title dl{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:0;font-size:20px;max-width:1150px}
+.title dt{color:var(--mute)} .title dd{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:10px;font-size:17px}
+.keys span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 13px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid6 a{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:inherit;display:block}
+.grid6 a:hover{border-color:var(--acc)}
+.grid6 b{font-family:var(--fd);display:block}
+.grid6 span{color:var(--mute);font-size:17px}
+table.rt{border-collapse:collapse;font-size:16.5px;width:100%;align-self:start}
+table.rt .katex{font-size:1em}
+table.rt td,table.rt th{border-bottom:1px solid var(--line);padding:2px 10px;text-align:left;vertical-align:top}
+table.rt th{color:var(--mute);font-weight:400;font-size:15px}
+.two,.full .body.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+#idx{position:absolute;inset:46px 0 58px;background:var(--bg);z-index:5;padding:22px 30px;overflow-y:auto;display:none}
+#idx.on{display:block}
+#idx h3{font-family:var(--fd);margin:14px 0 6px;font-size:20px}
+#idx .il{display:flex;flex-wrap:wrap;gap:8px}
+#idx button{border:1.5px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 14px;font-size:17px;text-align:left}
+#idx button.cur{border-color:var(--acc);background:var(--accbg)}
+.katex{font-size:1.06em}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="top"><b>Physik begreifbar</b><span>Präsentationen · Trainingsprüfung 2 · Matura Physik</span><span class="sp"></span><span id="where"></span></div>
+<div id="deck">
+<section class="slide title" id="start" data-t="Titel">
+  <div class="k">Trainingsprüfung 2 · Aufbau wie die Schweizerische Maturitätsprüfung</div>
+  <h1>Physik, Grundlagenfach: sieben neue Aufgaben Schritt für Schritt</h1>
+  <dl>
+    <dt>Dauer</dt><dd>80 Minuten</dd>
+    <dt>Hilfsmittel</dt><dd>Formelsammlung und Taschenrechner, wie an der Maturitätsprüfung zugelassen</dd>
+    <dt>Punkte</dt><dd>Maximal 45 Punkte.</dd>
+    <dt>Konstanten</dt><dd>Fallbeschleunigung \(g=10\,\mathrm{m/s^2}\); weitere Werte stehen bei den Aufgaben.</dd>
+    <dt>Aufgaben</dt><dd>Eigene Aufgaben von begreifbar.ch, keine Originalprüfung. Themen, Umfang und Punkte folgen dem Muster der Session Frühling 2026.</dd>
+  </dl>
+  <div class="keys"><span>→ oder Leertaste: nächster Schritt</span><span>←: zurück</span><span>T: Tipp</span><span>V: Visualisierung</span><span>B: Begründungen</span><span>I: Index</span><span>F: Vollbild</span></div>
+</section>
+
+<section class="slide full" id="uebersicht" data-t="Übersicht">
+  <div class="sh"><h2>Übersicht</h2></div>
+  <div class="body">
+    <div class="grid6">
+      <a href="#a1"><b>Aufgabe 1 · 6 P</b><span>Ponton: Druck und Auftrieb · a 2, b 1, c 3</span></a>
+      <a href="#a2"><b>Aufgabe 2 · 7 P</b><span>Gummiball: Fall und Rückprall · a 1, b 2, c 2, d 2</span></a>
+      <a href="#a3"><b>Aufgabe 3 · 7 P</b><span>Satellit und Luftkissenbahn · a 3, b1 2, b2 2</span></a>
+      <a href="#a4"><b>Aufgabe 4 · 7 P</b><span>Wasserkocher: Wärmelehre · a bis g je 1</span></a>
+      <a href="#a5"><b>Aufgabe 5 · 4 P</b><span>Wasserwellen am Steg · a bis d je 1</span></a>
+      <a href="#a6"><b>Aufgabe 6 · 7 P</b><span>Heizwiderstände: Schaltungen · a bis g je 1</span></a>
+      <a href="#a7"><b>Aufgabe 7 · 7 P</b><span>Elektrostatik im rechten Winkel · a 2, b 2, c 2, d 1</span></a>
+      <a href="#resultate"><b>Total · 45 P</b><span>Alle Resultate auf einen Blick</span></a>
+    </div>
+    <p class="vcap">«Formal» heisst: Die gesuchte Grösse steht allein auf einer Seite, auf der andern stehen nur gegebene Grössen. «Numerisch» heisst: Zahlenwert mit Einheit und sinnvoller Genauigkeit. Zu jeder Teilaufgabe gibt es Tipps, eine bewegliche Visualisierung und den Lösungsweg Schritt für Schritt mit einblendbarer Begründung.</p>
+  </div>
+</section>
+
+<!-- ===================== AUFGABE 1 ===================== -->
+<section class="slide full" id="a1" data-t="Aufgabe 1: ganze Aufgabe" data-g="Aufgabe 1 · Ponton: Druck und Auftrieb">
+  <div class="sh"><span class="tag">Aufgabe 1</span><span class="pts">6 Punkte</span><h2>Ponton: Druck und Auftrieb</h2></div>
+  <div class="body two"><div class="orig" style="font-size:19px">
+    <p>Auf einem See liegt ein Arbeitsponton, ein geschlossener Stahlkasten von 8.0 m Länge, 3.0 m Breite und 1.20 m Höhe. Auf dem Deck steht ein Kran. Ohne Ladung taucht der Ponton 0.35 m tief ein. Er bleibt in allen Teilaufgaben waagrecht. Dichte des Seewassers: \(\rho_W=1.00\cdot 10^3\,\mathrm{kg/m^3}\); Fallbeschleunigung: \(g=10\,\mathrm{m/s^2}\).</p>
+    <p class="sub">a) <i>(2 P)</i> Welche Masse hat der Ponton samt Kran? Geben Sie die formale und die numerische Lösung an.</p>
+    <p class="sub">b) <i>(1 P)</i> Eine Sonde aussen am Boden des Pontons misst den Schweredruck des Wassers. Sobald ein Bagger auf dem Deck steht, zeigt sie 5.5 kPa an. Wie tief taucht der Ponton jetzt ein?</p>
+    <p class="sub">c) <i>(3 P)</i> Der Bagger ist wieder an Land. Nun hebt der Kran einen Betonblock der Dichte \(\rho_B=2.4\cdot 10^3\,\mathrm{kg/m^3}\) vom Seegrund. Der Ponton darf nie tiefer als 0.60 m eintauchen. Welches Volumen darf der Block höchstens haben, wenn er ganz aus dem Wasser gehoben werden soll? Wie tief taucht der Ponton ein, solange dieser grösstmögliche Block noch vollständig unter Wasser am Seil hängt?</p>
+  </div>
+  <div class="R" data-auto="fig1"><p class="vcap">Skizze zur Aufgabe: Ponton ohne Ladung, Eintauchtiefe 0.35 m (nicht massstäblich).</p></div></div>
+</section>
+
+<section class="slide sub" id="a1-a" data-t="1 a" data-tag="Aufgabe 1 a" data-p="2 P" data-h="Masse aus der Eintauchtiefe" data-fig="fig1" data-figcap="Skizze zur Aufgabe: Ponton ohne Ladung (nicht massstäblich)." data-viz="p1a">
+  <div class="orig"><p class="ctx">Ponton: Länge \(l=8.0\,\mathrm{m}\), Breite \(b=3.0\,\mathrm{m}\), Eintauchtiefe ohne Ladung \(t_0=0.35\,\mathrm{m}\); \(\rho_W=1.00\cdot 10^3\,\mathrm{kg/m^3}\)</p>
+    <p>a) Welche Masse hat der Ponton samt Kran? Geben Sie die formale und die numerische Lösung an.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Ponton schwimmt ruhig. Welche zwei Kräfte halten sich das Gleichgewicht?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Auftriebskraft ist die Gewichtskraft des verdrängten Wassers. Dessen Volumen ist ein Quader mit der Höhe \(t_0\).</div>
+  <ol class="steps">
+    <li><b>Schwimmen: Kräftegleichgewicht</b>\(F_G=F_A\quad\Rightarrow\quad m\,g=\rho_W\,V\,g\)
+      <p class="why">Der Ponton ruht, also ist die Summe der Kräfte null. Nach Archimedes ist \(F_A\) die Gewichtskraft des verdrängten Wassers. \(g\) kürzt sich.</p></li>
+    <li><b>Formale Lösung</b>\(V=l\,b\,t_0\quad\Rightarrow\quad m=\rho_W\,l\,b\,t_0\)
+      <p class="why">Verdrängt wird nur dort Wasser, wo der Kasten eingetaucht ist. Stolperstein: Mit der ganzen Höhe 1.20 m erhält man die Masse, bei der das Deck gerade überflutet würde.</p></li>
+    <li><b>Numerische Lösung</b>\(m=1.00\cdot 10^3\,\mathrm{\tfrac{kg}{m^3}}\cdot 8.0\,\mathrm{m}\cdot 3.0\,\mathrm{m}\cdot 0.35\,\mathrm{m}=8.4\cdot 10^3\,\mathrm{kg}\)
+      <p class="why">Verdrängtes Volumen: \(24\,\mathrm{m^2}\cdot 0.35\,\mathrm{m}=8.4\,\mathrm{m^3}\). Jeder Kubikmeter Wasser hat die Masse einer Tonne.</p></li>
+  </ol>
+  <div class="res">\(m=\rho_W\,l\,b\,t_0=8.4\cdot 10^3\,\mathrm{kg}=8.4\,\mathrm{t}\)</div>
+</section>
+
+<section class="slide sub" id="a1-b" data-t="1 b" data-tag="Aufgabe 1 b" data-p="1 P" data-h="Eintauchtiefe aus dem Druck" data-viz="p1b">
+  <div class="orig"><p class="ctx">Ponton auf dem See, \(\rho_W=1.00\cdot 10^3\,\mathrm{kg/m^3}\), \(g=10\,\mathrm{m/s^2}\)</p>
+    <p>b) Eine Sonde aussen am Boden des Pontons misst den Schweredruck des Wassers. Sobald ein Bagger auf dem Deck steht, zeigt sie 5.5 kPa an. Wie tief taucht der Ponton jetzt ein?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Schweredruck hängt nur von der Dichte, der Fallbeschleunigung und der Tiefe unter der Wasseroberfläche ab.</div>
+  <ol class="steps">
+    <li><b>Schweredruck nach der Tiefe auflösen</b>\(p=\rho_W\,g\,t\quad\Rightarrow\quad t=\dfrac{p}{\rho_W\,g}\)
+      <p class="why">Die Sonde sitzt am Boden des Pontons. Ihre Tiefe unter der Wasseroberfläche ist genau die Eintauchtiefe. Die Fläche des Bodens spielt keine Rolle.</p></li>
+    <li><b>Einsetzen</b>\(t=\dfrac{5.5\cdot 10^3\,\mathrm{Pa}}{1.00\cdot 10^3\,\mathrm{kg/m^3}\cdot 10\,\mathrm{m/s^2}}=0.55\,\mathrm{m}\)
+      <p class="why">Stolperstein: 5.5 kPa zuerst in Pascal umrechnen. Einheiten: \(\mathrm{\frac{N/m^2}{N/m^3}=m}\).</p></li>
+  </ol>
+  <div class="res">\(t=\dfrac{p}{\rho_W\,g}=0.55\,\mathrm{m}\)</div>
+  <div class="note">Daraus folgt sogar die Masse des Baggers: Der Ponton liegt 0.20 m tiefer als ohne Ladung und verdrängt \(24\,\mathrm{m^2}\cdot 0.20\,\mathrm{m}=4.8\,\mathrm{m^3}\) Wasser mehr. Der Bagger hat also eine Masse von 4.8 t.</div>
+</section>
+
+<section class="slide sub" id="a1-c" data-t="1 c" data-tag="Aufgabe 1 c" data-p="3 P" data-h="Betonblock heben" data-viz="p1c">
+  <div class="orig" style="font-size:19px"><p class="ctx">Ponton 8.0 m × 3.0 m, Eintauchtiefe leer 0.35 m; \(\rho_W=1.00\cdot 10^3\,\mathrm{kg/m^3}\), \(g=10\,\mathrm{m/s^2}\)</p>
+    <p>c) Der Bagger ist wieder an Land. Nun hebt der Kran einen Betonblock der Dichte \(\rho_B=2.4\cdot 10^3\,\mathrm{kg/m^3}\) vom Seegrund. Der Ponton darf nie tiefer als 0.60 m eintauchen. Welches Volumen darf der Block höchstens haben, wenn er ganz aus dem Wasser gehoben werden soll? Wie tief taucht der Ponton ein, solange dieser grösstmögliche Block noch vollständig unter Wasser am Seil hängt?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Jede zusätzliche Last drückt den Ponton so weit hinunter, bis das zusätzlich verdrängte Wasser gleich schwer ist wie die Last.</div>
+  <div class="tip"><b>Tipp 2:</b> In der Luft zieht am Seil die ganze Gewichtskraft des Blocks. Unter Wasser trägt das Wasser einen Teil davon: die Auftriebskraft auf den Block.</div>
+  <ol class="steps">
+    <li><b>Grösste zusätzliche Last</b>\(\Delta m=\rho_W\,l\,b\,\Delta t=1.00\cdot 10^3\,\mathrm{\tfrac{kg}{m^3}}\cdot 24\,\mathrm{m^2}\cdot(0.60-0.35)\,\mathrm{m}=6.0\cdot 10^3\,\mathrm{kg}\)
+      <p class="why">Es zählt nur die zusätzliche Eintauchtiefe. Das Wasser bis 0.35 m trägt schon den Ponton selbst.</p></li>
+    <li><b>Volumen des Blocks</b>\(V=\dfrac{\Delta m}{\rho_B}=\dfrac{6.0\cdot 10^3\,\mathrm{kg}}{2.4\cdot 10^3\,\mathrm{kg/m^3}}=2.5\,\mathrm{m^3}\)
+      <p class="why">Ausserhalb des Wassers hängt der Block mit seiner ganzen Gewichtskraft am Kran. Das ist der ungünstigste Fall.</p></li>
+    <li><b>Seilkraft unter Wasser</b>\(F_S=(\rho_B-\rho_W)\,V\,g=1.4\cdot 10^3\,\mathrm{\tfrac{kg}{m^3}}\cdot 2.5\,\mathrm{m^3}\cdot 10\,\mathrm{\tfrac{m}{s^2}}=3.5\cdot 10^4\,\mathrm{N}\)
+      <p class="why">Gewichtskraft 60 kN minus Auftriebskraft auf den Block 25 kN. Der Ponton «spürt» nur die Kraft im Seil, also eine Last wie von 3.5 t.</p></li>
+    <li><b>Eintauchtiefe mit dem Block unter Wasser</b>\(t=0.35\,\mathrm{m}+\dfrac{3.5\cdot 10^3\,\mathrm{kg}}{1.00\cdot 10^3\,\mathrm{kg/m^3}\cdot 24\,\mathrm{m^2}}\approx 0.35\,\mathrm{m}+0.146\,\mathrm{m}\approx 0.50\,\mathrm{m}\)
+      <p class="why">Probe: Ponton und Block zusammen haben 14.4 t. Sie verdrängen zusammen \(24\cdot 0.496+2.5\approx 14.4\,\mathrm{m^3}\) Wasser.</p></li>
+  </ol>
+  <div class="res">Höchstens \(V=2.5\,\mathrm{m^3}\) (Masse 6.0 t). Unter Wasser hängend: Eintauchtiefe \(t\approx 0.50\,\mathrm{m}\).</div>
+  <div class="note">Der Ponton sinkt also erst dann von 0.50 m auf 0.60 m, wenn der Block durch die Wasseroberfläche kommt.</div>
+</section>
+
+<!-- ===================== AUFGABE 2 ===================== -->
+<section class="slide full" id="a2" data-t="Aufgabe 2: ganze Aufgabe" data-g="Aufgabe 2 · Gummiball: Fall und Rückprall">
+  <div class="sh"><span class="tag">Aufgabe 2</span><span class="pts">7 Punkte</span><h2>Gummiball: Fall und Rückprall</h2></div>
+  <div class="body two"><div class="orig" style="font-size:19px">
+    <p>Ein Gummiball wird von einem Balkon losgelassen und fällt \(h_1=4.05\,\mathrm{m}\) tief auf den Vorplatz. Danach springt er bis auf \(h_2=2.45\,\mathrm{m}\) Höhe zurück. Der Luftwiderstand und die Dauer der Bodenberührung sind vernachlässigbar. Rechnen Sie mit \(g=10\,\mathrm{m/s^2}\).</p>
+    <p class="sub">a) <i>(1 P)</i> Wie viel Prozent der mechanischen Energie gehen beim ersten Aufprall verloren?</p>
+    <p class="sub">b) <i>(2 P)</i> Wie schnell ist der Ball unmittelbar vor und unmittelbar nach dem ersten Aufprall? Leiten Sie zuerst eine Formel her, die nur \(g\) und die Höhe enthält.</p>
+    <p class="sub">c) <i>(2 P)</i> Wie viel Zeit vergeht vom Loslassen, bis der Ball den Boden zum zweiten Mal berührt? Geben Sie die formale und die numerische Lösung an.</p>
+    <p class="sub">d) <i>(2 P)</i> Zeichnen Sie für diese Zeitspanne das \(t\)-\(v\)-Diagramm mit Zahlen an beiden Achsen (positive Richtung nach oben). Schraffieren Sie darin die Fläche, die der Rückprallhöhe entspricht, und prüfen Sie damit den Wert 2.45 m.</p>
+  </div>
+  <div class="R" data-auto="fig2"><p class="vcap">Skizze zur Aufgabe: Fallhöhe und Rückprallhöhe, gemessen von der Unterseite des Balls. Zur besseren Übersicht ist der Rückprall seitlich versetzt gezeichnet.</p></div></div>
+</section>
+
+<section class="slide sub" id="a2-a" data-t="2 a" data-tag="Aufgabe 2 a" data-p="1 P" data-h="Energieverlust aus den Höhen" data-fig="fig2" data-figcap="Skizze zur Aufgabe (Rückprall seitlich versetzt)." data-viz="p2a">
+  <div class="orig"><p class="ctx">Fallhöhe \(h_1=4.05\,\mathrm{m}\), Rückprallhöhe \(h_2=2.45\,\mathrm{m}\), kein Luftwiderstand</p>
+    <p>a) Wie viel Prozent der mechanischen Energie gehen beim ersten Aufprall verloren?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Vergleichen Sie die beiden Zustände, in denen der Ball stillsteht: beim Loslassen und im höchsten Punkt nach dem Rückprall. Welche Energie hat er dort?</div>
+  <ol class="steps">
+    <li><b>Anteil, der übrig bleibt</b>\(\dfrac{E_2}{E_1}=\dfrac{m\,g\,h_2}{m\,g\,h_1}=\dfrac{h_2}{h_1}=\dfrac{2.45\,\mathrm{m}}{4.05\,\mathrm{m}}\approx 0.605\)
+      <p class="why">In beiden Zuständen ist \(v=0\), die mechanische Energie ist also rein potentiell. Masse und \(g\) kürzen sich. In der Luft geht keine Energie verloren, der ganze Unterschied entsteht beim Aufprall.</p></li>
+    <li><b>Verlust</b>\(1-0.605=0.395\approx 40\,\%\)
+      <p class="why">Stolperstein: 60 % ist der Anteil, der bleibt. Gefragt ist der Verlust. Diese Energie erwärmt Ball und Boden, ein kleiner Teil wird Schall.</p></li>
+  </ol>
+  <div class="res">Verlust: \(1-\dfrac{h_2}{h_1}\approx 0.395\), also rund 40 %.</div>
+</section>
+
+<section class="slide sub" id="a2-b" data-t="2 b" data-tag="Aufgabe 2 b" data-p="2 P" data-h="Tempo vor und nach dem Aufprall" data-viz="p2b">
+  <div class="orig"><p class="ctx">Fallhöhe \(h_1=4.05\,\mathrm{m}\), Rückprallhöhe \(h_2=2.45\,\mathrm{m}\), \(g=10\,\mathrm{m/s^2}\), kein Luftwiderstand</p>
+    <p>b) Wie schnell ist der Ball unmittelbar vor und unmittelbar nach dem ersten Aufprall? Leiten Sie zuerst eine Formel her, die nur \(g\) und die Höhe enthält.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Beim Fallen wird potentielle Energie zu kinetischer Energie, beim Steigen ist es umgekehrt.</div>
+  <div class="tip"><b>Tipp 2:</b> Setzen Sie \(\frac12 mv^2=mgh\) an. Für den Moment nach dem Aufprall gehört die Rückprallhöhe in die Formel.</div>
+  <ol class="steps">
+    <li><b>Energieerhaltung in der Luft</b>\(\dfrac12\,m\,v^2=m\,g\,h\)
+      <p class="why">Zwischen dem ruhenden Ball in der Höhe \(h\) und dem Boden bleibt die mechanische Energie erhalten. Das gilt für den Fall und für den Aufstieg, aber nicht für den Aufprall dazwischen.</p></li>
+    <li><b>Formale Lösung</b>\(v=\sqrt{2\,g\,h}\)</li>
+    <li><b>Vor dem Aufprall</b>\(v_1=\sqrt{2\cdot 10\,\mathrm{m/s^2}\cdot 4.05\,\mathrm{m}}=\sqrt{81.0\,\mathrm{m^2/s^2}}=9.00\,\mathrm{m/s}\)</li>
+    <li><b>Nach dem Aufprall</b>\(v_2=\sqrt{2\cdot 10\,\mathrm{m/s^2}\cdot 2.45\,\mathrm{m}}=\sqrt{49.0\,\mathrm{m^2/s^2}}=7.00\,\mathrm{m/s}\)
+      <p class="why">Ein Ball, der 2.45 m hoch steigt, startet gleich schnell, wie er aus 2.45 m Höhe ankommen würde. Probe mit a): \((7.00/9.00)^2\approx 0.605\).</p></li>
+  </ol>
+  <div class="res">\(v=\sqrt{2gh}\): vorher \(v_1=9.00\,\mathrm{m/s}\) (abwärts), nachher \(v_2=7.00\,\mathrm{m/s}\) (aufwärts)</div>
+  <div class="note">Mit \(g=9.81\,\mathrm{m/s^2}\) ergeben sich 8.91 m/s und 6.93 m/s.</div>
+</section>
+
+<section class="slide sub" id="a2-c" data-t="2 c" data-tag="Aufgabe 2 c" data-p="2 P" data-h="Zeit bis zur zweiten Bodenberührung" data-viz="p2c">
+  <div class="orig"><p class="ctx">Fallhöhe \(h_1=4.05\,\mathrm{m}\), Rückprallhöhe \(h_2=2.45\,\mathrm{m}\), \(g=10\,\mathrm{m/s^2}\); Dauer der Bodenberührung vernachlässigt</p>
+    <p>c) Wie viel Zeit vergeht vom Loslassen, bis der Ball den Boden zum zweiten Mal berührt? Geben Sie die formale und die numerische Lösung an.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Teilen Sie die Bewegung in drei Abschnitte auf: fallen, steigen, fallen.</div>
+  <div class="tip"><b>Tipp 2:</b> Für den Fall aus der Ruhe gilt \(h=\frac12 g t^2\). Vergleichen Sie Steigzeit und Fallzeit bei gleicher Höhe.</div>
+  <ol class="steps">
+    <li><b>Fallzeit aus der Höhe</b>\(h=\dfrac12\,g\,t^2\quad\Rightarrow\quad t=\sqrt{\dfrac{2h}{g}}\)
+      <p class="why">Gleichmässig beschleunigte Bewegung mit Anfangsgeschwindigkeit null.</p></li>
+    <li><b>Formale Lösung</b>\(t_{tot}=\sqrt{\dfrac{2h_1}{g}}+2\,\sqrt{\dfrac{2h_2}{g}}\)
+      <p class="why">Der Aufstieg auf \(h_2\) ist die zeitliche Umkehrung des Falls aus \(h_2\). Beide dauern gleich lang, daher der Faktor 2.</p></li>
+    <li><b>Numerische Lösung</b>\(t_{tot}=\sqrt{\dfrac{2\cdot 4.05\,\mathrm{m}}{10\,\mathrm{m/s^2}}}+2\,\sqrt{\dfrac{2\cdot 2.45\,\mathrm{m}}{10\,\mathrm{m/s^2}}}=0.900\,\mathrm{s}+2\cdot 0.700\,\mathrm{s}=2.30\,\mathrm{s}\)
+      <p class="why">Stolperstein: Wer den Faktor 2 vergisst, erhält 1.60 s. Das ist der Zeitpunkt im höchsten Punkt, nicht am Boden.</p></li>
+  </ol>
+  <div class="res">\(t_{tot}=\sqrt{\dfrac{2h_1}{g}}+2\,\sqrt{\dfrac{2h_2}{g}}=2.30\,\mathrm{s}\)</div>
+  <div class="alt"><b>2. Weg, mit den Geschwindigkeiten aus b):</b> \(t=\dfrac{v}{g}\) für jeden Abschnitt: \(\dfrac{v_1+2v_2}{g}=\dfrac{(9.00+14.00)\,\mathrm{m/s}}{10\,\mathrm{m/s^2}}=2.30\,\mathrm{s}\)</div>
+</section>
+
+<section class="slide sub" id="a2-d" data-t="2 d" data-tag="Aufgabe 2 d" data-p="2 P" data-h="t-v-Diagramm mit Fläche" data-viz="p2d">
+  <div class="orig"><p class="ctx">Vom Loslassen bis zur zweiten Bodenberührung. Aus b) und c): 9.00 m/s und 7.00 m/s; Zeitpunkte 0.90 s, 1.60 s, 2.30 s</p>
+    <p>d) Zeichnen Sie für diese Zeitspanne das \(t\)-\(v\)-Diagramm mit Zahlen an beiden Achsen (positive Richtung nach oben). Schraffieren Sie darin die Fläche, die der Rückprallhöhe entspricht, und prüfen Sie damit den Wert 2.45 m.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Steigung im \(t\)-\(v\)-Diagramm ist die Beschleunigung. Welchen Wert hat sie, solange der Ball in der Luft ist?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Fläche zwischen Graph und \(t\)-Achse ist der zurückgelegte Weg. In welchem Zeitabschnitt steigt der Ball?</div>
+  <ol class="steps">
+    <li><b>Erster Fall</b>Strecke von \((0\,\mathrm{s}\mid 0)\) nach \((0.90\,\mathrm{s}\mid -9.0\,\mathrm{m/s})\)
+      <p class="why">Der Ball bewegt sich abwärts, also ist \(v\) negativ. Die Steigung ist \(-10\,\mathrm{m/s^2}\).</p></li>
+    <li><b>Aufprall</b>Senkrechter Sprung bei 0.90 s von \(-9.0\,\mathrm{m/s}\) auf \(+7.0\,\mathrm{m/s}\)
+      <p class="why">Die Richtung kehrt in vernachlässigbar kurzer Zeit um. Der Sprung endet nicht bei \(+9.0\,\mathrm{m/s}\), weil Energie verloren geht.</p></li>
+    <li><b>Aufstieg und zweiter Fall</b>Eine einzige Strecke von \((0.90\,\mathrm{s}\mid +7.0\,\mathrm{m/s})\) über \((1.60\,\mathrm{s}\mid 0)\) nach \((2.30\,\mathrm{s}\mid -7.0\,\mathrm{m/s})\)
+      <p class="why">Auch im höchsten Punkt ist die Beschleunigung \(-10\,\mathrm{m/s^2}\). Darum ist dort kein Knick, und die Strecke ist parallel zur ersten.</p></li>
+    <li><b>Fläche für die Rückprallhöhe</b>Dreieck über der \(t\)-Achse zwischen 0.90 s und 1.60 s: \(h_2=\dfrac12\cdot 0.70\,\mathrm{s}\cdot 7.0\,\mathrm{m/s}=2.45\,\mathrm{m}\;\checkmark\)
+      <p class="why">Fläche = Zeit mal mittlere Geschwindigkeit = Weg. Das Dreieck unter der Achse zwischen 1.60 s und 2.30 s ist gleich gross: Der Ball fällt dieselbe Strecke wieder hinunter.</p></li>
+  </ol>
+  <div class="res">Zwei parallele Strecken mit Steigung \(-10\,\mathrm{m/s^2}\), dazwischen ein Sprung von \(-9.0\) auf \(+7.0\,\mathrm{m/s}\). Fläche von 0.90 s bis 1.60 s: 2.45 m.</div>
+  <div class="note">Bewertung: 1 Punkt für das Diagramm mit richtigen Zahlen, 1 Punkt für die Fläche mit Rechnung.</div>
+</section>
+
+<!-- ===================== AUFGABE 3 ===================== -->
+<section class="slide full" id="a3" data-t="Aufgabe 3: ganze Aufgabe" data-g="Aufgabe 3 · Satellit und Luftkissenbahn">
+  <div class="sh"><span class="tag">Aufgabe 3</span><span class="pts">7 Punkte</span><h2>Satellit und Luftkissenbahn</h2></div>
+  <div class="body two"><div class="orig" style="font-size:19px">
+    <p class="sub">a) <i>(3 P)</i> Ein Navigationssatellit bewegt sich auf einer Kreisbahn und braucht 14.0 Stunden für einen Umlauf. Wie hoch über der Erdoberfläche fliegt er? Leiten Sie die Formel aus einem Kraftansatz her und berechnen Sie die Höhe.<br>Erde: Masse \(M=5.97\cdot 10^{24}\,\mathrm{kg}\), Radius \(R=6.37\cdot 10^6\,\mathrm{m}\); Gravitationskonstante \(G=6.67\cdot 10^{-11}\,\mathrm{N\,m^2/kg^2}\).</p>
+    <p class="sub">b) Im Labor stehen zwei Wagen auf einer waagrechten Luftkissenbahn. Ein Faden hält sie zusammen, dazwischen ist eine Feder mit vernachlässigbarer Masse eingeklemmt. Der Faden wird durchgebrannt, die Feder entspannt sich ganz und bleibt liegen. Danach gleitet Wagen A (Masse \(m_A=0.200\,\mathrm{kg}\)) in 1.50 s um \(s_A=0.90\,\mathrm{m}\) nach links, Wagen B in derselben Zeit um \(s_B=0.60\,\mathrm{m}\) nach rechts. Die Reibung ist vernachlässigbar.</p>
+    <p class="sub2">b1) <i>(2 P)</i> Bestimmen Sie die Masse von Wagen B, formal und numerisch.</p>
+    <p class="sub2">b2) <i>(2 P)</i> Zur Kontrolle: Die Wagen gleiten mit \(v_A=0.60\,\mathrm{m/s}\) und \(v_B=0.40\,\mathrm{m/s}\). Die Federkonstante beträgt \(D=75\,\mathrm{N/m}\). Um wie viele Zentimeter war die Feder zusammengedrückt?</p>
+  </div>
+  <div class="R" data-auto="fig3"><p class="vcap">Skizze zu b): oben vor dem Durchbrennen des Fadens, unten 1.50 s nachdem beide Wagen die Feder verlassen haben.</p></div></div>
+</section>
+
+<section class="slide sub" id="a3-a" data-t="3 a" data-tag="Aufgabe 3 a" data-p="3 P" data-h="Bahnhöhe eines Navigationssatelliten" data-viz="p3a">
+  <div class="orig"><p>a) Ein Navigationssatellit bewegt sich auf einer Kreisbahn und braucht 14.0 Stunden für einen Umlauf. Wie hoch über der Erdoberfläche fliegt er? Leiten Sie die Formel aus einem Kraftansatz her und berechnen Sie die Höhe.<br>Erde: Masse \(M=5.97\cdot 10^{24}\,\mathrm{kg}\), Radius \(R=6.37\cdot 10^6\,\mathrm{m}\); Gravitationskonstante \(G=6.67\cdot 10^{-11}\,\mathrm{N\,m^2/kg^2}\).</p></div>
+  <div class="tip"><b>Tipp 1:</b> Auf den Satelliten wirkt nur die Gravitationskraft. Sie muss genau die Zentripetalkraft liefern, die der Kreis verlangt.</div>
+  <div class="tip"><b>Tipp 2:</b> Lösen Sie zuerst nach dem Bahnradius \(r\) auf. Er wird vom Erdmittelpunkt aus gemessen, die Höhe von der Oberfläche aus.</div>
+  <ol class="steps">
+    <li><b>Kraftansatz</b>\(G\,\dfrac{m\,M}{r^2}=m\,\dfrac{4\pi^2}{T^2}\,r\)
+      <p class="why">Links die Gravitationskraft, rechts die Zentripetalkraft \(m\,\omega^2 r\) mit \(\omega=\frac{2\pi}{T}\). Die Satellitenmasse \(m\) kürzt sich.</p></li>
+    <li><b>Formale Lösung</b>\(r^3=\dfrac{G\,M\,T^2}{4\pi^2}\quad\Rightarrow\quad h=r-R=\sqrt[3]{\dfrac{G\,M\,T^2}{4\pi^2}}-R\)
+      <p class="why">Mit \(r^2\) und \(T^2\) multiplizieren, durch \(4\pi^2\) teilen. \(r^3\) ist proportional zu \(T^2\): das dritte Keplersche Gesetz.</p></li>
+    <li><b>Umlaufzeit in Sekunden</b>\(T=14.0\cdot 3600\,\mathrm{s}=5.04\cdot 10^4\,\mathrm{s}\)</li>
+    <li><b>Bahnradius</b>\(r=\sqrt[3]{\dfrac{6.67\cdot 10^{-11}\cdot 5.97\cdot 10^{24}\cdot(5.04\cdot 10^4)^2}{4\pi^2}}\,\mathrm{m}\approx 2.95\cdot 10^7\,\mathrm{m}\)
+      <p class="why">Unter der Wurzel steht rund \(2.56\cdot 10^{22}\,\mathrm{m^3}\). Taschenrechner ohne Taste für die dritte Wurzel: hoch \(\frac13\) rechnen, den Exponenten in Klammern setzen.</p></li>
+    <li><b>Höhe</b>\(h=2.948\cdot 10^7\,\mathrm{m}-0.637\cdot 10^7\,\mathrm{m}\approx 2.31\cdot 10^7\,\mathrm{m}\)
+      <p class="why">Stolperstein: \(r\) ist noch nicht die Höhe. Der Erdradius muss abgezogen werden.</p></li>
+  </ol>
+  <div class="res">\(h=\sqrt[3]{\dfrac{G\,M\,T^2}{4\pi^2}}-R\approx 2.31\cdot 10^7\,\mathrm{m}\), also gut 23 000 km über der Erdoberfläche.</div>
+</section>
+
+<section class="slide sub" id="a3-b1" data-t="3 b1" data-tag="Aufgabe 3 b1" data-p="2 P" data-h="Masse von Wagen B" data-fig="fig3" data-figcap="Skizze zu b): vor dem Durchbrennen des Fadens und 1.50 s nach dem Lösen von der Feder." data-viz="p3b1">
+  <div class="orig" style="font-size:18.5px"><p class="ctx">Zwei Wagen auf einer waagrechten Luftkissenbahn werden aus der Ruhe von einer Feder auseinandergestossen. Danach gleitet A (\(m_A=0.200\,\mathrm{kg}\)) in 1.50 s um \(s_A=0.90\,\mathrm{m}\) nach links, B in derselben Zeit um \(s_B=0.60\,\mathrm{m}\) nach rechts. Reibung und Masse der Feder sind vernachlässigbar.</p>
+    <p>b1) Bestimmen Sie die Masse von Wagen B, formal und numerisch.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Vor dem Durchbrennen ruht alles. Wie gross ist der Gesamtimpuls, und was wird später aus ihm?</div>
+  <div class="tip"><b>Tipp 2:</b> Die Geschwindigkeiten erhalten Sie aus Weg und Zeit. Weil die Zeit für beide Wagen gleich ist, kürzt sie sich am Schluss.</div>
+  <ol class="steps">
+    <li><b>Impulserhaltung</b>\(0=-m_A\,v_A+m_B\,v_B\quad\Rightarrow\quad m_A\,v_A=m_B\,v_B\)
+      <p class="why">Die Bahn ist reibungsfrei und waagrecht, von aussen wirkt keine Kraft in Bewegungsrichtung. Die Federkräfte sind innere Kräfte. \(v_A\) und \(v_B\) sind hier Beträge, A bewegt sich nach links.</p></li>
+    <li><b>Formale Lösung</b>\(m_B=m_A\,\dfrac{v_A}{v_B}=m_A\,\dfrac{s_A/t}{s_B/t}=m_A\,\dfrac{s_A}{s_B}\)
+      <p class="why">Ohne Reibung gleiten beide Wagen gleichförmig, also \(v=\frac{s}{t}\). Die gemeinsame Zeit fällt weg: Die Wege verhalten sich umgekehrt wie die Massen.</p></li>
+    <li><b>Numerische Lösung</b>\(m_B=0.200\,\mathrm{kg}\cdot\dfrac{0.90\,\mathrm{m}}{0.60\,\mathrm{m}}=0.30\,\mathrm{kg}\)
+      <p class="why">Plausibel: B ist langsamer, also schwerer. Mit \(v_A=0.60\,\mathrm{m/s}\) und \(v_B=0.40\,\mathrm{m/s}\) haben beide den Impulsbetrag \(0.12\,\mathrm{kg\,m/s}\).</p></li>
+  </ol>
+  <div class="res">\(m_B=m_A\,\dfrac{s_A}{s_B}=0.30\,\mathrm{kg}\)</div>
+</section>
+
+<section class="slide sub" id="a3-b2" data-t="3 b2" data-tag="Aufgabe 3 b2" data-p="2 P" data-h="Wie stark war die Feder zusammengedrückt?" data-viz="p3b2">
+  <div class="orig" style="font-size:18.5px"><p class="ctx">Zwei Wagen werden aus der Ruhe von einer Feder auseinandergestossen, Reibung vernachlässigbar. \(m_A=0.200\,\mathrm{kg}\); aus b1): \(m_B=0.30\,\mathrm{kg}\)</p>
+    <p>b2) Zur Kontrolle: Die Wagen gleiten mit \(v_A=0.60\,\mathrm{m/s}\) und \(v_B=0.40\,\mathrm{m/s}\). Die Federkonstante beträgt \(D=75\,\mathrm{N/m}\). Um wie viele Zentimeter war die Feder zusammengedrückt?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Alle Energie der Wagen stammt aus der Feder. Vergleichen Sie die Energie vorher und nachher.</div>
+  <div class="tip"><b>Tipp 2:</b> Die Spannenergie ist \(\frac12 D x^2\). Sie verteilt sich auf beide Wagen.</div>
+  <ol class="steps">
+    <li><b>Kinetische Energie beider Wagen</b>\(E=\dfrac12\cdot 0.200\,\mathrm{kg}\cdot(0.60\,\mathrm{\tfrac{m}{s}})^2+\dfrac12\cdot 0.30\,\mathrm{kg}\cdot(0.40\,\mathrm{\tfrac{m}{s}})^2=0.036\,\mathrm{J}+0.024\,\mathrm{J}=0.060\,\mathrm{J}\)
+      <p class="why">Beide Impulse sind gleich gross, die Energien aber nicht: Der leichtere Wagen bekommt den grösseren Teil. (Die Geschwindigkeiten folgen aus Weg durch Zeit: 0.90 m und 0.60 m in 1.50 s.)</p></li>
+    <li><b>Energieerhaltung</b>\(\dfrac12\,D\,x^2=E\quad\Rightarrow\quad x=\sqrt{\dfrac{2E}{D}}\)
+      <p class="why">Vorher steckt alles in der gespannten Feder, nachher alles in der Bewegung. Die Feder hat keine Masse und nimmt nichts mit.</p></li>
+    <li><b>Einsetzen</b>\(x=\sqrt{\dfrac{2\cdot 0.060\,\mathrm{J}}{75\,\mathrm{N/m}}}=\sqrt{1.6\cdot 10^{-3}\,\mathrm{m^2}}=0.040\,\mathrm{m}=4.0\,\mathrm{cm}\)
+      <p class="why">Einheit: \(\mathrm{\frac{J}{N/m}=\frac{N\,m}{N/m}=m^2}\). Stolperstein: Wer nur Wagen A berücksichtigt, erhält 3.1 cm.</p></li>
+  </ol>
+  <div class="res">\(x=\sqrt{\dfrac{m_A v_A^2+m_B v_B^2}{D}}=0.040\,\mathrm{m}=4.0\,\mathrm{cm}\)</div>
+</section>
+
+<!-- ===================== AUFGABE 4 ===================== -->
+<section class="slide full" id="a4" data-t="Aufgabe 4: ganze Aufgabe" data-g="Aufgabe 4 · Wasserkocher: Wärmelehre">
+  <div class="sh"><span class="tag">Aufgabe 4</span><span class="pts">7 Punkte</span><h2>Wasserkocher: Wärmelehre</h2></div>
+  <div class="body two"><div class="orig" style="font-size:19px">
+    <p>In einem Wasserkocher befinden sich 1.20 kg Wasser von 20.0 °C. Das Wasser siedet bei 100.0 °C.</p>
+    <p>Wasser: spezifische Wärmekapazität \(c_W=4.18\cdot 10^3\,\mathrm{J/(kg\,K)}\), spezifische Verdampfungswärme \(L_V=2.26\cdot 10^6\,\mathrm{J/kg}\).</p>
+    <p class="sub">a) <i>(1 P)</i> Wie viel Wärme muss das Wasser aufnehmen, bis es zu sieden beginnt?</p>
+    <p class="sub">b) <i>(1 P)</i> Die Abschaltautomatik ist defekt, der Kocher heizt weiter. Das siedende Wasser nimmt noch 565 kJ auf. Welche Wassermasse verdampft dadurch?</p>
+    <p class="sub">c) <i>(1 P)</i> Wie viel Wärme wäre insgesamt nötig, um die 1.20 kg Wasser von 20.0 °C vollständig in Dampf von 100.0 °C zu verwandeln?</p>
+  </div><div class="orig" style="font-size:19px">
+    <p>Auf dem Typenschild steht 2.0 kW. Das ist die elektrische Leistung, die der Kocher aufnimmt.</p>
+    <p class="sub">d) <i>(1 P)</i> Vom Einschalten bis zum Sieden vergehen 4.0 Minuten. Mit welchem Wirkungsgrad arbeitet der Kocher?</p>
+    <p class="sub">e) <i>(1 P)</i> Wie lange dauert es bei gleichem Wirkungsgrad, bis das siedende Wasser die 565 kJ aus Teilaufgabe b) aufgenommen hat?</p>
+    <p class="sub">f) <i>(1 P)</i> Jemand schlägt vor: «Lauwarmes Wasser könnte doch von selbst wieder heiss werden, indem es der kühleren Küchenluft Wärme entzieht. Es ginge ja keine Energie verloren.» Welcher Hauptsatz der Wärmelehre schliesst das aus? Begründen Sie.</p>
+    <p class="sub">g) <i>(1 P)</i> Die Heizplatte sitzt am Boden des Kochers. Wie wird die Wärme von dort hauptsächlich im ganzen Wasser verteilt? Nennen Sie die Art des Wärmetransports. Begründen Sie, warum eine Heizung knapp unter der Wasseroberfläche ungünstig wäre.</p>
+  </div></div>
+</section>
+
+<section class="slide sub" id="a4-a" data-t="4 a" data-tag="Aufgabe 4 a" data-p="1 P" data-h="Wasser bis zum Sieden erwärmen" data-viz="p4a">
+  <div class="orig"><p class="ctx">\(m=1.20\,\mathrm{kg}\) Wasser von 20.0 °C, Siedetemperatur 100.0 °C, \(c_W=4.18\cdot 10^3\,\mathrm{J/(kg\,K)}\)</p>
+    <p>a) Wie viel Wärme muss das Wasser aufnehmen, bis es zu sieden beginnt?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Bis zum Sieden ändert sich nur die Temperatur. Es zählen Masse, spezifische Wärmekapazität und Temperaturdifferenz.</div>
+  <ol class="steps">
+    <li><b>Formel</b>\(Q_1=m\,c_W\,\Delta\vartheta\quad\text{mit}\quad\Delta\vartheta=100.0\,\mathrm{°C}-20.0\,\mathrm{°C}=80.0\,\mathrm{K}\)
+      <p class="why">Eine Temperaturdifferenz hat in Grad Celsius und in Kelvin denselben Zahlenwert.</p></li>
+    <li><b>Einsetzen</b>\(Q_1=1.20\,\mathrm{kg}\cdot 4.18\cdot 10^3\,\mathrm{\tfrac{J}{kg\,K}}\cdot 80.0\,\mathrm{K}\approx 4.01\cdot 10^5\,\mathrm{J}\)
+      <p class="why">Pro Kelvin nimmt das Wasser rund 5.0 kJ auf. Stolperstein: Nicht die Endtemperatur 100 °C einsetzen, sondern die Differenz.</p></li>
+  </ol>
+  <div class="res">\(Q_1=m\,c_W\,\Delta\vartheta\approx 4.01\cdot 10^5\,\mathrm{J}=401\,\mathrm{kJ}\)</div>
+</section>
+
+<section class="slide sub" id="a4-b" data-t="4 b" data-tag="Aufgabe 4 b" data-p="1 P" data-h="Wie viel Wasser verdampft?" data-viz="p4b">
+  <div class="orig"><p class="ctx">1.20 kg siedendes Wasser, \(L_V=2.26\cdot 10^6\,\mathrm{J/kg}\)</p>
+    <p>b) Die Abschaltautomatik ist defekt, der Kocher heizt weiter. Das siedende Wasser nimmt noch 565 kJ auf. Welche Wassermasse verdampft dadurch?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Beim Sieden bleibt die Temperatur gleich. Die ganze Wärme dient dem Verdampfen. Was sagt die spezifische Verdampfungswärme aus?</div>
+  <ol class="steps">
+    <li><b>Formel auflösen</b>\(Q=m_D\,L_V\quad\Rightarrow\quad m_D=\dfrac{Q}{L_V}\)
+      <p class="why">\(L_V\) ist die Wärme, die ein Kilogramm siedendes Wasser zum Verdampfen braucht. Die Energie trennt die Teilchen voneinander, sie macht sie nicht schneller. Darum steigt die Temperatur nicht.</p></li>
+    <li><b>Einsetzen</b>\(m_D=\dfrac{5.65\cdot 10^5\,\mathrm{J}}{2.26\cdot 10^6\,\mathrm{J/kg}}=0.250\,\mathrm{kg}\)
+      <p class="why">Stolperstein: 565 kJ in Joule umrechnen, sonst ist das Resultat um den Faktor 1000 falsch.</p></li>
+  </ol>
+  <div class="res">\(m_D=\dfrac{Q}{L_V}=0.250\,\mathrm{kg}\). Im Kocher bleiben 0.95 kg.</div>
+</section>
+
+<section class="slide sub" id="a4-c" data-t="4 c" data-tag="Aufgabe 4 c" data-p="1 P" data-h="Alles verdampfen" data-viz="p4c">
+  <div class="orig"><p class="ctx">\(c_W=4.18\cdot 10^3\,\mathrm{J/(kg\,K)}\), \(L_V=2.26\cdot 10^6\,\mathrm{J/kg}\), Siedetemperatur 100.0 °C</p>
+    <p>c) Wie viel Wärme wäre insgesamt nötig, um die 1.20 kg Wasser von 20.0 °C vollständig in Dampf von 100.0 °C zu verwandeln?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Der Vorgang hat zwei Abschnitte: erwärmen bis zum Sieden, dann verdampfen.</div>
+  <ol class="steps">
+    <li><b>Verdampfen</b>\(Q_2=m\,L_V=1.20\,\mathrm{kg}\cdot 2.26\cdot 10^6\,\mathrm{J/kg}\approx 2.71\cdot 10^6\,\mathrm{J}\)
+      <p class="why">Jetzt zählt die ganze Wassermasse, nicht nur die 0.250 kg aus b).</p></li>
+    <li><b>Total</b>\(Q=Q_1+Q_2=0.401\cdot 10^6\,\mathrm{J}+2.712\cdot 10^6\,\mathrm{J}\approx 3.11\cdot 10^6\,\mathrm{J}\)
+      <p class="why">\(Q_1\) ist die Wärme bis zum Sieden: \(m\,c_W\cdot 80.0\,\mathrm{K}\approx 401\,\mathrm{kJ}\). Zum Addieren brauchen beide Werte dieselbe Zehnerpotenz.</p></li>
+  </ol>
+  <div class="res">\(Q\approx 3.11\cdot 10^6\,\mathrm{J}=3.11\,\mathrm{MJ}\)</div>
+  <div class="note">Das Verdampfen allein braucht \(\frac{2.712}{3.113}\approx 87\,\%\) der Wärme, fast siebenmal so viel wie das Erwärmen.</div>
+</section>
+
+<section class="slide sub" id="a4-d" data-t="4 d" data-tag="Aufgabe 4 d" data-p="1 P" data-h="Wirkungsgrad des Kochers" data-viz="p4d">
+  <div class="orig"><p class="ctx">Elektrische Leistung 2.0 kW; Wärme bis zum Sieden aus a): 401 kJ</p>
+    <p>d) Vom Einschalten bis zum Sieden vergehen 4.0 Minuten. Mit welchem Wirkungsgrad arbeitet der Kocher?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Vergleichen Sie die Wärme, die im Wasser ankommt, mit der elektrischen Energie, die der Kocher in dieser Zeit bezieht.</div>
+  <ol class="steps">
+    <li><b>Aufgewendete elektrische Energie</b>\(E_{el}=P\,t=2.0\cdot 10^3\,\mathrm{W}\cdot 240\,\mathrm{s}=4.8\cdot 10^5\,\mathrm{J}\)
+      <p class="why">1 Watt ist 1 Joule pro Sekunde. Deshalb gehören die 4.0 Minuten in Sekunden umgerechnet.</p></li>
+    <li><b>Wirkungsgrad</b>\(\eta=\dfrac{Q_1}{E_{el}}=\dfrac{401\,\mathrm{kJ}}{480\,\mathrm{kJ}}\approx 0.836\approx 0.84\)
+      <p class="why">Nutzen durch Aufwand. Die restlichen 79 kJ erwärmen das Gehäuse und die Umgebung.</p></li>
+  </ol>
+  <div class="res">\(\eta=\dfrac{Q_1}{P\,t}\approx 0.84=84\,\%\)</div>
+</section>
+
+<section class="slide sub" id="a4-e" data-t="4 e" data-tag="Aufgabe 4 e" data-p="1 P" data-h="Dauer des Verdampfens" data-viz="p4e">
+  <div class="orig"><p class="ctx">Elektrische Leistung 2.0 kW; Wirkungsgrad aus d): \(\eta\approx 0.836\)</p>
+    <p>e) Wie lange dauert es bei gleichem Wirkungsgrad, bis das siedende Wasser die 565 kJ aus Teilaufgabe b) aufgenommen hat?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Von den 2.0 kW kommt nur ein Teil im Wasser an. Wie gross ist diese Heizleistung?</div>
+  <ol class="steps">
+    <li><b>Heizleistung im Wasser</b>\(P_{nutz}=\eta\,P=0.836\cdot 2.0\,\mathrm{kW}\approx 1.67\,\mathrm{kW}\)
+      <p class="why">Pro Sekunde nimmt das Wasser rund 1.67 kJ auf, obwohl der Kocher 2.0 kJ bezieht.</p></li>
+    <li><b>Zeit</b>\(t=\dfrac{Q}{P_{nutz}}=\dfrac{565\,\mathrm{kJ}}{1.67\,\mathrm{kJ/s}}\approx 338\,\mathrm{s}\approx 5.6\,\mathrm{min}\)
+      <p class="why">Auf zwei Stellen: \(3.4\cdot 10^2\,\mathrm{s}\). Stolperstein: Ohne Wirkungsgrad erhält man 283 s, das ist zu kurz.</p></li>
+  </ol>
+  <div class="res">\(t=\dfrac{Q}{\eta\,P}\approx 3.4\cdot 10^2\,\mathrm{s}\), rund 5.6 Minuten</div>
+  <div class="alt"><b>2. Weg, mit Verhältnissen:</b> 401 kJ brauchen 4.0 min, also brauchen 565 kJ bei gleicher Heizleistung \(\dfrac{565}{401}\cdot 4.0\,\mathrm{min}\approx 5.6\,\mathrm{min}\).</div>
+</section>
+
+<section class="slide sub" id="a4-f" data-t="4 f" data-tag="Aufgabe 4 f" data-p="1 P" data-h="Welcher Hauptsatz verbietet das?" data-viz="p4f">
+  <div class="orig"><p>f) Jemand schlägt vor: «Lauwarmes Wasser könnte doch von selbst wieder heiss werden, indem es der kühleren Küchenluft Wärme entzieht. Es ginge ja keine Energie verloren.» Welcher Hauptsatz der Wärmelehre schliesst das aus? Begründen Sie.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Energiebilanz des Vorschlags stimmt tatsächlich. Achten Sie auf die Richtung, in die die Wärme fliessen müsste.</div>
+  <ol class="steps">
+    <li><b>Was der 1. Hauptsatz sagt</b>Er verlangt nur, dass die Energie erhalten bleibt. Das wäre hier erfüllt: Was die Luft abgibt, nimmt das Wasser auf.
+      <p class="why">Deshalb genügt der 1. Hauptsatz nicht, um den Vorschlag zu widerlegen. Das ist der Haken an der Aussage.</p></li>
+    <li><b>Hauptsatz</b>Der 2. Hauptsatz der Wärmelehre schliesst den Vorgang aus.</li>
+    <li><b>Begründung</b>Wärme fliesst von selbst immer vom wärmeren zum kälteren Körper, nie umgekehrt. Das Wasser ist wärmer als die Luft, also gibt es Wärme ab und kühlt sich ab.
+      <p class="why">Umgekehrt geht es nur mit zusätzlichem Aufwand: Eine Wärmepumpe befördert Wärme vom Kalten zum Warmen, braucht dafür aber Arbeit, zum Beispiel elektrische Energie. «Von selbst» geschieht es nicht.</p></li>
+  </ol>
+  <div class="res">2. Hauptsatz: Wärme geht von selbst nur vom wärmeren auf den kälteren Körper über. Das wärmere Wasser kann der kühleren Luft also nicht von selbst Wärme entziehen.</div>
+</section>
+
+<section class="slide sub" id="a4-g" data-t="4 g" data-tag="Aufgabe 4 g" data-p="1 P" data-h="Wärmetransport im Wasser" data-viz="p4g">
+  <div class="orig"><p>g) Die Heizplatte sitzt am Boden des Kochers. Wie wird die Wärme von dort hauptsächlich im ganzen Wasser verteilt? Nennen Sie die Art des Wärmetransports. Begründen Sie, warum eine Heizung knapp unter der Wasseroberfläche ungünstig wäre.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Wie ändert sich die Dichte des Wassers beim Erwärmen, und wohin bewegt sich das erwärmte Wasser?</div>
+  <ol class="steps">
+    <li><b>Art des Wärmetransports</b>Konvektion (Wärmeströmung).</li>
+    <li><b>Begründung</b>Am Boden erwärmtes Wasser dehnt sich aus, hat eine kleinere Dichte und steigt auf. Kälteres Wasser sinkt nach und wird ebenfalls erwärmt. Die Strömung nimmt die Wärme mit und verteilt sie.
+      <p class="why">Direkt an der Heizplatte geht die Wärme durch Wärmeleitung ins Wasser über. Für die Verteilung im ganzen Kocher wäre die Leitung viel zu langsam, denn Wasser leitet Wärme schlecht.</p></li>
+    <li><b>Heizung oben</b>Das erwärmte Wasser wäre schon oben und bliebe dort, weil es leichter ist als das kalte darunter. Es entstünde keine Strömung, das untere Wasser bliebe lange kalt.
+      <p class="why">Übrig bliebe fast nur die Wärmeleitung nach unten. Oben könnte das Wasser schon sieden, während es unten noch kühl ist.</p></li>
+  </ol>
+  <div class="res">Konvektion: Warmes Wasser steigt auf, kaltes sinkt nach. Bei einer Heizung oben bliebe das warme, leichtere Wasser oben, und die Strömung käme nicht in Gang.</div>
+</section>
+
+<!-- ===================== AUFGABE 5 ===================== -->
+<section class="slide full" id="a5" data-t="Aufgabe 5: ganze Aufgabe" data-g="Aufgabe 5 · Wasserwellen am Steg">
+  <div class="sh"><span class="tag">Aufgabe 5</span><span class="pts">4 Punkte</span><h2>Wasserwellen am Steg</h2></div>
+  <div class="body two"><div class="orig">
+    <p>Wellen eines Schiffes laufen einem langen Steg entlang nach rechts. Das Bild zeigt die Wasseroberfläche neben dem Steg im Augenblick \(t=0\). Rechts vom Wellenanfang ist das Wasser noch glatt. Von links folgen laufend weitere gleiche Wellen. 2.0 s später erreicht der Wellenanfang den Pfahl P bei \(x=10.2\,\mathrm{m}\). Vereinfachung: Die Welle ist sinusförmig und verändert ihre Form nicht.</p>
+    <p class="sub">a) <i>(1 P)</i> Lesen Sie Wellenlänge und Amplitude aus dem Bild ab.</p>
+    <p class="sub">b) <i>(1 P)</i> Wie schnell läuft die Welle?</p>
+    <p class="sub">c) <i>(1 P)</i> Neben dem Steg schwimmt ein Korken. Wie viele volle Schwingungen führt er pro Minute aus, wenn die Welle an ihm vorbeiläuft?</p>
+    <p class="sub">d) <i>(1 P)</i> Zeichnen Sie, wie sich die Auslenkung \(y\) der Wasseroberfläche am Pfahl P zwischen \(t=0\) und \(t=5.0\,\mathrm{s}\) verändert (\(t\)-\(y\)-Diagramm).</p>
+  </div>
+  <div class="R" data-auto="fig5"><p class="vcap">Bild zur Aufgabe: Wasseroberfläche neben dem Steg zur Zeit \(t=0\). Die Höhen sind stark vergrössert gezeichnet.</p></div></div>
+</section>
+
+<section class="slide sub" id="a5-a" data-t="5 a" data-tag="Aufgabe 5 a" data-p="1 P" data-h="Wellenlänge und Amplitude ablesen" data-fig="fig5" data-figcap="Wasseroberfläche neben dem Steg zur Zeit t = 0 (Höhen stark vergrössert)." data-viz="p5a">
+  <div class="orig"><p class="ctx">Das Bild zeigt die Wasseroberfläche neben dem Steg im Augenblick \(t=0\).</p>
+    <p>a) Lesen Sie Wellenlänge und Amplitude aus dem Bild ab.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Wellenlänge ist der Abstand zweier benachbarter Stellen im gleichen Schwingungszustand, zum Beispiel zweier Wellentäler.</div>
+  <ol class="steps">
+    <li><b>Wellenlänge</b>Benachbarte Wellentäler liegen bei \(x=0.9\,\mathrm{m}\) und \(x=4.5\,\mathrm{m}\): \(\lambda=4.5\,\mathrm{m}-0.9\,\mathrm{m}=3.6\,\mathrm{m}\)
+      <p class="why">Kontrolle mit den Nullstellen: Von 1.8 m bis 5.4 m liegen ein ganzer Berg und ein ganzes Tal. Stolperstein: Von einer Nullstelle zur nächsten sind es nur 1.8 m, eine halbe Wellenlänge.</p></li>
+    <li><b>Amplitude</b>Die grösste Auslenkung aus der Ruhelage ist \(\hat y=0.15\,\mathrm{m}\)
+      <p class="why">Gemessen wird vom glatten Wasserspiegel (\(y=0\)) aus, nicht vom Tal bis zum Berg.</p></li>
+  </ol>
+  <div class="res">\(\lambda=3.6\,\mathrm{m},\qquad\hat y=0.15\,\mathrm{m}\)</div>
+</section>
+
+<section class="slide sub" id="a5-b" data-t="5 b" data-tag="Aufgabe 5 b" data-p="1 P" data-h="Ausbreitungsgeschwindigkeit" data-fig="fig5" data-figcap="Wasseroberfläche neben dem Steg zur Zeit t = 0 (Höhen stark vergrössert)." data-viz="p5b">
+  <div class="orig"><p class="ctx">Bild zur Zeit \(t=0\). 2.0 s später erreicht der Wellenanfang den Pfahl P bei \(x=10.2\,\mathrm{m}\).</p>
+    <p>b) Wie schnell läuft die Welle?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Verfolgen Sie den Wellenanfang. Wo ist er zur Zeit \(t=0\), wo 2.0 s später?</div>
+  <ol class="steps">
+    <li><b>Weg des Wellenanfangs</b>\(\Delta x=10.2\,\mathrm{m}-5.4\,\mathrm{m}=4.8\,\mathrm{m}\)
+      <p class="why">Im Bild geht die Welle bei \(x=5.4\,\mathrm{m}\) in den glatten Wasserspiegel über. Stolperstein: Der Weg beginnt dort, nicht bei \(x=0\).</p></li>
+    <li><b>Geschwindigkeit</b>\(c=\dfrac{\Delta x}{\Delta t}=\dfrac{4.8\,\mathrm{m}}{2.0\,\mathrm{s}}=2.4\,\mathrm{m/s}\)
+      <p class="why">Die Welle läuft gleichförmig, also gilt Weg durch Zeit. Das Wasser selbst wandert nicht mit.</p></li>
+  </ol>
+  <div class="res">\(c=2.4\,\mathrm{m/s}\)</div>
+</section>
+
+<section class="slide sub" id="a5-c" data-t="5 c" data-tag="Aufgabe 5 c" data-p="1 P" data-h="Schwingungen pro Minute" data-viz="p5c">
+  <div class="orig"><p class="ctx">Aus a) und b): \(\lambda=3.6\,\mathrm{m}\), \(c=2.4\,\mathrm{m/s}\)</p>
+    <p>c) Neben dem Steg schwimmt ein Korken. Wie viele volle Schwingungen führt er pro Minute aus, wenn die Welle an ihm vorbeiläuft?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Während der Korken eine volle Schwingung macht, rückt die Welle um genau eine Wellenlänge vor.</div>
+  <ol class="steps">
+    <li><b>Schwingungsdauer</b>\(c=\dfrac{\lambda}{T}\quad\Rightarrow\quad T=\dfrac{\lambda}{c}=\dfrac{3.6\,\mathrm{m}}{2.4\,\mathrm{m/s}}=1.5\,\mathrm{s}\)
+      <p class="why">Ist die Welle um \(\lambda\) weitergelaufen, befindet sich beim Korken wieder derselbe Schwingungszustand.</p></li>
+    <li><b>Anzahl pro Minute</b>\(\dfrac{60\,\mathrm{s}}{1.5\,\mathrm{s}}=40\)
+      <p class="why">Die Frequenz ist \(f=\frac1T\approx 0.67\,\mathrm{Hz}\), also 0.67 Schwingungen pro Sekunde.</p></li>
+  </ol>
+  <div class="res">\(T=1.5\,\mathrm{s}\), also 40 volle Schwingungen pro Minute (\(f\approx 0.67\,\mathrm{Hz}\))</div>
+</section>
+
+<section class="slide sub" id="a5-d" data-t="5 d" data-tag="Aufgabe 5 d" data-p="1 P" data-h="Vom Bild der Welle zum t-y-Diagramm" data-fig="fig5" data-figcap="Wasseroberfläche neben dem Steg zur Zeit t = 0 (Höhen stark vergrössert)." data-viz="p5d">
+  <div class="orig"><p class="ctx">Der Wellenanfang erreicht P bei \(t=2.0\,\mathrm{s}\). Aus a) und c): \(\hat y=0.15\,\mathrm{m}\), \(T=1.5\,\mathrm{s}\)</p>
+    <p>d) Zeichnen Sie, wie sich die Auslenkung \(y\) der Wasseroberfläche am Pfahl P zwischen \(t=0\) und \(t=5.0\,\mathrm{s}\) verändert (\(t\)-\(y\)-Diagramm).</p></div>
+  <div class="tip"><b>Tipp 1:</b> Was geschieht am Pfahl, bevor die Welle ankommt? Was kommt zuerst an, ein Berg oder ein Tal?</div>
+  <ol class="steps">
+    <li><b>Vor der Ankunft</b>Von \(t=0\) bis \(t=2.0\,\mathrm{s}\) ist \(y=0\)
+      <p class="why">Der Wellenanfang ist noch unterwegs, beim Pfahl ist das Wasser glatt.</p></li>
+    <li><b>Beginn der Schwingung</b>Zuerst bewegt sich das Wasser nach unten: Tal bei \(t\approx 2.4\,\mathrm{s}\)
+      <p class="why">Die Welle läuft nach rechts. Direkt hinter dem Wellenanfang liegt im Bild ein Tal, und dieses erreicht den Pfahl zuerst. Es dauert \(\frac T4\approx 0.38\,\mathrm{s}\) bis zum tiefsten Punkt.</p></li>
+    <li><b>Zwei volle Schwingungen</b>Nullstellen bei 2.0 s, 2.75 s, 3.5 s, 4.25 s, 5.0 s; dazwischen abwechselnd Tal und Berg mit \(\hat y=0.15\,\mathrm{m}\)
+      <p class="why">Von 2.0 s bis 5.0 s vergehen 3.0 s, das sind genau zwei Schwingungsdauern. Stolperstein: Das Diagramm ist nicht das Bild der Welle. Es sieht wie gespiegelt aus, weil der vorderste Teil der Welle zuerst ankommt.</p></li>
+  </ol>
+  <div class="res">\(y=0\) bis 2.0 s, danach zwei volle Sinusschwingungen (Amplitude 0.15 m, \(T=1.5\,\mathrm{s}\)), beginnend mit einem Tal.</div>
+</section>
+
+<!-- ===================== AUFGABE 6 ===================== -->
+<section class="slide full" id="a6" data-t="Aufgabe 6: ganze Aufgabe" data-g="Aufgabe 6 · Heizwiderstände: Schaltungen">
+  <div class="sh"><span class="tag">Aufgabe 6</span><span class="pts">7 Punkte</span><h2>Heizwiderstände: Schaltungen</h2></div>
+  <div class="body two"><div class="orig" style="font-size:18.5px">
+    <p>Eine Vogeltränke wird im Winter elektrisch geheizt, damit das Wasser nicht gefriert. Das Schaltbild zeigt drei Heizwiderstände \(R_1=4.0\,\Omega\), \(R_2=36\,\Omega\) und \(R_3=18\,\Omega\) an einem Netzgerät mit \(U=24\,\mathrm{V}\). Mit dem Schalter S wird \(R_3\) zugeschaltet. Die Widerstandswerte hängen nicht von der Temperatur ab.</p>
+    <p><i>Schalter S offen (Sparbetrieb)</i></p>
+    <p class="sub">a) <i>(1 P)</i> Wie gross ist die Stromstärke im Netzgerät?</p>
+    <p class="sub">b) <i>(1 P)</i> Welche Heizleistung gibt \(R_2\) ab?</p>
+    <p><i>Schalter S geschlossen (Vollbetrieb)</i></p>
+    <p class="sub">c) <i>(1 P)</i> Berechnen Sie den Ersatzwiderstand der ganzen Schaltung.</p>
+    <p class="sub">d) <i>(1 P)</i> An \(R_2\) und \(R_3\) liegen jetzt je 18 V. Welche Stromstärken fliessen durch \(R_2\) und durch \(R_3\)?</p>
+    <p class="sub">e) <i>(1 P)</i> Welche Leistung bezieht die ganze Schaltung?</p>
+    <p class="sub">f) <i>(1 P)</i> Für ein kleineres Modell soll die Schaltung im Vollbetrieb nur 32 W beziehen. Die Spannung sowie \(R_2\) und \(R_3\) bleiben gleich. Welchen Wert muss \(R_1\) neu haben?</p>
+    <p class="sub">g) <i>(1 P)</i> In der ursprünglichen Schaltung gibt \(R_2\) weniger Wärme ab, sobald S geschlossen wird, obwohl das Netzgerät dann mehr Strom liefert. Erklären Sie das.</p>
+  </div>
+  <div class="R" data-auto="fig6"><p class="vcap">Schaltbild zur Aufgabe, gezeichnet mit offenem Schalter S.</p></div></div>
+</section>
+
+<section class="slide sub" id="a6-a" data-t="6 a" data-tag="Aufgabe 6 a" data-p="1 P" data-h="Strom bei offenem Schalter" data-fig="fig6" data-figcap="Schaltbild zur Aufgabe (S offen)." data-viz="p6a">
+  <div class="orig"><p class="ctx">\(U=24\,\mathrm{V}\), \(R_1=4.0\,\Omega\), \(R_2=36\,\Omega\), \(R_3=18\,\Omega\); Schalter S offen</p>
+    <p>a) Wie gross ist die Stromstärke im Netzgerät?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Durch \(R_3\) kann bei offenem Schalter kein Strom fliessen. Welche einfache Schaltung bleibt übrig?</div>
+  <ol class="steps">
+    <li><b>Schaltung vereinfachen</b>\(R_1\) und \(R_2\) liegen in Reihe: \(R=R_1+R_2=4.0\,\Omega+36\,\Omega=40\,\Omega\)
+      <p class="why">Der Zweig mit \(R_3\) ist unterbrochen. Er wirkt, als wäre er nicht vorhanden.</p></li>
+    <li><b>Ohmsches Gesetz</b>\(I=\dfrac{U}{R}=\dfrac{24\,\mathrm{V}}{40\,\Omega}=0.60\,\mathrm{A}\)
+      <p class="why">In einer Reihenschaltung ist die Stromstärke überall gleich, auch im Netzgerät.</p></li>
+  </ol>
+  <div class="res">\(I=\dfrac{U}{R_1+R_2}=0.60\,\mathrm{A}\)</div>
+</section>
+
+<section class="slide sub" id="a6-b" data-t="6 b" data-tag="Aufgabe 6 b" data-p="1 P" data-h="Heizleistung von R₂" data-fig="fig6" data-figcap="Schaltbild zur Aufgabe (S offen)." data-viz="p6b">
+  <div class="orig"><p class="ctx">\(U=24\,\mathrm{V}\), \(R_1=4.0\,\Omega\), \(R_2=36\,\Omega\); Schalter S offen; aus a): \(I=0.60\,\mathrm{A}\)</p>
+    <p>b) Welche Heizleistung gibt \(R_2\) ab?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die 24 V liegen nicht allein an \(R_2\). Die Stromstärke durch \(R_2\) kennen Sie aber genau.</div>
+  <ol class="steps">
+    <li><b>Formel mit der Stromstärke</b>\(P_2=U_2\,I=R_2\,I^2\)
+      <p class="why">Mit \(U_2=R_2 I\) wird aus \(P=UI\) die Form \(P=RI^2\). Sie braucht nur die Stromstärke, die in der Reihenschaltung überall gleich ist.</p></li>
+    <li><b>Einsetzen</b>\(P_2=36\,\Omega\cdot(0.60\,\mathrm{A})^2=12.96\,\mathrm{W}\approx 13\,\mathrm{W}\)
+      <p class="why">Stolperstein: \(\frac{U^2}{R_2}=16\,\mathrm{W}\) wäre nur richtig, wenn die ganzen 24 V an \(R_2\) lägen. Es sind aber \(36\,\Omega\cdot 0.60\,\mathrm{A}=21.6\,\mathrm{V}\).</p></li>
+  </ol>
+  <div class="res">\(P_2=R_2\,I^2\approx 13\,\mathrm{W}\)</div>
+</section>
+
+<section class="slide sub" id="a6-c" data-t="6 c" data-tag="Aufgabe 6 c" data-p="1 P" data-h="Ersatzwiderstand bei geschlossenem Schalter" data-fig="fig6zu" data-figcap="Schaltbild zur Aufgabe, jetzt mit geschlossenem Schalter S." data-viz="p6c">
+  <div class="orig"><p class="ctx">\(R_1=4.0\,\Omega\), \(R_2=36\,\Omega\), \(R_3=18\,\Omega\); Schalter S geschlossen</p>
+    <p>c) Berechnen Sie den Ersatzwiderstand der ganzen Schaltung.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Fassen Sie zuerst die beiden Widerstände zusammen, die parallel liegen. Danach bleibt eine Reihenschaltung.</div>
+  <ol class="steps">
+    <li><b>Parallelschaltung von R₂ und R₃</b>\(R_{23}=\dfrac{R_2\,R_3}{R_2+R_3}=\dfrac{36\cdot 18}{36+18}\,\Omega=12\,\Omega\)
+      <p class="why">Gleichwertig: \(\frac{1}{R_{23}}=\frac{1}{36\,\Omega}+\frac{1}{18\,\Omega}=\frac{3}{36\,\Omega}\). Der Ersatzwiderstand ist kleiner als jeder einzelne, weil der Strom zwei Wege hat.</p></li>
+    <li><b>Reihenschaltung mit R₁</b>\(R=R_1+R_{23}=4.0\,\Omega+12\,\Omega=16\,\Omega\)
+      <p class="why">Durch \(R_1\) fliesst der gesamte Strom, erst danach verzweigt er sich. Stolperstein: Alle drei Widerstände parallel zu rechnen wäre falsch.</p></li>
+  </ol>
+  <div class="res">\(R=R_1+\dfrac{R_2R_3}{R_2+R_3}=16\,\Omega\)</div>
+</section>
+
+<section class="slide sub" id="a6-d" data-t="6 d" data-tag="Aufgabe 6 d" data-p="1 P" data-h="Ströme in den beiden Zweigen" data-fig="fig6zu" data-figcap="Schaltbild zur Aufgabe, jetzt mit geschlossenem Schalter S." data-viz="p6d">
+  <div class="orig"><p class="ctx">\(U=24\,\mathrm{V}\), \(R_2=36\,\Omega\), \(R_3=18\,\Omega\); S geschlossen; aus c): \(R=16\,\Omega\)</p>
+    <p>d) An \(R_2\) und \(R_3\) liegen jetzt je 18 V. Welche Stromstärken fliessen durch \(R_2\) und durch \(R_3\)?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Betrachten Sie jeden Zweig für sich. Welche Spannung gehört zu ihm, welcher Widerstand?</div>
+  <ol class="steps">
+    <li><b>Ohmsches Gesetz in jedem Zweig</b>\(I_2=\dfrac{18\,\mathrm{V}}{36\,\Omega}=0.50\,\mathrm{A},\qquad I_3=\dfrac{18\,\mathrm{V}}{18\,\Omega}=1.0\,\mathrm{A}\)
+      <p class="why">Parallele Zweige haben dieselbe Spannung. Durch den halb so grossen Widerstand fliesst darum doppelt so viel Strom. Stolperstein: Hier die 24 V einzusetzen wäre falsch, denn ein Teil davon liegt an \(R_1\).</p></li>
+    <li><b>Probe mit dem Gesamtstrom</b>\(I=\dfrac{24\,\mathrm{V}}{16\,\Omega}=1.5\,\mathrm{A}=0.50\,\mathrm{A}+1.0\,\mathrm{A}\;\checkmark\)
+      <p class="why">Knotenregel: Der Gesamtstrom teilt sich auf die beiden Zweige auf. So lassen sich auch die 18 V nachrechnen: An \(R_1\) liegen \(4.0\,\Omega\cdot 1.5\,\mathrm{A}=6.0\,\mathrm{V}\), es bleiben \(24\,\mathrm{V}-6.0\,\mathrm{V}\).</p></li>
+  </ol>
+  <div class="res">\(I_2=0.50\,\mathrm{A},\qquad I_3=1.0\,\mathrm{A}\)</div>
+</section>
+
+<section class="slide sub" id="a6-e" data-t="6 e" data-tag="Aufgabe 6 e" data-p="1 P" data-h="Gesamtleistung im Vollbetrieb" data-fig="fig6zu" data-figcap="Schaltbild zur Aufgabe, jetzt mit geschlossenem Schalter S." data-viz="p6e">
+  <div class="orig"><p class="ctx">\(U=24\,\mathrm{V}\); Schalter S geschlossen; aus c): Ersatzwiderstand \(R=16\,\Omega\)</p>
+    <p>e) Welche Leistung bezieht die ganze Schaltung?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Für das Netzgerät verhält sich die Schaltung wie ein einziger Widerstand von der Grösse des Ersatzwiderstands.</div>
+  <ol class="steps">
+    <li><b>Leistung am Ersatzwiderstand</b>\(P=\dfrac{U^2}{R}=\dfrac{(24\,\mathrm{V})^2}{16\,\Omega}=36\,\mathrm{W}\)
+      <p class="why">Hier darf die ganze Spannung eingesetzt werden, denn die 24 V liegen an der ganzen Schaltung. Gleichwertig: \(P=U\,I=24\,\mathrm{V}\cdot 1.5\,\mathrm{A}\).</p></li>
+    <li><b>Probe mit den Einzelleistungen</b>\(4.0\cdot 1.5^2+36\cdot 0.50^2+18\cdot 1.0^2=9.0+9.0+18=36\) (in Watt)
+      <p class="why">\(P=RI^2\) für jeden Widerstand. Energieerhaltung: Was das Netzgerät liefert, geben die drei Widerstände als Wärme ab.</p></li>
+  </ol>
+  <div class="res">\(P=\dfrac{U^2}{R}=36\,\mathrm{W}\)</div>
+</section>
+
+<section class="slide sub" id="a6-f" data-t="6 f" data-tag="Aufgabe 6 f" data-p="1 P" data-h="R₁ für eine vorgegebene Leistung" data-fig="fig6zu" data-figcap="Schaltbild zur Aufgabe, jetzt mit geschlossenem Schalter S." data-viz="p6f">
+  <div class="orig"><p class="ctx">\(U=24\,\mathrm{V}\); \(R_2=36\,\Omega\) und \(R_3=18\,\Omega\) parallel, zusammen \(R_{23}=12\,\Omega\); davor in Reihe \(R_1\)</p>
+    <p>f) Für ein kleineres Modell soll die Schaltung im Vollbetrieb nur 32 W beziehen. Die Spannung sowie \(R_2\) und \(R_3\) bleiben gleich. Welchen Wert muss \(R_1\) neu haben?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Rechnen Sie rückwärts: Welcher Ersatzwiderstand bezieht an 24 V genau 32 W?</div>
+  <ol class="steps">
+    <li><b>Nötiger Ersatzwiderstand</b>\(P=\dfrac{U^2}{R}\quad\Rightarrow\quad R=\dfrac{U^2}{P}=\dfrac{(24\,\mathrm{V})^2}{32\,\mathrm{W}}=18\,\Omega\)
+      <p class="why">Weniger Leistung bei gleicher Spannung heisst grösserer Widerstand. Die 18 Ω liegen über den bisherigen 16 Ω, das passt.</p></li>
+    <li><b>Neuer Wert von R₁</b>\(R_1=R-R_{23}=18\,\Omega-12\,\Omega=6.0\,\Omega\)
+      <p class="why">\(R_1\) liegt in Reihe zur Parallelschaltung, also darf man einfach subtrahieren.</p></li>
+  </ol>
+  <div class="res">\(R_1=\dfrac{U^2}{P}-R_{23}=6.0\,\Omega\)</div>
+</section>
+
+<section class="slide sub" id="a6-g" data-t="6 g" data-tag="Aufgabe 6 g" data-p="1 P" data-h="Warum heizt R₂ weniger?" data-viz="p6g">
+  <div class="orig"><p class="ctx">\(U=24\,\mathrm{V}\), \(R_1=4.0\,\Omega\), \(R_2=36\,\Omega\), \(R_3=18\,\Omega\)</p>
+    <p>g) In der ursprünglichen Schaltung gibt \(R_2\) weniger Wärme ab, sobald S geschlossen wird, obwohl das Netzgerät dann mehr Strom liefert. Erklären Sie das.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Der ganze Strom fliesst durch \(R_1\). Was geschieht dort mit der Spannung, wenn der Strom grösser wird? Was bleibt für \(R_2\)?</div>
+  <ol class="steps">
+    <li><b>Gesamtstrom wächst</b>Mit \(R_3\) hat der Strom einen zusätzlichen Weg. Der Ersatzwiderstand sinkt von 40 Ω auf 16 Ω, der Strom steigt von 0.60 A auf 1.5 A.</li>
+    <li><b>Mehr Spannung an R₁</b>\(U_1=R_1\,I\) steigt von \(2.4\,\mathrm{V}\) auf \(6.0\,\mathrm{V}\)
+      <p class="why">Durch \(R_1\) fliesst immer der gesamte Strom. Sein Anteil an den 24 V wächst deshalb mit.</p></li>
+    <li><b>Weniger Spannung an R₂</b>Für \(R_2\) bleiben statt \(21.6\,\mathrm{V}\) nur noch \(18\,\mathrm{V}\). Seine Leistung \(\dfrac{U_2^2}{R_2}\) sinkt von rund 13 W auf 9.0 W.
+      <p class="why">Der zusätzliche Strom fliesst durch \(R_3\), nicht durch \(R_2\). Durch \(R_2\) fliessen sogar nur noch 0.50 A statt 0.60 A.</p></li>
+  </ol>
+  <div class="res">Der grössere Gesamtstrom vergrössert die Spannung an \(R_1\). Für \(R_2\) bleibt weniger Spannung (18 V statt 21.6 V), also fliesst dort weniger Strom, und die Leistung sinkt von 13 W auf 9.0 W.</div>
+  <div class="note">Ohne \(R_1\) läge \(R_2\) direkt an 24 V, und das Zuschalten von \(R_3\) hätte keinen Einfluss auf \(R_2\).</div>
+</section>
+
+<!-- ===================== AUFGABE 7 ===================== -->
+<section class="slide full" id="a7" data-t="Aufgabe 7: ganze Aufgabe" data-g="Aufgabe 7 · Elektrostatik im rechten Winkel">
+  <div class="sh"><span class="tag">Aufgabe 7</span><span class="pts">7 Punkte</span><h2>Elektrostatik im rechten Winkel</h2></div>
+  <div class="body two"><div class="orig" style="font-size:19px">
+    <p>Drei kleine geladene Kugeln werden so festgehalten, dass sie ein rechtwinkliges Dreieck bilden. Sie dürfen als Punktladungen behandelt werden. Beim rechten Winkel sitzt die Kugel C mit der Ladung \(q=+5.0\cdot 10^{-8}\,\mathrm{C}\). Links von ihr, im Abstand \(r_A=0.30\,\mathrm{m}\), befindet sich Kugel A mit \(Q_A=+1.2\cdot 10^{-8}\,\mathrm{C}\). Senkrecht über C befindet sich Kugel B mit \(Q_B=-3.6\cdot 10^{-8}\,\mathrm{C}\). Verwenden Sie die Coulomb-Konstante \(k=9.0\cdot 10^9\,\mathrm{N\,m^2/C^2}\).</p>
+    <p class="sub">a) <i>(2 P)</i> Welche Kraft \(F_A\) übt A auf C aus? Geben Sie den Betrag formal und numerisch sowie die Richtung an.</p>
+    <p class="sub">b) <i>(2 P)</i> Die Kugel B zieht C mit der Kraft \(F_B=8.0\cdot 10^{-5}\,\mathrm{N}\) an. Wie weit ist B von C entfernt? Lösen Sie formal und numerisch.</p>
+    <p class="sub">c) <i>(2 P)</i> Bestimmen Sie den Betrag der gesamten elektrischen Kraft auf C und den Winkel, den sie mit der Waagrechten bildet.</p>
+    <p class="sub">d) <i>(1 P)</i> Nun geht es um eine andere Anordnung: Zwei gleich grosse positive Ladungen liegen nebeneinander. Skizzieren Sie ihr Feldlinienbild mit Richtungspfeilen. In welchem Punkt zwischen den Ladungen ist die Feldstärke null?</p>
+  </div>
+  <div class="R" data-auto="fig7"><p class="vcap">Skizze zu a) bis c): Lage der drei Kugeln. Der Abstand von B zu C ist gesucht.</p></div></div>
+</section>
+
+<section class="slide sub" id="a7-a" data-t="7 a" data-tag="Aufgabe 7 a" data-p="2 P" data-h="Kraft von A auf C" data-fig="fig7" data-figcap="Skizze zur Aufgabe: Lage der drei Kugeln." data-viz="p7a">
+  <div class="orig"><p class="ctx">\(Q_A=+1.2\cdot 10^{-8}\,\mathrm{C}\), \(q=+5.0\cdot 10^{-8}\,\mathrm{C}\), \(r_A=0.30\,\mathrm{m}\) (A links von C), \(k=9.0\cdot 10^9\,\mathrm{N\,m^2/C^2}\)</p>
+    <p>a) Welche Kraft \(F_A\) übt A auf C aus? Geben Sie den Betrag formal und numerisch sowie die Richtung an.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Die Kraft zwischen zwei Punktladungen beschreibt das Gesetz von Coulomb. Kugel B hat darauf keinen Einfluss.</div>
+  <div class="tip"><b>Tipp 2:</b> Im Gesetz steht der Abstand im Quadrat. Die Richtung folgt aus den Vorzeichen der beiden Ladungen.</div>
+  <ol class="steps">
+    <li><b>Formale Lösung</b>\(F_A=k\,\dfrac{Q_A\,q}{r_A^2}\)
+      <p class="why">Coulomb-Gesetz mit \(k=\frac{1}{4\pi\varepsilon_0}\). Jede Ladung wirkt unabhängig von den andern auf C.</p></li>
+    <li><b>Numerische Lösung</b>\(F_A=9.0\cdot 10^9\,\mathrm{\tfrac{N\,m^2}{C^2}}\cdot\dfrac{1.2\cdot 10^{-8}\,\mathrm{C}\cdot 5.0\cdot 10^{-8}\,\mathrm{C}}{(0.30\,\mathrm{m})^2}=6.0\cdot 10^{-5}\,\mathrm{N}\)
+      <p class="why">Zähler: \(5.4\cdot 10^{-6}\), Nenner: \(0.090\). Stolperstein: das Quadrat beim Abstand nicht vergessen.</p></li>
+    <li><b>Richtung</b>Beide Ladungen sind positiv, sie stossen sich ab. A liegt links, also zeigt \(F_A\) nach rechts.</li>
+  </ol>
+  <div class="res">\(F_A=k\,\dfrac{Q_A\,q}{r_A^2}=6.0\cdot 10^{-5}\,\mathrm{N}\), waagrecht nach rechts (von A weg)</div>
+</section>
+
+<section class="slide sub" id="a7-b" data-t="7 b" data-tag="Aufgabe 7 b" data-p="2 P" data-h="Abstand aus der Kraft" data-fig="fig7" data-figcap="Skizze zur Aufgabe: Lage der drei Kugeln." data-viz="p7b">
+  <div class="orig"><p class="ctx">\(Q_B=-3.6\cdot 10^{-8}\,\mathrm{C}\) (senkrecht über C), \(q=+5.0\cdot 10^{-8}\,\mathrm{C}\), \(k=9.0\cdot 10^9\,\mathrm{N\,m^2/C^2}\)</p>
+    <p>b) Die Kugel B zieht C mit der Kraft \(F_B=8.0\cdot 10^{-5}\,\mathrm{N}\) an. Wie weit ist B von C entfernt? Lösen Sie formal und numerisch.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Es ist dasselbe Gesetz wie in a), aber jetzt ist die Kraft bekannt und der Abstand gesucht.</div>
+  <div class="tip"><b>Tipp 2:</b> Für den Betrag der Kraft zählen die Beträge der Ladungen. Das Minuszeichen steckt schon im Wort «anziehen».</div>
+  <ol class="steps">
+    <li><b>Coulomb-Gesetz nach dem Abstand auflösen</b>\(F_B=k\,\dfrac{|Q_B|\,q}{r_B^2}\quad\Rightarrow\quad r_B=\sqrt{\dfrac{k\,|Q_B|\,q}{F_B}}\)
+      <p class="why">Mit \(r_B^2\) multiplizieren, durch \(F_B\) teilen, Wurzel ziehen. Ohne die Betragsstriche stünde unter der Wurzel eine negative Zahl.</p></li>
+    <li><b>Einsetzen</b>\(r_B=\sqrt{\dfrac{9.0\cdot 10^9\cdot 3.6\cdot 10^{-8}\cdot 5.0\cdot 10^{-8}}{8.0\cdot 10^{-5}}}\,\mathrm{m}=\sqrt{0.2025}\,\mathrm{m}=0.45\,\mathrm{m}\)
+      <p class="why">Zähler: \(1.62\cdot 10^{-5}\). Einheit unter der Wurzel: \(\mathrm{\frac{N\,m^2}{C^2}\cdot C^2:N=m^2}\).</p></li>
+    <li><b>Plausibilität</b>Bei \(0.30\,\mathrm{m}\) wäre die Kraft \(3F_A=1.8\cdot 10^{-4}\,\mathrm{N}\). Gemessen ist weniger, also ist B weiter entfernt.
+      <p class="why">\(|Q_B|\) ist dreimal so gross wie \(Q_A\). Beim 1.5-fachen Abstand sinkt die Kraft auf \(\frac{1}{1.5^2}=\frac{1}{2.25}\), und \(18:2.25=8.0\).</p></li>
+  </ol>
+  <div class="res">\(r_B=\sqrt{\dfrac{k\,|Q_B|\,q}{F_B}}=0.45\,\mathrm{m}\)</div>
+</section>
+
+<section class="slide sub" id="a7-c" data-t="7 c" data-tag="Aufgabe 7 c" data-p="2 P" data-h="Gesamtkraft auf C" data-fig="fig7" data-figcap="Skizze zur Aufgabe: Lage der drei Kugeln." data-viz="p7c">
+  <div class="orig"><p class="ctx">Aus a): \(F_A=6.0\cdot 10^{-5}\,\mathrm{N}\) nach rechts; aus b): \(F_B=8.0\cdot 10^{-5}\,\mathrm{N}\), C wird von B angezogen, B liegt senkrecht über C</p>
+    <p>c) Bestimmen Sie den Betrag der gesamten elektrischen Kraft auf C und den Winkel, den sie mit der Waagrechten bildet.</p></div>
+  <div class="tip"><b>Tipp 1:</b> Kräfte sind Vektoren. Zeichnen Sie beide Pfeile von C aus und ergänzen Sie sie zum Kräfteparallelogramm.</div>
+  <div class="tip"><b>Tipp 2:</b> Die beiden Kräfte stehen senkrecht aufeinander. Das Parallelogramm ist ein Rechteck, also helfen Pythagoras und der Tangens.</div>
+  <ol class="steps">
+    <li><b>Richtungen</b>\(F_A\) zeigt nach rechts (Abstossung), \(F_B\) zeigt nach oben (Anziehung zu B)</li>
+    <li><b>Betrag mit Pythagoras</b>\(F=\sqrt{F_A^2+F_B^2}=\sqrt{6.0^2+8.0^2}\cdot 10^{-5}\,\mathrm{N}=1.0\cdot 10^{-4}\,\mathrm{N}\)
+      <p class="why">Stolperstein: \(6.0+8.0=14\) wäre nur richtig, wenn beide Kräfte in dieselbe Richtung zeigten.</p></li>
+    <li><b>Winkel</b>\(\tan\alpha=\dfrac{F_B}{F_A}=\dfrac{8.0}{6.0}\quad\Rightarrow\quad\alpha\approx 53^\circ\)
+      <p class="why">Der Winkel liegt bei C zwischen der Waagrechten (\(F_A\), Ankathete) und der Gesamtkraft. Die Gegenkathete ist \(F_B\). Taschenrechner auf Grad stellen.</p></li>
+  </ol>
+  <div class="res">\(F=1.0\cdot 10^{-4}\,\mathrm{N}\), schräg nach rechts oben, \(\alpha\approx 53^\circ\) gegen die Waagrechte</div>
+  <div class="note">Auf C wirken auch die Gewichtskraft und die Kraft der Halterung. Gefragt ist nur der elektrische Anteil. Er zeigt nicht genau zur Kugel B, weil die Abstossung durch A nach rechts wirkt.</div>
+</section>
+
+<section class="slide sub" id="a7-d" data-t="7 d" data-tag="Aufgabe 7 d" data-p="1 P" data-h="Feld zweier gleicher positiver Ladungen" data-viz="p7d">
+  <div class="orig"><p>d) Nun geht es um eine andere Anordnung: Zwei gleich grosse positive Ladungen liegen nebeneinander. Skizzieren Sie ihr Feldlinienbild mit Richtungspfeilen. In welchem Punkt zwischen den Ladungen ist die Feldstärke null?</p></div>
+  <div class="tip"><b>Tipp 1:</b> Feldlinien zeigen in die Richtung der Kraft auf eine positive Probeladung. Wohin würde eine solche Ladung genau in der Mitte gedrückt?</div>
+  <ol class="steps">
+    <li><b>Richtung</b>Alle Feldlinien beginnen auf den positiven Ladungen und zeigen von ihnen weg.
+      <p class="why">Eine positive Probeladung wird von beiden Ladungen abgestossen. Eine negative Ladung, auf der die Linien enden könnten, gibt es in der Nähe nicht.</p></li>
+    <li><b>Form</b>Zwischen den Ladungen biegen die Linien nach oben und unten ab. Das Bild ist symmetrisch, keine Linie überquert die Mittelsenkrechte.
+      <p class="why">Feldlinien schneiden sich nie, denn in jedem Punkt hat das Feld nur eine Richtung. Nahe bei jeder Ladung ist das Bild fast radial.</p></li>
+    <li><b>Feldfreier Punkt</b>In der Mitte der Verbindungsstrecke heben sich die beiden Feldstärken auf.
+      <p class="why">Dort sind die Abstände gleich, also auch die Beträge, und die Richtungen sind entgegengesetzt. Bei ungleichen Ladungen läge der Punkt näher bei der kleineren.</p></li>
+  </ol>
+  <div class="res">Feldlinien führen von beiden Ladungen weg und weichen einander aus. Die Feldstärke ist im Mittelpunkt der Verbindungsstrecke null. Fertiges Bild: Visualisierung.</div>
+</section>
+
+<section class="slide full" id="resultate" data-t="Alle Resultate" data-g="Schluss">
+  <div class="sh"><h2>Alle Resultate auf einen Blick</h2></div>
+  <div class="body two">
+    <table class="rt">
+      <tr><th>Aufgabe</th><th>Resultat (mit \(g=10\,\mathrm{m/s^2}\))</th><th>P</th></tr>
+      <tr><td>1 a</td><td>\(m=\rho_W\,l\,b\,t_0=8.4\cdot 10^3\,\mathrm{kg}\)</td><td>2</td></tr>
+      <tr><td>1 b</td><td>\(t=0.55\,\mathrm{m}\)</td><td>1</td></tr>
+      <tr><td>1 c</td><td>\(V=2.5\,\mathrm{m^3}\); \(t\approx 0.50\,\mathrm{m}\)</td><td>3</td></tr>
+      <tr><td>2 a</td><td>rund 40 % (39.5 %)</td><td>1</td></tr>
+      <tr><td>2 b</td><td>\(v=\sqrt{2gh}\): \(9.00\,\mathrm{m/s}\) und \(7.00\,\mathrm{m/s}\)</td><td>2</td></tr>
+      <tr><td>2 c</td><td>\(\sqrt{2h_1/g}+2\sqrt{2h_2/g}=2.30\,\mathrm{s}\)</td><td>2</td></tr>
+      <tr><td>2 d</td><td>Diagramm mit Sprung von \(-9.0\) auf \(+7.0\,\mathrm{m/s}\); Fläche 2.45 m</td><td>2</td></tr>
+      <tr><td>3 a</td><td>\(h=\sqrt[3]{GMT^2/(4\pi^2)}-R\approx 2.31\cdot 10^7\,\mathrm{m}\)</td><td>3</td></tr>
+      <tr><td>3 b1</td><td>\(m_B=m_A\,s_A/s_B=0.30\,\mathrm{kg}\)</td><td>2</td></tr>
+      <tr><td>3 b2</td><td>\(x=4.0\,\mathrm{cm}\)</td><td>2</td></tr>
+      <tr><td>4 a</td><td>\(Q_1\approx 401\,\mathrm{kJ}\)</td><td>1</td></tr>
+      <tr><td>4 b</td><td>\(m_D=0.250\,\mathrm{kg}\)</td><td>1</td></tr>
+      <tr><td>4 c</td><td>\(Q\approx 3.11\,\mathrm{MJ}\)</td><td>1</td></tr>
+      <tr><td>4 d</td><td>\(\eta\approx 0.84\)</td><td>1</td></tr>
+      <tr><td>4 e</td><td>\(t\approx 3.4\cdot 10^2\,\mathrm{s}\approx 5.6\,\mathrm{min}\)</td><td>1</td></tr>
+      <tr><td>4 f</td><td>2. Hauptsatz: Wärme fliesst von selbst nur von warm nach kalt</td><td>1</td></tr>
+    </table>
+    <table class="rt">
+      <tr><th>Aufgabe</th><th>Resultat</th><th>P</th></tr>
+      <tr><td>4 g</td><td>Konvektion; oben geheizt entsteht keine Strömung</td><td>1</td></tr>
+      <tr><td>5 a</td><td>\(\lambda=3.6\,\mathrm{m}\), \(\hat y=0.15\,\mathrm{m}\)</td><td>1</td></tr>
+      <tr><td>5 b</td><td>\(c=2.4\,\mathrm{m/s}\)</td><td>1</td></tr>
+      <tr><td>5 c</td><td>40 pro Minute (\(T=1.5\,\mathrm{s}\))</td><td>1</td></tr>
+      <tr><td>5 d</td><td>\(y=0\) bis 2.0 s, dann Tal, Berg, Tal, Berg bis 5.0 s</td><td>1</td></tr>
+      <tr><td>6 a</td><td>\(I=0.60\,\mathrm{A}\)</td><td>1</td></tr>
+      <tr><td>6 b</td><td>\(P_2\approx 13\,\mathrm{W}\)</td><td>1</td></tr>
+      <tr><td>6 c</td><td>\(R=16\,\Omega\)</td><td>1</td></tr>
+      <tr><td>6 d</td><td>\(I_2=0.50\,\mathrm{A}\), \(I_3=1.0\,\mathrm{A}\)</td><td>1</td></tr>
+      <tr><td>6 e</td><td>\(P=36\,\mathrm{W}\)</td><td>1</td></tr>
+      <tr><td>6 f</td><td>\(R_1=6.0\,\Omega\)</td><td>1</td></tr>
+      <tr><td>6 g</td><td>mehr Spannung an \(R_1\), weniger an \(R_2\)</td><td>1</td></tr>
+      <tr><td>7 a</td><td>\(F_A=6.0\cdot 10^{-5}\,\mathrm{N}\), nach rechts</td><td>2</td></tr>
+      <tr><td>7 b</td><td>\(r_B=0.45\,\mathrm{m}\)</td><td>2</td></tr>
+      <tr><td>7 c</td><td>\(F=1.0\cdot 10^{-4}\,\mathrm{N}\), \(53^\circ\) über der Waagrechten</td><td>2</td></tr>
+      <tr><td>7 d</td><td>Linien von beiden Ladungen weg; null in der Mitte</td><td>1</td></tr>
+      <tr><td><b>Total</b></td><td></td><td><b>45</b></td></tr>
+    </table>
+  </div>
+</section>
+</div><!-- /deck -->
+<div id="idx" aria-label="Index"></div>
+<div id="bar">
+  <button type="button" id="bPrev">‹ Zurück</button>
+  <button type="button" id="bNext" class="prim">Weiter ›</button>
+  <div id="prog"><i></i></div>
+  <span id="cnt"></span>
+  <button type="button" id="bIdx">Index</button>
+  <button type="button" id="bFs">Vollbild</button>
+</div>
+</div><!-- /stage -->
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>
+"use strict";
+/* ---------- kleine Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const fx=(v,d=2)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('-','−');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let uid=0; const redraws=[];
+function canvas(host,w=600,h=440){const c=el('canvas','vcv');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').scale(2,2);host.append(c);return c;}
+function cap(host,t){host.append(el('p','vcap',t));}
+function ui(host,draw){const box=el('div','vctl');host.append(box);let row;
+  const api={box,
+    slider(label,min,max,step,val,f=v=>v){const id='ctl'+(++uid),r=el('label','sl');r.htmlFor=id;
+      r.innerHTML=`<span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output for="${id}"></output>`;
+      box.append(r);const inp=r.children[1],o=r.children[2];o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');
+      inp.addEventListener('input',()=>{o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();});
+      return {get v(){return +inp.value},set(v){inp.value=v;o.textContent=String(f(+inp.value)).replace(/-(?=[\d.])/g,'−');draw();},min,max};},
+    btn(label,fn){if(!row){row=el('div','vrow');box.append(row);}const b=el('button','vb',label);b.type='button';b.onclick=fn;row.append(b);return b;},
+    out(){const o=el('div','vout');box.append(o);return o;},
+    run(s,from,to,ms=2600){if(still){s.set(to);return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);s.set(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else s.set(to);})(t0);}
+  };return api;}
+/* Koordinatensystem auf einem Canvas-Ausschnitt r, Weltfenster b */
+function plot(ctx,r,b){const sx=r.w/(b.x1-b.x0),sy=r.h/(b.y1-b.y0);
+  const X=x=>r.l+(x-b.x0)*sx,Y=y=>r.t+r.h-(y-b.y0)*sy;
+  const dec=g=>Math.max(0,Math.min(3,Math.ceil(-Math.log10(g)-1e-9)));
+  const P={X,Y,sx,sy,
+    begin(gx=1,gy=1,nx=1,ny=1){ctx.save();ctx.beginPath();ctx.rect(r.l,r.t,r.w,r.h);ctx.clip();
+      ctx.fillStyle=col('paper');ctx.fillRect(r.l,r.t,r.w,r.h);ctx.setLineDash([]);
+      ctx.lineWidth=1;ctx.strokeStyle=col('line');ctx.beginPath();
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++){ctx.moveTo(X(i*gx),r.t);ctx.lineTo(X(i*gx),r.t+r.h);}
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++){ctx.moveTo(r.l,Y(i*gy));ctx.lineTo(r.l+r.w,Y(i*gy));}
+      ctx.stroke();ctx.strokeStyle=col('ink');ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(r.l,Y(0));ctx.lineTo(r.l+r.w,Y(0));ctx.moveTo(X(0),r.t);ctx.lineTo(X(0),r.t+r.h);ctx.stroke();
+      ctx.fillStyle=col('mute');ctx.font='13px sans-serif';ctx.textAlign='center';
+      const y0=Math.min(Math.max(Y(0)+15,r.t+12),r.t+r.h-4),x0=Math.min(Math.max(X(0)-6,r.l+22),r.l+r.w-4);
+      for(let i=Math.ceil(b.x0/gx);i*gx<=b.x1;i++)if(i&&i%nx==0)ctx.fillText((i*gx).toFixed(dec(gx)).replace('-','−'),X(i*gx),y0);
+      ctx.textAlign='right';
+      for(let i=Math.ceil(b.y0/gy);i*gy<=b.y1;i++)if(i&&i%ny==0)ctx.fillText((i*gy).toFixed(dec(gy)).replace('-','−'),x0,Y(i*gy)+4);},
+    end(){ctx.restore();},
+    path(pts,c,lw=2.5,dash){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    fn(f,c,lw=2.5,a=b.x0,z=b.x1,dash){const pts=[];for(let i=0;i<=320;i++){const x=a+(z-a)*i/320,y=f(x);if(isFinite(y))pts.push([x,Math.max(b.y0-50/sy,Math.min(b.y1+50/sy,y))]);}P.path(pts,c,lw,dash);},
+    seg(x1,y1,x2,y2,c,lw=2,dash){P.path([[x1,y1],[x2,y2]],c,lw,dash);},
+    line(x,y,m,c,lw=2,dash){P.seg(b.x0,y+m*(b.x0-x),b.x1,y+m*(b.x1-x),c,lw,dash);},
+    area(f,g,a,z,fill){ctx.beginPath();for(let i=0;i<=160;i++){const x=a+(z-a)*i/160;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)));}
+      for(let i=160;i>=0;i--){const x=a+(z-a)*i/160;ctx.lineTo(X(x),Y(g(x)));}ctx.closePath();ctx.globalAlpha=.28;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;},
+    circ(cx,cy,rad,c,lw=2.5,dash,a0=0,a1=2*Math.PI){ctx.beginPath();ctx.ellipse(X(cx),Y(cy),rad*sx,rad*sy,0,-a1,-a0);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+    pt(x,y,c,lab,dx=9,dy=-9){ctx.beginPath();ctx.arc(X(x),Y(y),5.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=col('paper');ctx.lineWidth=1.5;ctx.stroke();if(lab)P.txt(lab,X(x)+dx,Y(y)+dy,c,dx<0?'right':'left',15,true,true);},
+    txt(s,x,y,c,al='left',px=14,bold,scr){ctx.font=(bold?'bold ':'')+px+'px sans-serif';ctx.textAlign=al;const xx=scr?x:X(x),yy=scr?y:Y(y);
+      ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,xx,yy);ctx.fillStyle=c;ctx.fillText(s,xx,yy);}
+  };return P;}
+
+/* ---------- Visualisierungen ---------- */
+const VIZ={};
+/* >>>>>> AB HIER: Visualisierungen dieser Prüfung (Physik, Trainingsprüfung 2, eigene Aufgaben) */
+const FULL={l:0,t:0,w:600,h:440};
+const near=(a,b,e=1e-6)=>Math.abs(a-b)<e;
+/* ---- Zeichenhelfer ---- */
+function szene(h,hh=440,w=600){const cv=canvas(h,w,hh),ctx=cv.getContext('2d');const S={cv,ctx,w,h:hh,
+  clr(){ctx.setLineDash([]);ctx.globalAlpha=1;ctx.fillStyle=col('paper');ctx.fillRect(0,0,w,hh);},
+  tx(s,x,y,c=col('ink'),al='left',px=14,b=false,halo=true){ctx.font=(b?'bold ':'')+px+'px sans-serif';ctx.textAlign=al;ctx.setLineDash([]);if(halo){ctx.lineWidth=4;ctx.strokeStyle=col('paper');ctx.strokeText(s,x,y);}ctx.fillStyle=c;ctx.fillText(s,x,y);},
+  sb(a,i,x,y,c=col('ink'),px=17,rest=''){S.tx(a,x,y,c,'left',px,true);let q=x+ctx.measureText(a).width;S.tx(i,q+1,y+5,c,'left',px*.7,true);q+=ctx.measureText(i).width+1;if(rest)S.tx(rest,q+3,y,c,'left',px-2,true);},
+  ln(x1,y1,x2,y2,c=col('ink'),lw=2,dash){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+  ar(x1,y1,x2,y2,c,lw=3.5){const L=Math.hypot(x2-x1,y2-y1);if(L<1.5)return;const a=Math.atan2(y2-y1,x2-x1),k=Math.min(13,Math.max(5,L*.6));S.ln(x1,y1,x2-k*.7*Math.cos(a),y2-k*.7*Math.sin(a),c,lw);
+    ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-k*Math.cos(a-.42),y2-k*Math.sin(a-.42));ctx.lineTo(x2-k*Math.cos(a+.42),y2-k*Math.sin(a+.42));ctx.closePath();ctx.fillStyle=c;ctx.fill();},
+  dm(x1,y1,x2,y2,c=col('mute')){S.ar((x1+x2)/2,(y1+y2)/2,x1,y1,c,1.5);S.ar((x1+x2)/2,(y1+y2)/2,x2,y2,c,1.5);},
+  box(x,y,w,h,f,al=1,st,lw=2){if(f){ctx.globalAlpha=al;ctx.fillStyle=f;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1;}if(st){ctx.strokeStyle=st;ctx.lineWidth=lw;ctx.strokeRect(x,y,w,h);}},
+  disc(x,y,r,f,al=1,st,lw=2){ctx.beginPath();ctx.arc(x,y,r,0,7);if(f){ctx.globalAlpha=al;ctx.fillStyle=f;ctx.fill();ctx.globalAlpha=1;}if(st){ctx.strokeStyle=st;ctx.lineWidth=lw;ctx.stroke();}},
+  poly(ps,f,al=1,st,lw=2){ctx.beginPath();ps.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(f){ctx.globalAlpha=al;ctx.fillStyle=f;ctx.fill();ctx.globalAlpha=1;}if(st){ctx.strokeStyle=st;ctx.lineWidth=lw;ctx.stroke();}},
+  feder(x1,x2,y,r=13,n=7,c=col('ink')){ctx.beginPath();ctx.moveTo(x1,y);const a=x1+5,b=x2-5;ctx.lineTo(a,y);for(let i=0;i<n*2;i++)ctx.lineTo(a+(b-a)*(i+.5)/(n*2),y+(i%2?r:-r));ctx.lineTo(b,y);ctx.lineTo(x2,y);ctx.strokeStyle=c;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.stroke();ctx.lineJoin='miter';},
+  gummi(x,y,r,al=1){S.disc(x,y,r,col('c4'),al,al==1?col('ink'):null,1.5);if(al==1){ctx.beginPath();ctx.arc(x-r*.3,y-r*.3,r*.35,3,5);ctx.strokeStyle=col('paper');ctx.lineWidth=2;ctx.stroke();}}
+};if(h.dataset&&h.dataset.auto)cv.style.margin='0 auto';return S;}
+/* gleichmässiger Zeitablauf für Bewegungen */
+function ablauf(s,a,b,ms){if(still){s.set(b);return;}const id=s._id=(s._id||0)+1,t0=performance.now();(function f(t){if(s._id!=id)return;const k=Math.max(0,Math.min(1,(t-t0)/ms));s.set(a+(b-a)*k);if(k<1)requestAnimationFrame(f);})(t0);}
+const hit=t=>` <span class="hit">${t}</span>`;
+
+/* ---- Aufgabe 1: Ponton (Blick auf die 3.0 m breite Stirnseite, Kasten 1.20 m hoch, Grundfläche 24 m²) ---- */
+function kasten(S,cx,wl,k,t){const w=3*k,hh=1.2*k,b=wl+t*k;S.box(cx-w/2,b-hh,w,hh,col('paper'));S.box(cx-w/2,b-hh,w,hh,col('c4'),.5,col('ink'),2.5);return {l:cx-w/2,r:cx+w/2,o:b-hh,u:b};}
+function see(S,wl,x0=0,x1=600,u=S.h){S.box(x0,wl,x1-x0,u-wl,col('c3'),.22);S.ln(x0,wl,x1,wl,col('c3'),2.5);}
+VIZ.fig1=h=>{const S=szene(h,390);function draw(){S.clr();const I=col('ink'),W=col('c3'),x=70,y=300,w=390,hh=126,dx=92,dy=-64,t=37,m=col('mute');
+  S.poly([[0,y-t],[60,y-t-75],[600,y-t-75],[600,y-t]],W,.14);S.box(0,y-t,600,390-y+t,W,.24);
+  S.poly([[x,y-hh],[x+dx,y-hh+dy],[x+w+dx,y-hh+dy],[x+w,y-hh]],col('paper'));S.poly([[x,y-hh],[x+dx,y-hh+dy],[x+w+dx,y-hh+dy],[x+w,y-hh]],col('c4'),.3,I);
+  S.poly([[x+w,y],[x+w,y-hh],[x+w+dx,y-hh+dy],[x+w+dx,y+dy]],col('paper'));S.poly([[x+w,y],[x+w,y-hh],[x+w+dx,y-hh+dy],[x+w+dx,y+dy]],col('c4'),.65,I);
+  S.box(x,y-hh,w,hh,col('paper'));S.box(x,y-hh,w,hh,col('c4'),.48,I);S.box(x,y-t,w,t,W,.3);S.poly([[x+w,y],[x+w,y-t],[x+w+dx,y+dy-t],[x+w+dx,y+dy]],W,.3);
+  S.ln(0,y-t,x+w,y-t,W,2.5);S.ln(x+w,y-t,x+w+dx,y+dy-t,W,2.5);S.ln(x+w,y-t,600,y-t,W,1,[4,4]);
+  S.box(300,96,46,50,col('paper'));S.box(300,96,46,50,col('c5'),.5,I);S.ln(323,96,323,26,I,5);S.ln(323,30,185,30,I,4);S.ln(323,60,250,30,I,2.5);S.ln(195,30,195,82,I,1.5);S.ctx.beginPath();S.ctx.arc(195,88,6,-Math.PI/2,Math.PI*.7);S.ctx.lineWidth=2.5;S.ctx.stroke();S.tx('Kran',356,122,I,'left',15,true);
+  S.dm(x,y+20,x+w,y+20,I);S.tx('8.0 m',x+w/2,y+42,I,'center',17,true);S.dm(x+w+16,y+12,x+w+dx+16,y+dy+12,I);S.tx('3.0 m',x+w+dx/2+34,y+dy/2+34,I,'left',17,true);
+  S.dm(x-16,y-hh,x-16,y,I);S.tx('1.20 m',x-26,y-hh-10,I,'center',17,true);S.dm(x+34,y-t,x+34,y,I);S.tx('0.35 m eingetaucht',x+48,y-t/2+6,I,'left',16,true);S.tx('See',14,376,W,'left',16,true);}
+  draw();return draw;};
+
+VIZ.p1a=h=>{cap(h,'Verändern Sie die Masse des Pontons. Er sinkt, bis das verdrängte Wasser gleich viel Masse hat wie er selbst. Bei welcher Masse taucht er 0.35 m tief ein? (Die Kräfte sind zur Übersicht leicht nebeneinander gezeichnet.)');
+  const S=szene(h,400),u=ui(h,()=>draw());const s=u.slider('Masse m',2000,20000,200,14000,v=>(v/1000).toFixed(1)+' t');const o=u.out();u.btn('Eintauchtiefe 0.35 m',()=>s.set(8400));u.btn('▶ schwerer werden',()=>u.run(s,2000,20000,5000));
+  function draw(){S.clr();const I=col('ink'),m=s.v,t=m/24000,k=76,wl=190,cx=170;see(S,wl,0,335);const q=kasten(S,cx,wl,k,t),L=m/20000*118,c=(q.o+q.u)/2;
+    S.box(q.l,wl,q.r-q.l,t*k,col('c3'),.28);S.ln(q.l,wl,q.r,wl,col('c3'),1.5,[5,4]);
+    const a=wl+t*k/2;S.ar(cx+5,c,cx+5,c+L,col('c2'),4.5);S.ar(cx-5,a,cx-5,a-L,col('c1'),4.5);S.disc(cx+5,c,4,col('c2'));S.disc(cx-5,a,4,col('c1'));S.sb('F','G',cx+18,Math.max(q.u+22,c+L-4),col('c2'));S.sb('F','A',cx-44,Math.min(q.o-8,a-L+14),col('c1'));
+    S.dm(q.l-14,wl,q.l-14,q.u,I);S.tx('t',q.l-22,(wl+q.u)/2+5,I,'right',16,true);S.tx('Blick auf die 3.0 m breite Seite',14,24,col('mute'),'left',13);S.tx('verdrängtes Wasser blau',14,386,col('c3'),'left',13);
+    const p=plot(S.ctx,{l:350,t:6,w:246,h:388},{x0:-3.6,x1:22,y0:-.09,y1:.95});p.begin(2,.1,2,1);p.seg(0,0,21,21/24,col('c5'),3);p.seg(0,.35,21,.35,col('c1'),1.6,[6,4]);p.pt(m/1000,t,col('c2'));p.txt('t in m',394,24,I,'left',14,true,true);p.txt('m in Tonnen',592,p.Y(0)-10,I,'right',14,true,true);p.end();
+    o.innerHTML=`verdrängt: 24 m² · ${fx(t,3)} m = <b>${fx(m/1000,1)} m³</b> &nbsp; Eintauchtiefe t = <b>${fx(t,2)} m</b>`+(near(m,8400)?hit('wie im Text'):'');}
+  draw();return draw;};
+
+VIZ.p1b=h=>{cap(h,'Der Wasserdruck wirkt von allen Seiten auf den Kasten. Wie tief muss der Ponton liegen, damit die Sonde am Boden 5.5 kPa anzeigt? Hängt das von der Breite des Bodens ab?');
+  const S=szene(h,410),u=ui(h,()=>draw());const s=u.slider('Eintauchtiefe t',0.35,1.1,0.01,0.45,v=>fx(v)+' m');const o=u.out();u.btn('5.5 kPa',()=>s.set(.55));u.btn('ohne Ladung',()=>s.set(.35));u.btn('▶ beladen',()=>u.run(s,.35,1.1,4500));
+  function draw(){S.clr();const I=col('ink'),t=s.v,p0=10*t,k=66,wl=175,cx=170;see(S,wl,0,335);const q=kasten(S,cx,wl,k,t),a=5.2;
+    for(let i=0;i<7;i++){const x=q.l+14+i*(q.r-q.l-28)/6;if(i!=3)S.ar(x,q.u+6+p0*a,x,q.u+4,col('c2'),2.6);}
+    [.25,.5,.75,1].forEach(f=>{const z=t*f-.04,L=10*z*a;if(z<.05)return;S.ar(q.l-4-L,wl+z*k,q.l-4,wl+z*k,col('c2'),2.2);S.ar(q.r+4+L,wl+z*k,q.r+4,wl+z*k,col('c2'),2.2);});
+    S.disc(cx,q.u+3,7,col('c5'),1,I,1.5);S.ln(cx,q.u+10,cx,q.u+82,col('c5'),1.6);S.tx('Sonde: '+fx(p0,1)+' kPa',cx,q.u+100,col('c5'),'center',17,true);
+    S.dm(cx+40,wl,cx+40,q.u,I);S.tx('t',cx+50,(wl+q.u)/2+5,I,'left',16,true);S.tx('Blick auf die 3.0 m breite Seite',14,24,col('mute'),'left',13);
+    const p=plot(S.ctx,{l:350,t:6,w:246,h:398},{x0:-.19,x1:1.19,y0:-1.1,y1:11.7});p.begin(.1,1,2,2);p.seg(0,0,1.17,11.7,col('c3'),3);p.seg(0,5.5,1.2,5.5,col('c1'),1.6,[6,4]);p.pt(t,p0,col('c2'));p.txt('p in kPa',394,24,I,'left',14,true,true);p.txt('t in m',592,p.Y(0)-10,I,'right',14,true,true);p.txt('5.5 kPa',.08,5.75,col('c1'),'left',13,true);p.end();
+    o.innerHTML=`p = ρ · g · t = 1000 · 10 · ${fx(t)} Pa = <b>${fx(p0,1)} kPa</b>`+(near(t,.55)?hit('Anzeige der Sonde erreicht'):'');}
+  draw();return draw;};
+
+VIZ.p1c=h=>{cap(h,'Heben Sie den Block vom Seegrund bis über das Wasser. Wann nimmt die Seilkraft zu? Der rote Strich am Kasten darf nicht unter Wasser kommen. (Vereinfacht: Der Block ist schon vom Grund gelöst, der Ponton bleibt waagrecht.)');
+  const S=szene(h,420),u=ui(h,()=>draw());const V=u.slider('Volumen V',1,4,0.05,3.2,v=>fx(v)+' m³'),s=u.slider('Hubweg',0,1,0.01,0.3,v=>Math.round(v*100)+' %');const o=u.out();
+  u.btn('V = 2.5 m³, ganz gehoben',()=>{V.set(2.5);s.set(1);});u.btn('V = 2.5 m³, unter Wasser',()=>{V.set(2.5);s.set(.25);});u.btn('▶ heben',()=>u.run(s,0,1,6000));
+  function draw(){S.clr();const I=col('ink'),k=64,wl=170,gr=404,cx=135,a=Math.cbrt(V.v)*k,ub=gr-(gr-wl+12)*s.v,f=Math.max(0,Math.min(1,(ub-wl)/a)),G=24*V.v,A=10*V.v*f,Fs=G-A,t=.35+Fs/240,bx=375;
+    S.box(0,gr,600,16,col('mute'),.5);see(S,wl,0,600,gr);const q=kasten(S,cx,wl,k,t);S.box(q.l,wl,q.r-q.l,t*k,col('c3'),.24);
+    S.ln(q.l,q.u-.6*k,q.r,q.u-.6*k,col('c2'),3);S.tx('Grenze 0.60 m',cx-12,q.u-.6*k-6,col('c2'),'center',13,true);
+    const mx=q.r-24,my=q.o;S.ln(mx,my,mx,22,I,5);S.ln(mx,24,bx+6,24,I,4);S.ln(mx,60,mx+70,24,I,2.5);S.ln(bx,24,bx,ub-a,I,2);
+    S.box(bx-a/2,ub-a,a,a,col('paper'));S.box(bx-a/2,ub-a,a,a,col('mute'),.55,I,2);if(f>0)S.box(bx-a/2,Math.max(wl,ub-a),a,ub-Math.max(wl,ub-a),col('c3'),.2);
+    const e=.95,yc=ub-a/2,X=bx+a/2+22;const y0=Math.min(yc,412-G*e);S.ar(X,y0,X,y0+G*e,col('c2'),4);S.ar(X+26,y0,X+26,y0-Fs*e,col('c5'),4);if(A>1)S.ar(X+26,y0-Fs*e,X+26,y0-G*e,col('c1'),4);
+    S.tx('Gewicht '+fx(G,0)+' kN',596,yc>300?wl+24:gr-52,col('c2'),'right',14,true);S.tx('Seilkraft '+fx(Fs,0)+' kN',596,(yc>300?wl+24:gr-52)+19,col('c5'),'right',14,true);S.tx('Auftrieb '+fx(A,0)+' kN',596,(yc>300?wl+24:gr-52)+38,col('c1'),'right',14,true);
+    S.tx('Seegrund',10,398,I,'left',13);S.tx('Ponton 84 kN',q.l+4,q.u+20,I,'left',13);
+    o.innerHTML=`Eintauchtiefe = 0.35 m + ${fx(Fs/10,2)} t / (24 m² · 1 t/m³) = <b>${fx(t,3)} m</b>`+(near(V.v,2.5)&&f==0?hit('Grenze genau erreicht'):near(V.v,2.5)&&f==1?hit('Block unter Wasser: 0.50 m'):t>.6001?' → zu tief':'');}
+  draw();return draw;};
+
+/* ---- Aufgabe 2: Gummiball ---- */
+const H1=4.05,H2=2.45,yBall=t=>t<=.9?H1-5*t*t:Math.max(0,7*(t-.9)-5*(t-.9)**2),vBall=t=>t<=.9?-10*t:7-10*(t-.9);
+VIZ.fig2=h=>{const S=szene(h,430);function draw(){S.clr();const I=col('ink'),k=78,b=385,r=13,Y=z=>b-z*k-r;
+  S.box(0,b,600,45,col('mute'),.35);S.ln(0,b,600,b,I,2.5);S.box(0,0,150,b,col('mute'),.14);S.ln(150,0,150,b,I,2);
+  const d=b-H1*k;S.box(150,d-2,90,10,col('mute'),.8,I,1.5);for(let i=0;i<=5;i++)S.ln(154+i*16,d-46,154+i*16,d-2,I,1.5);S.ln(150,d-46,238,d-46,I,3);S.box(40,d-86,60,84,col('paper'),1,I,1.5);S.tx('Balkon',194,d-56,I,'center',14,true);
+  S.gummi(272,Y(H1),r);S.ln(272,Y(H1)+18,272,b-34,col('c4'),2,[5,5]);S.gummi(272,b-r,r,.35);S.ar(272,b-70,272,b-30,col('c4'),2.5);
+  S.gummi(400,Y(H2),r);S.gummi(400,b-r,r,.35);S.ln(400,b-30,400,Y(H2)+20,col('c1'),2,[5,5]);S.ar(400,Y(H2)+52,400,Y(H2)+18,col('c1'),2.5);
+  S.ln(290,d,344,d,I,1.2,[4,3]);S.dm(322,d,322,b,I);S.tx('h₁ = 4.05 m',334,d+62,I,'left',17,true);S.ln(418,b-H2*k,474,b-H2*k,I,1.2,[4,3]);S.dm(452,b-H2*k,452,b,I);S.tx('h₂ = 2.45 m',464,b-H2*k/2+6,I,'left',17,true);
+  S.tx('Loslassen',290,Y(H1)-12,I,'left',14);S.tx('höchster Punkt nach dem Rückprall',338,Y(H2)-24,I,'left',14);S.tx('Vorplatz',14,b+28,I,'left',14);}
+  draw();return draw;};
+
+VIZ.p2a=h=>{cap(h,'Verändern Sie die Rückprallhöhe. Der linke Balken ist die Energie beim Loslassen, der rechte die Energie danach. Bei welcher Höhe ginge genau die Hälfte verloren?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Rückprallhöhe h₂',0,4.05,0.01,3.4,v=>fx(v)+' m');const o=u.out();u.btn('h₂ = 2.45 m',()=>s.set(2.45));u.btn('▶ durchlaufen',()=>u.run(s,0,4.05,5000));
+  function draw(){S.clr();const I=col('ink'),k=86,b=400,r=13,z=s.v,e=z/H1;S.box(0,b,600,40,col('mute'),.35);S.ln(0,b,600,b,I,2.5);
+    for(let i=0;i<=4;i++){S.ln(34,b-i*k,46,b-i*k,col('mute'),1.5);S.tx(i+' m',30,b-i*k+(i?5:-5),col('mute'),'right',12);}S.ln(40,b,40,24,col('mute'),1.5);
+    S.gummi(100,b-H1*k-r,r);S.ln(100,b-H1*k+4,100,b-6,col('c4'),2,[5,5]);S.gummi(232,b-z*k-r,r);if(z>.3)S.ln(232,b-6,232,b-z*k+4,col('c1'),2,[5,5]);S.tx('h₁ = 4.05 m',118,b-H1*k-6,I,'left',14,true);S.tx('h₂ = '+fx(z)+' m',250,b-z*k-6,col('c1'),'left',14,true);
+    const H=310,B=x=>x,y=b-H;S.box(350,y,80,H,col('c4'),.8,I,1.5);S.tx('vorher',390,b+22,I,'center',14,true,false);S.tx('100 %',390,y+H/2,I,'center',16,true);
+    S.box(470,b-H*e,80,H*e,col('c1'),.8,I,1.5);if(e<1)S.box(470,y,80,H*(1-e),col('c2'),.22,col('c2'),1.5);S.tx('nachher',510,b+22,I,'center',14,true,false);if(e>.06)S.tx(fx(e*100,1)+' %',510,b-H*e/2+6,I,'center',16,true);if(e<.94)S.tx('Verlust',510,y+H*(1-e)/2+5,col('c2'),'center',15,true);S.tx('mechanische Energie',450,y-14,I,'center',14,true);
+    o.innerHTML=`bleibt: h₂/h₁ = ${fx(z)}/4.05 = <b>${fx(e,3)}</b> &nbsp; Verlust: <b>${fx((1-e)*100,1)} %</b>`+(near(z,2.45)?hit('gemessene Höhe'):'');}
+  draw();return draw;};
+
+VIZ.p2b=h=>{cap(h,'Aus welcher Höhe muss ein Ball fallen, damit er mit 9 m/s ankommt, aus welcher für 7 m/s? Der Graph gilt für den Fall und, rückwärts gelesen, für den Aufstieg.');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Höhe h',0,5,0.01,1.2,v=>fx(v)+' m');const o=u.out();u.btn('h₁ = 4.05 m',()=>s.set(4.05));u.btn('h₂ = 2.45 m',()=>s.set(2.45));u.btn('▶ Höhe verändern',()=>u.run(s,0,5,5000));
+  function draw(){S.clr();const I=col('ink'),k=74,b=405,r=13,z=s.v,v=Math.sqrt(20*z);S.box(0,b,190,35,col('mute'),.35);S.ln(0,b,190,b,I,2.5);
+    S.ln(36,b,36,30,col('mute'),1.5);for(let i=0;i<=5;i++){S.ln(31,b-i*k,41,b-i*k,col('mute'),1.5);S.tx(''+i,26,b-i*k+(i?5:-4),col('mute'),'right',12);}S.tx('Höhe in m',8,18,col('mute'),'left',12);
+    for(let i=1;i<5;i++)if(z>.4)S.gummi(80,b-z*k*(1-i*i/25)-r,r,.22);S.gummi(80,b-z*k-r,r);S.gummi(80,b-r,r,.55);S.ar(118,b-v*13-4,118,b-4,col('c2'),4.5);if(v>1)S.tx('v',130,b-v*6.5,col('c2'),'left',17,true);
+    const p=plot(S.ctx,{l:200,t:6,w:396,h:428},{x0:-.6,x1:5.4,y0:-1.1,y1:10.8});p.begin(.5,1,2,1);p.fn(x=>Math.sqrt(20*Math.max(0,x)),col('c3'),3,0,5.3);p.seg(z,0,z,v,col('mute'),1.5,[4,4]);p.seg(0,v,z,v,col('c2'),1.5,[4,4]);p.pt(z,v,col('c2'));p.txt('v am Boden in m/s',248,24,I,'left',14,true,true);p.txt('Höhe h in m',592,p.Y(0)-10,I,'right',14,true,true);p.end();
+    o.innerHTML=`v = √(2 · 10 · ${fx(z)}) m/s = <b>${fx(v)} m/s</b>`+(near(z,4.05)?hit('Tempo vor dem Aufprall'):near(z,2.45)?hit('Tempo nach dem Aufprall'):'');}
+  draw();return draw;};
+
+VIZ.p2c=h=>{cap(h,'Höhe des Balls in Funktion der Zeit. Verändern Sie die Rückprallhöhe. Welcher Abschnitt bleibt gleich lang, welche zwei sind immer untereinander gleich?');
+  const S=szene(h),u=ui(h,()=>draw());const H=u.slider('Rückprallhöhe h₂',0.5,4,0.05,1.25,v=>fx(v)+' m'),s=u.slider('Ablauf',0,1,0.005,0.55,v=>Math.round(v*100)+' %');const o=u.out();u.btn('h₂ = 2.45 m, ganzer Ablauf',()=>{H.set(2.45);s.set(1);});u.btn('▶ abspielen',()=>ablauf(s,0,1,4500));
+  function draw(){S.clr();const I=col('ink'),t2=Math.sqrt(H.v/5),T=.9+2*t2,t=s.v*T,v0=Math.sqrt(20*H.v),y=x=>x<=.9?H1-5*x*x:Math.max(0,v0*(x-.9)-5*(x-.9)**2);
+    const p=plot(S.ctx,{l:0,t:0,w:600,h:350},{x0:-.22,x1:2.85,y0:-.45,y1:4.75});p.begin(.1,.5,5,2);const c=[];for(let i=0;i<=400;i++){const x=T*i/400;c.push([x,y(x)]);}c.push([.9,0]);c.sort((a,b)=>a[0]-b[0]);p.path(c,col('mute'),1.4,[4,4]);const d=c.filter(q=>q[0]<=t);d.push([t,y(t)]);p.path(d,col('c3'),3.2);
+    p.pt(t,y(t),col('c4'));p.txt('Höhe in m',52,18,I,'left',14,true,true);p.txt('t in s',596,p.Y(0)+17,I,'right',14,true,true);p.end();
+    const X=p.X,B=(a,b,cl,n)=>{S.box(X(a),362,X(b)-X(a),30,col(cl),.75,I,1.2);S.tx(n,(X(a)+X(b))/2,383,I,'center',14,true);S.tx(fx(b-a,3).replace(/0$/,'')+' s',(X(a)+X(b))/2,412,I,'center',14);};B(0,.9,'c4','fallen');B(.9,.9+t2,'c1','steigen');B(.9+t2,T,'c5','fallen');
+    S.tx('Summe: '+fx(T,2)+' s',X(0),434,I,'left',14,true);
+    o.innerHTML=`0.900 s + 2 · √(2 · ${fx(H.v)}/10) s = 0.900 s + 2 · ${fx(t2,3)} s = <b>${fx(T,2)} s</b>`+(near(H.v,2.45)&&s.v==1?hit('zweite Bodenberührung'):'');}
+  draw();return draw;};
+
+VIZ.p2d=h=>{cap(h,'Links der Ball, rechts das t-v-Diagramm. Die gefärbten Flächen sind Wege. Welche Fläche gehört zum Aufstieg, und wo ist der Ball im höchsten Punkt?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Zeit t',0,2.3,0.01,0.5,v=>fx(v)+' s');const o=u.out();u.btn('ganzes Diagramm',()=>s.set(2.3));u.btn('höchster Punkt',()=>s.set(1.6));u.btn('▶ in Zeitlupe',()=>ablauf(s,0,2.3,7000));
+  function draw(){S.clr();const I=col('ink'),t=s.v,k=88,b=405,r=12,z=yBall(t),v=vBall(t);S.box(0,b,118,35,col('mute'),.35);S.ln(0,b,118,b,I,2.5);S.ln(6,b-H1*k,40,b-H1*k,col('mute'),1.3,[4,3]);S.tx('4.05 m',4,b-H1*k-6,col('mute'),'left',12);S.ln(6,b-H2*k,40,b-H2*k,col('mute'),1.3,[4,3]);S.tx('2.45 m',4,b-H2*k-6,col('mute'),'left',12);
+    S.gummi(62,b-z*k-r,r);S.ar(94,b-z*k-r+v*4,94,b-z*k-r-v*4,col('c2'),4);
+    const p=plot(S.ctx,{l:124,t:4,w:472,h:432},{x0:-.24,x1:2.48,y0:-10.9,y1:10.9});p.begin(.1,1,5,2);const Z=()=>0;
+    p.area(Z,vBall,0,Math.min(t,.9),col('c4'));if(t>.9)p.area(x=>7-10*(x-.9),Z,.9000001,Math.min(t,1.6),col('c1'));if(t>1.6)p.area(Z,vBall,1.6,t,col('c5'));
+    p.seg(0,0,Math.min(t,.9),-10*Math.min(t,.9),col('c3'),3.2);if(t>.9){p.seg(.9,-9,.9,7,col('c3'),1.8,[5,4]);p.seg(.9,7,t,v,col('c3'),3.2);p.pt(.9,-9,col('c3'),'−9.0 m/s',-10,14);p.pt(.9,7,col('c3'),'+7.0 m/s',10,-4);}
+    if(t>=1.6){p.pt(1.6,0,col('c1'),'1.60 s',6,-12);p.txt('2.45 m',1.03,2,col('ink'),'left',14,true);}if(t>=.9)p.txt('4.05 m',.5,-2.2,col('ink'),'center',14,true);if(near(t,2.3))p.pt(2.3,-7,col('c3'),'−7.0 m/s',-12,16);else p.pt(t,v,col('c2'));
+    p.txt('v in m/s',176,24,I,'left',14,true,true);p.txt('t in s',592,p.Y(0)-10,I,'right',14,true,true);p.end();
+    const a=t<=.9?0:7*Math.min(t-.9,.7)-5*Math.min(t-.9,.7)**2;
+    o.innerHTML=`v = <b>${fx(v,1)} m/s</b> &nbsp; Höhe = <b>${fx(z)} m</b> &nbsp; Fläche des Aufstiegs = <b>${fx(a)} m</b>`+(near(t,2.3)?hit('½ · 0.70 s · 7.0 m/s = 2.45 m'):near(t,1.6)?hit('höchster Punkt'):'');}
+  draw();return draw;};
+
+/* ---- Aufgabe 3: Satellit, Luftkissenbahn ---- */
+const GM=6.67e-11*5.97e24,Tsat=h=>2*Math.PI*Math.sqrt((6.37e6+h*1e3)**3/GM)/3600;
+function wagen(S,x,y,m,n,c){const w=46,hh=16+m*60;S.box(x,y-hh,w,hh,col('paper'));S.box(x,y-hh,w,hh,col(c),.55,col('ink'),2);S.tx(n,x+w/2,y-hh/2+6,col('ink'),'center',16,true);}
+function bahn(S,y,x0=20,x1=580){S.box(x0,y,x1-x0,12,col('mute'),.45,col('ink'),1.4);for(let i=0;i<28;i++)S.disc(x0+10+i*(x1-x0-20)/27,y+6,1.4,col('ink'));}
+VIZ.fig3=h=>{const S=szene(h,360);function draw(){S.clr();const I=col('ink'),k=225,c=315;
+  S.tx('vorher (in Ruhe)',20,24,I,'left',15,true);bahn(S,110);wagen(S,c-20-46,110,.2,'A','c3');wagen(S,c+20,110,.3,'B','c1');S.feder(c-20,c+20,100,7,6);S.ln(c-43,76,c+43,76,col('c2'),1.8);S.tx('Faden',c,64,col('c2'),'center',14);S.tx('m',118,96,I,'right',16,true);S.tx('A',119,101,I,'left',12,true);S.tx('= 0.200 kg',134,96,I,'left',16,true);S.tx('m',418,96,I,'right',16,true);S.tx('B',419,101,I,'left',12,true);S.tx('= ?',434,96,I,'left',16,true);
+  S.tx('1.50 s nach dem Lösen',20,166,I,'left',15,true);bahn(S,250);const a=c-24,b=c+24,A=a-.9*k,B=b+.6*k;S.box(a-46,222,46,28,col('c3'),.2);S.box(b,216,46,34,col('c1'),.2);wagen(S,A-46,250,.2,'A','c3');wagen(S,B,250,.3,'B','c1');S.feder(c-20,c+20,240,7,4,col('mute'));
+  S.ln(a,254,a,300,I,1.2,[4,3]);S.ln(A,254,A,300,I,1.2,[4,3]);S.dm(A,290,a,290,I);S.sb('s','A',(A+a)/2-46,316,I,16,'= 0.90 m');S.ln(b,254,b,300,I,1.2,[4,3]);S.ln(B,254,B,300,I,1.2,[4,3]);S.dm(b,290,B,290,I);S.sb('s','B',(B+b)/2-46,316,I,16,'= 0.60 m');
+  S.ar(A-20,206,A-68,206,col('c2'),3.5);S.ar(B+26,200,B+66,200,col('c2'),3.5);S.tx('Luftkissenbahn (waagrecht, reibungsfrei)',c,350,col('mute'),'center',14);}
+  draw();return draw;};
+
+VIZ.p3a=h=>{cap(h,'Erde und Bahn im gleichen Massstab. Je höher die Bahn, desto länger dauert ein Umlauf. In welcher Höhe sind es genau 14.0 Stunden?');
+  const S=szene(h),u=ui(h,()=>draw());const H=u.slider('Höhe h',1000,40000,10,12000,v=>v+' km'),s=u.slider('Zeit',0,28,0.05,2,v=>fx(v,1)+' h');const o=u.out();u.btn('Umlaufzeit 14.0 h',()=>H.set(23110));u.btn('▶ ein Umlauf',()=>ablauf(s,0,Tsat(H.v),5000));
+  function draw(){S.clr();const I=col('ink'),k=182/46.4,cx=195,cy=212,R=6.37*k,r=(6.37+H.v/1000)*k,T=Tsat(H.v),w=.9-2*Math.PI*s.v/T,x=cx+r*Math.cos(w),y=cy-r*Math.sin(w);
+    S.disc(cx,cy,r,null,1,col('mute'),1.6);S.disc(cx,cy,R,col('c3'),.5,col('c3'),2);S.ln(cx,cy,x,y,col('c4'),2,[6,4]);S.disc(cx,cy,3,I);
+    const ex=cx+R*Math.cos(w),ey=cy-R*Math.sin(w);S.ln(ex,ey,x,y,col('c5'),3.5);const f=20+900/r;S.ar(x,y,x-f*Math.cos(w),y+f*Math.sin(w),col('c1'),4);S.box(x-14,y-3,28,6,col('c3'),1,I,1);S.box(x-5,y-6,10,12,I);
+    S.tx('Erde',cx,cy+R+18,I,'center',14,true);S.tx('violett: Höhe h',10,418,col('c5'),'left',13,true);S.tx('grün: Richtung der Kraft',10,436,col('c1'),'left',13,true);S.tx('gelb: Bahnradius r = R + h',188,436,col('c4'),'left',13,true);
+    const p=plot(S.ctx,{l:392,t:30,w:204,h:372},{x0:-6,x1:43,y0:-2.2,y1:30});p.begin(5,2,2,2);p.fn(q=>Tsat(q*1000),col('c5'),3,0,42);p.seg(0,14,43,14,col('c1'),1.8,[6,4]);p.pt(H.v/1000,T,col('c2'));p.end();S.tx('T in Stunden',392,20,I,'left',14,true);S.tx('h in 1000 km',596,422,I,'right',14,true);
+    o.innerHTML=`r = <b>${fx((6370+H.v)/1e4,3)} · 10⁷ m</b> &nbsp; h = <b>${fx(H.v/1e4,2)} · 10⁷ m</b> &nbsp; T = <b>${fx(T,1)} h</b>`+(near(H.v,23110)?hit('passt'):'');}
+  draw();return draw;};
+
+VIZ.p3b1=h=>{cap(h,'Wagen A ist immer gleich schnell. Wie schwer muss B sein, damit er nach 1.50 s genau bei der gemessenen Marke 0.60 m steht? Vergleichen Sie die Impulspfeile.');
+  const S=szene(h,400),u=ui(h,()=>draw());const m=u.slider('Masse von B',0.2,0.6,0.01,0.45,v=>fx(v)+' kg'),s=u.slider('Zeit t',0,1.5,0.01,0.7,v=>fx(v)+' s');const o=u.out();u.btn('0.30 kg nach 1.50 s',()=>{m.set(.3);s.set(1.5);});u.btn('▶ loslassen',()=>ablauf(s,0,1.5,3000));
+  function draw(){S.clr();const I=col('ink'),k=230,c=300,vb=.12/m.v,t=s.v,y=120,a=c-24-.6*t*k,b=c+24+vb*t*k;bahn(S,y);S.feder(c-20,c+20,y-10,7,4,col('mute'));wagen(S,a-46,y,.2,'A','c3');wagen(S,b,y,m.v,'B','c1');
+    const mk=(x,t2)=>{S.ln(x,y+14,x,y+34,col('c2'),2);S.tx(t2,x,y+52,col('c2'),'center',14,true);};mk(c-24-.9*k,'0.90 m');mk(c+24+.6*k,'0.60 m');S.ln(c-24,y+14,c-24,y+28,I,1.5);S.ln(c+24,y+14,c+24,y+28,I,1.5);S.tx('Marken: gemessene Wege nach 1.50 s',c,y+76,col('mute'),'center',13);
+    S.ln(c,222,c,372,col('mute'),1.2,[4,4]);S.tx('Geschwindigkeit',14,226,col('c4'),'left',14,true);S.ar(c,252,c-.6*280,252,col('c4'),5);S.ar(c,252,c+vb*280,252,col('c4'),5);S.tx('0.60 m/s',c-12,278,col('c4'),'right',14,true);S.tx(fx(vb)+' m/s',c+12,278,col('c4'),'left',14,true);
+    S.tx('Impuls',14,312,col('c5'),'left',14,true);S.ar(c,334,c-160,334,col('c5'),5);S.ar(c,334,c+160,334,col('c5'),5);S.tx('0.12 kg·m/s',c-12,360,col('c5'),'right',14,true);S.tx('0.12 kg·m/s',c+12,360,col('c5'),'left',14,true);S.tx('Summe der Impulse: 0',c,392,I,'center',14,true);
+    o.innerHTML=`Weg von A: <b>${fx(.6*t)} m</b> &nbsp; Weg von B: <b>${fx(vb*t)} m</b> &nbsp; Verhältnis <b>${fx(.6/vb)}</b>`+(near(m.v,.3)&&near(t,1.5)?hit('beide Marken getroffen'):'');}
+  draw();return draw;};
+
+VIZ.p3b2=h=>{cap(h,'Die Fläche unter der Federkraft ist die gespeicherte Energie. Wie weit muss die Feder zusammengedrückt sein, damit es für beide Wagen genau reicht?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Stauchung x',0,7,0.1,2.2,v=>fx(v,1)+' cm');const o=u.out();u.btn('x = 4.0 cm',()=>s.set(4));u.btn('▶ zusammendrücken',()=>u.run(s,0,7,4500));
+  function draw(){S.clr();const I=col('ink'),x=s.v,E=.5*75*(x/100)**2*1000,va=Math.sqrt(2*E*.6/1000/.2),vb=Math.sqrt(2*E*.4/1000/.3);
+    const p=plot(S.ctx,{l:0,t:0,w:370,h:330},{x0:-.95,x1:7.8,y0:-.7,y1:5.85});p.begin(1,.5,1,2);p.area(q=>.75*q,()=>0,0,x,col('c4'));p.seg(0,0,7.6,5.7,col('c4'),3);p.seg(x,0,x,.75*x,col('c2'),2,[5,4]);p.pt(x,.75*x,col('c2'));p.txt('Federkraft in N',52,18,I,'left',14,true,true);p.txt('x in cm',364,p.Y(0)-10,I,'right',14,true,true);if(x>1.8)p.txt(fx(E,0)+' mJ',x*.68,.18*x,I,'center',15,true);p.end();
+    const q=1.35,b=300;S.ln(382,b,594,b,I,1.5);S.box(400,b-E*q,66,E*q,col('c4'),.8,I,1.2);S.tx(fx(E,0)+' mJ',433,b-E*q-8,I,'center',14,true);S.tx('Feder',433,b+20,I,'center',14,true);
+    S.box(506,b-24*q,66,24*q,col('c1'),.75,I,1.2);S.box(506,b-60*q,66,36*q,col('c3'),.75,I,1.2);S.tx('B 24 mJ',539,b-12*q+5,I,'center',13,true);S.tx('A 36 mJ',539,b-42*q+5,I,'center',13,true);S.tx('gemessen',539,b+20,I,'center',14,true);S.ln(390,b-60*q,580,b-60*q,col('c1'),1.8,[6,4]);
+    const y=400,g=x*7;bahn(S,y);const L=100-g,c=300;S.feder(c-L/2,c+L/2,y-14,9,7);wagen(S,c-L/2-46,y,.2,'A','c3');wagen(S,c+L/2,y,.3,'B','c1');S.tx(fx(va)+' m/s',c-L/2-60,y-10,col('c3'),'right',15,true);S.tx(fx(vb)+' m/s',c+L/2+60,y-10,col('c1'),'left',15,true);S.tx('Tempo nach dem Entspannen:',20,y-40,col('mute'),'left',13);
+    o.innerHTML=`½ · 75 N/m · (${fx(x/100,3)} m)² = <b>${fx(E,1)} mJ</b> &nbsp; nötig: 60 mJ`+(near(x,4)?hit('genau passend'):E<60?' → zu wenig':' → zu viel');}
+  draw();return draw;};
+
+/* ---- Aufgabe 4: Wasserkocher ---- */
+const QS=401.28,QV=2712,LV=2260; /* kJ; m = 1.20 kg */
+function kocher(S,x,y,m,th,dampf){const I=col('ink'),w=150,hh=150,f=m/1.2*108;S.box(x,y-hh,w,hh,col('mute'),.1);S.box(x+2,y-f,w-4,f,col('c3'),.38);S.ln(x,y-hh,x,y,I,3.5);S.ln(x+w,y-hh,x+w,y,I,3.5);S.ln(x-2,y,x+w+2,y,I,3.5);S.ln(x+w,y-hh+18,x+w+26,y-hh+18,I,5);S.ln(x+w+26,y-hh+18,x+w+26,y-34,I,5);S.ln(x+w+26,y-34,x+w,y-34,I,5);
+  S.box(x-6,y+5,w+12,12,col('c2'),.8);S.tx('Heizplatte',x+w/2,y+34,I,'center',13);
+  if(th>=99.99){for(let i=0;i<14;i++){const h2=(i*37%100)/100;if(h2*f<f-8)S.disc(x+14+(i*53%124),y-8-h2*(f-10),3+i%3,col('paper'),.9,col('c3'),1.3);}}
+  if(dampf>0){S.ctx.strokeStyle=col('mute');S.ctx.lineWidth=2.2;[-34,0,34].forEach((d,j)=>{S.ctx.beginPath();for(let i=0;i<=26;i++){const yy=y-hh-4-i*1.5,xx=x+w/2+d+5*Math.sin(i/4+j);i?S.ctx.lineTo(xx,yy):S.ctx.moveTo(xx,yy);}S.ctx.stroke();});}}
+function thermo(S,x,y,th){const I=col('ink'),H=150,Y=v=>y-v/110*H;S.box(x-7,y-H,14,H,null,1,I,1.6);S.box(x-5,Y(th),10,y-Y(th),col('c2'));S.disc(x,y+9,13,col('c2'),1,I,1.6);[0,20,40,60,80,100].forEach(v=>{S.ln(x+7,Y(v),x+13,Y(v),I,1.2);S.tx(''+v,x+18,Y(v)+4,I,'left',12);});S.tx('°C',x+18,y+16,I,'left',12);}
+VIZ.p4a=h=>{cap(h,'Das Wasser nimmt Wärme auf. Um wie viel Grad steigt die Temperatur pro 50 kJ? Reicht das für eine Voraussage bis 100 °C?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Wärme Q',0,401.28,0.01,120,v=>Math.round(v)+' kJ');const o=u.out();u.btn('Wasser siedet',()=>s.set(401.28));u.btn('▶ heizen',()=>ablauf(s,0,401.28,5000));
+  function draw(){S.clr();const I=col('ink'),q=s.v,th=20+q/5.016;kocher(S,60,190,1.2,th,0);thermo(S,300,170,th);S.tx(fx(th,1)+' °C',380,92,col('c2'),'left',28,true);S.tx('1.20 kg Wasser',380,122,I,'left',15);
+    const p=plot(S.ctx,{l:0,t:236,w:600,h:204},{x0:-34,x1:438,y0:-17,y1:118});p.begin(50,20,1,1);p.seg(0,20,QS,100,col('mute'),1.5,[4,4]);p.seg(0,20,q,th,col('c2'),3.5);p.seg(0,100,438,100,col('c1'),1.4,[6,4]);p.pt(q,th,col('c2'));p.txt('ϑ in °C',52,252,I,'left',14,true,true);p.txt('Q in kJ',594,p.Y(0)-8,I,'right',14,true,true);p.end();
+    o.innerHTML=`Q / (m · c) = ${fx(q,0)} kJ / (5.016 kJ/K) = <b>${fx(th-20,1)} K</b> Erwärmung &nbsp; ϑ = <b>${fx(th,1)} °C</b>`+(q>401.2?hit('Siedepunkt erreicht'):'');}
+  draw();return draw;};
+VIZ.p4b=h=>{cap(h,'Das Wasser siedet schon. Beobachten Sie Thermometer und Wasserstand, während weiter Wärme zugeführt wird. Was ändert sich, was nicht?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('weitere Wärme Q',0,900,5,200,v=>v+' kJ');const o=u.out();u.btn('565 kJ',()=>s.set(565));u.btn('▶ weiterheizen',()=>ablauf(s,0,900,5000));
+  function draw(){S.clr();const I=col('ink'),q=s.v,d=q/LV;kocher(S,60,190,1.2-d,100,1);thermo(S,300,170,100);S.tx('100.0 °C',380,72,col('c2'),'left',24,true);S.tx('noch '+fx(1.2-d,3)+' kg Wasser',380,104,col('c3'),'left',16,true);S.tx(fx(d,3)+' kg verdampft',380,130,col('c4'),'left',16,true);
+    const p=plot(S.ctx,{l:0,t:236,w:600,h:204},{x0:-75,x1:960,y0:-.06,y1:.46});p.begin(100,.1,1,1);p.seg(0,0,940,940/LV,col('c4'),3);p.seg(565,0,565,.46,col('c1'),1.4,[6,4]);p.seg(0,d,q,d,col('mute'),1.4,[4,4]);p.pt(q,d,col('c2'));p.txt('verdampfte Masse in kg',52,252,I,'left',14,true,true);p.txt('Q in kJ',594,p.Y(0)-8,I,'right',14,true,true);p.end();
+    o.innerHTML=`Q / L = ${q} kJ / (2260 kJ/kg) = <b>${fx(d,3)} kg</b>`+(q==565?hit('ein Viertelkilogramm'):'');}
+  draw();return draw;};
+VIZ.p4c=h=>{cap(h,'Der ganze Vorgang in einem Diagramm. Schätzen Sie vor dem Schieben: Welcher Abschnitt ist länger, das Erwärmen oder das Verdampfen?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Wärme Q',0,3113.28,0.01,900,v=>Math.round(v)+' kJ');const o=u.out();u.btn('alles verdampft',()=>s.set(3113.28));u.btn('Siedebeginn',()=>s.set(401.28));u.btn('▶ heizen',()=>ablauf(s,0,3113.28,7000));
+  function draw(){S.clr();const I=col('ink'),q=s.v,th=Math.min(100,20+q/5.016),m=Math.max(0,Math.min(1.2,1.2-(q-QS)/LV));kocher(S,60,190,m,m>0?th:0,q>QS+1?1:0);thermo(S,300,170,th);S.tx(fx(th,1)+' °C',380,72,col('c2'),'left',24,true);S.tx(fx(m,2)+' kg Wasser',380,104,col('c3'),'left',16,true);S.tx(fx(1.2-m,2)+' kg Dampf',380,130,col('c4'),'left',16,true);
+    const p=plot(S.ctx,{l:0,t:236,w:600,h:204},{x0:-240,x1:3300,y0:-17,y1:130});p.begin(500,20,1,1);p.path([[0,20],[QS,100],[QS+QV,100]],col('mute'),1.5,[4,4]);p.seg(0,20,Math.min(q,QS),th,col('c2'),4);if(q>QS)p.seg(QS,100,q,100,col('c4'),4);p.pt(q,th,I);p.txt('ϑ in °C',52,250,I,'left',14,true,true);p.txt('Q in kJ',594,p.Y(0)-8,I,'right',14,true,true);p.txt('erwärmen 401 kJ',300,50,col('c2'),'left',14,true);p.txt('verdampfen 2712 kJ',1750,78,col('c4'),'center',14,true);p.end();
+    const a=Math.min(q,QS),b=Math.max(0,q-QS);o.innerHTML=`erwärmen <b>${fx(a,0)} kJ</b> + verdampfen <b>${fx(b,0)} kJ</b> = <b>${fx(q,0)} kJ</b>`+(q>3113?hit('Verdampfen: '+fx(b/q*100,0)+' %'):'');}
+  draw();return draw;};
+VIZ.p4d=h=>{cap(h,'Die Wärme für das Wasser ist immer gleich gross. Je länger der Kocher braucht, desto mehr Strom bezieht er. Warum kann er nie schneller sein als 201 s?');
+  const S=szene(h,390),u=ui(h,()=>draw());const s=u.slider('Zeit bis zum Sieden',201,400,1,330,v=>v+' s');const o=u.out();u.btn('240 s',()=>s.set(240));u.btn('▶ Zeit verändern',()=>u.run(s,201,400,4500));
+  function draw(){S.clr();const I=col('ink'),t=s.v,E=2*t,e=QS/E,k=.68,x=20;S.tx('bezogene elektrische Energie P · t',x,24,I,'left',14,true);S.box(x,34,E*k,42,col('c4'),.75,I,1.4);S.tx(E+' kJ',x+E*k/2,61,I,'center',16,true);
+    S.tx('davon im Wasser',x,106,I,'left',14,true);S.box(x,116,QS*k,42,col('c1'),.75,I,1.4);S.tx('401 kJ',x+QS*k/2,143,I,'center',16,true);if(E-QS>1)S.box(x+QS*k,116,(E-QS)*k,42,col('c2'),.3,col('c2'),1.4);if(E-QS>60)S.tx(fx(E-QS,0)+' kJ',x+QS*k+(E-QS)*k/2,143,col('c2'),'center',15,true);else S.tx(fx(E-QS,0)+' kJ Verlust',x+E*k+8,143,col('c2'),'left',15,true);if(E-QS>60)S.tx('Verlust',x+QS*k+(E-QS)*k/2,176,col('c2'),'center',14,true);
+    const p=plot(S.ctx,{l:0,t:190,w:600,h:200},{x0:176,x1:412,y0:38,y1:110});p.begin(20,10,1e9,1e9);S.ctx.fillStyle=col('mute');[50,60,70,80,90,100].forEach(v=>p.txt(v+' %',178,v-1.5,col('mute'),'left',12));[220,260,300,340,380].forEach(v=>p.txt(v+' s',v,40,col('mute'),'center',12));p.fn(q=>QS/2/q*100,col('c5'),3,201,410);p.seg(201,38,201,100,col('mute'),1.4,[4,4]);p.pt(t,e*100,col('c2'));p.txt('Wirkungsgrad',592,208,I,'right',14,true,true);p.end();
+    o.innerHTML=`η = 401 kJ / (2.0 kW · ${t} s) = 401 / ${E} = <b>${fx(e,3)}</b>`+(t==240?hit('84 %'):t==201?' → praktisch 100 %':'');}
+  draw();return draw;};
+VIZ.p4e=h=>{cap(h,'Zwei Geraden: bezogene elektrische Energie und Wärme im Wasser. Wo erreicht die untere Gerade 565 kJ? Was käme ohne Wirkungsgrad heraus?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Zeit t',0,460,1,130,v=>v+' s');const o=u.out();u.btn('565 kJ im Wasser',()=>s.set(338));u.btn('▶ Zeit laufen lassen',()=>ablauf(s,0,460,5000));
+  function draw(){const I=col('ink'),t=s.v,a=QS/240,p=plot(S.ctx,FULL,{x0:-42,x1:490,y0:-75,y1:985});p.begin(50,100,1,1);p.seg(0,0,490,980,col('c4'),3);p.seg(0,0,490,490*a,col('c1'),3);p.seg(0,565,490,565,col('c5'),1.8,[7,5]);p.txt('565 kJ',30,580,col('c5'),'left',14,true);
+    p.seg(t,0,t,2*t,col('mute'),1.4,[4,4]);p.pt(t,2*t,col('c4'));p.pt(t,a*t,col('c1'));p.txt('elektrisch: 2.0 kJ pro s',330,790,col('c4'),'right',14,true);p.txt('im Wasser: 1.67 kJ pro s',330,390,col('c1'),'left',14,true);
+    if(t>0){p.seg(t+8,a*t,t+8,2*t,col('c2'),3);if(t>150)t>400?p.txt('Verlust',t-6,(a+2)/2*t-10,col('c2'),'right',13,true):p.txt('Verlust',t+13,(a+2)/2*t-10,col('c2'),'left',13,true);}
+    p.txt('Energie in kJ',56,18,I,'left',14,true,true);p.txt('t in s',594,p.Y(0)-10,I,'right',14,true,true);p.end();
+    o.innerHTML=`im Wasser: 0.836 · 2.0 kW · ${t} s = <b>${fx(a*t,0)} kJ</b> &nbsp; verdampft <b>${fx(a*t/LV,3)} kg</b>`+(t==338?hit('nach 5.6 min'):'');}
+  draw();return draw;};
+VIZ.p4f=h=>{cap(h,'Lassen Sie Wärme in beide Richtungen fliessen. Die Energiesumme bleibt immer gleich. Welche Richtung kommt von selbst vor? (Beispiel: 1.20 kg Wasser von 40 °C, 40 kg Luft von 20 °C.)');
+  const S=szene(h,400),u=ui(h,()=>draw());const s=u.slider('Wärme an die Luft',-60,60,2,30,v=>v+' kJ');const o=u.out();u.btn('Vorschlag aus der Aufgabe',()=>s.set(-50));u.btn('normales Abkühlen',()=>s.set(50));
+  function draw(){S.clr();const I=col('ink'),q=s.v,tw=40-q/5.016,tl=20+q/40,G=q>=0;
+    S.box(330,20,250,210,col('c3'),.13,I,1.5);S.tx('Küchenluft',455,48,I,'center',16,true);S.tx(fx(tl,1)+' °C',455,130,I,'center',26,true);
+    S.box(30,70,190,160,col('c4'),.5,I,2.5);S.tx('Wasser',125,98,I,'center',16,true);S.tx(fx(tw,1)+' °C',125,160,I,'center',26,true);
+    const L=Math.abs(q)*1.25+14;if(q>0)S.ar(275-L/2,150,275+L/2,150,col('c1'),10);if(q<0)S.ar(275+L/2,150,275-L/2,150,col('c2'),10);S.tx(Math.abs(q)+' kJ',275,120,q<0?col('c2'):col('c1'),'center',16,true);
+    S.tx('Abweichung der inneren Energie vom Anfang',20,266,I,'left',14,true);const c=300,k=3.2;S.ln(c,276,c,350,I,1.5);S.box(q>0?c-q*k:c,280,Math.abs(q)*k,26,col('c4'),.8,I,1);S.box(q>0?c:c+q*k,318,Math.abs(q)*k,26,col('c3'),.6,I,1);S.tx('Wasser '+(q>0?'−':'+')+Math.abs(q)+' kJ',q>0?c+10:c-10,299,I,q>0?'left':'right',14);S.tx('Luft '+(q>0?'+':'−')+Math.abs(q)+' kJ',q>0?c-10:c+10,337,I,q>0?'right':'left',14);
+    S.tx('Summe: 0 kJ',c,376,I,'center',15,true);
+    o.innerHTML='1. Hauptsatz: <b>erfüllt</b> &nbsp; 2. Hauptsatz: '+(q==0?'kein Wärmefluss':G?'<b>erfüllt</b>, Wärme fliesst von warm nach kalt':'<b>verletzt</b>'+hit('von selbst nie von kalt nach warm'));}
+  draw();return draw;};
+VIZ.p4g=h=>{cap(h,'Vergleichen Sie beide Plätze für die Heizung. Wo entsteht eine Strömung? (Schematisch, Temperaturen gerundet angenommen.)');
+  const S=szene(h),u=ui(h,()=>draw());let oben=true;const s=u.slider('Heizzeit',0,240,2,120,v=>v+' s');const o=u.out();u.btn('Heizung unten',()=>{oben=false;s.set(120);});u.btn('Heizung oben',()=>{oben=true;s.set(120);});u.btn('▶ heizen',()=>ablauf(s,0,240,6000));
+  function draw(){S.clr();const I=col('ink'),t=s.v,x=150,w=250,y=60,H=330,n=33,T=f=>oben?20+80*Math.min(1,t/60)*Math.exp(-f/.16):20+80*t/240;
+    for(let i=0;i<n;i++){const f=(i+.5)/n,a=(T(f)-20)/80;S.box(x,y+i*H/n,w,H/n,col('c3'),.34*(1-a));S.box(x,y+i*H/n,w,H/n,col('c2'),.62*a);}
+    S.ln(x,y-34,x,y+H,I,4);S.ln(x+w,y-34,x+w,y+H,I,4);S.ln(x-2,y+H,x+w+2,y+H,I,4);S.ln(x,y,x+w,y,col('c3'),2);
+    if(oben){S.box(x+20,y+12,w-40,10,col('c2'),1,I,1.2);S.tx('Heizung',x+w+14,y+22,I,'left',14,true);S.tx('keine Strömung',x+w/2,y+215,I,'center',16,true);}
+    else{S.box(x-6,y+H+6,w+12,11,col('c2'),1,I,1.2);S.tx('Heizung',x+w+14,y+H+17,I,'left',14,true);
+      const cx=x+w/2;[-1,1].forEach(d=>{const a=cx+d*24,b=cx+d*98,c1=col('c2'),c3=col('c3');S.ar(a,y+H-46,a,y+52,c1,4);S.ar(a,y+34,b-d*4,y+34,c1,3);S.ar(b,y+52,b,y+H-46,c3,4);S.ar(b,y+H-26,a+d*4,y+H-26,c3,3);
+        for(let i=0;i<6;i++){const L=2*(H-90)+148;let q=((t*5+i*L/6)%L),X,Y;if(q<H-90){X=a;Y=y+H-46-q;}else if(q<H-16){X=a+d*(q-H+90);Y=y+34;}else if(q<2*H-106){X=b;Y=y+46+(q-H+16);}else{X=b-d*(q-2*H+106);Y=y+H-26;}S.disc(X,Y,5,col('paper'),1,I,1.6);}});
+      S.tx('warm steigt',x-10,y+H/2-8,col('c2'),'right',14,true);S.tx('kalt sinkt',x+w+14,y+H/2-8,col('c3'),'left',14,true);}
+    S.tx('oben '+fx(T(.02),0)+' °C',x+w+14,y+48,I,'left',15,true);S.tx('unten '+fx(T(.98),0)+' °C',x+w+14,y+H-12,I,'left',15,true);
+    o.innerHTML=(oben?'Warmes Wasser ist schon oben und bleibt dort. Nach unten hilft nur die langsame Wärmeleitung.':'Warmes Wasser steigt auf, kaltes sinkt nach.'+hit('Konvektion durchmischt alles'));}
+  draw();return draw;};
+
+/* ---- Aufgabe 5: Wasserwelle (λ = 3.6 m, c = 2.4 m/s, Wellenanfang bei 5.4 m + c·t) ---- */
+const welle=(x,t)=>{const s=5.4+2.4*t-x;return s<=0?0:-.15*Math.sin(2*Math.PI*s/3.6);};
+function stegbild(S,r,t,o={}){const I=col('ink'),p=plot(S.ctx,r,{x0:-.95,x1:12.4,y0:-.24,y1:o.y1||.33});p.begin(.9,.05,2,1);const Z=()=>-.25;p.area(x=>welle(x,t),Z,0,12.4,col('c3'));
+  if(o.steg!==false){S.ctx.globalAlpha=1;S.box(p.X(0),p.Y(.285),p.X(12.4)-p.X(0),p.Y(.255)-p.Y(.285),col('c4'),.7,I,1);S.tx('Steg',p.X(6.2),p.Y(.295),I,'center',13,true);}
+  p.seg(10.2,-.25,10.2,o.steg===false?.25:.255,col('c5'),5);p.txt('P',10.4,.2,col('c5'),'left',17,true);p.fn(x=>welle(x,t),col('c3'),3,0,12.4);[1.8,3.6,5.4,7.2,9].forEach(x=>p.txt(x.toFixed(1),p.X(x),p.Y(0)+16,col('ink'),'center',13,false,true));
+  p.txt('y in m',r.l+48,r.t+17,I,'left',14,true,true);p.txt('x in m',r.l+r.w-6,p.Y(0)-8,I,'right',13,true,true);return p;}
+VIZ.fig5=h=>{const S=szene(h,350);function draw(){S.clr();const p=stegbild(S,{l:0,t:0,w:600,h:350},0);p.pt(5.4,0,col('c2'));p.txt('Wellenanfang',5.55,.035,col('c2'),'left',14,true);p.txt('x = 10.2 m',10.05,-.21,col('c5'),'right',14,true);const y=p.Y(.2);S.ar(p.X(3.2),y,p.X(5.2),y,col('c2'),3.5);S.tx('Ausbreitung',p.X(3.1),y+5,col('c2'),'right',14,true);p.end();}draw();return draw;};
+VIZ.p5a=h=>{cap(h,'Die gestrichelte Kopie der Welle lässt sich nach rechts schieben. Um welche Strecke muss man schieben, bis sie erstmals wieder genau auf die Welle passt?');
+  const S=szene(h,390),u=ui(h,()=>draw());const s=u.slider('Verschiebung',0.4,4.4,0.1,2.1,v=>fx(v,1)+' m');const o=u.out();u.btn('passt genau',()=>s.set(3.6));u.btn('▶ schieben',()=>u.run(s,.4,4.4,5000));
+  function draw(){S.clr();const d=s.v,p=stegbild(S,{l:0,t:0,w:600,h:390},0,{steg:false,y1:.27});p.fn(x=>welle(x-d,0),col('c2'),2.4,d,Math.min(12.4,5.4+d),[7,5]);
+    p.pt(.9,-.15,col('c1'));p.pt(.9+d,-.15,col('c2'));const y=p.Y(-.19);S.dm(p.X(.9),y,p.X(.9+d),y,col('ink'));S.tx(fx(d,1)+' m',p.X(.9+d/2),y+20,col('ink'),'center',15,true);
+    S.dm(p.X(2.7),p.Y(0),p.X(2.7),p.Y(.15),col('c5'));p.txt('Amplitude 0.15 m',2.7,.175,col('c5'),'center',14,true);p.end();
+    o.innerHTML=`Verschiebung <b>${fx(d,1)} m</b> = ${fx(d/3.6,2)} Wellenlängen`+(near(d,3.6)?hit('Berg auf Berg, Tal auf Tal: λ = 3.6 m'):near(d,1.8)?' → Berg trifft auf Tal':'');}
+  draw();return draw;};
+VIZ.p5b=h=>{cap(h,'Lassen Sie die Zeit laufen und verfolgen Sie den Wellenanfang. Wie weit kommt er bis zum Pfahl? Bewegt sich das Wasser mit?');
+  const S=szene(h,390),u=ui(h,()=>draw());const s=u.slider('Zeit t',0,2.6,0.05,0.6,v=>fx(v)+' s');const o=u.out();u.btn('Ankunft bei P',()=>s.set(2));u.btn('▶ Zeit laufen lassen',()=>ablauf(s,0,2.6,5200));
+  function draw(){S.clr();const t=s.v,x=5.4+2.4*t,p=stegbild(S,{l:0,t:0,w:600,h:390},t);p.seg(5.4,-.21,5.4,.04,col('mute'),1.6,[4,4]);p.pt(x,0,col('c2'));const y=p.Y(-.2);if(t>0)S.ar(p.X(5.4),y,p.X(x),y,col('c2'),4);S.tx('Weg '+fx(2.4*t)+' m',Math.min(p.X((5.4+x)/2),470),y-10,col('c2'),'center',15,true);S.tx('Start 5.4 m',p.X(5.3),y+16,col('mute'),'right',13);p.end();
+    o.innerHTML=`Wellenanfang bei <b>${fx(x)} m</b> &nbsp; Weg ${fx(2.4*t)} m in ${fx(t)} s`+(near(t,2)?hit('Pfahl erreicht: 4.8 m in 2.0 s'):'');}
+  draw();return draw;};
+VIZ.p5c=h=>{cap(h,'Der Korken startet auf einem Wellenberg. Wie weit ist dieser Berg gelaufen, wenn der Korken zum ersten Mal wieder ganz oben ist?');
+  const S=szene(h,390),u=ui(h,()=>draw());const s=u.slider('Zeit t',0,3,0.05,0.55,v=>fx(v)+' s');const o=u.out();u.btn('eine volle Schwingung',()=>s.set(1.5));u.btn('halbe Schwingung',()=>s.set(.75));u.btn('▶ Zeit laufen lassen',()=>ablauf(s,0,3,6000));
+  function draw(){S.clr();const t=s.v,p=stegbild(S,{l:0,t:0,w:600,h:390},t,{steg:false});p.fn(x=>welle(x,0),col('mute'),1.4,0,12.4,[4,4]);p.seg(2.7,-.15,2.7,.15,col('c4'),1.5,[3,4]);const y=welle(2.7,t);S.box(p.X(2.7)-11,p.Y(y)-11,22,13,col('c4'),1,col('ink'),1.5);
+    const xb=2.7+2.4*t;p.pt(xb,.15,col('c2'));const Y=p.Y(.23);S.ln(p.X(2.7),Y-6,p.X(2.7),p.Y(.17),col('mute'),1.2,[3,3]);S.ln(p.X(xb),Y-6,p.X(xb),p.Y(.17),col('mute'),1.2,[3,3]);if(t>0)S.ar(p.X(2.7),Y,p.X(xb),Y,col('c2'),3.5);S.tx('Berg: '+fx(2.4*t)+' m weit',Math.max(p.X((2.7+xb)/2),215),Y-10,col('c2'),'center',14,true);S.tx('Korken',p.X(2.7)-16,p.Y(-.2),col('c4'),'left',14,true);p.end();
+    o.innerHTML=`t = <b>${fx(t)} s</b> &nbsp; Schwingungen: <b>${fx(t/1.5,2)}</b> &nbsp; Berg um ${fx(2.4*t/3.6,2)} λ vorgerückt`+(near(t,1.5)?hit('T = 1.5 s'):'');}
+  draw();return draw;};
+VIZ.p5d=h=>{cap(h,'Oben das Bild der Welle, unten die Auslenkung am Pfahl P in Funktion der Zeit. Welcher Teil der Welle bestimmt den Anfang des unteren Graphen?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Zeit t',0,5,0.05,2.3,v=>fx(v)+' s');const o=u.out();u.btn('ganzes Diagramm',()=>s.set(5));u.btn('Ankunft t = 2.0 s',()=>s.set(2));u.btn('▶ Zeit laufen lassen',()=>ablauf(s,0,5,9000));
+  function draw(){S.clr();const t=s.v,I=col('ink'),p=stegbild(S,{l:0,t:0,w:600,h:205},t,{steg:false,y1:.27});p.pt(10.2,welle(10.2,t),col('c2'));p.end();
+    const q=plot(S.ctx,{l:0,t:215,w:600,h:225},{x0:-.42,x1:5.4,y0:-.23,y1:.24});q.begin(.25,.05,2,1);const c=[];for(let i=0;i<=300;i++){const x=t*i/300;c.push([x,welle(10.2,x)]);}q.path(c,col('c2'),3.2);[1,2,3,3.5,4,5].forEach(x=>q.txt(x.toFixed(1),q.X(x),q.Y(0)+16,col('ink'),'center',13,false,true));q.pt(t,welle(10.2,t),col('c2'));q.txt('y bei P in m',52,232,I,'left',14,true,true);q.txt('t in s',594,q.Y(0)-10,I,'right',14,true,true);
+    if(t>=2)q.txt('Ankunft 2.0 s',1.95,.03,col('c5'),'right',13,true);if(near(t,5)){q.txt('Tal',2.375,-.185,I,'center',13,true);q.txt('Berg',3.125,.17,I,'center',13,true);q.txt('Tal',3.875,-.185,I,'center',13,true);q.txt('Berg',4.625,.17,I,'center',13,true);}q.end();
+    o.innerHTML=`t = <b>${fx(t)} s</b> &nbsp; y(P) = <b>${fx(welle(10.2,t),3)} m</b>`+(near(t,5)?hit('zwei volle Schwingungen, zuerst ein Tal'):t<2?' → Wasser bei P noch glatt':'');}
+  draw();return draw;};
+
+/* ---- Aufgabe 6: R₁ in Reihe zu (R₂ parallel zu R₃ mit Schalter) ---- */
+function netz(R1,R2,R3,zu,U){const p=zu?R2*R3/(R2+R3):R2,R=R1+p,I=U/R,U2=I*p;return {R,p,I,U1:I*R1,U2,I2:U2/R2,I3:zu?U2/R3:0,P1:I*I*R1,P2:U2*U2/R2,P3:zu?U2*U2/R3:0,P:U*I};}
+function schaltung(S,ox,oy,k,d){const I=col('ink'),X=x=>ox+x*k,Y=y=>oy+y*k,L=(a,b,c,e,cl=I,lw=2.4)=>S.ln(X(a),Y(b),X(c),Y(e),cl,lw),px=d.px||16,R=(x,y,w,h,c)=>{S.box(X(x),Y(y),w*k,h*k,col('paper'));S.box(X(x),Y(y),w*k,h*k,col(c),.5,I,2.2);};
+  const w=(i)=>d.i?1.6+i*4.4:2.4,zc=d.i?col('c4'):I,n=d.i||{I:0,I2:0,I3:0};
+  L(40,20,280,20,zc,w(n.I));L(40,20,40,110,zc,w(n.I));L(40,130,40,240,zc,w(n.I));L(40,240,280,240,zc,w(n.I));L(280,20,280,240,zc,w(n.I2));const c3=d.zu?zc:I;L(280,20,430,20,c3,w(n.I3));L(430,20,430,170,c3,w(n.I3));L(430,205,430,240,c3,w(n.I3));L(280,240,430,240,c3,w(n.I3));
+  S.disc(X(40),Y(120),15*k+3,col('paper'),1,I,2.2);S.tx('+',X(40)+17*k+6,Y(120)-9*k,I,'left',px,true);S.tx('−',X(40)+17*k+6,Y(120)+22*k,I,'left',px,true);S.tx('=',X(40),Y(120)+6,I,'center',18,true,false);
+  R(120,8,80,24,'c3');R(268,85,24,80,'c1');R(418,55,24,80,'c5');S.disc(X(280),Y(20),4,I);S.disc(X(280),Y(240),4,I);
+  if(d.zu)L(430,170,430,205,I,3);else L(430,205,408,172,I,3);S.disc(X(430),Y(170),3.6,I);S.disc(X(430),Y(205),3.6,I);S.tx('S',X(430)+12,Y(194),I,'left',px,true);
+  const T=(t,x,y,al,c)=>(Array.isArray(t)?t:[t]).forEach((q,i)=>S.tx(q,X(x),Y(y)+i*(px+3),c||I,al,px,true));T(d.tU||'U = 24 V',12,120,'right');T(d.t1||'R₁ = 4.0 Ω',160,54,'center',col('c3'));T(d.t2||'R₂ = 36 Ω',302,122,'left',col('c1'));T(d.t3||'R₃ = 18 Ω',452,92,'left',col('c5'));}
+const figSch=zu=>h=>{const S=szene(h,340);function draw(){S.clr();schaltung(S,70,34,.96,{zu,px:17});}draw();return draw;};
+VIZ.fig6=figSch(false);VIZ.fig6zu=figSch(true);
+
+VIZ.p6a=h=>{cap(h,'S ist offen. Drehen Sie die Spannung des Netzgeräts hoch. Was bleibt gleich, wenn Spannung und Stromstärke wachsen? Die Dicke der Leitung zeigt den Strom.');
+  const S=szene(h,410),u=ui(h,()=>draw());const s=u.slider('Spannung U',0,24,0.5,9,v=>fx(v,1)+' V');const o=u.out();u.btn('U = 24 V',()=>s.set(24));u.btn('▶ hochdrehen',()=>u.run(s,0,24,4500));
+  function draw(){S.clr();const n=netz(4,36,18,false,s.v),I=col('ink');schaltung(S,82,14,.93,{zu:false,px:15,tU:fx(s.v,1)+' V',i:n,t2:['R₂ = 36 Ω',fx(n.U2,1)+' V'],t1:'R₁ = 4.0 Ω, '+fx(n.U1,1)+' V',t3:['R₃ = 18 Ω','stromlos']});
+    const k=22,x=36,y=316;S.tx('Aufteilung der Spannung (Reihenschaltung)',x,y-12,I,'left',14,true);S.box(x,y,24*k,34,null,1,col('mute'),1.2);S.box(x,y,n.U1*k,34,col('c3'),.7);S.box(x+n.U1*k,y,n.U2*k,34,col('c1'),.6);for(let i=0;i<=24;i+=4)S.tx(i+' V',x+i*k,y+54,col('mute'),'center',12);if(n.U2>6)S.tx('an R₂: '+fx(n.U2,1)+' V',x+(n.U1+n.U2/2)*k,y+23,I,'center',14,true);
+    o.innerHTML=`I = U / 40 Ω = <b>${fx(n.I,3).replace(/0$/,'')} A</b>`+(s.v>0?` &nbsp; U / I = <b>40 Ω</b>`:'')+(near(s.v,24)?hit('Sparbetrieb: 0.60 A'):'');}
+  draw();return draw;};
+VIZ.p6b=h=>{cap(h,'S ist offen, R₁ bleibt 4.0 Ω. Verändern Sie R₂. Heizt ein grösserer Widerstand mehr oder weniger? Wo ist die Leistung am grössten?');
+  const S=szene(h,410),u=ui(h,()=>draw());const s=u.slider('Widerstand R₂',1,60,1,12,v=>v+' Ω');const o=u.out();u.btn('R₂ = 36 Ω',()=>s.set(36));u.btn('R₂ = 4 Ω',()=>s.set(4));u.btn('▶ durchlaufen',()=>u.run(s,1,60,5000));
+  function draw(){const I=col('ink'),f=r=>r*(24/(4+r))**2,p=plot(S.ctx,{l:0,t:0,w:600,h:410},{x0:-3.8,x1:63.5,y0:-3.8,y1:41});p.begin(4,4,1,1);p.fn(f,col('c1'),3,0,64);p.fn(r=>4*(24/(4+r))**2,col('c3'),2.4,3.4,64,[6,4]);const r=s.v,n=netz(4,r,1,false,24);p.seg(r,0,r,f(r),col('mute'),1.5,[4,4]);p.pt(r,f(r),col('c2'),fx(f(r),1)+' W',r>50?-8:10,-10);
+    p.txt('Leistung in W',118,18,I,'left',14,true,true);p.txt('R₂ in Ω',594,p.Y(0)-10,I,'right',14,true,true);p.txt('an R₂',24,13,col('c1'),'center',14,true);p.txt('an R₁',52,2,col('c3'),'left',14,true);p.end();
+    o.innerHTML=`I = 24 V / ${4+r} Ω = <b>${fx(n.I,2)} A</b> &nbsp; P₂ = R₂ · I² = <b>${fx(n.P2,1)} W</b> &nbsp; (U₂ = ${fx(n.U2,1)} V)`+(r==36?hit('rund 13 W'):r==4?' → grösste Leistung':'');}
+  draw();return draw;};
+VIZ.p6c=h=>{cap(h,'S ist geschlossen. Verändern Sie R₃. Kann der Ersatzwiderstand von R₂ und R₃ grösser werden als 36 Ω?');
+  const S=szene(h,420),u=ui(h,()=>draw());const s=u.slider('Widerstand R₃',2,90,1,70,v=>v+' Ω');const o=u.out();u.btn('R₃ = 18 Ω',()=>s.set(18));u.btn('▶ durchlaufen',()=>u.run(s,90,2,5000));
+  function draw(){S.clr();const I=col('ink'),r=s.v,n=netz(4,36,r,true,24),k=5,x=92;schaltung(S,82,10,.8,{zu:true,px:14,t3:'R₃ = '+r+' Ω'});
+    const B=(y,a,c,t)=>{S.tx(t,x-10,y+19,I,'right',15,true);let q=x;a.forEach((v,i)=>{S.box(q,y,v*k,26,col(c[i]),.65,I,1.2);q+=v*k;});S.tx(fx(a.reduce((p,z)=>p+z,0),1)+' Ω',q+8,y+19,I,'left',15,true);};
+    B(232,[36],['c1'],'R₂');B(268,[r],['c5'],'R₃');B(314,[n.p],['c4'],'R₂₃');B(362,[4,n.p],['c3','c4'],'R₁ + R₂₃');S.ln(x,304,560,304,col('mute'),1,[4,4]);S.tx('Balkenlänge = Widerstand',590,408,col('mute'),'right',12);
+    o.innerHTML=`R₂₃ = 36 · ${r} / (36 + ${r}) Ω = <b>${fx(n.p,1)} Ω</b> &nbsp; R = <b>${fx(n.R,1)} Ω</b>`+(r==18?hit('Ersatzwiderstand 16 Ω'):'');}
+  draw();return draw;};
+VIZ.p6d=h=>{cap(h,'Verteilen Sie den Gesamtstrom 1.5 A auf die beiden Zweige. An beiden müssen 18 V liegen. Bei welcher Aufteilung ist das erfüllt?');
+  const S=szene(h,420),u=ui(h,()=>draw());const s=u.slider('Strom durch R₃',0,1.5,0.05,0.4,v=>fx(v)+' A');const o=u.out();u.btn('gleiche Spannungen',()=>s.set(1));u.btn('▶ umverteilen',()=>u.run(s,0,1.5,5000));
+  function draw(){S.clr();const I=col('ink'),i3=s.v,i2=1.5-i3,a=36*i2,b=18*i3,k=8,x=60,ok=near(a,b);schaltung(S,82,10,.88,{zu:true,px:15,i:{I:1.5,I2:i2,I3:i3},t2:['36 Ω',fx(i2)+' A'],t3:['18 Ω',fx(i3)+' A']});
+    S.tx('nötige Spannung R · I in jedem Zweig',x,268,I,'left',14,true);S.tx('R₂',x-10,302,I,'right',15,true);S.box(x,282,a*k,30,col('c1'),.65,I,1.2);S.tx(fx(a,1)+' V',x+a*k+8,303,I,'left',15,true);S.tx('R₃',x-10,346,I,'right',15,true);S.box(x,326,b*k,30,col('c5'),.65,I,1.2);S.tx(fx(b,1)+' V',x+b*k+8,347,I,'left',15,true);S.ln(x+18*k,276,x+18*k,364,ok?col('ok'):col('mute'),2,[5,4]);S.tx('18 V = 24 V − 6 V an R₁',x+18*k,384,ok?col('ok'):col('mute'),'center',14,true);
+    o.innerHTML=`36 Ω · ${fx(i2)} A = <b>${fx(a,1)} V</b> &nbsp; 18 Ω · ${fx(i3)} A = <b>${fx(b,1)} V</b>`+(ok?hit('gleiche Spannung'):a>b?' → mehr Strom durch R₃':' → weniger Strom durch R₃');}
+  draw();return draw;};
+VIZ.p6e=h=>{cap(h,'Vergleichen Sie die Summe der drei Heizleistungen mit der Leistung des Netzgeräts. Was geschieht mit der Leistung, wenn die Spannung nur halb so gross ist?');
+  const S=szene(h,410),u=ui(h,()=>draw());const s=u.slider('Spannung U',0,24,0.5,12,v=>fx(v,1)+' V');const o=u.out();u.btn('U = 24 V',()=>s.set(24));u.btn('U = 12 V',()=>s.set(12));u.btn('▶ hochdrehen',()=>u.run(s,0,24,4500));
+  function draw(){S.clr();const I=col('ink'),n=netz(4,36,18,true,s.v),k=14.5,x=40;schaltung(S,82,10,.88,{zu:true,px:15,i:n,tU:fx(s.v,1)+' V',t1:'R₁: '+fx(n.P1,1)+' W',t2:['R₂:',fx(n.P2,1)+' W'],t3:['R₃:',fx(n.P3,1)+' W']});
+    S.tx('Netzgerät liefert U · I = '+fx(n.P,1)+' W',x,274,I,'left',14,true);S.box(x,282,n.P*k,30,col('c4'),.7,I,1.2);S.tx('Heizleistungen von R₁, R₂ und R₃',x,342,I,'left',14,true);S.box(x,350,n.P1*k,30,col('c3'),.65,I,1.2);S.box(x+n.P1*k,350,n.P2*k,30,col('c1'),.65,I,1.2);S.box(x+(n.P1+n.P2)*k,350,n.P3*k,30,col('c5'),.65,I,1.2);if(n.P1*k>60){S.tx('R₁',x+n.P1*k/2,371,I,'center',14,true);S.tx('R₂',x+(n.P1+n.P2/2)*k,371,I,'center',14,true);S.tx('R₃',x+(n.P1+n.P2+n.P3/2)*k,371,I,'center',14,true);}
+    for(let i=0;i<=36;i+=9)S.tx(i+' W',x+i*k,400,col('mute'),'center',12);
+    o.innerHTML=`P = U² / 16 Ω = ${fx(s.v,1)}² / 16 W = <b>${fx(n.P,1)} W</b>`+(near(s.v,24)?hit('Vollbetrieb'):near(s.v,12)?' → ein Viertel von 36 W':'');}
+  draw();return draw;};
+VIZ.p6f=h=>{cap(h,'Verändern Sie den Vorwiderstand R₁ bei geschlossenem Schalter. Bei welchem Wert schneidet die Leistungskurve die Vorgabe 32 W?');
+  const S=szene(h,410),u=ui(h,()=>draw());const s=u.slider('Widerstand R₁',0,20,0.5,13,v=>fx(v,1)+' Ω');const o=u.out();u.btn('P = 32 W',()=>s.set(6));u.btn('bisher 4.0 Ω',()=>s.set(4));u.btn('▶ durchlaufen',()=>u.run(s,0,20,4500));
+  function draw(){const I=col('ink'),f=r=>576/(12+r),r=s.v,p=plot(S.ctx,{l:0,t:0,w:600,h:410},{x0:-1.8,x1:21,y0:-3.8,y1:53});p.begin(1,4,2,1);p.fn(f,col('c4'),3,0,21);p.seg(0,32,21,32,col('c1'),2,[7,5]);p.txt('Vorgabe 32 W',20.6,33.2,col('c1'),'right',14,true);p.pt(4,36,col('mute'),'bisher 36 W',12,-6);p.seg(r,0,r,f(r),col('mute'),1.5,[4,4]);p.pt(r,f(r),col('c2'));p.txt('Gesamtleistung in W',56,18,I,'left',14,true,true);p.txt('R₁ in Ω',594,p.Y(0)-10,I,'right',14,true,true);p.end();
+    o.innerHTML=`R = ${fx(r,1)} Ω + 12 Ω = <b>${fx(12+r,1)} Ω</b> &nbsp; P = 576 / ${fx(12+r,1)} W = <b>${fx(f(r),1)} W</b>`+(near(r,6)?hit('Vorgabe erfüllt'):'');}
+  draw();return draw;};
+VIZ.p6g=h=>{cap(h,'Schliessen Sie den Schalter und beobachten Sie, wie sich die 24 V neu aufteilen. Welcher Balken von R₂ wird kürzer, welcher Strom wird grösser?');
+  const S=szene(h,430),u=ui(h,()=>draw());const s=u.slider('Schalter S',0,1,1,0,v=>v?'geschlossen':'offen');const o=u.out();u.btn('S schliessen',()=>s.set(1));u.btn('S öffnen',()=>s.set(0));
+  function draw(){S.clr();const I=col('ink'),zu=!!s.v,n=netz(4,36,18,zu,24),v=netz(4,36,18,false,24);schaltung(S,82,10,.8,{zu,px:14,i:n,t1:'R₁: '+fx(n.I)+' A',t2:['R₂:',fx(n.I2)+' A'],t3:['R₃:',fx(n.I3)+' A']});
+    const k=17,x=130,Z=(y,t,q,al)=>{S.tx(t,x-12,y+20,I,'right',14,true);S.box(x,y,q.U1*k,30,col('c3'),al,I,1.2);S.box(x+q.U1*k,y,q.U2*k,30,col('c1'),al,I,1.2);S.tx(fx(q.U1,1)+' V',x+q.U1*k/2,y+20,I,'center',12,true);S.tx('R₂: '+fx(q.U2,1)+' V',x+(q.U1+q.U2/2)*k,y+20,I,'center',14,true);};
+    S.tx('Spannung an R₁ und an R₂ (zusammen 24 V)',x,240,I,'left',14,true);Z(250,'S offen',v,zu?.3:.7);if(zu)Z(290,'S geschlossen',n,.7);else{S.tx('S geschlossen',x-12,310,col('mute'),'right',14);S.box(x,290,24*k,30,null,1,col('mute'),1.2);S.tx('?',x+12*k,311,col('mute'),'center',15,true);}
+    S.tx('Heizleistung von R₂',x,348,I,'left',14,true);S.box(x,356,v.P2*25,24,col('c1'),zu?.3:.7,I,1.2);S.tx('13 W',x+v.P2*25+8,374,I,'left',14,true);S.tx('S offen',x-12,374,I,'right',14,true);if(zu){S.box(x,388,n.P2*25,24,col('c1'),.7,I,1.2);S.tx('9.0 W',x+n.P2*25+8,406,I,'left',14,true);S.tx('S geschlossen',x-12,406,I,'right',14,true);}else{S.tx('S geschlossen',x-12,406,col('mute'),'right',14);S.tx('?',x+8,406,col('mute'),'left',15,true);}
+    o.innerHTML=`Gesamtstrom <b>${fx(n.I)} A</b> &nbsp; U₁ = <b>${fx(n.U1,1)} V</b> &nbsp; U₂ = <b>${fx(n.U2,1)} V</b>`+(zu?hit('für R₂ bleibt weniger'):'');}
+  draw();return draw;};
+
+/* ---- Aufgabe 7: Elektrostatik ---- */
+function kugel(S,x,y,r,z,n,al){S.disc(x,y,r,col('paper'));S.disc(x,y,r,col(z>0?'c2':'c3'),.6,col('ink'),2);S.tx(z>0?'+':'−',x,y+r*.42,col('ink'),'center',r*1.25,true,false);if(n)S.tx(n,x+(al||0),y+(al?6:-r-8),col('ink'),al?(al<0?'right':'left'):'center',18,true);}
+VIZ.fig7=h=>{const S=szene(h,410);function draw(){S.clr();const I=col('ink'),C=[330,330],A=[120,330],B=[330,60];S.ln(A[0],A[1],C[0],C[1],col('mute'),2,[6,5]);S.ln(B[0],B[1],C[0],C[1],col('mute'),2,[6,5]);S.ln(300,330,300,300,I,1.6);S.ln(300,300,330,300,I,1.6);
+  kugel(S,...A,22,1,'A',-32);kugel(S,...B,24,-1,'B',-34);kugel(S,...C,15,1,'');S.tx('C',C[0]+24,C[1]+24,I,'left',18,true);S.dm(A[0],368,C[0],368,I);S.sb('r','A',165,394,I,17,'= 0.30 m');S.dm(296,B[1]+28,296,296,I);S.sb('r','B',232,184,I,17,'= ?');
+  S.sb('Q','A',30,290,I,17,'= +1.2 · 10⁻⁸ C');S.sb('Q','B',366,58,I,17,'= −3.6 · 10⁻⁸ C');S.tx('q = +5.0 · 10⁻⁸ C',360,322,I,'left',16,true);}
+  draw();return draw;};
+VIZ.p7a=h=>{cap(h,'Verändern Sie den Abstand zwischen A und C. Was geschieht mit der Kraft, wenn der Abstand halb so gross wird? Kugel B ist hier weggelassen.');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Abstand r',0.2,0.6,0.01,0.5,v=>fx(v)+' m');const o=u.out();u.btn('r = 0.30 m',()=>s.set(.3));u.btn('r = 0.60 m',()=>s.set(.6));u.btn('▶ annähern',()=>u.run(s,.6,.2,5000));
+  function draw(){S.clr();const I=col('ink'),r=s.v,F=.54/r/r,x=360,y=62;S.ln(x-r*500,y,x,y,col('mute'),1.6,[6,5]);kugel(S,x-r*500,y,20,1,'A');S.ar(x,y,x+15+F*13,y,col('c1'),5);kugel(S,x,y,14,1,'C');S.sb('F','A',x+30,y-14,col('c1'));S.dm(x-r*500,y+36,x,y+36,I);S.tx(fx(r)+' m',x-r*250,y+56,I,'center',14,true);
+    const p=plot(S.ctx,{l:0,t:136,w:600,h:304},{x0:-.06,x1:.66,y0:-1.3,y1:15});p.begin(.05,1,2,2);p.fn(q=>.54/q/q,col('c1'),3,.18,.66);p.seg(r,0,r,F,col('mute'),1.5,[4,4]);p.seg(0,F,r,F,col('mute'),1.5,[4,4]);p.pt(r,F,col('c2'));p.txt('Kraft in 10⁻⁵ N',56,154,I,'left',14,true,true);p.txt('r in m',594,p.Y(0)-10,I,'right',14,true,true);p.end();
+    o.innerHTML=`F = k · Q · q / r² = 5.4 · 10⁻⁶ / ${fx(r)}² N = <b>${fx(F,1)} · 10⁻⁵ N</b>`+(near(r,.3)?hit('Abstand der Aufgabe'):near(r,.6)?' → ein Viertel von 6.0':'');}
+  draw();return draw;};
+VIZ.p7b=h=>{cap(h,'Verschieben Sie B, bis die Anziehungskraft auf C genau den gemessenen Wert hat. In welchem Bereich reagiert die Kraft besonders stark auf den Abstand?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Abstand r',0.3,0.8,0.01,0.68,v=>fx(v)+' m');const o=u.out();u.btn('8.0 · 10⁻⁵ N',()=>s.set(.45));u.btn('▶ annähern',()=>u.run(s,.8,.3,5000));
+  function draw(){S.clr();const I=col('ink'),r=s.v,F=1.62/r/r,x=106,y=402,k=440;S.ln(x,y-r*k,x,y,col('mute'),1.6,[6,5]);S.ar(x,y,x,y-14-F*6,col('c1'),5);kugel(S,x,y-r*k,20,-1,'B',30);kugel(S,x,y,14,1,'C',24);S.sb('F','B',x+12,y-38,col('c1'));S.dm(x-42,y-r*k,x-42,y,I);S.tx(fx(r)+' m',x-75,y-r*k/2+5-0,I,'center',14,true);
+    const p=plot(S.ctx,{l:180,t:4,w:416,h:432},{x0:-.095,x1:.86,y0:-1.4,y1:19.7});p.begin(.1,1,1,2);p.fn(q=>1.62/q/q,col('c1'),3,.25,.86);p.seg(0,8,.86,8,col('c5'),1.8,[7,5]);p.txt('gemessen: 8.0',.03,8.4,col('c5'),'left',14,true);p.seg(r,0,r,F,col('mute'),1.5,[4,4]);p.pt(r,F,col('c2'));p.txt('Kraft in 10⁻⁵ N',234,24,I,'left',14,true,true);p.txt('r in m',592,p.Y(0)-10,I,'right',14,true,true);p.end();
+    o.innerHTML=`F = 1.62 · 10⁻⁵ / ${fx(r)}² N = <b>${fx(F,1)} · 10⁻⁵ N</b>`+(near(r,.45)?hit('gemessene Kraft'):F>8?' → zu stark, B ist zu nah':' → zu schwach, B ist zu weit weg');}
+  draw();return draw;};
+VIZ.p7c=h=>{cap(h,'Verändern Sie die beiden Kräfte. Wann ist die Gesamtkraft gleich der Summe der Beträge, wann kleiner? Wovon hängt der Winkel ab?');
+  const S=szene(h),u=ui(h,()=>draw());const a=u.slider('Kraft von A',0,12,0.5,10,v=>fx(v,1)+' · 10⁻⁵ N'),b=u.slider('Kraft von B',0,12,0.5,3,v=>fx(v,1)+' · 10⁻⁵ N');const o=u.out();u.btn('Werte der Aufgabe',()=>{a.set(6);b.set(8);});
+  function draw(){S.clr();const I=col('ink'),k=27,x=160,y=392,X=x+a.v*k,Y=y-b.v*k,F=Math.hypot(a.v,b.v),w=Math.atan2(b.v,a.v);S.ln(40,y,590,y,col('line'),1.5);S.ln(x,y,x,50,col('line'),1.5);
+    S.ln(X,y,X,Y,col('mute'),1.6,[6,5]);S.ln(x,Y,X,Y,col('mute'),1.6,[6,5]);kugel(S,40,y,18,1,'A');kugel(S,x,32,18,-1,'B',-28);S.ar(x,y,X,y,col('c4'),5);S.ar(x,y,x,Y,col('c1'),5);S.ar(x,y,X,Y,col('c5'),6);
+    if(a.v>=2&&b.v>=1){S.ctx.beginPath();S.ctx.arc(x,y,44,-w,0);S.ctx.strokeStyle=I;S.ctx.lineWidth=2;S.ctx.stroke();S.tx('α',x+58*Math.cos(w/2),y-58*Math.sin(w/2)+5,I,'center',17,true);}
+    kugel(S,x,y,13,1,'');S.tx('C',x-22,y+28,I,'center',17,true);if(a.v>0)S.sb('F','A',X-6,y+28,col('c4'));if(b.v>0)S.sb('F','B',x-38,Y+18,col('c1'));if(F>0)S.tx('F',X+12,Y-4,col('c5'),'left',19,true);
+    o.innerHTML=`F = √(${fx(a.v,1)}² + ${fx(b.v,1)}²) · 10⁻⁵ N = <b>${fx(F,1)} · 10⁻⁵ N</b>`+(F>0?` &nbsp; α = <b>${fx(w*180/Math.PI,1)}°</b>`:'')+(near(a.v,6)&&near(b.v,8)?hit('1.0 · 10⁻⁴ N'):'');}
+  draw();return draw;};
+VIZ.p7d=h=>{cap(h,'Feldlinien zweier gleicher positiver Ladungen. Verschieben Sie die positive Probeladung auf der Verbindungslinie. Wo heben sich die beiden Kräfte auf?');
+  const S=szene(h),u=ui(h,()=>draw());const s=u.slider('Lage der Probe',-0.65,0.65,0.01,0.45,v=>v==0?'Mitte':(Math.abs(v)*100).toFixed(0)+' % '+(v<0?'links':'rechts'));const o=u.out();u.btn('Mitte',()=>s.set(0));u.btn('▶ wandern',()=>u.run(s,-.65,.65,5000));
+  const E=(x,y)=>{const a=(x+1)**2+y*y,b=(x-1)**2+y*y,p=a**-1.5,q=b**-1.5;return [(x+1)*p+(x-1)*q,y*(p+q)];},k=112,cx=300,cy=215;
+  const linien=[];[-1,1].forEach(z=>{for(let i=0;i<16;i++){const w=(i+.5)*Math.PI/8;let x=z+.09*Math.cos(w),y=.09*Math.sin(w);const l=[[x,y]];for(let j=0;j<700;j++){let e=E(x,y),n=Math.hypot(...e);const mx=x+.01*e[0]/n,my=y+.01*e[1]/n;e=E(mx,my);n=Math.hypot(...e);x+=.02*e[0]/n;y+=.02*e[1]/n;l.push([x,y]);if(Math.abs(x)>2.75||Math.abs(y)>2.05)break;}linien.push(l);}});
+  function draw(){S.clr();const I=col('ink'),X=x=>cx+x*k,Y=y=>cy-y*k;linien.forEach(l=>{S.ctx.beginPath();l.forEach((p,i)=>i?S.ctx.lineTo(X(p[0]),Y(p[1])):S.ctx.moveTo(X(p[0]),Y(p[1])));S.ctx.strokeStyle=col('c4');S.ctx.lineWidth=1.7;S.ctx.stroke();const m=Math.min(38,l.length-2),a=l[m],b=l[m+1],w=Math.atan2(Y(b[1])-Y(a[1]),X(b[0])-X(a[0]));S.ar(X(a[0])-6*Math.cos(w),Y(a[1])-6*Math.sin(w),X(a[0])+6*Math.cos(w),Y(a[1])+6*Math.sin(w),col('c4'),1.7);});
+    S.box(4,6,172,20,col('paper'));S.box(408,6,188,20,col('paper'));S.ln(cx,6,cx,434,col('mute'),1.2,[4,6]);kugel(S,X(-1),cy,17,1,'');kugel(S,X(1),cy,17,1,'');
+    const x=s.v,a=1/(1+x)**2,b=1/(1-x)**2,px=X(x),L=v=>10+Math.min(80,v*24);S.ln(X(-1)+18,cy,X(1)-18,cy,col('mute'),1,[3,4]);S.ar(px,cy-12,px+L(a),cy-12,col('c1'),3.6);S.ar(px,cy+12,px-L(b),cy+12,col('c5'),3.6);S.disc(px,cy,7,col('c2'),1,I,1.5);
+    S.tx('Kraft der linken Ladung',12,20,col('c1'),'left',13,true);S.tx('Kraft der rechten Ladung',588,20,col('c5'),'right',13,true);
+    const d=a-b;o.innerHTML=`links : rechts = <b>${fx(a)} : ${fx(b)}</b> (relative Beträge)`+(near(x,0)?hit('Kräfte heben sich auf'):d>0?' → Kraft nach rechts':' → Kraft nach links');}
+  draw();return draw;};
+
+/* <<<<<< ENDE der prüfungsspezifischen Visualisierungen. Ab hier Engine: NICHT ändern. */
+/* ---------- Folien aufbauen ---------- */
+const slides=$$('.slide');let cur=0;
+slides.forEach(sl=>{if(!sl.classList.contains('sub'))return;const d=sl.dataset;
+  const alt=$('.alt',sl),tips=$$('.tip',sl),steps=$$('.steps li',sl),res=$('.res',sl),note=$('.note',sl),orig=$('.orig',sl),ol=$('.steps',sl);
+  const sh=el('div','sh',`<span class="tag">${d.tag}</span><span class="pts">${d.p}</span><h2>${d.h}</h2>`),cols=el('div','cols'),L=el('div','L'),R=el('div','R empty'),bb=el('div','bb');
+  tips.forEach((t,i)=>{const b=el('button','t','Tipp '+(i+1));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=t.classList.toggle('on');b.setAttribute('aria-pressed',on);};bb.append(b);});
+  const vb=el('button','v','Visualisierung');vb.type='button';vb.setAttribute('aria-pressed','false');bb.append(vb);
+  const nb=el('button','go','Nächster Schritt');nb.type='button';nb.onclick=()=>step(1);bb.append(nb);
+  const ab=el('button','','Alle Schritte');ab.type='button';ab.onclick=()=>{while(sl._n<sl._max)step(1);};bb.append(ab);
+  const wb=el('button','w','Begründungen');wb.type='button';wb.setAttribute('aria-pressed','false');wb.onclick=()=>{const on=wb.getAttribute('aria-pressed')!='true';wb.setAttribute('aria-pressed',on);$$('.why',sl).forEach(w=>w.classList.toggle('on',on));$$('.wb',sl).forEach(x=>x.setAttribute('aria-pressed',on));};bb.append(wb);
+  steps.forEach(li=>{const w=$('.why',li);if(!w)return;const b=el('button','wb','Warum?');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=w.classList.toggle('on');b.setAttribute('aria-pressed',on);};li.prepend(b);});
+  function showViz(on){vb.setAttribute('aria-pressed',on);R.innerHTML='';R.classList.toggle('empty',!on);
+    R.style.gap='';
+    if(on){sl._draw=VIZ[d.viz](R);}
+    else if(d.fig){R.classList.remove('empty');sl._draw=VIZ[d.fig](R);cap(R,d.figcap||'Abbildung aus der Aufgabe, nachgezeichnet.');const b=el('button','vopen','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(b);}
+    else{sl._draw=null;const b=el('button','','Visualisierung einblenden');b.type='button';b.onclick=()=>showViz(true);R.append(el('div','','Hier erscheint auf Wunsch eine bewegliche Darstellung.'),b);R.style.gap='14px';}}
+  vb.onclick=()=>showViz(vb.getAttribute('aria-pressed')!='true');
+  if(alt){const zb=el('button','','2. Weg');zb.type='button';zb.setAttribute('aria-pressed','false');zb.onclick=()=>{const on=alt.classList.toggle('on');zb.setAttribute('aria-pressed',on);if(on)alt.scrollIntoView({block:'nearest'});};bb.append(zb);}
+  L.append(orig,bb,...tips,ol,res);if(alt)L.append(alt);if(note)L.append(note);cols.append(L,R);sl.append(sh,cols);showViz(false);
+  sl._n=0;sl._max=steps.length+1;sl._set=n=>{if(n>0&&sl._n==0){tips.forEach(t=>t.classList.remove('on'));$$('.bb .t',sl).forEach(b=>b.setAttribute('aria-pressed','false'));}sl._n=n;steps.forEach((li,i)=>li.classList.toggle('on',i<n));const all=n>=sl._max;res.classList.toggle('on',all);if(note)note.classList.toggle('on',all);nb.disabled=all;nb.style.opacity=all?.4:1;
+    const last=n>0?(all?(note||res):steps[n-1]):null;if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest'});};
+  sl._tip=()=>{const b=$$('.bb .t',sl).find(x=>x.getAttribute('aria-pressed')!='true')||$('.bb .t',sl);if(b)b.click();};sl._viz=()=>vb.click();sl._why=()=>wb.click();
+});
+$$('[data-auto]').forEach(r=>{const c=$('.vcap',r);r._draw=VIZ[r.dataset.auto](r);if(c)r.append(c);});
+
+/* ---------- Navigation ---------- */
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+function go(i,end){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;const s=slides[cur];s.classList.add('on');
+  if(s._set&&end===false)s._set(0);
+  $('#prog i').style.width=(100*cur/(slides.length-1))+'%';$('#cnt').textContent=(cur+1)+' / '+slides.length;$('#where').textContent=s.dataset.tag||s.dataset.t||'';
+  $('#idx').classList.remove('on');try{history.replaceState(null,'','#'+s.id);}catch(e){location.hash=s.id;}}
+function step(d){const s=slides[cur];if(d>0){if(s._set&&s._n<s._max)s._set(s._n+1);else if(cur<slides.length-1)go(cur+1);}
+  else{if(s._set&&s._n>0)s._set(s._n-1);else if(cur>0)go(cur-1);}}
+$('#bNext').onclick=()=>step(1);$('#bPrev').onclick=()=>step(-1);
+$('#bFs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+const idx=$('#idx');(function(){let box;slides.forEach((s,i)=>{if(s.dataset.g||!box){idx.append(el('h3','',s.dataset.g||'Einstieg'));box=el('div','il');idx.append(box);}
+  const b=el('button','',s.dataset.t+(s.dataset.h?' · '+s.dataset.h:''));b.type='button';b.onclick=()=>go(i);b.dataset.i=i;box.append(b);});})();
+$('#bIdx').onclick=()=>{const on=idx.classList.toggle('on');$$('button',idx).forEach(b=>b.classList.toggle('cur',+b.dataset.i==cur));if(on){const c=$('.cur',idx);if(c)c.focus();}};
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const s=slides[cur],k=e.key;
+  if(k=='ArrowRight'||k==' '||k=='PageDown'){e.preventDefault();step(1);}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();step(-1);}
+  else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);else if(k=='Escape')idx.classList.remove('on');
+  else if(/^i$/i.test(k))$('#bIdx').click();else if(/^f$/i.test(k))$('#bFs').click();
+  else if(/^t$/i.test(k)&&s._tip)s._tip();else if(/^v$/i.test(k)&&s._viz)s._viz();else if(/^b$/i.test(k)&&s._why)s._why();});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id==location.hash);go(i<0?0:i);}
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id==location.hash);if(i>=0&&i!=cur)go(i);});
+function redrawAll(){slides.forEach(s=>{if(s._draw)s._draw();});$$('[data-auto]').forEach(r=>r._draw&&r._draw());}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+fromHash();
+</script>
+</body>
+</html>
