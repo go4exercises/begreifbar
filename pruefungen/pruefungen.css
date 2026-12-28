@@ -1,0 +1,114 @@
+/* Prüfungsseite (index.html) und die drei Unterseiten mit den Lösungen nach Jahr
+   (mathe-matura/, mathe-passerelle/, physik-matura/). Farben und Schriften wie die Startseite. */
+:root {
+  --papier:     #f8f6f1;
+  --papier-2:   #efeade;
+  --weiss:      #ffffff;
+  --tinte:      #1c1a17;
+  --tinte-2:    #5a5040;
+  --linie:      #d8d0c4;
+
+  --blau:       #1a4f8a;   /* Mathematik */
+  --blau-hell:  #ddeaf8;
+  --blau-rand:  #5b8fc9;
+  --bernstein:      #8a4a0e;   /* Physik */
+  --bernstein-hell: #fbecd2;
+  --bernstein-rand: #c98028;
+  --petrol:      #0f6b6b;   /* Mathematik Sekundarstufe I */
+  --petrol-hell: #dcefee;
+  --petrol-rand: #4fa3a0;
+  --aubergine:      #6a3d7a;   /* Mathematik EA (IDM) */
+  --aubergine-hell: #f0e6f3;
+  --aubergine-rand: #a77bb8;
+
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans:  'Source Sans 3', system-ui, sans-serif;
+  --mono:  'JetBrains Mono', monospace;
+  --sl: 0 4px 22px rgba(28,26,23,0.13);
+
+  --breite: 1240px;   /* eine Breite für alle Bänder */
+  --rand: max(16px, calc((100% - var(--breite)) / 2));
+}
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans); background: var(--papier); color: var(--tinte);
+  line-height: 1.65; display: flex; flex-direction: column; min-height: 100vh;
+}
+.hero { background: var(--weiss); border-bottom: 1px solid var(--linie); padding: 14px var(--rand) 20px; }
+.zurueck { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.86rem; color: var(--tinte-2); text-decoration: none; }
+.zurueck:hover, .zurueck:focus-visible { color: var(--tinte); text-decoration: underline; text-underline-offset: 3px; }
+.hero h1 { font-family: var(--serif); font-weight: 700; line-height: 1.1; font-size: clamp(1.8rem, 3.4vw, 2.35rem); }
+
+main { flex: 1; padding: 16px var(--rand) 32px; }
+.raster { display: grid; gap: 12px; margin-top: 16px; }
+.raster h2:not(:first-child) { margin-top: 16px; }
+@media (min-width: 760px) {
+  .raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; }
+  .raster h2 { grid-row: 1; margin-top: 0 !important; }
+  .raster .f-mathe { grid-column: 1; }
+  .raster .f-physik { grid-column: 2; }
+  .raster .r1 { grid-row: 2; } .raster .r2 { grid-row: 3; } .raster .r3 { grid-row: 4; } .raster .r4 { grid-row: 5; }
+}
+.f-mathe  { --fach: var(--blau);      --fach-rand: var(--blau-rand); }
+.f-physik { --fach: var(--bernstein); --fach-rand: var(--bernstein-rand); }
+.aufbau { font-family: var(--sans); font-size: 0.95rem; font-weight: 400; color: var(--tinte-2); margin-left: 8px; white-space: nowrap; }
+.raster h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--fach); }
+.teil {
+  background: var(--weiss); border: 1.5px solid var(--linie); border-left: 5px solid var(--fach);
+  border-radius: 10px; padding: 12px 18px; scroll-margin-top: 16px;
+}
+.teil:target { border-color: var(--fach-rand); border-left-color: var(--fach); box-shadow: var(--sl); }
+.teil h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+.teil ul { list-style: none; margin-top: 4px; }
+.teil li a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; color: var(--fach); text-decoration: none; }
+.teil li a:hover, .teil li a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.jahre { margin-top: 6px; border-collapse: collapse; }
+.jahre th { font-weight: 400; color: var(--tinte-2); text-align: left; padding-right: 20px; font-variant-numeric: tabular-nums; }
+.jahre td { padding-right: 20px; }
+.jahre .leer { color: var(--tinte-2); }
+.jahre a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; color: var(--fach); text-decoration: none; }
+.jahre a:hover, .jahre a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.jahre a:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
+.quelle { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--linie); font-size: 0.86rem; line-height: 1.45; color: var(--tinte-2); text-wrap: pretty; }
+.quelle a { color: var(--tinte); text-underline-offset: 2px; }
+/* Trainingsprüfungen: zuerst und als Knöpfe */
+.teil .training { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.teil .training a {
+  display: flex; justify-content: center; min-height: 48px; padding: 6px 10px; text-align: center; line-height: 1.25;
+  background: var(--fach); color: var(--weiss); border-radius: 8px;
+}
+.teil .training a:hover, .teil .training a:focus-visible { box-shadow: var(--sl); }
+.weiter { margin-top: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 16px; font-size: 0.95rem; line-height: 1.4; }
+.weiter dt { color: var(--tinte-2); padding-top: 7px; }
+.weiter a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; color: var(--fach); text-underline-offset: 3px; }
+.weiter span { display: block; font-size: 0.86rem; color: var(--tinte-2); }
+/* Aufnahmeprüfung: je Zelle Präsentation und darunter das PDF */
+.jahre.kantone th, .jahre.kantone td { vertical-align: top; padding-bottom: 6px; }
+.jahre.kantone th { line-height: 36px; }
+.jahre .pdf { display: flex; gap: 8px; margin-top: -6px; }
+.jahre .pdf a { min-height: 28px; font-size: 0.86rem; font-weight: 400; color: var(--tinte-2); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 479px) {
+  .jahre.kantone tr { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; }
+  .jahre.kantone th { grid-column: 1 / -1; line-height: 1.4; }
+  .jahre.kantone td { padding-right: 16px; }
+}
+.teil a:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
+.folgt { font-size: 0.92rem; color: var(--tinte-2); }
+.folgt a { color: var(--fach); font-weight: 600; text-underline-offset: 3px; }
+
+/* ── Fuss ───────────────────────────────────────────────────── */
+.site-footer {
+  background: var(--tinte); color: rgba(255,255,255,0.45);
+  padding: 12px var(--rand);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+  font-size: 0.74rem; line-height: 1.6;
+}
+.site-footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.site-footer strong { color: rgba(255,255,255,0.82); }
+
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

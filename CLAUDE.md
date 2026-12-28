@@ -27,8 +27,10 @@ Pages (README.md). Daneben liegen die Repos der Lehrmittel: `../tals-mathe`,
 ## Feste Entscheide für dieses Repo
 
 - **Nur committen, nie pushen.** Den Push macht der Auftraggeber.
-- **Keine Originalaufgabentexte von Prüfungen veröffentlichen** (Entscheid vom 26.12.2026).
-  Gelieferte Präsentationen vor dem Einbinden bereinigen; Trainingsprüfungen enthalten
+- **Keine Originalaufgabentexte von Matura- und Passerelle-Prüfungen veröffentlichen** (Entscheid
+  vom 26.12.2026; das SBFI schränkt den Zugang unter Berufung auf das URG ein). Ausnahme seit
+  28.12.2026: Bei den **Aufnahmeprüfungen BM** stehen die Originalaufgaben in der Präsentation und
+  die Originalprüfung als PDF daneben, immer mit Quellenangabe. Gelieferte Präsentationen vor dem Einbinden bereinigen; Trainingsprüfungen enthalten
   nur eigene Aufgaben mit klarem Abstand zum Original. Einzelheiten: README.md, Zeilen
   «Urheberrecht Prüfungen» und «Zwölf Trainingsprüfungen».
 - **Keine fremden Server:** Schriften, KaTeX und MathJax liegen im Repo.
