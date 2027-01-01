@@ -8,6 +8,8 @@
 <meta name="author" content="Raphael Arnold Kohler">
 <link rel="canonical" href="https://begreifbar.ch/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="zeichen/heim.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="begreifbar">
 <meta property="og:locale" content="de_CH">
@@ -70,7 +72,7 @@ body {
 .hero-satz p:first-child { color: var(--tinte); font-weight: 600; }
 .hero h1 {
   font-family: var(--serif); font-weight: 700; line-height: 1.1;
-  font-size: clamp(1.8rem, 3.4vw, 2.35rem); text-wrap: balance;
+  font-size: clamp(1.7rem, 2.65vw, 2.12rem); text-wrap: balance;
 }
 .hero h1 .m { color: var(--blau); }
 .hero h1 .p { color: var(--bernstein); }
@@ -117,7 +119,20 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
 @media (hover: none) { .wege { display: none; } }
 
 /* ── Unten: Aktuelles und Prüfungen — klein, so breit wie ihr Inhalt ── */
-.unten { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.klein { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 760px) { .unten { grid-template-columns: minmax(0, 1fr); } }
+
+/* Anleitung: grosse Kachel unten rechts mit dem Modell als Bild */
+.anleitung {
+  display: block; background: var(--weiss); border: 1.5px solid var(--linie); border-radius: 10px;
+  padding: 16px 18px 18px; color: var(--tinte); text-decoration: none; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+}
+.anleitung:hover, .anleitung:focus-visible { transform: translateY(-2px); box-shadow: var(--sl); border-color: var(--tinte); }
+.anleitung:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+.anleitung h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.anleitung p { margin-top: 4px; font-size: 0.92rem; line-height: 1.4; color: var(--tinte-2); }
+.anleitung img { display: block; width: 100%; height: auto; margin-top: 10px; }
 .kasten {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px;
   background: var(--papier-2); border-radius: 10px; padding: 4px 16px; min-width: 0;
@@ -151,8 +166,8 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
 .site-footer strong { color: rgba(255,255,255,0.82); }
 
 @media (prefers-reduced-motion: reduce) {
-  .fach, .wege, .k-pfeil { transition: none; }
-  .fach:hover, .fach:focus-within { transform: none; }
+  .fach, .wege, .k-pfeil, .anleitung { transition: none; }
+  .fach:hover, .fach:focus-within, .anleitung:hover, .anleitung:focus-visible { transform: none; }
   .baum .a-licht { animation: none; }
 }
 </style>
@@ -160,7 +175,8 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
 <body>
 
 <header class="hero">
-  <h1><span class="m">Mathematik</span> und <span class="p">Physik</span> begreifbar</h1>
+  <div class="kopfzeile"><a class="heim" href="./" aria-label="begreifbar.ch, Startseite" title="begreifbar.ch"><img src="favicon.svg" alt="" width="40" height="40"></a>
+  <h1><span class="m">Mathematik</span> und <span class="p">Physik</span> begreifbar</h1></div>
   <div class="hero-satz">
     <p>Kostenlose Lehrmittel für die Berufsmaturität nach RLP-BM 2030 — dazu Mathematik
       für die Sekundarstufe I und die erweiterte Allgemeinbildung.</p>
@@ -218,6 +234,7 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
 
   <!-- Aktuelles und Prüfungen liegen in diesem Repo (advent/, projektwoche/, pruefungen/). -->
   <div class="unten">
+    <div class="klein">
     <section class="kasten" aria-labelledby="t-aktuell">
       <h2 class="k-titel" id="t-aktuell">Aktuelles</h2>
       <a href="advent/"><svg class="baum" viewBox="0 0 34 38" aria-hidden="true"><rect x="14.5" y="31" width="5" height="6" rx="1" fill="#6d4728"/><path d="M17 4 L24 14 H21 L27 23 H23.5 L30 32 H4 L10.500 23 H7 L13 14 H10 Z" fill="#1d5c45"/><path d="M17 0.500 L18.300 3.600 21.600 3.900 19.100 6.100 19.900 9.400 17 7.600 14.100 9.400 14.900 6.100 12.400 3.900 15.700 3.600 Z" fill="#e0a520"/><circle class="a-licht" cx="15" cy="15" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="20.500" cy="20" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="12.500" cy="24" r="1.700" fill="#f2c14e"/><circle class="a-licht" cx="22" cy="28" r="1.700" fill="#c1121f"/><circle class="a-licht" cx="15.500" cy="29" r="1.700" fill="#ffffff"/></svg>Adventskalender</a>
@@ -229,6 +246,14 @@ main { flex: 1; padding: 20px var(--rand) 24px; }
       <h2 class="k-titel" id="t-pruefungen"><a href="pruefungen/">Prüfungen <span class="k-pfeil" aria-hidden="true">→</span></a></h2>
       <span class="k-zusatz">im Aufbau</span>
     </section>
+    </div>
+
+    <!-- Bild: anleitung/treppe.svg, gezeichnet von zeichen/bauen.py -->
+    <a class="anleitung" href="anleitung/">
+      <h2>So funktioniert begreifbar</h2>
+      <p>Was wofür, zum Lernen und zum Unterrichten</p>
+      <img src="anleitung/treppe.svg" alt="" width="1219" height="411">
+    </a>
   </div>
 </main>
 
