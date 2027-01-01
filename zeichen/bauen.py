@@ -5,7 +5,7 @@
   python3 zeichen/bauen.py --png    dazu PNG 32 × 32 (braucht Playwright aus ../tals-mathe/node_modules)
 
 Erzeugt:
-  favicon.svg                    das Hauptzeichen: zwei Stufen, Blau = Mathematik, Bernstein = Physik
+  favicon.svg                    das Hauptzeichen: ein b, das um eine Kugel greift
   zeichen/<fach>/<form>.svg      Zeichen für den Browser-Tab: Bild = Seitenart, Farbe = Fach.
                                  Die Lehrmittel kopieren ihren Ordner (kein Aufruf fremder Server)
   anleitung/treppe.svg           Bild auf der Kachel der Startseite
@@ -14,7 +14,7 @@ import math, os, subprocess, sys
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACH = {'begreifbar': '#1c1a17', 'mathe': '#1a4f8a', 'physik': '#8a4a0e', 'sek1': '#0f6b6b', 'ea': '#6a3d7a'}
-BLAU, BERNSTEIN, PETROL = '#5b9ae0', '#e0902c', '#4fa3a0'
+MARKE, PETROL = '#2a6bb8', '#4fa3a0'
 
 # Strichzeichen im Raster 24 × 24, grob genug für 16 Pixel
 FORM = {
@@ -49,20 +49,13 @@ def flaeche(farbe, punkte, rand=0.5):
 
 
 def hauptzeichen():
-    c, s = math.cos(math.pi / 6), 0.5
-    p = lambda x, y, z: ((x - y) * c, (x + y) * s - z)
-    b, h, teile = 2, 0.95, []
-    for i, oben in enumerate((BLAU, BERNSTEIN)):
-        y0, y1, z0, z1 = 2 - i, 1 - i, i * h, (i + 1) * h
-        teile += [('#ffffff', [p(0, y0, z0), p(b, y0, z0), p(b, y0, z1), p(0, y0, z1)]),
-                  (oben, [p(0, y0, z1), p(b, y0, z1), p(b, y1, z1), p(0, y1, z1)]),
-                  ('#d3c6ad', [p(b, y0, 0), p(b, y1, 0), p(b, y1, z1), p(b, y0, z1)])]
-    xs = [q[0] for _, f in teile for q in f]; ys = [q[1] for _, f in teile for q in f]
-    k = 53 / max(max(xs) - min(xs), max(ys) - min(ys))
-    ox, oy = 32 - k * (max(xs) + min(xs)) / 2, 32 - k * (max(ys) + min(ys)) / 2
-    innen = ''.join(flaeche(f, [(ox + k * x, oy + k * y) for x, y in q]) for f, q in teile)
+    """Ein b, das wie eine Hand um eine Kugel greift: Blau = Mathematik, Bernstein = Physik. Ohne Grund,
+    damit es auf hellem Papier und im dunklen Browser-Tab steht."""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="begreifbar.ch">'
-            f'<rect width="64" height="64" rx="13" fill="{FACH["begreifbar"]}"/>{innen}</svg>')
+            '<defs><radialGradient id="k" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#ffcf80"/>'
+            '<stop offset=".5" stop-color="#f09a28"/><stop offset="1" stop-color="#b8640c"/></radialGradient></defs>'
+            f'<path d="M13.500 8V37.500A18.500 18.500 0 1 0 32 19" fill="none" stroke="{MARKE}" stroke-width="12" '
+            'stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="37.500" r="10.300" fill="url(#k)"/></svg>')
 
 
 def tabzeichen(farbe, form):
