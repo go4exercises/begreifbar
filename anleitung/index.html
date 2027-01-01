@@ -17,8 +17,16 @@
 <link rel="stylesheet" href="../schriften.css">
 
 <style>
-/* Farben und Schriften wie die Startseite. Die Anker #lehrmittel, #lernen und #unterrichten
-   sind Sprungziele aus den Lehrmitteln: nicht umbenennen. */
+/* Schaubild statt Text: oben der Weg durch die vier Lehrmittel, darunter der Ablauf
+   Lernen → Üben → Automatisieren → Verknüpfen mit der Kompetenzmatrix als Dach.
+   Ab 900 px zeigt die Seite denselben Inhalt zuerst als drehbares 3D-Modell (Treppe aus
+   CSS-Quadern, ohne Bibliothek). Das Skript baut es aus den Karten der Übersicht: Texte und
+   Links stehen nur dort. Ohne Skript und am Handy bleibt die Übersicht.
+   Der Umschalter «Ich lerne / Ich unterrichte» tauscht nur die Stichworte (.nur-l, .nur-u).
+   Reihenfolge beim Lernen (Entscheid des Auftraggebers, 01.01.2027): Präsentation,
+   Themenseite, Leitprogramm, Clips.
+   Die Anker #lehrmittel, #lernen und #unterrichten sind Sprungziele aus den Lehrmitteln:
+   nicht umbenennen. */
 :root {
   --papier:     #f8f6f1;
   --papier-2:   #efeade;
@@ -50,69 +58,129 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body {
   font-family: var(--sans); background: var(--papier); color: var(--tinte);
-  line-height: 1.55; display: flex; flex-direction: column; min-height: 100vh;
+  line-height: 1.4; display: flex; flex-direction: column; min-height: 100vh;
 }
-a:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 2px; }
-
-.hero { background: var(--weiss); border-bottom: 1px solid var(--linie); padding: 14px var(--rand) 18px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; border-radius: 4px; }
+.hero { background: var(--weiss); border-bottom: 1px solid var(--linie); padding: 8px var(--rand) 14px; }
 .zurueck { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.86rem; color: var(--tinte-2); text-decoration: none; }
 .zurueck:hover { color: var(--tinte); text-decoration: underline; text-underline-offset: 3px; }
-.hero h1 { font-family: var(--serif); font-weight: 700; line-height: 1.1; font-size: clamp(1.8rem, 3.4vw, 2.35rem); }
-.sprung { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
-.sprung a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; color: var(--tinte); text-underline-offset: 4px; }
+.hero h1 { font-family: var(--serif); font-weight: 700; line-height: 1.1; font-size: clamp(1.7rem, 3.2vw, 2.1rem); }
+main { flex: 1; padding: 20px var(--rand) 28px; display: grid; gap: 28px; align-content: start; }
+main > section { min-width: 0; }
+h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
 
-main { flex: 1; padding: 28px var(--rand) 44px; display: grid; gap: 48px; }
-main > section { min-width: 0; scroll-margin-top: 16px; }
-h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
-.lead { margin-top: 4px; max-width: 68ch; color: var(--tinte-2); text-wrap: pretty; }
+/* ── Weg durch die Lehrmittel ───────────────────────────────── */
+.weg { display: grid; grid-template-columns: minmax(0, 5fr) 172px minmax(0, 8fr) 132px; grid-template-rows: auto auto; gap: 10px 0; margin-top: 10px; }
+.lm { display: block; background: var(--weiss); border: 1.5px solid var(--linie); border-left: 5px solid var(--fach); border-radius: 10px; padding: 9px 14px; text-decoration: none; color: var(--tinte-2); font-size: 0.9rem; }
+.lm strong { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; color: var(--fach); }
+.lm:hover { border-color: var(--fach); }
+.sek1 { --fach: var(--petrol); grid-area: 1 / 1; }
+.ea { --fach: var(--aubergine); grid-area: 2 / 1; }
+.bm { grid-area: 1 / 3 / 3 / 4; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-content: center; background: var(--papier-2); border-radius: 12px; padding: 10px 12px 12px; }
+.bm p { grid-column: 1 / -1; font-weight: 600; font-size: 0.92rem; }
+.bm .lm:nth-of-type(1) { --fach: var(--blau); }
+.bm .lm:nth-of-type(2) { --fach: var(--bernstein); }
+/* Pfeil mit Beschriftung */
+.pf { position: relative; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 0.84rem; line-height: 1.25; padding: 0 20px 0 8px; color: var(--tinte-2); }
+.pf > * { padding-bottom: 7px; }
+.pf::before { content: ''; position: absolute; left: 8px; right: 12px; top: calc(50% + 8px); border-top: 2px solid var(--tinte-2); }
+.pf::after { content: ''; position: absolute; right: 11px; top: calc(50% + 4px); width: 8px; height: 8px; border: solid var(--tinte-2); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.pf a { color: var(--tinte); font-weight: 600; text-underline-offset: 3px; }
+.pf1 { grid-area: 1 / 2; } .pf2 { grid-area: 2 / 2; } .pf3 { grid-area: 1 / 4 / 3 / 5; }
 
-/* ── Lehrmittel ─────────────────────────────────────────────── */
-.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-.karte { background: var(--weiss); border: 1.5px solid var(--linie); border-left: 5px solid var(--fach); border-radius: 10px; padding: 16px 18px; min-width: 0; }
-.f-sek1   { --fach: var(--petrol); }
-.f-ea     { --fach: var(--aubergine); }
-.f-mathe  { --fach: var(--blau); }
-.f-physik { --fach: var(--bernstein); }
-.karte h3 { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
-.karte a { color: var(--fach); text-underline-offset: 3px; }
-.karte dt { margin-top: 10px; font-size: 0.84rem; font-weight: 600; color: var(--tinte-2); }
-
-/* ── Lernen: Absicht → Lernform → Ziel ──────────────────────── */
-.gruppen { margin-top: 16px; border-top: 1px solid var(--linie); }
-.gruppe { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 24px; border-bottom: 1px solid var(--linie); }
-.gruppe h3 { font-family: var(--serif); font-size: 1.1rem; padding-top: 14px; line-height: 1.4; }
-.zeilen { list-style: none; }
-.zeile { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr) 150px; gap: 4px 24px; align-items: start; padding: 14px 0; }
-.zeile + .zeile { border-top: 1px dashed var(--linie); }
-.z-frage { font-weight: 600; text-wrap: pretty; }
-.z-form { color: var(--tinte-2); text-wrap: pretty; }
-.z-form strong { color: var(--tinte); }
-.z-form strong::after { content: '.'; }
-.z-ziel { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.z { display: inline-flex; align-items: center; min-height: 40px; margin-top: -8px; font-weight: 600; color: var(--tinte); text-underline-offset: 3px; }
-.z-m { color: var(--blau); }
-.z-p { color: var(--bernstein); }
-@media (max-width: 860px) {
-  .gruppe { grid-template-columns: 1fr; }
-  .zeile { grid-template-columns: 1fr; padding: 10px 0 12px; }
-  .zeile + .zeile { padding-top: 14px; }
-  .z { margin-top: 0; }
+/* ── Ablauf ─────────────────────────────────────────────────── */
+.kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.schalter { display: inline-flex; background: var(--papier-2); border-radius: 10px; padding: 3px; }
+.schalter button { font: inherit; font-weight: 600; font-size: 0.95rem; min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--tinte-2); cursor: pointer; }
+.schalter button[aria-pressed="true"] { background: var(--tinte); color: var(--weiss); }
+.lernt .nur-u, .lehrt .nur-l { display: none; }
+.bild { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 2.1fr) repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
+.dach, .boden { grid-column: 1 / -1; }
+.stufe { display: grid; grid-template-rows: auto 1fr; gap: 8px; min-width: 0; }
+/* Stufentitel als Pfeilband: zeigt die Richtung ohne weiteren Text */
+.stufe h3 { font-family: var(--serif); font-size: 1.08rem; line-height: 1.2; background: var(--tinte); color: var(--weiss); padding: 8px 22px 8px 26px; margin-right: -14px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+.stufe:first-of-type h3 { padding-left: 16px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+.stufe:last-of-type h3 { margin-right: 0; }
+.formen { display: grid; gap: 8px; }
+.stufe:first-of-type .formen { grid-template-columns: 1fr 1fr; }
+.form { display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 4px 10px; background: var(--weiss); border: 1.5px solid var(--linie); border-radius: 10px; padding: 11px 12px 6px; min-width: 0; }
+.ic { width: 30px; height: 30px; fill: none; stroke: var(--tinte); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.form h4 { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+.form p { font-size: 0.9rem; line-height: 1.35; color: var(--tinte-2); text-wrap: pretty; }
+.form .ziel { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 16px; }
+.ziel a { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.92rem; font-weight: 600; color: var(--tinte); text-underline-offset: 3px; }
+.ziel a.m { color: var(--blau); } .ziel a.p { color: var(--bernstein); }
+.dach, .boden { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; padding: 6px 14px; }
+.dach .ziel, .boden .ziel { grid-column: 3; }
+.dach > div, .boden > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.dach { background: var(--papier-2); border-color: transparent; }
+.boden { background: var(--papier-2); border-color: transparent; }
+/* ── 3D-Modell ──────────────────────────────────────────────── */
+.modell, .ansicht { display: none; }
+@media (min-width: 900px) {
+  .mit3d .modell { display: block; }
+  .mit3d .bild { display: none; }
+  .ansicht { display: inline-flex; }
 }
-.hinweis { margin-top: 16px; max-width: 78ch; text-wrap: pretty; }
-.hinweis a, .tab a { color: var(--blau); font-weight: 600; text-underline-offset: 3px; }
+.regler { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.buehne { position: relative; height: 400px; margin-top: 4px; perspective: 2300px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.buehne.zieht { cursor: grabbing; }
+.raum, .q { position: absolute; transform-style: preserve-3d; }
+.raum { left: 50%; top: 68%; width: 0; height: 0; }
+.q { transition: transform 0.18s; }
+.q > * { position: absolute; backface-visibility: hidden; }
+.boden3d { position: absolute; background-color: #e4dcca; border: 2px solid var(--tinte-2);
+  background-image: linear-gradient(#cbbfa8 1px, transparent 1px), linear-gradient(90deg, #cbbfa8 1px, transparent 1px); background-size: 44px 44px; }
+.stufe3d { pointer-events: none; }
+.stufe3d > * { background: #3a352d; color: var(--weiss); }
+.stufe3d .oben { background: #57503f; }
+.stufe3d .seite { background: #2a2620; }
+.stufe3d .vorn { background: var(--tinte); display: flex; align-items: flex-end; padding: 0 0 8px 9px; font-family: var(--serif); font-weight: 700; font-size: 17.5px; line-height: 1.1; }
+.stein { cursor: pointer; }
+.stein > * { background: #e6ddcc; border: 1px solid #bfb39c; }
+.stein .seite { background: #d3c8b2; }
+.stein .oben { background: linear-gradient(var(--bernstein-rand) 50%, var(--blau-rand) 50%); }
+.stein .vorn { background: var(--weiss); font: 700 17px/1.1 var(--sans); color: var(--tinte); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; cursor: pointer; }
+.stein .vorn .ic { width: 38px; height: 38px; }
+.stein .vorn:focus-visible { outline: 3px solid var(--tinte); outline-offset: -6px; }
+.stein.ziel3d .oben { background: var(--petrol-rand); }
+.stein.an .vorn { background: #ffe9a8; }
+.stein.an .seite { background: #ecd07c; }
+.matte { cursor: pointer; }
+.matte .vorn { background: #d8ceb8; border: 1px solid #a99c82; font: 700 17px/1 var(--sans); color: var(--tinte); display: flex; align-items: center; gap: 9px; padding-left: 12px; cursor: pointer; }
+.matte .vorn .ic { width: 22px; height: 22px; }
+.matte .seite { background: #bfb39a; }
+.matte.an .vorn { background: #ffe9a8; }
+.auswahl { min-height: 52px; }
+.auswahl .form { border-color: var(--tinte); background: var(--weiss); }
+.dreh { position: absolute; left: 0; top: 4px; font-size: 0.84rem; color: var(--tinte-2); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .q { transition: none; } }
 
-/* ── Unterrichten ───────────────────────────────────────────── */
-.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px 48px; margin-top: 16px; align-items: start; }
-.zwei h3 { font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; margin-bottom: 6px; }
-.tab { width: 100%; border-collapse: collapse; }
-.tab th, .tab td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-top: 1px solid var(--linie); }
-.tab th { font-weight: 600; width: 32%; }
-.tab thead th, .tab thead td { border-top: 0; padding-top: 0; width: auto; }
-@media (max-width: 480px) { .tab { font-size: 0.9rem; } .tab th, .tab td { padding-right: 8px; } .tab th { width: 28%; } }
-.tab td:nth-child(3) a { color: var(--bernstein); }
+.tipp { margin-top: 10px; color: var(--tinte-2); }
+.tipp strong { color: var(--tinte); }
+.tipp a { color: var(--blau); font-weight: 600; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .weg { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 6px 10px; }
+  .sek1 { grid-area: 1 / 1; } .ea { grid-area: 1 / 2; }
+  .pf1 { grid-area: 2 / 1; } .pf2 { grid-area: 2 / 2; }
+  .bm { grid-area: 3 / 1 / 4 / 3; } .pf3 { grid-area: 4 / 1 / 5 / 3; }
+  .pf { padding: 2px 0 20px; min-height: 52px; justify-content: flex-start; }
+  .pf::before { left: 50%; right: auto; top: auto; bottom: 3px; height: 14px; border-top: 0; border-left: 2px solid var(--tinte-2); transform: translateX(-1px); }
+  .pf::after { right: auto; left: 50%; top: auto; bottom: 4px; transform: translateX(-50%) rotate(135deg); }
+  .pf > * { padding-bottom: 0; }
+  .bild { grid-template-columns: 1fr; gap: 12px; }
+  .stufe h3, .stufe:first-of-type h3 { margin-right: 0; padding: 7px 16px 13px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(50% + 12px) calc(100% - 8px), 50% 100%, calc(50% - 12px) calc(100% - 8px), 0 calc(100% - 8px)); }
+}
+@media (max-width: 520px) {
+  .lm { padding: 8px 10px; font-size: 0.84rem; } .lm strong { font-size: 1.02rem; }
+  .stufe:first-of-type .formen { grid-template-columns: 1fr; }
+  .dach, .boden { grid-template-columns: 30px minmax(0, 1fr); padding: 10px 12px 4px; }
+  .dach .ziel, .boden .ziel { grid-column: 2; }
+  .schalter { display: flex; width: 100%; } .schalter button { flex: 1; padding: 0 8px; }
+}
 
 /* ── Fuss ───────────────────────────────────────────────────── */
 .site-footer {
@@ -124,8 +192,6 @@ h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; line-height
 .site-footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
 .site-footer a:hover { color: #fff; }
 .site-footer strong { color: rgba(255,255,255,0.82); }
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -133,170 +199,108 @@ h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; line-height
 <header class="hero">
   <a class="zurueck" href="../">← begreifbar.ch</a>
   <h1>So funktioniert begreifbar</h1>
-  <nav class="sprung" aria-label="Auf dieser Seite">
-    <a href="#lehrmittel">Welches Lehrmittel?</a>
-    <a href="#lernen">Ich lerne</a>
-    <a href="#unterrichten">Ich unterrichte</a>
-  </nav>
 </header>
 
 <main>
   <section id="lehrmittel" aria-labelledby="t-lehrmittel">
-    <h2 id="t-lehrmittel">Welches Lehrmittel passt zu dir?</h2>
-    <p class="lead">Es gibt vier. Alle sind kostenlos und brauchen keine Anmeldung.</p>
-    <div class="karten">
-      <article class="karte f-sek1">
-        <h3><a href="https://sek1-mathe.begreifbar.ch/">Mathematik Sek 1</a></h3>
-        <dl>
-          <dt>Für wen</dt><dd>Du bist in der Sekundarschule, willst Stoff aufarbeiten oder dich auf die Aufnahmeprüfung BM vorbereiten.</dd>
-          <dt>Was du findest</dt><dd>Leitprogramme, die du allein durcharbeitest, und eine Probeprüfung.</dd>
-          <dt>Wie es weitergeht</dt><dd>Mit den <a href="../pruefungen/#mathe-aufnahme">Aufnahmeprüfungen BM</a> der letzten Jahre, danach mit Mathematik BM TALS.</dd>
-        </dl>
-      </article>
-      <article class="karte f-ea">
-        <h3><a href="https://ea-mathe.begreifbar.ch/">Mathematik EA</a></h3>
-        <dl>
-          <dt>Für wen</dt><dd>Du besuchst die erweiterte Allgemeinbildung und willst danach in die BM2.</dd>
-          <dt>Was du findest</dt><dd>Vier Unterrichtsblöcke mit Erklärungen, interaktiven Figuren, Quiz und Aufgaben mit Lösungen.</dd>
-          <dt>Wie es weitergeht</dt><dd>Mit Mathematik BM TALS, wenn du eine BM2 dieser Ausrichtung machst.</dd>
-        </dl>
-      </article>
-      <article class="karte f-mathe">
-        <h3><a href="https://mathe.begreifbar.ch/">Mathematik BM TALS</a></h3>
-        <dl>
-          <dt>Für wen</dt><dd>Du machst die Berufsmaturität Technik, Architektur, Life Sciences.</dd>
-          <dt>Was du findest</dt><dd>Das Grundlagenfach und das Schwerpunktfach nach Rahmenlehrplan, mit allen Lernformen unten.</dd>
-          <dt>Wie es weitergeht</dt><dd>Nach der BM mit den Trainingsprüfungen zur <a href="../pruefungen/#mathe-passerelle">Passerelle</a>.</dd>
-        </dl>
-      </article>
-      <article class="karte f-physik">
-        <h3><a href="https://physik.begreifbar.ch/">Physik BM TALS</a></h3>
-        <dl>
-          <dt>Für wen</dt><dd>Du machst die Berufsmaturität Technik, Architektur, Life Sciences.</dd>
-          <dt>Was du findest</dt><dd>Mechanik, Thermodynamik, Wellen und Elektrizität nach Rahmenlehrplan, mit allen Lernformen unten. Dazu Vorwissen zum Auffrischen.</dd>
-          <dt>Wie es weitergeht</dt><dd>Zum Vertiefen mit den Trainingsprüfungen zur <a href="../pruefungen/#physik-matura">Matura</a>.</dd>
-        </dl>
-      </article>
+    <h2 id="t-lehrmittel">Welches Lehrmittel?</h2>
+    <div class="weg">
+      <a class="lm sek1" href="https://sek1-mathe.begreifbar.ch/"><strong>Mathematik Sek 1</strong>Leitprogramme und Probeprüfung</a>
+      <p class="pf pf1"><a href="../pruefungen/#mathe-aufnahme">Aufnahmeprüfung BM</a></p>
+      <a class="lm ea" href="https://ea-mathe.begreifbar.ch/"><strong>Mathematik EA</strong>Kapitel mit Quiz und Aufgaben</a>
+      <p class="pf pf2"><span>Eintritt in die BM2</span></p>
+      <div class="bm">
+        <p>Berufsmaturität Technik, Architektur, Life Sciences</p>
+        <a class="lm" href="https://mathe.begreifbar.ch/"><strong>Mathematik BM TALS</strong>Grundlagen- und Schwerpunktfach</a>
+        <a class="lm" href="https://physik.begreifbar.ch/"><strong>Physik BM TALS</strong>Mechanik, Wärme, Wellen, Elektrizität</a>
+      </div>
+      <p class="pf pf3"><a href="../pruefungen/#mathe-passerelle">Passerelle</a></p>
     </div>
   </section>
 
-  <section id="lernen" aria-labelledby="t-lernen">
-    <h2 id="t-lernen">Ich lerne: Was brauchst du gerade?</h2>
-    <p class="lead">In Mathematik und Physik BM TALS gibt es zu einem Thema mehrere Lernformen. Du brauchst nicht alle: Wähle nach dem, was du vorhast.</p>
-    <div class="gruppen">
-      <section class="gruppe" aria-labelledby="g-standort">
-        <h3 id="g-standort">Standort</h3>
-        <ul class="zeilen">
-        <li class="zeile">
-          <p class="z-frage">Ich will wissen, wo ich stehe.</p>
-          <p class="z-form"><strong>Kompetenzmatrix</strong> Alle Kompetenzen des Lehrplans. Du schätzt dich selbst ein, löst Prüfaufgaben und siehst den nächsten Schritt.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/kompetenzen.html">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/kompetenzen.html">Physik</a></p>
-        </li>
-        </ul>
-      </section>
-      <section class="gruppe" aria-labelledby="g-lernen">
-        <h3 id="g-lernen">Lernen</h3>
-        <ul class="zeilen">
-        <li class="zeile">
-          <p class="z-frage">Ich will ein Thema von Grund auf allein lernen.</p>
-          <p class="z-form"><strong>Leitprogramm</strong> Führt dich Schritt für Schritt: Vorwissenstest, Kapitel mit Übungen und Rückmeldung, am Schluss ein Gesamttest.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/leitprogramme.html">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/leitprogramme.html">Physik</a></p>
-        </li>
-        <li class="zeile">
-          <p class="z-frage">Ich will etwas nachschlagen oder frei lernen.</p>
-          <p class="z-form"><strong>Themenseite</strong> Die ganze Theorie zu einem Teilgebiet mit Beispielen, Animationen und Aufgaben. Du springst dorthin, wo du etwas brauchst.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/#faecher">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/#lerngebiete">Physik</a></p>
-        </li>
-        <li class="zeile">
-          <p class="z-frage">Ich verstehe einen einzelnen Schritt nicht.</p>
-          <p class="z-form"><strong>Clip</strong> Baut in rund einer Minute einen einzigen Gedankengang auf, mit Ton.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/clips.html">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/clips.html">Physik</a></p>
-        </li>
-        <li class="zeile">
-          <p class="z-frage">Ich will den Unterricht nochmals durchgehen.</p>
-          <p class="z-form"><strong>Präsentation</strong> Die Folien für den Beamer, mit bewegten Figuren. Für einen grossen Bildschirm gemacht, nicht fürs Handy.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/praesentationen.html">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/praesentationen.html">Physik</a></p>
-        </li>
-        </ul>
-      </section>
-      <section class="gruppe" aria-labelledby="g-ueben">
-        <h3 id="g-ueben">Üben</h3>
-        <ul class="zeilen">
-        <li class="zeile">
-          <p class="z-frage">Ich brauche Aufgaben mit Lösungen.</p>
-          <p class="z-form"><strong>Lernpfad</strong> Die Aufgabensammlung zu einem Teilgebiet, vom Kern bis zur Anwendung. Zu jeder Aufgabe gibt es das Resultat und den Lösungsweg.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/lernpfade.html">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/lernpfade.html">Physik</a></p>
-        </li>
-        </ul>
-      </section>
-      <section class="gruppe" aria-labelledby="g-automatisieren">
-        <h3 id="g-automatisieren">Automatisieren</h3>
-        <ul class="zeilen">
-        <li class="zeile">
-          <p class="z-frage">Ich will sicherer und schneller werden.</p>
-          <p class="z-form"><strong>Werkzeug</strong> Trainer mit immer neuen Aufgaben und sofortiger Rückmeldung, dazu Rechner für eigene Werte.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/werkzeuge.html">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/werkzeuge.html">Physik</a></p>
-        </li>
-        </ul>
-      </section>
-      <section class="gruppe" aria-labelledby="g-verknuepfen">
-        <h3 id="g-verknuepfen">Verknüpfen</h3>
-        <ul class="zeilen">
-        <li class="zeile">
-          <p class="z-frage">Ich will ausprobieren, was passiert, wenn …</p>
-          <p class="z-form"><strong>Simulation</strong> Du veränderst Grössen und beobachtest, was geschieht.</p>
-          <p class="z-ziel"><a class="z z-m" href="https://mathe.begreifbar.ch/simulationen.html">Mathe</a><a class="z z-p" href="https://physik.begreifbar.ch/simulationen.html">Physik</a></p>
-        </li>
-        </ul>
-      </section>
-      <section class="gruppe" aria-labelledby="g-pruefung">
-        <h3 id="g-pruefung">Prüfung</h3>
-        <ul class="zeilen">
-        <li class="zeile">
-          <p class="z-frage">Ich bereite mich auf eine Prüfung vor.</p>
-          <p class="z-form"><strong>Prüfungen</strong> Aufnahmeprüfung BM, Passerelle und Matura: Lösungen als Präsentation und Trainingsprüfungen. Im Aufbau.</p>
-          <p class="z-ziel"><a class="z" href="../pruefungen/">Prüfungen</a></p>
-        </li>
-        </ul>
-      </section>
-    </div>
-    <p class="hinweis"><strong>Du weisst nicht, womit anfangen?</strong> Nimm zum Lernen das Leitprogramm. Kennst du das Thema schon aus dem Unterricht, beginne mit dem Lernpfad und schlage auf der Themenseite nach, was fehlt.</p>
-    <p class="hinweis"><strong>Sek 1 und EA sind einfacher aufgebaut.</strong> In <a href="https://sek1-mathe.begreifbar.ch/">Mathematik Sek 1</a> steckt alles im Leitprogramm: Clips, Übungen und Test. In <a href="https://ea-mathe.begreifbar.ch/">Mathematik EA</a> gehst du Kapitel für Kapitel vor und prüfst dich im Quiz.</p>
-  </section>
-
-  <section id="unterrichten" aria-labelledby="t-unterrichten">
-    <h2 id="t-unterrichten">Ich unterrichte: Was eignet sich wofür?</h2>
-    <p class="lead">Alle Teile lassen sich einzeln einsetzen und direkt verlinken. Die Angaben gelten für Mathematik und Physik BM TALS.</p>
-    <div class="zwei">
-      <div>
-        <h3>Nach Unterrichtsphase</h3>
-        <table class="tab">
-          <tbody>
-          <tr><th scope="row">Einführen</th><td>Mit der <strong>Präsentation</strong> am Beamer, Folie für Folie. Es gibt noch nicht zu jedem Thema eine.</td></tr>
-          <tr><th scope="row">Zeigen und vermuten lassen</th><td>Mit einer <strong>Simulation</strong>: zuerst vorhersagen, dann ausprobieren.</td></tr>
-          <tr><th scope="row">Üben</th><td>Mit dem <strong>Lernpfad</strong>: Niveau wählen und als Aufgabenblatt ohne Lösungen drucken. Die Lösungswege stehen online.</td></tr>
-          <tr><th scope="row">Selbstständig arbeiten lassen</th><td>Mit dem <strong>Leitprogramm</strong>, auch zum Nachholen oder für den Fernunterricht. Gesamttest und Bewertungsraster mit Musterlösung gibt es als PDF.</td></tr>
-          <tr><th scope="row">Kurz wiederholen</th><td>Mit einem <strong>Werkzeug</strong> oder einem <strong>Clip</strong> zu Beginn der Lektion.</td></tr>
-          <tr><th scope="row">Lernstand besprechen</th><td>Mit der <strong>Kompetenzmatrix</strong>: Die Lernenden schätzen sich ein. Ihre Angaben bleiben auf ihrem Gerät.</td></tr>
-          </tbody>
-        </table>
+  <section id="lernen" class="lernt" aria-labelledby="t-lernen">
+    <div class="kopf" id="unterrichten">
+      <h2 id="t-lernen">Was wofür in Mathematik und Physik BM TALS?</h2>
+      <div class="regler">
+      <div class="schalter ansicht" role="group" aria-label="Darstellung">
+        <button type="button" data-sicht="modell" aria-pressed="true">Modell</button>
+        <button type="button" data-sicht="liste" aria-pressed="false">Übersicht</button>
       </div>
-      <div>
-        <h3>Zwei Beispiele</h3>
-        <table class="tab">
-          <thead><tr><td></td><th scope="col">Mathematik: Logarithmen</th><th scope="col">Physik: Dynamik</th></tr></thead>
-          <tbody>
-          <tr><th scope="row">Einführen</th><td><a href="https://mathe.begreifbar.ch/praesentationen/logarithmen.html">Präsentation</a></td><td><a href="https://physik.begreifbar.ch/praesentationen/dynamik.html">Präsentation</a></td></tr>
-          <tr><th scope="row">Vertiefen</th><td><a href="https://mathe.begreifbar.ch/schwerpunkt/s1-3-logarithmen.html">Themenseite</a></td><td><a href="https://physik.begreifbar.ch/themen/p4-2-dynamik.html">Themenseite</a>, <a href="https://physik.begreifbar.ch/simulationen/schiefe-ebene.html">Simulation Schiefe Ebene</a></td></tr>
-          <tr><th scope="row">Üben</th><td><a href="https://mathe.begreifbar.ch/lernpfade/logarithmen.html">Lernpfad</a></td><td><a href="https://physik.begreifbar.ch/lernpfade/dynamik.html">Lernpfad</a></td></tr>
-          <tr><th scope="row">Automatisieren</th><td><a href="https://mathe.begreifbar.ch/werkzeuge/gesetzetrainer.html">Gesetzetrainer</a></td><td><a href="https://physik.begreifbar.ch/werkzeuge/freischneiden.html">Trainer Freischneiden</a></td></tr>
-          <tr><th scope="row">Lernstand</th><td><a href="https://mathe.begreifbar.ch/kompetenzen.html#tg-s1-3">Kompetenzen 1.3</a></td><td><a href="https://physik.begreifbar.ch/kompetenzen.html#tg-4-2">Kompetenzen 4.2</a></td></tr>
-          <tr><th scope="row">Oder alles allein</th><td><a href="https://mathe.begreifbar.ch/leitprogramme/logarithmen.html">Leitprogramm</a></td><td><a href="https://physik.begreifbar.ch/leitprogramme/leitprogramm-dynamik.html">Leitprogramm</a></td></tr>
-          </tbody>
-        </table>
+      <div class="schalter" role="group" aria-label="Ich lerne oder ich unterrichte">
+        <button type="button" data-art="lernt" aria-pressed="true">Ich lerne</button>
+        <button type="button" data-art="lehrt" aria-pressed="false">Ich unterrichte</button>
+      </div>
       </div>
     </div>
-    <p class="hinweis"><strong>Weitergeben und anpassen</strong> ist für nicht kommerzielle Zwecke erlaubt, mit Namensnennung (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a>). Ausgenommen sind die Originalaufgaben und PDF der Aufnahmeprüfungen, siehe <a href="../ueber/">Über begreifbar</a>.</p>
+    <div class="modell">
+      <div class="buehne" id="buehne"><div class="raum" id="raum"></div><p class="dreh">Baustein anklicken, zum Drehen ziehen</p></div>
+      <div class="auswahl" id="auswahl" aria-live="polite"></div>
+    </div>
+    <div class="bild">
+      <article class="form dach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.500h18M9 9.500V20M15 9.500V20"/><path d="M10.300 15l1.300 1.300 2.300-2.800"/></svg>
+            <div><h4>Kompetenzmatrix</h4>
+            <p class="nur-l">Wo stehe ich, was ist der nächste Schritt?</p><p class="nur-u">Lernstand besprechen: Die Lernenden schätzen sich selbst ein.</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/kompetenzen.html" aria-label="Kompetenzmatrix: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/kompetenzen.html" aria-label="Kompetenzmatrix: Physik">Physik</a></p>
+          </article>
+      <section class="stufe"><h3>Lernen</h3>
+        <div class="formen">
+          <article class="form "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8M7 12l3-3 2.500 2L17 7.500"/></svg>
+            <div><h4>Präsentation</h4>
+            <p class="nur-l">Den Unterricht nochmals durchgehen</p><p class="nur-u">Am Beamer ins Thema einführen</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/praesentationen.html" aria-label="Präsentation: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/praesentationen.html" aria-label="Präsentation: Physik">Physik</a></p>
+          </article>
+          <article class="form "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>
+            <div><h4>Themenseite</h4>
+            <p class="nur-l">Nachschlagen und frei lernen</p><p class="nur-u">Theorie und Animationen zum Vertiefen</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/#faecher" aria-label="Themenseite: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/#lerngebiete" aria-label="Themenseite: Physik">Physik</a></p>
+          </article>
+          <article class="form "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M4.500 10.500L10 5M6.500 5H10v3.500"/></svg>
+            <div><h4>Leitprogramm</h4>
+            <p class="nur-l">Allein Schritt für Schritt bis zum Test</p><p class="nur-u">Selbstständig arbeiten lassen, Test als PDF</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/leitprogramme.html" aria-label="Leitprogramm: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/leitprogramme.html" aria-label="Leitprogramm: Physik">Physik</a></p>
+          </article>
+          <article class="form "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.300l6 3.700-6 3.700z"/></svg>
+            <div><h4>Clips</h4>
+            <p class="nur-l">Einen einzelnen Schritt verstehen, rund 1 Minute</p><p class="nur-u">Einen Gedanken kurz in Erinnerung rufen</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/clips.html" aria-label="Clips: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/clips.html" aria-label="Clips: Physik">Physik</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="stufe"><h3>Üben</h3>
+        <div class="formen">
+          <article class="form "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.300 1.300L8 4.500M4 12.500l1.300 1.300L8 11M4 19l1.300 1.300L8 17.500M11.500 6H20M11.500 12.500H20M11.500 19H20"/></svg>
+            <div><h4>Lernpfad</h4>
+            <p class="nur-l">Aufgaben mit Resultat und Lösungsweg, vom Kern bis zur Anwendung</p><p class="nur-u">Niveau wählen und als Aufgabenblatt ohne Lösungen drucken</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/lernpfade.html" aria-label="Lernpfad: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/lernpfade.html" aria-label="Lernpfad: Physik">Physik</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="stufe"><h3>Automatisieren</h3>
+        <div class="formen">
+          <article class="form "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 17a8.500 8.500 0 1 1 15 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/><path d="M3.500 20h17"/></svg>
+            <div><h4>Werkzeuge</h4>
+            <p class="nur-l">Trainieren mit sofortiger Rückmeldung, bis es sitzt</p><p class="nur-u">Zum Aufwärmen in den ersten Minuten</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/werkzeuge.html" aria-label="Werkzeuge: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/werkzeuge.html" aria-label="Werkzeuge: Physik">Physik</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="stufe"><h3>Verknüpfen</h3>
+        <div class="formen">
+          <article class="form "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8M15 6h6M3 12h3M10 12h11M3 18h11M18 18h3"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+            <div><h4>Simulationen</h4>
+            <p class="nur-l">Ausprobieren, was passiert, wenn …</p><p class="nur-u">Zuerst vermuten lassen, dann zeigen</p></div>
+            <p class="ziel"><a class="m" href="https://mathe.begreifbar.ch/simulationen.html" aria-label="Simulationen: Mathematik">Mathe</a><a class="p" href="https://physik.begreifbar.ch/simulationen.html" aria-label="Simulationen: Physik">Physik</a></p>
+          </article>
+        </div>
+      </section>
+      <article class="form boden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13l2 2 4-4.500"/></svg>
+            <div><h4>Prüfungen</h4>
+            <p class="nur-l">Mit Trainingsprüfungen und Lösungen vorbereiten (im Aufbau)</p><p class="nur-u">Trainingsprüfungen für die Vorbereitung (im Aufbau)</p></div>
+            <p class="ziel"><a href="../pruefungen/">Ansehen</a></p>
+          </article>
+    </div>
+    <p class="tipp nur-l"><strong>Womit anfangen?</strong> Neues Thema, allein: Leitprogramm. Im Unterricht schon gehabt: Lernpfad.</p>
+    <p class="tipp nur-u"><strong>Weitergeben und anpassen</strong> ist für nicht kommerzielle Zwecke mit Namensnennung erlaubt, Einzelheiten unter <a href="../ueber/">Über begreifbar</a>.</p>
   </section>
 </main>
 
@@ -306,5 +310,102 @@ h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; line-height
   <p>Keine Cookies · Kein Tracking</p>
 </footer>
 
+<script>
+(() => {
+  const bild = document.getElementById('lernen'), knoepfe = bild.querySelectorAll('[data-art]');
+  const zeige = art => {
+    bild.classList.toggle('lernt', art === 'lernt');
+    bild.classList.toggle('lehrt', art === 'lehrt');
+    knoepfe.forEach(k => k.setAttribute('aria-pressed', k.dataset.art === art));
+  };
+  knoepfe.forEach(k => k.addEventListener('click', () => {
+    zeige(k.dataset.art);
+    history.replaceState(null, '', k.dataset.art === 'lehrt' ? '#unterrichten' : '#lernen');
+  }));
+  const ausAdresse = () => {
+    if (location.hash === '#unterrichten') zeige('lehrt');
+    if (location.hash === '#lernen') zeige('lernt');
+  };
+  addEventListener('hashchange', ausAdresse); ausAdresse();
+
+  /* ── 3D-Modell aus den Karten bauen ── */
+  const sichten = bild.querySelectorAll('[data-sicht]');
+  const sicht = s => {
+    bild.classList.toggle('mit3d', s === 'modell');
+    sichten.forEach(k => k.setAttribute('aria-pressed', k.dataset.sicht === s));
+    stelle();   /* erst messen, wenn die Bühne sichtbar ist */
+  };
+  sichten.forEach(k => k.addEventListener('click', () => sicht(k.dataset.sicht)));
+
+  const raum = document.getElementById('raum'), buehne = document.getElementById('buehne'), auswahl = document.getElementById('auswahl');
+  const neu = (tag, klasse) => { const e = document.createElement(tag); e.className = klasse; return e; };
+  /* Quader: x links, y Unterkante über dem Boden, b × h × t; vorn ist Mathe, hinten Physik */
+  const quader = (x, y, b, h, t, klasse, tag) => {
+    const q = neu('div', 'q ' + klasse), lage = `translate3d(${x}px, ${-y - h}px, 0)`;
+    q.style.cssText = `width:${b}px;height:${h}px;transform:${lage}`; q.lage = lage;
+    const flaeche = (k, w, hh, tr, el = 'div') => {
+      const e = neu(el, k); e.style.cssText = `width:${w}px;height:${hh}px;left:${(b - w) / 2}px;top:${(h - hh) / 2}px;transform:${tr}`;
+      q.append(e); return e;
+    };
+    flaeche('seite', b, h, `rotateY(180deg) translateZ(${t / 2}px)`);
+    flaeche('seite', t, h, `rotateY(90deg) translateZ(${b / 2}px)`);
+    flaeche('seite', t, h, `rotateY(-90deg) translateZ(${b / 2}px)`);
+    flaeche('oben', b, t, `rotateX(90deg) translateZ(${h / 2}px)`);
+    q.vorn = flaeche('vorn', b, h, `translateZ(${t / 2}px)`, tag);
+    raum.append(q); return q;
+  };
+  let gezogen = false;
+  const steine = [];
+  const waehle = s => {
+    steine.forEach(a => {
+      a.classList.toggle('an', a === s); a.vorn.setAttribute('aria-pressed', a === s);
+      a.style.transform = a.lage + (a === s && a.hebt ? ' translateY(-14px)' : '');
+    });
+    const k = s.karte.cloneNode(true); k.classList.remove('dach'); k.classList.add('boden');
+    auswahl.replaceChildren(k);
+  };
+  const stein = (q, karte, hebt) => {
+    q.karte = karte; q.hebt = hebt; q.vorn.type = 'button';
+    q.vorn.append(karte.querySelector('.ic').cloneNode(true), karte.querySelector('h4').textContent);
+    q.addEventListener('click', () => { if (!gezogen) waehle(q); });
+    steine.push(q); return q;
+  };
+  const B = 130, L = 8, T = 130, H = 96;   /* Stein: Breite, Lücke, Tiefe, Höhe */
+  const stufen = [...bild.querySelectorAll('.stufe')].map(s => ({ name: s.querySelector('h3').textContent, karten: [...s.querySelectorAll('.form')] }));
+  const ziel = bild.querySelector('.bild > .boden');
+  stufen.push({ name: 'Ziel', karten: [ziel], ziel: true });
+  const gesamt = stufen.reduce((s, g) => s + g.karten.length * (B + L) + L, 0);
+  let x = -gesamt / 2;
+  const matte = stein(quader(x - 26, -26, gesamt + 52, 26, T + 84, 'matte', 'button'), bild.querySelector('.dach'), false);
+  matte.querySelector('.oben').classList.add('boden3d');
+  stufen.forEach((g, i) => {
+    const b = g.karten.length * (B + L) + L, h = 30 + i * 30;
+    const p = quader(x, 0, b, h, T + 24, 'stufe3d'); p.vorn.textContent = g.name;
+    g.karten.forEach((k, j) => stein(quader(x + L + j * (B + L), h, B, H, T, 'stein' + (g.ziel ? ' ziel3d' : ''), 'button'), k, true));
+    x += b;
+  });
+  let ry = 15, rx = -18;   /* Startblick: die Treppe steigt nach rechts an */
+  function stelle() {
+    if (!buehne.clientWidth) return;
+    const m = Math.min(1, buehne.clientWidth / 1290);
+    buehne.style.height = Math.round(410 * m) + 'px';
+    raum.style.transform = `scale3d(${m},${m},${m}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  }
+  let start = null;
+  buehne.addEventListener('pointerdown', e => { start = [e.clientX, e.clientY, ry, rx]; gezogen = false; });
+  addEventListener('pointermove', e => {
+    if (!start) return;
+    const dx = e.clientX - start[0], dy = e.clientY - start[1];
+    if (!gezogen && Math.hypot(dx, dy) < 6) return;
+    gezogen = true; buehne.classList.add('zieht');
+    ry = Math.max(-55, Math.min(55, start[2] + dx * 0.25)); rx = Math.max(-60, Math.min(-6, start[3] - dy * 0.25));
+    stelle();
+  });
+  const ende = () => { start = null; buehne.classList.remove('zieht'); };
+  addEventListener('pointerup', ende); addEventListener('pointercancel', ende);
+  addEventListener('resize', stelle);
+  waehle(steine[1]); sicht('modell');
+})();
+</script>
 </body>
 </html>
